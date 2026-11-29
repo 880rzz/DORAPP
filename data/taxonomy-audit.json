@@ -1,9 +1,9 @@
 {
-  "updated": "2026-11-29T04:23:49.345871+00:00",
+  "updated": "2026-11-29T04:44:58.649421+00:00",
   "summary": {
     "organizations": 163,
     "organizationFlags": 2,
-    "organizationPagesChecked": 339,
+    "organizationPagesChecked": 341,
     "education": 112,
     "educationFlags": 0,
     "events": 48,
@@ -499,10 +499,8 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "enekkar",
         "szinhaz",
         "media",
-        "egyhaz",
         "irodalom",
         "muveszet",
         "csalad"
@@ -925,6 +923,7 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
         "media",
         "egyhaz",
         "diak",
@@ -932,20 +931,13 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien",
+        "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien/Standorte-%C3%96ffnungszeiten/Zweigstellen/Kinderb%C3%BCcherei-der-Weltsprachen",
         "https://volksgruppen.orf.at/magyarok/stories/3355470/"
       ],
-      "errors": [
-        {
-          "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien",
-          "error": "HTTP Error 404: Not Found"
-        },
-        {
-          "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien/Standorte-%C3%96ffnungszeiten/Zweigstellen/Kinderb%C3%BCcherei-der-Weltsprachen",
-          "error": "HTTP Error 404: Not Found"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2477,7 +2469,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error timed out>"
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
         }
       ],
       "flags": []
