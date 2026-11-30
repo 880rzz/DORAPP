@@ -1,9 +1,9 @@
 {
-  "updated": "2026-11-30T04:25:40.912131+00:00",
+  "updated": "2026-11-30T04:46:09.097318+00:00",
   "summary": {
     "organizations": 163,
     "organizationFlags": 1,
-    "organizationPagesChecked": 345,
+    "organizationPagesChecked": 346,
     "education": 112,
     "educationFlags": 0,
     "events": 45,
@@ -685,7 +685,12 @@
       ],
       "signals": [
         "oktatas",
-        "irodalom"
+        "szinhaz",
+        "media",
+        "diak",
+        "irodalom",
+        "muveszet",
+        "csalad"
       ],
       "pagesChecked": 1,
       "checkedUrls": [
@@ -706,10 +711,13 @@
       ],
       "signals": [
         "oktatas",
+        "enekkar",
         "szinhaz",
         "media",
+        "egyhaz",
         "irodalom",
-        "muveszet"
+        "muveszet",
+        "csalad"
       ],
       "pagesChecked": 2,
       "checkedUrls": [
@@ -735,7 +743,12 @@
       ],
       "signals": [
         "oktatas",
-        "irodalom"
+        "szinhaz",
+        "media",
+        "diak",
+        "irodalom",
+        "muveszet",
+        "csalad"
       ],
       "pagesChecked": 1,
       "checkedUrls": [
@@ -945,11 +958,11 @@
       "errors": [
         {
           "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien",
-          "error": "The read operation timed out"
+          "error": "HTTP Error 404: Not Found"
         },
         {
           "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien/Standorte-%C3%96ffnungszeiten/Zweigstellen/Kinderb%C3%BCcherei-der-Weltsprachen",
-          "error": "The read operation timed out"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -1186,17 +1199,13 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://cserkesz.at/",
         "https://cserkesz.at/programok/",
         "https://cserkesz.at/csapattortenelem/"
       ],
-      "errors": [
-        {
-          "url": "https://cserkesz.at/",
-          "error": "The read operation timed out"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -1670,7 +1679,11 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "szinhaz"
+        "szinhaz",
+        "media",
+        "diak",
+        "muveszet",
+        "csalad"
       ],
       "pagesChecked": 1,
       "checkedUrls": [
@@ -2183,6 +2196,8 @@
       "signals": [
         "oktatas",
         "szinhaz",
+        "media",
+        "muveszet",
         "csalad"
       ],
       "pagesChecked": 1,
@@ -2481,7 +2496,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error timed out>"
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
         }
       ],
       "flags": []
