@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-import json, ssl, urllib.error, urllib.request
+import json, os, ssl, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+
+from audit_calendar_source_coverage import run as audit_calendar_source_coverage
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"
@@ -114,6 +116,8 @@ def main():
             out=DATA/"countries"/iso/"source-health.json"
             out.write_text(json.dumps({"updated":checked,"sources":rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Global source health checked={total}; non-ok={bad}")
+    if not os.environ.get("GITHUB_ACTIONS") or os.environ.get("RUN_EVENT_REFRESH") == "true":
+        audit_calendar_source_coverage(DATA, check)
 
 if __name__=="__main__":
     main()
