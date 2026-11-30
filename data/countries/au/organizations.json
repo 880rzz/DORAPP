@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-15",
+  "updated": "2026-11-30",
   "sourcePolicy": "Verified by the organization's own published identity and a current Victorian municipal event source. Historic contact details are not repeated without current verification.",
   "organizations": [
     {
@@ -71,6 +71,79 @@
         }
       ],
       "publicChannels": []
+    },
+    {
+      "id": "hungarian-council-new-south-wales",
+      "name": "Hungarian Council of New South Wales",
+      "country": "au",
+      "city": "Sydney",
+      "region": "New South Wales",
+      "type": "Hungarian community umbrella organization",
+      "entityClass": "organization",
+      "intro": "A tanács Új-Dél-Wales magyar egyesületeit, kulturális és egyházi közösségeit kapcsolja össze. A magyar nyelv és hagyományok fennmaradását közösségi programokkal támogatja.",
+      "activities": [
+        "közösségi együttműködés",
+        "kultúra",
+        "magyar hagyományok"
+      ],
+      "profileVerifiedAt": "2026-11-30",
+      "evidenceSources": [
+        {
+          "label": "A tanács bemutatkozása",
+          "url": "https://hungariancouncilnsw.com.au/about/",
+          "type": "official"
+        },
+        {
+          "label": "A tanács sydney-i közösségi hírei",
+          "url": "https://hungariancouncilnsw.com.au/",
+          "type": "official"
+        }
+      ],
+      "calendarSources": [
+        {
+          "label": "A tanács nyilvános naptára",
+          "url": "https://hungariancouncilnsw.com.au/events/",
+          "kind": "official-events",
+          "scope": "shared",
+          "ingestEvents": false
+        }
+      ],
+      "pressMentions": [],
+      "socialProfiles": [],
+      "website": "https://hungariancouncilnsw.com.au/",
+      "scope": "regional"
+    },
+    {
+      "id": "hungarian-house-sydney",
+      "name": "Hungarian House Co-Operative / Sydney-i Magyar Ház",
+      "country": "au",
+      "city": "Sydney",
+      "region": "New South Wales",
+      "type": "Hungarian cultural and community center",
+      "entityClass": "organization",
+      "intro": "A punchbowli Magyar Ház a sydney-i magyar közösség találkozóhelye. Kulturális rendezvényeknek, emlékezéseknek és közösségi összejöveteleknek ad helyet.",
+      "activities": [
+        "közösségi tér",
+        "kulturális események",
+        "megemlékezések"
+      ],
+      "profileVerifiedAt": "2026-11-30",
+      "evidenceSources": [
+        {
+          "label": "A Magyar Ház saját oldala",
+          "url": "https://hungarianhousesydney.com.au/",
+          "type": "official"
+        },
+        {
+          "label": "A NSW Magyar Tanács intézményi bemutatója",
+          "url": "https://hungariancouncilnsw.com.au/organizations/hungarian-house-co-operative/",
+          "type": "institutional"
+        }
+      ],
+      "calendarSources": [],
+      "pressMentions": [],
+      "socialProfiles": [],
+      "website": "https://hungarianhousesydney.com.au/"
     }
   ]
 }

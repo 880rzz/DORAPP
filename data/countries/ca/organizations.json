@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "sourcePolicy": "Canada country dataset. First-party organization, Hungarian diplomatic, Canadian government, current umbrella and institutional sources are preferred. Historical directory entries remain discovery-only until current identity is verified.",
   "organizations": [
     {
@@ -1622,6 +1622,103 @@
       "calendarSources": [],
       "city": "Calgary",
       "website": "https://www.nadihegedu.com/"
+    },
+    {
+      "id": "kapisztran-folk-ensemble-winnipeg",
+      "name": "Hungarian Kapisztrán Folk Ensemble of Winnipeg",
+      "country": "ca",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "type": "Hungarian folk ensemble",
+      "entityClass": "organization",
+      "intro": "Winnipegi önkéntes népművészeti közösség, amely a magyar néptáncot, zenét és hagyományokat mutatja be. A Folklorama Hungary–Pannonia pavilonjának házigazdája.",
+      "activities": [
+        "néptánc",
+        "népzene",
+        "fesztivál"
+      ],
+      "profileVerifiedAt": "2026-11-30",
+      "evidenceSources": [
+        {
+          "label": "Kapisztrán – bemutatkozás",
+          "url": "https://www.kapisztran.com/about",
+          "type": "official"
+        },
+        {
+          "label": "Folklorama – tagszervezetek",
+          "url": "https://folklorama.ca/about/our-members/",
+          "type": "institutional"
+        }
+      ],
+      "calendarSources": [
+        {
+          "label": "Kapisztrán – hivatalos eseményoldal",
+          "url": "https://www.kapisztran.com/events",
+          "kind": "official-events",
+          "scope": "self",
+          "ingestEvents": false
+        }
+      ],
+      "pressMentions": [],
+      "socialProfiles": [],
+      "website": "https://www.kapisztran.com/"
+    },
+    {
+      "id": "st-anthony-hungarian-parish-winnipeg",
+      "name": "St. Anthony of Padua (Hungarian) Parish",
+      "country": "ca",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "type": "Hungarian Catholic parish",
+      "entityClass": "organization",
+      "intro": "A Winnipegi Érsekség magyar katolikus plébániája a Burnell Streeten. Az érsekség nyilvános adatlapja magyar és angol nyelvű liturgiát jelez.",
+      "activities": [
+        "katolikus hitélet",
+        "magyar nyelvű liturgia"
+      ],
+      "profileVerifiedAt": "2026-11-30",
+      "evidenceSources": [
+        {
+          "label": "Winnipegi Érsekség – a magyar plébánia adatlapja",
+          "url": "https://archwinnipeg.ca/parishes/st-anthony-of-padua-hungarian/",
+          "type": "official"
+        }
+      ],
+      "calendarSources": [],
+      "pressMentions": [],
+      "socialProfiles": [],
+      "website": "https://archwinnipeg.ca/parishes/st-anthony-of-padua-hungarian/"
+    },
+    {
+      "id": "karpat-folk-dancers-winnipeg",
+      "name": "Kárpát Magyar Néptáncegyüttes",
+      "country": "ca",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "type": "Hungarian folk dance group",
+      "entityClass": "organization",
+      "intro": "Winnipegi magyar néptáncegyüttes, amely gyermek- és felnőttcsoporttal őrzi a magyar tánc- és énekhagyományt. A Folklorama a Budapest–Hungaria pavilon fellépőjeként mutatja be.",
+      "activities": [
+        "néptánc",
+        "népdal",
+        "fesztivál"
+      ],
+      "profileVerifiedAt": "2026-11-30",
+      "evidenceSources": [
+        {
+          "label": "Folklorama – a Kárpát együttes adatlapja",
+          "url": "https://folklorama.ca/artist/karpat-hungarian-folk-dancers-of-winnipeg/",
+          "type": "institutional"
+        },
+        {
+          "label": "Kőrösi Csoma Sándor Program – a winnipegi együttes",
+          "url": "https://www.korosiprogram.hu/hirek/karpat-tancegyuttes-winnipegben",
+          "type": "government"
+        }
+      ],
+      "calendarSources": [],
+      "pressMentions": [],
+      "socialProfiles": []
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-15",
+  "updated": "2026-11-30",
   "sourcePolicy": "First-party institutional evidence; no unverified social profiles or press mentions.",
   "organizations": [
     {
@@ -45,6 +45,109 @@
           "ingestEvents": true
         }
       ],
+      "pressMentions": [],
+      "socialProfiles": []
+    },
+    {
+      "id": "maosz",
+      "name": "Magyarok Angliai Országos Szövetsége (MAOSZ)",
+      "country": "gb",
+      "city": "London",
+      "region": "England",
+      "type": "Hungarian diaspora umbrella federation",
+      "entityClass": "organization",
+      "intro": "Londoni székhelyű magyar ernyőszervezet. Az Egyesült Királyság magyar közösségeit kapcsolja össze, és közösségi, oktatási kezdeményezéseket fog össze.",
+      "activities": [
+        "érdekképviselet",
+        "közösségi együttműködés",
+        "magyar oktatás"
+      ],
+      "profileVerifiedAt": "2026-11-30",
+      "evidenceSources": [
+        {
+          "label": "MAOSZ – bemutatkozás",
+          "url": "https://maosz.org.uk/public/rolunk",
+          "type": "official"
+        },
+        {
+          "label": "NYEOMSZSZ – tagszervezetek",
+          "url": "https://www.nyeomszsz.org/tagszervezeteink/",
+          "type": "institutional"
+        }
+      ],
+      "calendarSources": [
+        {
+          "label": "MAOSZ – események és hírek",
+          "url": "https://www.maosz.org.uk/",
+          "kind": "official-events",
+          "scope": "self",
+          "ingestEvents": false
+        }
+      ],
+      "pressMentions": [],
+      "socialProfiles": [],
+      "website": "https://www.maosz.org.uk/",
+      "scope": "national"
+    },
+    {
+      "id": "zsigmond-kiraly-manchester",
+      "name": "Zsigmond Király Magyar Kulturális Klub és Iskola",
+      "country": "gb",
+      "city": "Manchester",
+      "region": "England",
+      "type": "Hungarian cultural club and school",
+      "entityClass": "organization",
+      "intro": "A 2014-ben indult manchesteri klub és iskola magyar nyelvi foglalkozásokat és közösségi programokat szervez, hogy továbbadja a magyar nyelvet és kulturális hagyományokat.",
+      "activities": [
+        "hétvégi iskola",
+        "közösségi programok",
+        "magyar nyelv"
+      ],
+      "profileVerifiedAt": "2026-11-30",
+      "evidenceSources": [
+        {
+          "label": "A klub és iskola saját oldala",
+          "url": "https://zsigmondkiraly.co.uk/",
+          "type": "official"
+        },
+        {
+          "label": "Manchesteri Főkonzulátus – bemutatkozás",
+          "url": "https://manchester.mfa.gov.hu/hu/articles/zsigmond-kiraly-magyar-kulturalis-klub-es-iskola",
+          "type": "government"
+        }
+      ],
+      "calendarSources": [],
+      "pressMentions": [],
+      "socialProfiles": [],
+      "website": "https://zsigmondkiraly.co.uk/"
+    },
+    {
+      "id": "havervagy-london",
+      "name": "Havervagy London",
+      "country": "gb",
+      "city": "London",
+      "region": "England",
+      "type": "informal Hungarian social initiative",
+      "entityClass": "project",
+      "intro": "A Havervagy londoni közösségi találkozósorozata. A dokumentált alkalmak között beszélgetésre és ismerkedésre épülő játékestek is szerepelnek.",
+      "activities": [
+        "közösségi találkozók",
+        "kommunikációs játékest"
+      ],
+      "profileVerifiedAt": "2026-11-30",
+      "evidenceSources": [
+        {
+          "label": "Havervagy London – szervezői archívum",
+          "url": "https://www.havervagy.hu/events/2250",
+          "type": "official"
+        },
+        {
+          "label": "Cooltix – londoni szervezői eseményoldal",
+          "url": "https://cooltix.hu/event/69ce80feabf7612d0cecdd29",
+          "type": "institutional"
+        }
+      ],
+      "calendarSources": [],
       "pressMentions": [],
       "socialProfiles": []
     }
