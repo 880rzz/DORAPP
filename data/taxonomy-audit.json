@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-01T05:23:42.169492+00:00",
+  "updated": "2026-12-02T04:30:05.522324+00:00",
   "summary": {
     "organizations": 163,
     "organizationFlags": 1,
-    "organizationPagesChecked": 328,
+    "organizationPagesChecked": 342,
     "education": 112,
     "educationFlags": 0,
     "events": 47,
@@ -126,22 +126,23 @@
       ],
       "activityCategories": [],
       "signals": [
-        "egyhaz"
+        "media",
+        "egyhaz",
+        "sport",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.martinus.at/"
+      ],
       "errors": [
         {
-          "url": "https://www.martinus.at/",
-          "error": "<urlopen error timed out>"
-        },
-        {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/unterwart",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -192,7 +193,6 @@
         "media",
         "egyhaz",
         "irodalom",
-        "muveszet",
         "sport",
         "csalad"
       ],
@@ -436,16 +436,21 @@
       ],
       "activityCategories": [],
       "signals": [
-        "enekkar"
+        "oktatas",
+        "neptanc",
+        "nepzene",
+        "enekkar",
+        "media",
+        "diak",
+        "irodalom",
+        "muveszet",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://www.wukv.at/tarka-barka-dalkor/",
-          "error": "<urlopen error timed out>"
-        }
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.wukv.at/tarka-barka-dalkor/"
       ],
+      "errors": [],
       "flags": []
     },
     {
@@ -684,12 +689,7 @@
       ],
       "signals": [
         "oktatas",
-        "szinhaz",
-        "media",
-        "diak",
-        "irodalom",
-        "muveszet",
-        "csalad"
+        "irodalom"
       ],
       "pagesChecked": 1,
       "checkedUrls": [
@@ -737,12 +737,7 @@
       ],
       "signals": [
         "oktatas",
-        "szinhaz",
-        "media",
-        "diak",
-        "irodalom",
-        "muveszet",
-        "csalad"
+        "irodalom"
       ],
       "pagesChecked": 1,
       "checkedUrls": [
@@ -1282,28 +1277,24 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
         "neptanc",
         "nepzene",
         "enekkar",
+        "szinhaz",
+        "media",
+        "diak",
+        "irodalom",
         "sport",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://www.wukv.at/",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://www.wukv.at/sample-page/",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://www.wukv.at/rolunk-delibab-neptanccsoport/",
-          "error": "<urlopen error timed out>"
-        }
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://www.wukv.at/",
+        "https://www.wukv.at/sample-page/",
+        "https://www.wukv.at/rolunk-delibab-neptanccsoport/"
       ],
+      "errors": [],
       "flags": []
     },
     {
@@ -1398,8 +1389,7 @@
         "diak",
         "irodalom",
         "muveszet",
-        "sport",
-        "csalad"
+        "sport"
       ],
       "pagesChecked": 2,
       "checkedUrls": [
@@ -1564,15 +1554,15 @@
       "errors": [
         {
           "url": "https://www.martinus.at/pfarre/1122",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -1673,11 +1663,7 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "szinhaz",
-        "media",
-        "diak",
-        "muveszet",
-        "csalad"
+        "szinhaz"
       ],
       "pagesChecked": 1,
       "checkedUrls": [
@@ -2004,17 +1990,13 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
         "https://www.grazimagyaregyesuelet.at/magyar-katolikus-k%C3%B6z%C3%B6ss%C3%A9g-magyar-evang%C3%A9likus-gy%C3%BClekezet/",
-        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar"
+        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar",
+        "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
       ],
-      "errors": [
-        {
-          "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-          "error": "<urlopen error timed out>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2089,16 +2071,14 @@
       "signals": [
         "egyhaz"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
+      ],
       "errors": [
         {
-          "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
-          "error": "<urlopen error timed out>"
-        },
-        {
           "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -2196,8 +2176,6 @@
       "signals": [
         "oktatas",
         "szinhaz",
-        "media",
-        "muveszet",
         "csalad"
       ],
       "pagesChecked": 1,
@@ -2411,7 +2389,6 @@
         "cserkesz",
         "szinhaz",
         "media",
-        "egyhaz",
         "irodalom",
         "muveszet",
         "csalad"
@@ -2474,7 +2451,7 @@
       "errors": [
         {
           "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -2568,16 +2545,12 @@
         "diak",
         "irodalom"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 2,
       "checkedUrls": [
+        "https://mde.hu/partnerek-tamogatok/",
         "https://kerekasztal.at/"
       ],
-      "errors": [
-        {
-          "url": "https://mde.hu/partnerek-tamogatok/",
-          "error": "<urlopen error timed out>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2589,24 +2562,21 @@
       ],
       "activityCategories": [],
       "signals": [
-        "diak"
+        "neptanc",
+        "media",
+        "diak",
+        "irodalom",
+        "muveszet",
+        "sport",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://mde.hu/at/",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://mde.hu/rolunk/",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://mde.hu/becsi-esemenyek/",
-          "error": "<urlopen error timed out>"
-        }
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://mde.hu/at/",
+        "https://mde.hu/rolunk/",
+        "https://mde.hu/becsi-esemenyek/"
       ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2708,7 +2678,6 @@
         "nepzene",
         "szinhaz",
         "media",
-        "egyhaz",
         "diak",
         "irodalom",
         "muveszet",
@@ -2737,10 +2706,8 @@
         "oktatas",
         "neptanc",
         "nepzene",
-        "enekkar",
         "szinhaz",
         "media",
-        "egyhaz",
         "diak",
         "irodalom",
         "muveszet",
@@ -2938,7 +2905,6 @@
         "cserkesz",
         "szinhaz",
         "media",
-        "egyhaz",
         "irodalom",
         "muveszet",
         "sport",
@@ -3014,6 +2980,9 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
+        "neptanc",
+        "szinhaz",
         "media",
         "irodalom",
         "muveszet",
@@ -3283,7 +3252,6 @@
         "cserkesz",
         "szinhaz",
         "media",
-        "egyhaz",
         "irodalom",
         "muveszet",
         "sport",
@@ -3335,7 +3303,8 @@
       "activityCategories": [],
       "signals": [
         "media",
-        "irodalom"
+        "irodalom",
+        "csalad"
       ],
       "pagesChecked": 2,
       "checkedUrls": [
@@ -3367,13 +3336,17 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
-        "https://rolunk.at/kultura/tevedesek-ejszakaja-premier-a-felsoori-szinjatszoknal/",
         "https://rolunk.at/kultura/uj-rendezovel-keszul-az-idei-eloadas/",
         "https://volksgruppen.orf.at/v2/magyarok/stories/2984600/"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://rolunk.at/kultura/tevedesek-ejszakaja-premier-a-felsoori-szinjatszoknal/",
+          "error": "The read operation timed out"
+        }
+      ],
       "flags": []
     },
     {
@@ -3439,24 +3412,24 @@
       ],
       "activityCategories": [],
       "signals": [
-        "nepzene"
+        "oktatas",
+        "neptanc",
+        "nepzene",
+        "enekkar",
+        "szinhaz",
+        "media",
+        "diak",
+        "muveszet",
+        "sport",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://www.wukv.at/rolunk-citerazenekar/",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://www.wukv.at/sample-page/",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://www.wukv.at/a-citeratol-a-hegeduig-ismeretterjeszto-eloadassorozat/",
-          "error": "<urlopen error timed out>"
-        }
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://www.wukv.at/rolunk-citerazenekar/",
+        "https://www.wukv.at/sample-page/",
+        "https://www.wukv.at/a-citeratol-a-hegeduig-ismeretterjeszto-eloadassorozat/"
       ],
+      "errors": [],
       "flags": []
     },
     {
@@ -3474,10 +3447,8 @@
         "nepzene",
         "szinhaz",
         "media",
-        "egyhaz",
         "diak",
         "irodalom",
-        "muveszet",
         "csalad"
       ],
       "pagesChecked": 2,
@@ -3536,7 +3507,6 @@
         "enekkar",
         "szinhaz",
         "media",
-        "egyhaz",
         "diak",
         "irodalom",
         "muveszet",
@@ -3972,7 +3942,6 @@
         "cserkesz",
         "szinhaz",
         "media",
-        "egyhaz",
         "irodalom",
         "muveszet",
         "csalad"
@@ -4130,17 +4099,18 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
         "neptanc",
+        "nepzene",
+        "media",
+        "diak",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://www.wukv.at/rolunk-szivarvany/",
-          "error": "<urlopen error timed out>"
-        }
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.wukv.at/rolunk-szivarvany/"
       ],
+      "errors": [],
       "flags": []
     },
     {
