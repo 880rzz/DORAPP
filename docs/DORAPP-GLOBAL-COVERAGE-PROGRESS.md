@@ -31,3 +31,8 @@ A [meglévő gyűjtési szabályrendszer](GLOBAL-DIASPORA-RESEARCH-HANDOFF-2026-
 - DE +1 Pforzheim; CA +1 Edmonton; GB +3 Bristol, Coventry, Woking; AU +3 Norwood, Wantirna, Adelaide; UY +1 Montevideo; CO +1 Villa de Leyva. Források: saját szervezői honlapok, önkormányzati/konzuli források, iskolahálózat, LAMOSZSZ és nagykövetségi beszámoló. Az adatlapok forráslistája tételes.
 - Városszintű elhelyezés; meglévő szervezetek és azonosítók érintetlenek; nincs magánelérhetőség, amellyel az automatizmus közvetlenül kapcsolatba lépne. Nincs új eseményimport és országállapot-minősítés. Az edmontoni együttes a Kultúrkör csoportja; a két adelaide-i szervezet különálló. A bogotái megjelenések nem a kolumbiai kör székhelyét jelölik.
 - Maradjon nyitva a további helyi és informális közösségek felkutatása; a jelen forráskör nem teljes országfelmérés. Az ajánlott következő dél-amerikai kör: Paraguay, Chile, Ecuador, Peru és Bolívia.
+
+## 2026-12-02 — új adatlapok Dél-Amerikában, Chesterben és Perthben
+
+- CL +2 Santiago de Chile (külön kulturális és néptáncos egyesület); PE +1 Lima; PY +1 Asunción; GB +1 Chester (tanoda); AU +1 Perth (tanoda). Forrásosztályok: szervezői saját oldal, magyar nagykövetség, KCSP, oktatási és regionális ernyőhálózat. Városszintű elhelyezés; nincs magánjellegű elérhetőség, országstátusz-módosítás vagy eseményimport.
+- 2026-12-02 02:54 UTC automatikus forráspróba: 375 szervezetből 254-hez volt próbált forrás, 121-hez még nincs rögzített forrás; 284 egyedi URL-ből 262 válaszolt. Ez elérhetőségi mérés, nem eseményfeldolgozási vagy teljességi igazolás. Az új profilok jóváhagyott eseményforrása külön munka.
