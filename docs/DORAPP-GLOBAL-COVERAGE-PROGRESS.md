@@ -36,3 +36,9 @@ A [meglévő gyűjtési szabályrendszer](GLOBAL-DIASPORA-RESEARCH-HANDOFF-2026-
 
 - CL +2 Santiago de Chile (külön kulturális és néptáncos egyesület); PE +1 Lima; PY +1 Asunción; GB +1 Chester (tanoda); AU +1 Perth (tanoda). Forrásosztályok: szervezői saját oldal, magyar nagykövetség, KCSP, oktatási és regionális ernyőhálózat. Városszintű elhelyezés; nincs magánjellegű elérhetőség, országstátusz-módosítás vagy eseményimport.
 - 2026-12-02 02:54 UTC automatikus forráspróba: 375 szervezetből 254-hez volt próbált forrás, 121-hez még nincs rögzített forrás; 284 egyedi URL-ből 262 válaszolt. Ez elérhetőségi mérés, nem eseményfeldolgozási vagy teljességi igazolás. Az új profilok jóváhagyott eseményforrása külön munka.
+
+## 2026-12-03 — Hannover, Wales, Brisbane, Quito és Caracas
+
+- DE +1 Hannover; GB +1 Wales; AU +1 Brisbane; EC +1 Quito; VE +1 Caracas. Források: egyesületi/csoportos saját programoldal, Companies House, KCSP, külképviselet és kulturális intézmény, regionális ernyőhálózat és kormányzati közlemény. Kanada: Winnipeg-ellenőrzés, három meglévő szervezet visszaazonosítva; nincs új igazolt rekord ebből a körből.
+- Hannover két dátumhoz köthető programja kézi, szervezői forrású bejegyzés a német országadatokban. Új automatikus import nem indult, a globális naptár országszintű beválasztási szabálya nem változott. Wrexham a walesi szervezet bejegyzési városa, nem valamennyi projekt helyszíne; a quitói intézmény nem a kereskedelmi kamara. Venezuelában nem állítunk friss naptárat az ernyőoldal alapján.
+- 2026-12-03 02:56 UTC: a forráspróba 381 szervezetből 254-hez rendelt próbált forrást; 127-hez nincs rögzített forrás. 284 különböző URL-ből 258 volt elérhető, 26 nem. A próba nem teljes tartalmi átvizsgálás. Egyetlen ország sem lett késznek minősítve.
