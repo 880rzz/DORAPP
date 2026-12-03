@@ -4,11 +4,11 @@ Ez a szabály minden kézzel írt és generált DORAPP-oldalra érvényes.
 
 ## Azonos méretű elemek
 
-- Azonos listában vagy rácsban azonos típusú kártyák és cellák azonos méretűek.
-- A rácsok `minmax(0, 1fr)` oszlopokat és egységes automatikus sormagasságot használnak.
+- Azonos sorban az azonos típusú kártyák szélessége és magassága egységes. A különböző sorok a saját tartalmukhoz igazodnak; mobilon nincs rögzített kártyamagasság.
+- A rácsok `minmax(0, 1fr)` oszlopokat és automatikus sormagasságot használnak.
 - A cella közvetlen gyermekei `min-width: 0` értéket kapnak.
-- Név, URL, e-mail-cím és leírás nem növelheti meg önkényesen a cellát, és nem lóghat ki belőle.
-- A teljes adat az adatlapon mindig megmarad. A listanézet legfeljebb két soros címet és legfeljebb négy soros leírást mutat.
+- A nevek, linkek és metaadatok szükség esetén törhetnek; nem lóghatnak ki a cellából.
+- A teljes adat az adatlapon mindig megmarad. A címet nem vágjuk le. A listanézetben a leírás lehet rövid kivonat, ha a teljes tartalom egyértelműen elérhető.
 - Billentyűzettel elérhető fókuszállapot és a teljes értéket megőrző adatlap nélkül tilos pusztán levágni fontos információt.
 
 ## Érthető rövid címkék

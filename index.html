@@ -41,51 +41,59 @@
 <main id="main">
 <section id="vilag" class="world-gateway">
   <div class="wrap world-gateway-inner">
-    <div class="world-intro">
-      <div class="eyebrow">DORAPP Worldwide</div>
-      <h1>Magyar közösségek <span>egy helyen.</span></h1>
-      <p>Forrásalapú szervezetjegyzék és programnaptár. Keress közvetlenül, vagy válassz országot a térképen.</p>
-    </div>
-
-    <div class="global-search" role="search">
-      <label for="globalSearch">Globális kereső</label>
-      <div class="global-search-control">
-        <input id="globalSearch" type="search" role="combobox" autocomplete="off" spellcheck="false"
-          placeholder="Pl. Hollandia, Amsterdam, cserkészet, magyar iskola, koncert…"
-          aria-autocomplete="list" aria-controls="globalSearchSuggestions" aria-expanded="false">
-        <span class="global-search-icon" aria-hidden="true">⌕</span>
+    <div class="atlas-masthead">
+      <div class="world-intro">
+        <div class="eyebrow">Magyar diaszpóra · világatlasz</div>
+        <h1>Magyar közösségek <span>egy helyen.</span></h1>
+        <p>Keress magyar közösséget, iskolát vagy programot, vagy indulj el egy országból.</p>
       </div>
-      <div id="globalSearchSuggestions" class="global-search-suggestions" role="listbox" hidden></div>
-      <p class="global-search-hint">A legördülő találatok a már ellenőrzött országadatbázisokból származnak.</p>
-    </div>
 
-    <div class="world-map-shell">
-      <div class="world-map-toolbar" aria-label="Térkép nagyítása">
-        <button id="worldMapZoomIn" type="button" aria-label="Nagyítás">+</button>
-        <button id="worldMapZoomOut" type="button" aria-label="Kicsinyítés">−</button>
-        <button id="worldMapZoomReset" type="button" class="world-map-reset" aria-label="Alaphelyzet">⌂</button>
-        <span id="worldMapZoomValue" aria-live="polite">100%</span>
+      <div class="global-search" role="search">
+        <label for="globalSearch">Keresés a világatlaszban</label>
+        <div class="global-search-control">
+          <input id="globalSearch" type="search" role="combobox" autocomplete="off" spellcheck="false"
+            placeholder="Pl. Hollandia, Amszterdam, magyar iskola…"
+            aria-describedby="globalSearchHint" aria-autocomplete="list" aria-controls="globalSearchSuggestions" aria-expanded="false">
+          <span class="global-search-icon" aria-hidden="true">⌕</span>
+        </div>
+        <div id="globalSearchSuggestions" class="global-search-suggestions" role="listbox" hidden></div>
+        <p id="globalSearchHint" class="global-search-hint">Ország, város, szervezet vagy program neve.</p>
       </div>
-      <div id="worldMapViewport" class="world-map-viewport">
-        <object id="worldMap" class="world-map" data="assets/world-map.svg" type="image/svg+xml" aria-label="Interaktív, nagyítható világtérkép országválasztó"></object>
+    </div>
+
+    <div class="atlas-panel">
+      <div class="world-map-shell">
+        <div class="atlas-map-head">
+          <p class="atlas-map-title" role="heading" aria-level="2">Világtérkép</p>
+          <div class="world-map-toolbar" aria-label="Térkép nagyítása">
+            <button id="worldMapZoomIn" type="button" aria-label="Nagyítás">+</button>
+            <button id="worldMapZoomOut" type="button" aria-label="Kicsinyítés">−</button>
+            <button id="worldMapZoomReset" type="button" class="world-map-reset" aria-label="Alaphelyzet">⌂</button>
+            <span id="worldMapZoomValue" aria-live="polite">100%</span>
+          </div>
+        </div>
+        <div id="worldMapViewport" class="world-map-viewport">
+          <object id="worldMap" class="world-map" data="assets/world-map.svg" type="image/svg+xml" aria-label="Interaktív, nagyítható világtérkép országválasztó"></object>
+        </div>
+        <div id="worldMapStatus" class="world-map-status" aria-live="polite">Válassz országot a térképen. Nagyítani a + gombbal vagy két ujjal tudsz.</div>
       </div>
-      <div id="worldMapStatus" class="world-map-status" aria-live="polite">Zöld: áttekintett. Borostyánsárga: kutatás alatt. Szürke: még nem kutatott. Piros: dokumentáltan nincs igazolt találat. A szám az ellenőrzött szervezetek darabszáma. Nagyíts a + gombbal, egérgörgővel vagy két ujjal.</div>
+      <div class="atlas-aside">
+        <details class="country-directory">
+          <summary>Válassz országot listából</summary>
+          <div id="worldCountryList" class="world-country-list" aria-label="Országok listája"></div>
+        </details>
+        <p class="atlas-key-title">Jelmagyarázat</p>
+        <div class="world-legend" aria-label="Térkép jelmagyarázat">
+          <span><i class="legend-ready"></i>Áttekintett ország</span>
+          <span><i class="legend-zero"></i>Dokumentáltan nincs igazolt találat</span>
+          <span><i class="legend-building"></i>Kutatás alatt</span>
+          <span><i class="legend-unresearched"></i>Még nem kutatott</span>
+          <span><b>#</b>Ellenőrzött szervezetek száma</span>
+        </div>
+      </div>
     </div>
 
-    <div class="world-legend" aria-label="Térkép jelmagyarázat">
-      <span><i class="legend-ready"></i>Áttekintett ország</span>
-      <span><i class="legend-zero"></i>Dokumentáltan nincs igazolt találat</span>
-      <span><i class="legend-building"></i>Kutatás alatt</span>
-      <span><i class="legend-unresearched"></i>Még nem kutatott</span>
-      <span><b>#</b>Ellenőrzött szervezetek</span>
-    </div>
-
-    <details class="country-directory">
-      <summary>Országlista megnyitása</summary>
-      <div id="worldCountryList" class="world-country-list" aria-label="Országok listája"></div>
-    </details>
-
-    <p class="map-credit">Térképgeometria: Simple World Map (Al MacDonald / Fritz Lekschas), CC BY-SA 3.0. Repository-owned asset.</p>
+    <p class="map-credit">Térképgeometria: Simple World Map (Al MacDonald / Fritz Lekschas), CC BY-SA 3.0.</p>
   </div>
 </section>
 
@@ -94,7 +102,7 @@
     <div class="section-head global-organization-head">
       <div>
         <div class="eyebrow">Szervezetjegyzék</div>
-        <h2>Ellenőrzött magyar közösségek.</h2>
+        <h2>Ellenőrzött magyar közösségek</h2>
         <p>Az elkészült országadatbázisok szervezetei és oktatási intézményei. Minden találat saját, forrásokkal ellátott bemutatkozó oldalra vezet.</p>
       </div>
     </div>
@@ -124,7 +132,7 @@
     <div class="section-head global-calendar-head">
       <div>
         <div class="eyebrow">Globális programnaptár</div>
-        <h2>Közelgő magyar programok.</h2>
+        <h2>Közelgő magyar programok</h2>
         <p>Csak ellenőrzött országadatbázisból és visszakövethető szervezeti vagy intézményi forrásból származó események.</p>
       </div>
       <div class="global-calendar-filters">
