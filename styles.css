@@ -243,11 +243,11 @@ body{letter-spacing:0}
 .global-organization-filters label{display:grid;gap:7px;font-size:.78rem;font-weight:700;color:var(--muted)}
 .global-organization-filters select,.global-organization-filters input{width:100%;min-height:46px;padding:11px 13px;border:1px solid #cfd0d3;border-radius:10px;background:#fff;color:var(--text);font:inherit;letter-spacing:0}
 .global-organization-filters select:focus,.global-organization-filters input:focus{outline:2px solid #111;outline-offset:2px}
-.organization-directory-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #d4d5d8}
+.organization-directory-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
 .organization-directory-bar .result-count{margin:0;padding:12px 0}
 .global-organization-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.global-organization-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;min-height:148px;padding:24px 8px 24px 0;border-bottom:1px solid #d4d5d8;animation:directoryEnter .28s ease both}
-.global-organization-row:nth-child(odd){padding-right:28px;border-right:1px solid #d4d5d8}
+.global-organization-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:24px 8px 24px 0;border-bottom:1px solid var(--line)}
+.global-organization-row:nth-child(odd){padding-right:28px;border-right:1px solid var(--line)}
 .global-organization-row:nth-child(even){padding-left:28px}
 .global-organization-copy{min-width:0}
 .global-organization-meta{color:var(--muted);font-size:.76rem;font-weight:650;line-height:1.4}
@@ -259,28 +259,23 @@ body{letter-spacing:0}
 .global-organization-link:hover{transform:translateX(3px)}
 .organization-more{display:block;margin:26px auto 0;padding:11px 16px;border:1px solid #bfc1c5;border-radius:8px;background:#fff;color:var(--text);font:inherit;font-weight:650;cursor:pointer}
 .organization-more:hover{border-color:#777;background:#fafafa}
-@keyframes directoryEnter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(max-width:760px){
   .global-organization-filters{grid-template-columns:1fr}
   .global-organization-list{grid-template-columns:1fr}
   .global-organization-row:nth-child(odd),.global-organization-row:nth-child(even){padding:20px 0;border-right:0}
 }
-@media(prefers-reduced-motion:reduce){.global-organization-row{animation:none}.global-organization-link{transition:none}}
+@media(prefers-reduced-motion:reduce){.global-organization-link{transition:none}}
 
 /* Shared equal-cell and overflow policy: docs/content-ui-policy.md */
-.cards,.event-grid,.umbrella-grid,.article-grid,.directory-results,.world-country-list,.country-region-list{grid-auto-rows:1fr}
+.umbrella-grid,.country-region-list{grid-auto-rows:1fr}
 .card,.event,.umbrella-card,.article-card,.directory-result,.world-country-list>a,.world-country-list>.country-unavailable,.country-region-list>li{height:100%;min-width:0;overflow:hidden}
-.card h3,.event h3,.umbrella-card h3,.directory-result h3,.global-event-card h3,.global-organization-row h3{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.card h3,.event h3,.umbrella-card h3,.directory-result h3,.global-event-card h3,.global-organization-row h3{overflow-wrap:anywhere}
 .card p,.event p,.umbrella-card p,.directory-result p,.global-event-card p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow-wrap:anywhere}
-.card .meta,.global-organization-meta,.country-entity-list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.country-entity-list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .links,.event-links,.global-event-card a,.global-organization-link{max-width:100%;overflow-wrap:anywhere}
 .source-list,.source-list li,.source-list a,.trust-grid>*{min-width:0;overflow-wrap:anywhere}
-.global-organization-row{height:164px;min-height:164px;overflow:hidden}
-.global-organization-copy{min-width:0;overflow:hidden}
-.world-country-list>a,.world-country-list>.country-unavailable{min-height:48px;max-height:48px;align-items:center}
-.country-region-button{height:54px;min-height:54px;overflow:hidden}
+.world-country-list>a,.world-country-list>.country-unavailable{min-height:44px;align-items:center}
 input,select,button{min-width:0;max-width:100%}
-@media(max-width:760px){.global-organization-row{height:172px;min-height:172px}}
 
 
 /* Shared authorship and direct-contact controls */

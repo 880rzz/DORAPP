@@ -70,11 +70,42 @@ for(const width of widths){
   }
 }
 
+const desktopAtlas=await context.newPage();
+await desktopAtlas.setViewportSize({width:1440,height:960});
+await desktopAtlas.goto(base+"/index.html",{waitUntil:"networkidle"});
+const atlasDesktop=await desktopAtlas.evaluate(()=>{
+  const map=document.querySelector(".world-map-shell").getBoundingClientRect();
+  const list=document.querySelector(".country-directory").getBoundingClientRect();
+  const search=document.querySelector("#globalSearch").getBoundingClientRect();
+  return { mapTop:map.top, mapRight:map.right, listTop:list.top, listLeft:list.left, searchBottom:search.bottom };
+});
+report.interactions.atlasDesktopWayfinding=atlasDesktop.listLeft>atlasDesktop.mapRight&&Math.abs(atlasDesktop.listTop-atlasDesktop.mapTop)<30&&atlasDesktop.searchBottom<atlasDesktop.mapTop&&atlasDesktop.mapTop<340;
+console.log("Atlas desktop geometry",JSON.stringify(atlasDesktop));
+await desktopAtlas.close();
+
+
 const page=await context.newPage();
 await page.setViewportSize({width:390,height:844});
+let searchIndexRequests=0;
+page.on("request",request=>{if(request.url().endsWith("/data/global-search-index.json")) searchIndexRequests++;});
 await page.goto(base+"/index.html",{waitUntil:"networkidle"});
+report.interactions.atlasDoesNotPrefetchDirectory=searchIndexRequests===0;
+report.interactions.closedCountryListIsNotRendered=await page.locator("#worldCountryList a").count()===0;
+const atlas=await page.evaluate(()=>{
+  const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+  const map=rect(".world-map-viewport"), search=rect("#globalSearch");
+  return map.top<450&&search.bottom<map.top&&map.width>=280;
+});
+report.interactions.atlasMobileFirstScreen=atlas;
+await page.locator(".country-directory summary").focus();
+await page.keyboard.press("Enter");
+await page.waitForSelector("#worldCountryList a");
+report.interactions.countryListDisclosure=await page.locator(".country-directory").getAttribute("open")!==null && (await page.locator("#worldCountryList a").count())===249;
+await page.locator(".country-directory summary").click();
+await page.locator("#globalSearch").focus();
 await page.locator("#globalSearch").fill("Ausztria");
 await page.waitForSelector("#globalSearchSuggestions button");
+report.interactions.searchIndexFetchedOnDemand=searchIndexRequests===1;
 report.interactions.searchSuggestions=await page.locator("#globalSearchSuggestions button").count()>0;
 await page.locator("#globalSearch").press("ArrowDown");
 report.interactions.searchKeyboardActive=await page.locator("#globalSearchSuggestions button.active").count()===1;
@@ -97,6 +128,13 @@ if(await toggle.count()){
   report.interactions.mobileMenu=opened&&await toggle.getAttribute("aria-expanded")==="false";
 }
 await page.close();
+
+const deepLink=await context.newPage();
+await deepLink.setViewportSize({width:390,height:844});
+await deepLink.goto(base+"/index.html?q=Ausztria",{waitUntil:"networkidle"});
+await deepLink.waitForSelector("#globalSearchSuggestions button");
+report.interactions.atlasSearchDeepLink=(await deepLink.locator("#globalSearch").inputValue())==="Ausztria";
+await deepLink.close();
 
 const country=await context.newPage();
 await country.setViewportSize({width:390,height:844});
