@@ -73,12 +73,14 @@ for(const width of widths){
 const desktopAtlas=await context.newPage();
 await desktopAtlas.setViewportSize({width:1440,height:960});
 await desktopAtlas.goto(base+"/index.html",{waitUntil:"networkidle"});
-report.interactions.atlasDesktopWayfinding=await desktopAtlas.evaluate(()=>{
+const atlasDesktop=await desktopAtlas.evaluate(()=>{
   const map=document.querySelector(".world-map-shell").getBoundingClientRect();
   const list=document.querySelector(".country-directory").getBoundingClientRect();
   const search=document.querySelector("#globalSearch").getBoundingClientRect();
-  return list.left>map.right&&Math.abs(list.top-map.top)<30&&search.bottom<map.top&&map.top<340;
+  return { mapTop:map.top, mapRight:map.right, listTop:list.top, listLeft:list.left, searchBottom:search.bottom };
 });
+report.interactions.atlasDesktopWayfinding=atlasDesktop.listLeft>atlasDesktop.mapRight&&Math.abs(atlasDesktop.listTop-atlasDesktop.mapTop)<30&&atlasDesktop.searchBottom<atlasDesktop.mapTop&&atlasDesktop.mapTop<340;
+console.log("Atlas desktop geometry",JSON.stringify(atlasDesktop));
 await desktopAtlas.close();
 
 
