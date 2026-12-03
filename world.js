@@ -594,7 +594,7 @@ function loadWhenNear(selector,load){
       observer.disconnect();
       load();
     }
-  },{rootMargin:"320px 0px"});
+  },{rootMargin:"48px 0px"});
   observer.observe(target);
 }
 
@@ -638,7 +638,14 @@ async function init(){
     return;
   }
   registry=g;
-  renderCountryList();
+  const countryDirectory=$(".country-directory");
+  const showCountryList=()=>{
+    if(!countryDirectory?.open) return;
+    renderCountryList();
+    countryDirectory.removeEventListener("toggle",showCountryList);
+  };
+  if(countryDirectory?.open) showCountryList();
+  else countryDirectory?.addEventListener("toggle",showCountryList);
   bindWorldMap();
 
   const initialQuery = new URLSearchParams(location.search).get("q");
@@ -646,8 +653,9 @@ async function init(){
     $("#globalSearch").value=initialQuery;
     void ensureSearchIndex();
   }
-  loadWhenNear("#szervezetek",()=>{void ensureSearchIndex();});
-  loadWhenNear("#programnaptar",()=>{void ensureCalendar();});
+  // The atlas appears immediately; load larger directory data only near usable filters or on focus/input.
+  loadWhenNear(".global-organization-filters",()=>{void ensureSearchIndex();});
+  loadWhenNear(".global-calendar-filters",()=>{void ensureCalendar();});
 }
 
 requestAnimationFrame(()=>requestAnimationFrame(init));
