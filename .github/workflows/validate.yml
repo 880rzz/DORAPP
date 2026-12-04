@@ -126,6 +126,8 @@ jobs:
           node scripts/audit_responsive_ui.mjs
       - name: Audit search fields and cross-record browser behavior
         run: node scripts/audit_search_relations.mjs
+      - name: Audit world map coverage
+        run: node scripts/audit_world_coverage.mjs
       - name: Measure Lighthouse
         run: |
           npx lighthouse http://127.0.0.1:4173/index.html --output=json --output-path=artifacts/lighthouse-home.json --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --quiet
