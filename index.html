@@ -73,6 +73,13 @@
             <span id="worldMapZoomValue" aria-live="polite">100%</span>
           </div>
         </div>
+        <div id="worldMapViewport" class="world-map-viewport">
+          <object id="worldMap" class="world-map" data="assets/world-map.svg" type="image/svg+xml" aria-label="Interaktív, nagyítható világtérkép országválasztó">
+            <p>A térkép helyett használd az országlistát.</p>
+          </object>
+        </div>
+        <div id="worldMapStatus" class="world-map-status" aria-live="polite">Válassz országot a térképen vagy a listából. Nagyítani a + gombbal vagy két ujjal tudsz.</div>
+        <p id="worldMapCoverage" role="status"></p>
         <div class="world-map-controls">
           <button class="btn" type="button" data-open-country-list>Ország kiválasztása listából</button>
           <label for="worldCoverageFilter">Kutatási állapot
@@ -85,13 +92,6 @@
             </select>
           </label>
         </div>
-        <div id="worldMapViewport" class="world-map-viewport">
-          <object id="worldMap" class="world-map" data="assets/world-map.svg" type="image/svg+xml" aria-label="Interaktív, nagyítható világtérkép országválasztó">
-            <p>A térkép helyett használd az országlistát.</p>
-          </object>
-        </div>
-        <div id="worldMapStatus" class="world-map-status" aria-live="polite">Válassz országot a térképen vagy a listából. Nagyítani a + gombbal vagy két ujjal tudsz.</div>
-        <p id="worldMapCoverage" role="status"></p>
         <noscript><p>Az interaktív térképhez JavaScript szükséges. Az országoldalak a <a href="sitemap.xml">webhelytérképből</a> is elérhetők.</p></noscript>
       </div>
       <div class="atlas-aside">
