@@ -15,7 +15,7 @@ class EventSourceDetailTests(unittest.TestCase):
 
     def fetch(self, url, *_):
         if url == self.root:
-            return [], [self.root + "/busy", self.root + "/document.pdf"], "text/html"
+            return [], [self.root + "/document.pdf", self.root + "/busy"], "text/html"
         if url.endswith("/busy"):
             raise HTTPError(url, 429, "Too Many Requests", {}, None)
         return [], [], "application/pdf"
@@ -33,7 +33,7 @@ class EventSourceDetailTests(unittest.TestCase):
         event = {"id": "example", "name": "Example", "startDate": "2099-01-01"}
         def collect(url, *args):
             if url == self.root:
-                return [], [self.root + "/busy", self.root + "/ok"], "text/html"
+                return [], [self.root + "/ok", self.root + "/busy"], "text/html"
             if url.endswith("/ok"):
                 return [event], [], "text/html"
             return self.fetch(url, *args)

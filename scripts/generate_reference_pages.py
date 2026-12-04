@@ -279,6 +279,14 @@ ingest_ok=sum(ingest_counts.get(k, 0) for k in ("ok-events","ok-no-structured-ev
 ingest_dates=[t for t,_ in non_at_ingest if t]
 at_with_events=sum(1 for row in SOURCE_HEALTH.get("sources", []) if row.get("eventsFound", 0) > 0)
 non_at_with_events=sum(1 for _, row in non_at_ingest if row.get("eventsFound", 0) > 0)
+budget_rows=[row for row in SOURCE_HEALTH.get("sources", []) if "detailCandidatesFound" in row]
+budget_rows.extend(row for _, row in non_at_ingest if "detailCandidatesFound" in row)
+budget_sources=sum(1 for row in budget_rows if (row.get("detailIssues") or {}).get("detail-budget", 0))
+budget_summary=(
+    f"A részletoldal-korlát {budget_sources} forrást érintett {len(budget_rows)} ehhez a méréshez naplózott forrásból."
+    if budget_rows else "A részletoldal-korlátról az új forrásnaplók elkészülte után lesz adat."
+)
+
 def number(n): return esc(n) if isinstance(n,int) and not isinstance(n,bool) else "nincs adat"
 quality_url=BASE+"/adatminoseg.html"
 quality_desc="A globális DORAPP-lefedettség, a kutatási státuszok és a külön jelölt ausztriai forrásaudit nyilvános összefoglalója."
@@ -302,7 +310,7 @@ quality_body=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Á
 <section class="section muted"><div class="wrap trust-grid"><div><h2>Ausztria részletesen</h2></div><div><p><strong>{len(orgs)}</strong> nyilvántartott közösség és intézmény<br><strong>{len(hungarian_entities)}</strong> magyar közösségi és foglalkozásrekord<br><strong>{len(community_entities)}</strong> közösség vagy programszervező<br><strong>{len(activities)}</strong> rendszeres közösségi program<br><strong>{len(host_institutions)}</strong> osztrák intézmény igazolt magyar szolgáltatással<br><strong>{len(education)}</strong> oktatási lehetőség<br><strong>{len(events)}</strong> forrással rendelkező program<br><strong>{len(states)}</strong> osztrák tartomány</p><p>Szervezeti adat frissítve: {esc(ORG.get("updated"))}<br>Oktatási adat frissítve: {esc(EDU.get("updated"))}<br>Eseményadat frissítve: {esc(EV.get("updated"))}</p></div></div></section>
 <section class="section"><div class="wrap trust-grid"><div><h2>Eseményfrissítés: három külön mérés</h2></div><div>
 <p><strong>1. Elérhetőség:</strong> {number(coverage.get("uniqueUrlsReachable"))} elért cím / {number(coverage.get("uniqueUrlsAttempted"))} megpróbált cím; {number(coverage.get("organizationsWithoutSourceOnRecord"))} szervezethez nincs rögzített eseményforrás. Mérési idő: {esc(coverage.get("checkedAt") or "nincs adat")}. <a href="data/countries/event-source-coverage.json">Forrásnapló</a>.</p>
-<p><strong>2. Automatikus beolvasás:</strong> Ausztriában {len(SOURCE_HEALTH.get("sources", []))} forráspróba, ebből {at_with_events} adott feldolgozható közelgő eseményt, {event_health.get("partial",0)} részleges volt. Ausztrián kívül {ingest_ok} technikailag lefutott beolvasás / {ingest_attempted} naplózott forráspróba; {non_at_with_events} adott eseményt, {ingest_counts.get("partial",0)} részleges volt. Részleges beolvasáskor a sikeresen feldolgozott eseményeket megtartjuk, de egyes részletoldalak nem voltak beolvashatók. A naplók legutóbbi időpontja: {esc(max(ingest_dates,default="nincs adat"))}. Az összesítés eltérő frissítési időpontú jelentéseket tartalmazhat.</p>
+<p><strong>2. Automatikus beolvasás:</strong> Ausztriában {len(SOURCE_HEALTH.get("sources", []))} forráspróba, ebből {at_with_events} adott feldolgozható közelgő eseményt, {event_health.get("partial",0)} részleges volt. Ausztrián kívül {ingest_ok} technikailag lefutott beolvasás / {ingest_attempted} naplózott forráspróba; {non_at_with_events} adott eseményt, {ingest_counts.get("partial",0)} részleges volt. Részleges beolvasáskor a sikeresen feldolgozott eseményeket megtartjuk, de egyes részletoldalak nem voltak beolvashatók, vagy a forrás terhelését védő korlát miatt kimaradtak. {budget_summary} A naplók legutóbbi időpontja: {esc(max(ingest_dates,default="nincs adat"))}. Az összesítés eltérő frissítési időpontú jelentéseket tartalmazhat.</p>
 <p><strong>3. Naptárállomány:</strong> {number(calendar.get("count"))} közelgő program a legutóbbi generáláskor, {esc(calendar.get("generatedAt") or "nincs adat")}. Ez állományadat, nem az újonnan felvett események száma vagy bizonyíték arra, hogy minden beolvasott találat megjelent.</p>
 </div></div></section>
 <section class="section muted"><div class="wrap trust-grid"><div><h2>Ausztriai eseményforrások</h2></div><div><ul class="source-list">{event_rows}</ul><p>A technikai hiba nem jelenti automatikusan azt, hogy a forrás vagy a szervezet megszűnt. 403/429, TLS-, DNS- és timeout-hibát külön technikai állapotként kezelünk.</p></div></div></section>
