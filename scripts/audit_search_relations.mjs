@@ -145,7 +145,7 @@ async function targets(page, suite, paths) {
 
 async function home(context,suite) {
  const page=await open(context,"/");
- await inventory(page,suite,["globalSearch","organizationCountry","organizationType","organizationSearch","globalCalendarCountry","globalCalendarSearch"],"main");
+ await inventory(page,suite,["globalSearch","organizationCountry","organizationType","organizationSearch","globalCalendarCountry","globalCalendarSearch","worldCoverageFilter"],"main");
  const q=page.locator("#globalSearch"), options=page.locator("#globalSearchSuggestions [role=option]");
  for(const [input,label,dest] of [
   ["  Ausztria  ","Ausztria",route.at],
