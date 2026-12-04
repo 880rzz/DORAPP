@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-04T13:11:21.678528+00:00",
+  "updated": "2026-12-04T14:15:08.273939+00:00",
   "summary": {
     "organizations": 163,
     "organizationFlags": 1,
-    "organizationPagesChecked": 343,
+    "organizationPagesChecked": 338,
     "education": 112,
     "educationFlags": 0,
     "events": 41,
@@ -126,22 +126,22 @@
       ],
       "activityCategories": [],
       "signals": [
-        "media",
-        "egyhaz",
-        "csalad"
+        "egyhaz"
       ],
-      "pagesChecked": 1,
-      "checkedUrls": [
-        "https://www.martinus.at/"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
+          "url": "https://www.martinus.at/",
+          "error": "<urlopen error timed out>"
+        },
+        {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         },
         {
           "url": "https://www.martinus.at/unterwart",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -924,13 +924,17 @@
         "irodalom",
         "muveszet"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
-        "https://brandart.studio/",
         "https://www.brandart.studio/",
         "https://www.brandart.studio/tagfelvetel"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://brandart.studio/",
+          "error": "<urlopen error timed out>"
+        }
+      ],
       "flags": []
     },
     {
@@ -1569,15 +1573,15 @@
       "errors": [
         {
           "url": "https://www.martinus.at/pfarre/1122",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -2008,13 +2012,17 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
         "https://www.grazimagyaregyesuelet.at/magyar-katolikus-k%C3%B6z%C3%B6ss%C3%A9g-magyar-evang%C3%A9likus-gy%C3%BClekezet/",
-        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar",
-        "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
+        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
+          "error": "<urlopen error timed out>"
+        }
+      ],
       "flags": []
     },
     {
@@ -2089,14 +2097,16 @@
       "signals": [
         "egyhaz"
       ],
-      "pagesChecked": 1,
-      "checkedUrls": [
-        "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
+          "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
+          "error": "<urlopen error timed out>"
+        },
+        {
           "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -2466,12 +2476,16 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 1,
       "checkedUrls": [
-        "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
         "https://hd.gorogkatolikus.hu/Magyar-gorogkatolikus-lelkeszseg-alakult-Becsben-2023-junius-06"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
+          "error": "<urlopen error timed out>"
+        }
+      ],
       "flags": []
     },
     {
