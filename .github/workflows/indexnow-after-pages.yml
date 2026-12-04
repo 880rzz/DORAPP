@@ -2,16 +2,17 @@ name: IndexNow after successful Pages deployment
 
 on:
   workflow_run:
-    workflows: ["pages build and deployment"]
+    workflows: ["Validate and persist DORAPP static build"]
     types: [completed]
     branches: [main]
 
 permissions:
   contents: read
+  deployments: read
 
 concurrency:
   group: dorapp-indexnow-published
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   notify:
@@ -20,7 +21,26 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: main
           fetch-depth: 2
           persist-credentials: false
-      - run: python scripts/submit_indexnow.py
+      - name: Confirm the build is deployed
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python scripts/pages_release.py --expected "$EXPECTED_SHA"
+      - name: Notify canonical URLs changed since the prior successful deployment
+        env:
+          RELEASE_SHA: ${{ steps.release.outputs.sha }}
+          PREVIOUS_SHA: ${{ steps.release.outputs.previous }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=2 origin "$RELEASE_SHA"
+          git checkout --detach "$RELEASE_SHA"
+          if [ -n "$PREVIOUS_SHA" ]; then
+            git fetch --no-tags --depth=1 origin "$PREVIOUS_SHA"
+            python scripts/submit_indexnow.py --base "$PREVIOUS_SHA"
+          else
+            python scripts/submit_indexnow.py
+          fi

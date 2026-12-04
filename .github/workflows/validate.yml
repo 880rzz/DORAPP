@@ -36,9 +36,13 @@ jobs:
           python -m json.tool data/education.json >/dev/null
           python scripts/sync_member_sources.py --offline
           python scripts/sync_member_programs.py --offline
+          python scripts/audit_federation_program_sources.py --output "$RUNNER_TEMP/federation-source-validation.json"
           python scripts/generate_global_compat.py
           python scripts/generate_global_search_index.py
           python scripts/generate_global_calendar.py
+          cp data/global-events.json "$RUNNER_TEMP/first-global-events.json"
+          python scripts/generate_global_calendar.py
+          cmp "$RUNNER_TEMP/first-global-events.json" data/global-events.json
           python scripts/generate_country_region_maps.py
           python scripts/generate_country_pages.py
           python scripts/generate_global_profiles.py

@@ -5,12 +5,13 @@ on:
     branches: ["main"]
     paths: [".github/workflows/production-smoke.yml"]
   workflow_run:
-    workflows: ["Validate and persist DORAPP static build", "pages build and deployment"]
+    workflows: ["Validate and persist DORAPP static build"]
     types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
+  deployments: read
 
 concurrency:
   group: dorapp-production-smoke
@@ -18,15 +19,28 @@ concurrency:
 
 jobs:
   verify-production:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Confirm the build is deployed
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: python scripts/pages_release.py --expected "$EXPECTED_SHA"
       - name: Verify representative live routes and trust surfaces
+        env:
+          RELEASE_SHA: ${{ steps.release.outputs.sha }}
         shell: bash
         run: |
           set -euo pipefail
           base="https://www.diaszporaterkep.hu"
           work="$(mktemp -d)"
+          git fetch --no-tags --depth=1 origin "$RELEASE_SHA"
           fetch() {
             local route="$1"
             local output="$2"
@@ -39,12 +53,15 @@ jobs:
           fetch "/forrasok.html" "forrasok.html"
           fetch "/adatminoseg.html" "adatminoseg.html"
           fetch "/design-editorial.css" "design-editorial.css"
+          fetch "/styles.css" "styles.css"
           fetch "/ui.js" "ui.js"
           fetch "/world.js" "world.js"
           fetch "/data/global.json" "global.json"
           fetch "/data/global-search-index.json" "global-search-index.json"
           fetch "/data/global-events.json" "global-events.json"
           fetch "/country.js" "country.js"
+          git show "$RELEASE_SHA:country.js" > "$work/expected-country.js"
+          cmp "$work/expected-country.js" "$work/country.js"
           grep -Fq 'Country dataset unavailable' "${work}/country.js"
           python - "${work}" "${base}" "${{ github.run_id }}" <<'PY'
           import json, pathlib, subprocess, sys
@@ -95,7 +112,7 @@ jobs:
           grep -Fq -- '--accent:#245a81' "${work}/design-editorial.css"
           grep -Fq '.fit-text-very-long' "${work}/design-editorial.css"
           grep -Fq 'https://wa.me/4367761655592' "${work}/ui.js"
-          grep -Fq 'background:#5f6368' "${work}/design-editorial.css"
+          grep -Eq '\.whatsapp-fab\{[^}]*background:#5f6368([;}])' "${work}/styles.css"
 
           python - "${work}" <<'PY'
           import json, pathlib, sys
