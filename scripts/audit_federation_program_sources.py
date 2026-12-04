@@ -10,9 +10,11 @@ import argparse
 import json
 import os
 from collections import Counter
-from datetime import datetime, date
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from event_aliases import normalize_event_alias
+from event_time import archived, upcoming
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = "ecosystem-member-programs"
@@ -22,17 +24,12 @@ def read(file):
     return json.loads((ROOT / file).read_text(encoding="utf-8"))
 
 
-def date_part(value):
-    try:
-        return date.fromisoformat(str(value)[:10])
-    except (ValueError, TypeError):
-        raise ValueError("Invalid event date: " + str(value))
-
-
 def report():
     sources = read("data/member-event-sources-ecosystem.json")
     programs = read("data/member-programs-ecosystem.json")
-    events = read("data/events.json")["events"]
+    event_doc = read("data/events.json")
+    events = event_doc["events"]
+    event_archive = event_doc.get("archive", [])
     organizations = {row["id"]: row for row in read("data/organizations.json")["organizations"]}
     if sources.get("sourceRepository") != "880rzz/okoszisztema" or programs.get("sourceRepository") != "880rzz/okoszisztema":
         raise ValueError("Federation mirrors do not identify canonical Ökoszisztéma authority")
@@ -50,31 +47,39 @@ def report():
         if org.get("calendarSources") != m["calendarSources"] or org.get("eventSources") != m["eventSources"]:
             raise ValueError("DORAPP source list differs from canonical mirror: " + oid)
         by_id[m["memberId"]] = m
-    today = datetime.now(ZoneInfo("Europe/Vienna")).date()
+    now = datetime.now(ZoneInfo("Europe/Vienna"))
     canonical_events = {}
     current = Counter()
     total = Counter()
     for event in programs.get("verifiedEvents", []):
         if event.get("verificationStatus") != "verified" or not event.get("verifiedAt"):
             raise ValueError("Unverified source in canonical verifiedEvents")
-        if event.get("id") in canonical_events:
-            raise ValueError("Duplicate member event ID")
+
         member = by_id.get(event.get("memberId"))
         if not member or event.get("organizerId") != member["organizerId"]:
             raise ValueError("Wrong member association for: " + str(event.get("id")))
+        event=normalize_event_alias({**event,"organizationId":event["organizerId"],"city":organizations[event["organizerId"]]["city"]},"at")
+        if event["id"] in canonical_events:
+            raise ValueError("Duplicate canonical member event ID")
         canonical_events[event["id"]] = event
         total[member["memberId"]] += 1
-        if date_part(event.get("endDate") or event.get("startDate")) >= today and event.get("eventStatus") != "https://schema.org/EventCancelled":
+        if upcoming(event.get("startDate"),event.get("endDate"),now=now) and event.get("eventStatus") != "https://schema.org/EventCancelled":
             current[member["memberId"]] += 1
-    actual = {row["id"]: row for row in events if row.get("sourceType") == MARKER}
+    active_imports = {row["id"]: row for row in events if row.get("sourceType") == MARKER}
+    archive_imports = {row["id"]: row for row in event_archive if row.get("sourceType") == MARKER}
+    if set(active_imports) & set(archive_imports):
+        raise ValueError("An imported event cannot be in both active and archived records")
+    if any(not archived(row.get("startDate"),row.get("endDate"),now=now) for row in archive_imports.values()):
+        raise ValueError("A future or undated imported event was incorrectly archived")
+    actual = active_imports | archive_imports
     missing = []
     for event_id, source in canonical_events.items():
-        row = actual.get(event_id)
+        row = actual.get(event_id) if archived(source.get("startDate"),source.get("endDate"),now=now) else active_imports.get(event_id)
         if not row or row.get("organizationId") != source["organizerId"] or row.get("startDate") != source["startDate"] or row.get("sourceUrl") != source["sourceUrl"]:
             missing.append(event_id)
     if missing:
         raise ValueError("Canonical verified member events not reflected in DORAPP events.json: " + ", ".join(missing[:6]))
-    unknown = set(actual) - set(canonical_events)
+    unknown = set(active_imports) - set(canonical_events)
     if unknown:
         raise ValueError("Stale imported member events remain after sync: " + ", ".join(sorted(unknown)[:6]))
     for candidate in programs.get("programCandidates", []):
@@ -94,6 +99,8 @@ def report():
         "programCounts": {
             "verified": len(canonical_events),
             "importedToDorapp": len(actual),
+            "activeImports": len(active_imports),
+            "archivedImports": len(archive_imports),
             "unverifiedDateCandidates": len(programs.get("programCandidates", [])),
             "associationsWithCurrentDated": sum(bool(current[m["memberId"]]) for m in members),
             "associationsWithoutCurrentDated": [m["memberId"] for m in members if not current[m["memberId"]]],

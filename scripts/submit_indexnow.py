@@ -15,11 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 
-def changed_files(root, ref):
-    # First parent is the previous main tip for a merged PR. NUL delimiters
+def changed_files(root, ref, base=None):
+    # Prefer the last published Pages revision. Fall back to the first parent.
+    # NUL delimiters
     # preserve literal Hungarian file names instead of Git's escaped display.
     data = subprocess.check_output(
-        ["git","diff","--name-only","--diff-filter=AMR","-z",ref+"^1",ref,"--"],
+        ["git","diff","--name-only","--diff-filter=AMR","-z",base or ref+"^1",ref,"--"],
         cwd=root,
     )
     return data.decode("utf-8").split("\0")
@@ -44,9 +45,10 @@ def submission_urls(root, files):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref",default="HEAD")
+    parser.add_argument("--base")
     parser.add_argument("--dry-run",action="store_true")
     args = parser.parse_args()
-    urls = submission_urls(ROOT,changed_files(ROOT,args.ref))
+    urls = submission_urls(ROOT,changed_files(ROOT,args.ref,args.base))
     if args.dry_run or not urls:
         print(json.dumps({"mode":"dry-run" if args.dry_run else "no-change","count":len(urls),"urls":urls},ensure_ascii=False))
         return

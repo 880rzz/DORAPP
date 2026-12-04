@@ -39,6 +39,7 @@ jobs:
           fetch "/forrasok.html" "forrasok.html"
           fetch "/adatminoseg.html" "adatminoseg.html"
           fetch "/design-editorial.css" "design-editorial.css"
+          fetch "/styles.css" "styles.css"
           fetch "/ui.js" "ui.js"
           fetch "/world.js" "world.js"
           fetch "/data/global.json" "global.json"
@@ -95,7 +96,7 @@ jobs:
           grep -Fq -- '--accent:#245a81' "${work}/design-editorial.css"
           grep -Fq '.fit-text-very-long' "${work}/design-editorial.css"
           grep -Fq 'https://wa.me/4367761655592' "${work}/ui.js"
-          grep -Fq 'background:#5f6368' "${work}/design-editorial.css"
+          grep -Eq '\.whatsapp-fab\{[^}]*background:#5f6368([;}])' "${work}/styles.css"
 
           python - "${work}" <<'PY'
           import json, pathlib, sys

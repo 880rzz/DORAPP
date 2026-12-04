@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: dorapp-indexnow-published
@@ -23,4 +24,18 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 2
           persist-credentials: false
-      - run: python scripts/submit_indexnow.py
+      - name: Notify canonical URLs changed since the prior successful deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+        run: |
+          set -euo pipefail
+          previous=$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW_ID}/runs?branch=main&status=success&per_page=100" |
+            jq -r --argjson n "$RUN_NUMBER" '[.[].workflow_runs[] | select(.run_number < $n)] | sort_by(.run_number) | last | .head_sha // empty')
+          if [ -n "$previous" ]; then
+            git fetch --no-tags --depth=1 origin "$previous"
+            python scripts/submit_indexnow.py --base "$previous"
+          else
+            python scripts/submit_indexnow.py
+          fi
