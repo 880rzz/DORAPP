@@ -6,6 +6,8 @@ from pathlib import Path
 from urllib.parse import quote
 from event_time import upcoming
 
+from validate_civic_records import has_civic_documentation
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 READY = {"reviewed", "verified-zero"}
@@ -57,7 +59,7 @@ items = []
 seen = set()
 
 def add(item):
-    key = (item.get("type"), item.get("country"), item.get("id") or norm(item.get("label")))
+    key = (item.get("type"), item.get("subtype") or "", item.get("country"), item.get("id") or norm(item.get("label")))
     if key in seen:
         return
     seen.add(key)
@@ -103,7 +105,7 @@ for country in registry.get("countries", []):
     for org in orgs:
         if org.get("status") in {"candidate","unverified","needs-review","needs_review"}:
             continue
-        if not published_country and not (
+        if not published_country and not has_civic_documentation(org) and not (
             org.get("profileVerifiedAt") and any(
                 isinstance(e,dict) and e.get("url") and e.get("type") in {"official","government","institutional","registry"}
                 for e in (org.get("evidenceSources") or [])

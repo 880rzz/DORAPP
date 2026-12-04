@@ -6,6 +6,8 @@ from urllib.parse import quote
 from encyclopedia import load_registry
 from profile_evidence import austria_canonical
 
+from validate_civic_records import has_civic_documentation
+
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://www.diaszporaterkep.hu"
 READY={"reviewed","verified-zero"}
@@ -54,7 +56,7 @@ for c in globaldb.get("countries",[]):
                 isinstance(e,dict) and e.get("url") and e.get("type") in {"official","government","institutional","registry"}
                 for e in (o.get("evidenceSources") or [])
             ))
-            if o.get("id") and (reviewed or supported):
+            if o.get("id") and (reviewed or supported or has_civic_documentation(o)):
                 urls.append((f"{BASE}/countries/{iso}/organizations/{quote(str(o['id']))}.html",str(o.get("profileVerifiedAt") or global_updated)[:10]))
 
     if not reviewed:
