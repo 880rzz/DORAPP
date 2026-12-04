@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-04T12:19:05.987253+00:00",
+  "updated": "2026-12-04T12:39:29.236333+00:00",
   "summary": {
     "organizations": 163,
     "organizationFlags": 1,
-    "organizationPagesChecked": 342,
+    "organizationPagesChecked": 343,
     "education": 112,
     "educationFlags": 0,
     "events": 41,
@@ -126,15 +126,15 @@
       ],
       "activityCategories": [],
       "signals": [
-        "egyhaz"
+        "media",
+        "egyhaz",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.martinus.at/"
+      ],
       "errors": [
-        {
-          "url": "https://www.martinus.at/",
-          "error": "HTTP Error 429: Too Many Requests"
-        },
         {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
           "error": "HTTP Error 429: Too Many Requests"
@@ -2246,7 +2246,6 @@
         "oktatas",
         "neptanc",
         "nepzene",
-        "enekkar",
         "szinhaz",
         "media",
         "irodalom",
@@ -2494,7 +2493,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
