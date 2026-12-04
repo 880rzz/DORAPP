@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json, html, unicodedata
+from encyclopedia import encyclopedia_badge, load_registry, lookup_organization, person_link, public_related_people
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -69,6 +70,7 @@ def event_future(e):
         return True
 
 def main():
+    encyclopedia = load_registry()
     for country_dir in (ROOT/"countries").glob("*") if (ROOT/"countries").exists() else []:
         profile_dir=country_dir/"organizations"
         if profile_dir.exists():
@@ -113,7 +115,8 @@ def main():
                 if ch.get("url") and not any(u==ch.get("url") for _,u in socials):
                     socials.append((ch.get("label") or ch.get("platform") or "Közösségi oldal",ch.get("url")))
 
-            hero_actions="".join(f'<a class="btn{" primary" if i==0 else ""}" href="{esc(u)}" target="_blank" rel="noopener external">{esc(l)} ↗</a>' for i,(l,u) in enumerate(socials[:6]))
+            wiki = lookup_organization(encyclopedia, iso, eid).get("wikipedia", [])
+            hero_actions="".join(f'<a class="btn{" primary" if i==0 else ""}" href="{esc(u)}" target="_blank" rel="noopener external">{esc(l)} ↗</a>' for i,(l,u) in enumerate(socials[:6])) + encyclopedia_badge(wiki)
             contact=[]
             if o.get("email"):contact.append(f'<a href="mailto:{esc(o.get("email"))}">{esc(o.get("email"))}</a>')
             if o.get("phone"):contact.append(f'<a href="tel:{esc(o.get("phone"))}">{esc(o.get("phone"))}</a>')
@@ -123,10 +126,14 @@ def main():
             if o.get("profileVerifiedAt"):contact.append("Profiladatok ellenőrizve: "+esc(o.get("profileVerifiedAt")))
             contact_html="<p>"+"<br>".join(contact)+"</p>" if contact else "<p>Nincs külön nyilvános kapcsolati adat rögzítve.</p>"
             people=o.get("people") or []
+            related_people=public_related_people(encyclopedia, iso, eid, people)
             people_html='<ul class="source-list">'+"".join(
-                f'<li><strong>{esc(x.get("name"))}</strong>{(" — "+esc(x.get("role"))) if x.get("role") else ""}{(f""" <a href="{esc(x.get("sourceUrl"))}" target="_blank" rel="noopener external">Forrás ↗</a>""" if x.get("sourceUrl") else "")}</li>'
+                f'<li><strong>{esc(x.get("name"))}</strong>{(" — "+esc(x.get("role"))) if x.get("role") else ""}{(f""" <a href="{esc(x.get("sourceUrl"))}" target="_blank" rel="noopener external">Forrás ↗</a>""" if x.get("sourceUrl") else "")}{person_link(encyclopedia, iso, eid, x.get("name"))}</li>'
                 for x in people if x.get("name")
             )+'</ul>' if people else ""
+            if related_people:
+                references="".join(f'<li><strong>{esc(row["name"])}</strong> — {esc(row["connection"])} {encyclopedia_badge(row["wikipedia"])}</li>' for row in related_people)
+                people_html=(people_html[:-5]+references+"</ul>") if people_html else ('<ul class="source-list">'+references+"</ul>")
 
             history=o.get("history") or {}
             history_parts=[]
@@ -195,7 +202,7 @@ def main():
 
             publisher={"@type":"Organization","@id":BASE+"/#organization","name":"Központi Szövetség","url":"https://www.kozpontiszovetseg.at/"}
             entity={"@type":"Organization","@id":url+"#entity","name":o.get("name"),"description":intro,"url":o.get("website") or url,"mainEntityOfPage":{"@id":url+"#page"},"areaServed":{"@type":"Country","name":country_name}}
-            same=[u for _,u in socials if u]
+            same=list(dict.fromkeys([u for _,u in socials if u] + wiki))
             if same:entity["sameAs"]=same
             if o.get("activities"):entity["knowsAbout"]=[str(x) for x in o.get("activities") if x]
             if o.get("founded"):entity["foundingDate"]=o.get("founded")

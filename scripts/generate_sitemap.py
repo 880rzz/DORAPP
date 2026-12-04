@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from xml.sax.saxutils import escape
 from urllib.parse import quote
+from encyclopedia import load_registry
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://www.diaszporaterkep.hu"
@@ -71,6 +72,10 @@ for c in globaldb.get("countries",[]):
         for e in vdoc.get("events",vdoc.get("items",[])):
             if e.get("id"):
                 urls.append((f"{BASE}/countries/{iso}/events/{quote(str(e['id']))}.html",str(e.get("verifiedAt") or global_updated)[:10]))
+
+wiki=load_registry()
+wiki_dates=[r["verifiedOn"] for r in [*wiki["organizations"].values(), *wiki["people"]]]
+urls.append((f"{BASE}/wikipedia/",max(wiki_dates,default="")))
 
 seen=set()
 dedup=[]

@@ -4,7 +4,8 @@ const TYPE_LABELS = {
   city: "Város",
   organization: "Szervezet",
   activity: "Tevékenység",
-  program: "Program"
+  program: "Program",
+  person: "Személy · Wikipédia"
 };
 
 let registry = {countries:[]};
@@ -57,6 +58,7 @@ function renderSuggestions(){
     if(label.startsWith(q)) s += 60;
     if(label.includes(q)) s += 30;
     if(tokens.every(t => search.includes(t))) s += 20;
+    if(!s) return 0;
     if(item.type === "country") s += 6;
     if(item.type === "organization") s += 4;
     if(item.type === "program") s += 5;
@@ -518,9 +520,30 @@ let searchIndexLoaded = false;
 
 function ensureSearchIndex(){
   if(!searchIndexPromise){
-    searchIndexPromise = fetch("data/global-search-index.json",{cache:"no-store"})
-      .then(r=>{if(!r.ok)throw new Error("search-index-unavailable");return r.json();})
-      .then(data=>{
+    const main = fetch("data/global-search-index.json",{cache:"no-store"})
+      .then(r=>{if(!r.ok)throw new Error("search-index-unavailable");return r.json();});
+    const encyclopedia = fetch("data/encyclopedia.json")
+      .then(r=>r.ok ? r.json() : null).catch(()=>null);
+    searchIndexPromise = Promise.all([main, encyclopedia])
+      .then(([data, wiki])=>{
+        const labels = new Map((registry.countries || []).map(c=>[c.iso2, countryLabel(c)]));
+        for(const item of data.items || []){
+          const row = item.type === "organization" && wiki?.organizations?.[item.country + "/" + item.id];
+          if(row){
+            const titles = (row.wikipedia || []).map(url=>{
+              try{return decodeURIComponent(new URL(url).pathname.split("/wiki/")[1] || "").replaceAll("_"," ");}
+              catch{return "";}
+            });
+            item.search = normalize([item.search, ...(row.aliases || []), ...titles, "Wikipédia"].join(" "));
+          }
+        }
+        for(const person of wiki?.people || []){
+          if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(person.id) || !person.name) continue;
+          const places = (person.countries || []).map(c=>labels.get(c) || c.toUpperCase()).join(", ");
+          const status = person.status === "deceased" ? "elhunyt" : "élő";
+          data.items.push({type:"person", label:person.name, countryLabel:places, href:"wikipedia/#"+person.id,
+            search:normalize([person.name, ...(person.aliases || []), places, person.connection, status, "Wikipédia"].join(" "))});
+        }
         searchIndex = data;
         searchIndexLoaded = true;
         $("#organizationCount")?.removeAttribute("role");
@@ -613,8 +636,13 @@ async function init(){
   bindOrganizationDirectory();
   bindCalendar();
 
-  $("#globalSearch")?.addEventListener("focus",()=>{void ensureSearchIndex();});
-  $("#globalSearch")?.addEventListener("input",()=>{void ensureSearchIndex();});
+  const globalSearch = $("#globalSearch");
+  globalSearch?.addEventListener("focus",()=>{void ensureSearchIndex();});
+  globalSearch?.addEventListener("input",()=>{void ensureSearchIndex();});
+  // A fast keystroke or an autofocus action can precede this deferred initialization.
+  if(globalSearch && (globalSearch.value.trim() || document.activeElement === globalSearch)){
+    void ensureSearchIndex();
+  }
   for(const id of ["#organizationCountry","#organizationType","#organizationSearch"]){
     $(id)?.addEventListener("focus",()=>{void ensureSearchIndex();});
     $(id)?.addEventListener("input",()=>{void ensureSearchIndex();});

@@ -213,6 +213,32 @@ await consentPage.reload({waitUntil:"networkidle"});
 report.interactions.noNewAnalyticsAfterWithdrawal=analyticsRequests.length===countBeforeReload && (await disabled());
 await consentContext.close();
 
+const wiki = await context.newPage();
+await wiki.setViewportSize({width:390,height:844});
+await wiki.goto(base + "/wikipedia/", {waitUntil:"domcontentloaded"});
+await wiki.locator("#wikiQuery").fill("marai sandor");
+report.interactions.wikiAccentInsensitive = await wiki.locator(".wiki-results li:visible").count() === 1
+  && await wiki.locator("#marai-sandor:visible").count() === 1;
+await wiki.locator("#wikiKind").selectOption("living");
+report.interactions.wikiStatusFilters = await wiki.locator("#wikiEmpty").isVisible();
+await wiki.locator("#wikiQuery").clear();
+await wiki.locator("#wikiCountry").selectOption("at");
+report.interactions.wikiCountryPerson = await wiki.locator("#banhalmi-norbert:visible .wiki-badge").isVisible();
+await wiki.locator("#wikiKind").selectOption("organization");
+report.interactions.wikiOrganizations = await wiki.locator("#at-becsi-magyar-iskola:visible .wiki-badge").isVisible();
+report.interactions.wikiNoOverflow = await wiki.evaluate(()=>document.documentElement.scrollWidth <= innerWidth);
+await wiki.goto(base + "/countries/at/organizations/becsi-magyar-iskola.html", {waitUntil:"domcontentloaded"});
+report.interactions.wikiOrganizationProfile = await wiki.locator('.hero .wiki-badge[href*="B%C3%A9csi_Magyar_Iskola"]').count() === 1
+  && await wiki.locator('.source-list .wiki-badge[href*="B%C3%A1nhalmi_Norbert"]').count() === 1;
+await wiki.goto(base + "/index.html", {waitUntil:"domcontentloaded"});
+await wiki.locator("#globalSearch").fill("marai sandor");
+await wiki.locator("#globalSearchSuggestions").getByRole("option", {name:/Márai Sándor/}).waitFor();
+await wiki.locator("#globalSearch").press("ArrowDown");
+await wiki.locator("#globalSearch").press("Enter");
+await wiki.waitForURL("**/wikipedia/#marai-sandor");
+report.interactions.wikiMainSearch = await wiki.locator("#marai-sandor .wiki-badge").isVisible();
+await wiki.close();
+
 for(const [key,value] of Object.entries(report.interactions)){
   if(key==="analyticsBeforeConsent"?value!==0:value!==true)report.failures.push({interaction:key,value});
 }
