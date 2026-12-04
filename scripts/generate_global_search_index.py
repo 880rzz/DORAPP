@@ -5,12 +5,17 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import quote
 from event_time import upcoming
+from search_public_fields import (
+    category_fields, event_category_fields, public_event_address, public_location,
+    public_organization_fields, read_taxonomy, strings,
+)
 
 from validate_civic_records import has_civic_documentation
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 READY = {"reviewed", "verified-zero"}
+UNPUBLISHED = {"candidate", "unverified", "needs-review", "needs_review"}
 
 def read_json(path, default):
     try:
@@ -55,6 +60,8 @@ def entity_items(payload, keys):
     return []
 
 registry = read_json(DATA / "global.json", {"countries": []})
+organization_taxonomy = read_taxonomy(DATA / "organizations.json", "categoryDefinitions")
+program_taxonomy = read_taxonomy(DATA / "events.json", "programCategoryDefinitions")
 items = []
 seen = set()
 
@@ -103,7 +110,7 @@ for country in registry.get("countries", []):
     activities = {}
 
     for org in orgs:
-        if org.get("status") in {"candidate","unverified","needs-review","needs_review"}:
+        if org.get("status") in UNPUBLISHED:
             continue
         if not published_country and not has_civic_documentation(org) and not (
             org.get("profileVerifiedAt") and any(
@@ -119,6 +126,13 @@ for country in registry.get("countries", []):
         if not oid or not name:
             continue
         city = org.get("city") or ""
+        place = public_organization_fields(org)
+        classifications = category_fields(org.get("categories"), organization_taxonomy)
+        aliases = strings(org.get("aliases")) + strings(org.get("alternateNames"))
+        if city:
+            cities[norm(city)] = city
+        for service_city in place.get("serviceCities", []):
+            cities[norm(service_city)] = service_city
         add({
             "type": "organization",
             "id": oid,
@@ -128,13 +142,15 @@ for country in registry.get("countries", []):
             "city": city,
             "entityType": org.get("type") or "Szervezet",
             "category": organization_category(org),
+            **classifications,
+            **place,
             "summary": compact_summary(org),
             "meta": " · ".join(v for v in [city, org.get("type")] if v),
             "href": f"countries/{iso}/organizations/{quote(str(oid))}.html",
-            "searchParts": [name, city, org.get("region"), org.get("type"), org.get("intro"), org.get("summary"), *(org.get("activities") or [])],
+            "searchParts": [name, city, org.get("region"), org.get("type"), org.get("intro"), org.get("summary"),
+                            *(org.get("activities") or []), *aliases, *classifications.get("categories", []),
+                            *place.get("addresses", []), *place.get("serviceCities", [])],
         })
-        if city:
-            cities[norm(city)] = city
         for activity in org.get("activities") or []:
             if activity:
                 activities[norm(activity)] = str(activity)
@@ -144,11 +160,14 @@ for country in registry.get("countries", []):
         events = []
 
     for edu in edus:
+        if edu.get("status") in UNPUBLISHED:
+            continue
         eid = edu.get("id")
         name = edu.get("name")
         if not eid or not name:
             continue
         city = edu.get("city") or ""
+        place = public_organization_fields(edu)
         add({
             "type": "organization",
             "subtype": "education",
@@ -159,10 +178,13 @@ for country in registry.get("countries", []):
             "city": city,
             "entityType": edu.get("type") or "Oktatás",
             "category": organization_category(edu, education=True),
+            **place,
             "summary": compact_summary(edu),
             "meta": " · ".join(v for v in [city, edu.get("type")] if v),
             "href": f"countries/{iso}/education/{quote(str(eid))}.html",
-            "searchParts": [name, city, edu.get("region"), edu.get("type"), edu.get("intro"), edu.get("summary")],
+            "searchParts": [name, city, edu.get("region"), edu.get("type"), edu.get("intro"), edu.get("summary"),
+                            *strings(edu.get("aliases")), *strings(edu.get("alternateNames")),
+                            *place.get("addresses", []), *place.get("serviceCities", [])],
         })
         if city:
             cities[norm(city)] = city
@@ -176,6 +198,9 @@ for country in registry.get("countries", []):
         city = event.get("city") or ""
         if city:
             cities[norm(city)] = city
+        classifications = event_category_fields(event, program_taxonomy)
+        venue = public_location(event.get("venue"))
+        address = public_event_address(event)
         for activity in event.get("categories") or []:
             if activity:
                 activities[norm(activity)] = str(activity)
@@ -189,9 +214,12 @@ for country in registry.get("countries", []):
                 "country": iso,
                 "countryLabel": label,
                 "city": city,
-                "meta": " · ".join(v for v in [event.get("startDate") or event.get("date"), city, event.get("venue")] if v),
+                **classifications,
+                **({"address": address} if address else {}),
+                "meta": " · ".join(v for v in [start, city, venue] if v),
                 "href": f"countries/{iso}/events/{quote(str(eid))}.html",
-                "searchParts": [name, city, event.get("region"), event.get("venue"), event.get("organizer"), event.get("description"), *(event.get("categories") or [])],
+                "searchParts": [name, city, event.get("region"), venue, address, event.get("organizer"),
+                                event.get("description"), *classifications.get("categories", [])],
             })
 
     for city in sorted(cities.values(), key=norm):

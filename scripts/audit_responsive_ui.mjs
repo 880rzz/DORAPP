@@ -26,9 +26,22 @@ const screenshotRoutes=new Set(["/index.html","/countries/at/","/countries/es/",
 const report={generatedAt:new Date().toISOString(),widths,routes,pages:[],interactions:{},failures:[]};
 await fs.mkdir("artifacts/ui-screenshots",{recursive:true});
 
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,
+  ...(process.env.DORAPP_CHROMIUM_EXECUTABLE ? {executablePath:process.env.DORAPP_CHROMIUM_EXECUTABLE,args:["--no-sandbox"]} : {})
+});
 const context=await browser.newContext();
 await context.addInitScript(()=>localStorage.setItem("dorapp_analytics_consent","denied"));
+const revealHomeSection=async(page,id)=>{
+  const panel=page.locator("#"+id);
+  if(await panel.getAttribute("open")===null) await panel.locator(":scope > summary").click();
+};
+const searchFirstScreen=page=>page.evaluate(()=>{
+  const q=document.querySelector("#discoveryQuery")?.getBoundingClientRect();
+  const ids=["atlasBrowse","directoryBrowse","calendarBrowse"];
+  return Boolean(q && q.top>=0 && q.bottom<innerHeight*0.7 &&
+    document.querySelector("#discoveryResults")?.hidden &&
+    ids.every(id=>!document.getElementById(id)?.open));
+});
 
 for(const width of widths){
   for(const route of routes){
@@ -74,13 +87,16 @@ for(const width of widths){
 const desktopAtlas=await context.newPage();
 await desktopAtlas.setViewportSize({width:1440,height:960});
 await desktopAtlas.goto(base+"/index.html",{waitUntil:"networkidle"});
+report.interactions.searchFirstDesktop=await searchFirstScreen(desktopAtlas);
+await revealHomeSection(desktopAtlas,"atlasBrowse");
 const atlasDesktop=await desktopAtlas.evaluate(()=>{
   const map=document.querySelector(".world-map-shell").getBoundingClientRect();
   const list=document.querySelector(".country-directory").getBoundingClientRect();
   const search=document.querySelector("#globalSearch").getBoundingClientRect();
-  return { mapTop:map.top, mapRight:map.right, listTop:list.top, listLeft:list.left, searchBottom:search.bottom };
+  const primary=document.querySelector("#discoveryQuery").getBoundingClientRect();
+  return { mapTop:map.top, mapRight:map.right, mapWidth:map.width, listTop:list.top, listLeft:list.left, searchBottom:search.bottom, primaryBottom:primary.bottom };
 });
-report.interactions.atlasDesktopWayfinding=atlasDesktop.listLeft>atlasDesktop.mapRight&&Math.abs(atlasDesktop.listTop-atlasDesktop.mapTop)<30&&atlasDesktop.searchBottom<atlasDesktop.mapTop&&atlasDesktop.mapTop<340;
+report.interactions.atlasDesktopWayfinding=atlasDesktop.listLeft>atlasDesktop.mapRight&&Math.abs(atlasDesktop.listTop-atlasDesktop.mapTop)<30&&atlasDesktop.mapWidth>600&&atlasDesktop.primaryBottom<atlasDesktop.searchBottom&&atlasDesktop.searchBottom<atlasDesktop.mapTop;
 console.log("Atlas desktop geometry",JSON.stringify(atlasDesktop));
 await desktopAtlas.close();
 
@@ -92,12 +108,15 @@ page.on("request",request=>{if(request.url().endsWith("/data/global-search-index
 await page.goto(base+"/index.html",{waitUntil:"networkidle"});
 report.interactions.atlasDoesNotPrefetchDirectory=searchIndexRequests===0;
 report.interactions.closedCountryListIsNotRendered=await page.locator("#worldCountryList a").count()===0;
+report.interactions.searchFirstMobile=await searchFirstScreen(page);
+await revealHomeSection(page,"atlasBrowse");
 const atlas=await page.evaluate(()=>{
   const rect=selector=>document.querySelector(selector).getBoundingClientRect();
   const map=rect(".world-map-viewport"), search=rect("#globalSearch");
-  return map.top<450&&search.bottom<map.top&&map.width>=280;
+  const dir=rect(".country-directory"), primary=rect("#discoveryQuery");
+  return primary.bottom<search.top&&search.bottom<map.top&&map.bottom<dir.top&&map.width>=280;
 });
-report.interactions.atlasMobileFirstScreen=atlas;
+report.interactions.atlasMobileStacking=atlas;
 await page.locator(".country-directory summary").focus();
 await page.keyboard.press("Enter");
 await page.waitForSelector("#worldCountryList a");
@@ -118,6 +137,7 @@ report.interactions.searchKeyboardActive=await activeOption.count()===1
 await page.locator("#globalSearch").press("Escape");
 report.interactions.searchEscape=await page.locator("#globalSearchSuggestions").getAttribute("hidden")!==null
   && await page.locator("#globalSearch").getAttribute("aria-activedescendant")===null;
+await revealHomeSection(page,"directoryBrowse");
 await page.locator("#organizationSearch").fill("___nincs_ilyen_szervezet___");
 await page.waitForTimeout(150);
 report.interactions.directoryEmpty=await page.locator("#organizationEmpty").isVisible();
@@ -139,6 +159,9 @@ await page.close();
 const deepLink=await context.newPage();
 await deepLink.setViewportSize({width:390,height:844});
 await deepLink.goto(base+"/index.html?q=Ausztria",{waitUntil:"networkidle"});
+await deepLink.locator("#discoveryResults").waitFor();
+report.interactions.homeSearchDeepLink=(await deepLink.locator("#discoveryQuery").inputValue())==="Ausztria";
+await revealHomeSection(deepLink,"atlasBrowse");
 await deepLink.waitForSelector("#globalSearchSuggestions button");
 report.interactions.atlasSearchDeepLink=(await deepLink.locator("#globalSearch").inputValue())==="Ausztria";
 await deepLink.close();
@@ -223,6 +246,7 @@ await noData.close();
 const failurePage=await context.newPage();
 await failurePage.route("**/data/global-search-index.json",route=>route.abort());
 await failurePage.goto(base+"/index.html",{waitUntil:"networkidle"});
+await revealHomeSection(failurePage,"directoryBrowse");
 await failurePage.locator("#organizationSearch").fill("próba");
 await failurePage.waitForFunction(()=>document.querySelector("#organizationCount")?.textContent?.includes("nem tölthetők be"));
 report.interactions.directoryFetchErrorVisible=await failurePage.locator("#organizationCount").textContent().then(x=>x.includes("Próbáld újra"));
@@ -231,6 +255,7 @@ await failurePage.locator("#organizationSearch").fill("Ausztria");
 await failurePage.waitForFunction(()=>!document.querySelector("#organizationCount")?.textContent?.includes("nem tölthetők be"));
 report.interactions.directoryFetchRetry=!(await failurePage.locator("#organizationCount").textContent()).includes("nem tölthetők be");
 await failurePage.route("**/data/global-events.json",route=>route.abort());
+await revealHomeSection(failurePage,"calendarBrowse");
 await failurePage.locator("#globalCalendarSearch").fill("próba");
 await failurePage.waitForFunction(()=>document.querySelector("#globalCalendarCount")?.textContent?.includes("nem tölthető be"));
 report.interactions.calendarFetchErrorVisible=(await failurePage.locator("#globalCalendarCount").textContent()).includes("Próbáld újra");
@@ -244,6 +269,7 @@ await failurePage.close();
 const registryFailure=await context.newPage();
 await registryFailure.route("**/data/global.json",route=>route.abort());
 await registryFailure.goto(base+"/index.html",{waitUntil:"networkidle"});
+await revealHomeSection(registryFailure,"atlasBrowse");
 await registryFailure.waitForFunction(()=>document.querySelector("#worldMapStatus")?.textContent?.includes("átmenetileg nem érhetők el"));
 report.interactions.registryFetchErrorVisible=(await registryFailure.locator("#worldMapStatus").textContent()).includes("Frissítsd az oldalt");
 await registryFailure.close();
@@ -304,6 +330,7 @@ await wiki.goto(base + "/countries/at/organizations/becsi-magyar-iskola.html", {
 report.interactions.wikiOrganizationProfile = await wiki.locator('.hero .wiki-badge[href*="B%C3%A9csi_Magyar_Iskola"]').count() === 1
   && await wiki.locator('.source-list .wiki-badge[href*="B%C3%A1nhalmi_Norbert"]').count() === 1;
 await wiki.goto(base + "/index.html", {waitUntil:"domcontentloaded"});
+await revealHomeSection(wiki,"atlasBrowse");
 await wiki.locator("#globalSearch").fill("marai sandor");
 await wiki.locator("#globalSearchSuggestions").getByRole("option", {name:/Márai Sándor/}).waitFor();
 await wiki.locator("#globalSearch").press("ArrowDown");
