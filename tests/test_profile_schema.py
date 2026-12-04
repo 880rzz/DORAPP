@@ -1,0 +1,101 @@
+"""Regression coverage for grounded DORAPP profile metadata."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from global_profile_schema import PUBLISHER, PUBLISHER_ID, profile_geo, same_entity_urls, verified_event_schema
+
+
+class ProfileSchemaTests(unittest.TestCase):
+    def setUp(self):
+        self.event = {
+            "startDate": "2026-12-05T13:00:00",
+            "sourceUrl": "https://example.test/event",
+            "verifiedAt": "2026-12-04T06:00:00+00:00",
+            "venue": "Community Hall",
+            "city": "Wien",
+        }
+
+    def schema(self, **changes):
+        return verified_event_schema({**self.event, **changes}, "https://example.test/dor-event", "Concert", "Ausztria")
+
+    def test_publisher_matches_maintainer(self):
+        self.assertEqual(PUBLISHER["@id"], PUBLISHER_ID)
+        self.assertTrue(PUBLISHER_ID.endswith("/#publisher"))
+        self.assertEqual(PUBLISHER["identifier"]["value"], "079797621")
+
+    def test_city_placement_is_not_coverage_or_an_invented_address(self):
+        geo = profile_geo({"city": "Wien"}, "Ausztria", "Bécs")
+        self.assertEqual(geo["location"]["@type"], "City")
+        self.assertEqual(geo["location"]["containedInPlace"]["name"], "Ausztria")
+        self.assertNotIn("areaServed", geo)
+        self.assertNotIn("address", geo)
+        self.assertEqual(profile_geo({"city": "Wien / online"}, "Ausztria", "Bécs"), {})
+        self.assertEqual(profile_geo({"city": "Ausztria"}, "Ausztria", None), {})
+
+    def test_explicit_scope_can_be_national_or_regional(self):
+        self.assertEqual(profile_geo({"scope": "national"}, "Ausztria", None)["areaServed"]["@type"], "Country")
+        area = profile_geo({"scope": "statewide"}, "Németország", "Hessen")["areaServed"]
+        self.assertEqual((area["@type"], area["name"]), ("AdministrativeArea", "Hessen"))
+        self.assertEqual(profile_geo({"scope": "regional"}, "Ausztria", None), {})
+
+    def test_public_formatted_address_is_not_fabricated_postal_components(self):
+        address = "20 Park Street, Wien"
+        record = {"address": address, "city": "Wien"}
+        self.assertNotIn("address", profile_geo(record, "Ausztria", "Bécs"))
+        self.assertEqual(profile_geo(record, "Ausztria", "Bécs", address_visible=True)["address"], address)
+        self.assertEqual(self.schema(address=address)["location"]["address"], address)
+
+    def test_only_same_entity_links_qualify(self):
+        linked = same_entity_urls({
+            "website": "https://example.test",
+            "facebook": "https://facebook.com/parent",
+            "youtube": "https://youtube.com/@self",
+            "publicChannels": [
+                {"url": "https://facebook.com/parent", "ownership": "parent"},
+                {"url": "https://example.test/news", "ownership": "independent"},
+                {"url": "https://example.test/tickets", "ownership": "self", "kind": "ticketing-profile"},
+                {"url": "https://facebook.com/my-org/posts/1", "ownership": "self"},
+                {"url": "https://instagram.com/my-org", "ownership": "self"},
+                {"url": "https://example.test"},
+            ],
+        }, ["https://hu.wikipedia.org/wiki/My_org"])
+        self.assertEqual(linked, [
+            "https://hu.wikipedia.org/wiki/My_org", "https://youtube.com/@self", "https://instagram.com/my-org",
+        ])
+
+    def test_incomplete_event_is_not_marked_as_event(self):
+        for changes in (
+            {"venue": "", "city": "Wien"}, {"venue": "Wien"}, {"verifiedAt": ""},
+            {"sourceUrl": "mailto:info@example.test"}, {"startDate": "2026-02-31"},
+            {"startDate": "2026-12-05T25:00:00Z"},
+        ):
+            with self.subTest(changes=changes):
+                self.assertIsNone(self.schema(**changes))
+
+    def test_physical_event_preserves_precision_without_adding_status(self):
+        event = self.schema()
+        self.assertEqual(event["startDate"], "2026-12-05T13:00:00")
+        self.assertNotIn("eventStatus", event)
+        self.assertNotIn("address", event["location"])
+        self.assertEqual(self.schema(startDate="2026-12-05")["startDate"], "2026-12-05")
+
+    def test_preserves_explicit_non_default_event_status(self):
+        actual = self.schema(eventStatus="https://schema.org/EventCancelled")
+        self.assertEqual(actual["eventStatus"], "https://schema.org/EventCancelled")
+        self.assertNotIn("eventStatus", self.schema(eventStatus="https://schema.org/EventScheduled"))
+
+    def test_online_event_requires_explicit_mode_url_and_explicit_offset(self):
+        venue = "https://zoom.us/j/789"
+        mode = "https://schema.org/OnlineEventAttendanceMode"
+        self.assertIsNone(self.schema(venue=venue))
+        self.assertIsNone(self.schema(venue=venue, attendanceMode=mode))
+        self.assertIsNone(self.schema(venue="Wien", attendanceMode=mode, startDate="2026-12-05T13:00:00+01:00"))
+        event = self.schema(venue=venue, attendanceMode=mode, startDate="2026-12-05T13:00:00+01:00")
+        self.assertEqual(event["location"], {"@type": "VirtualLocation", "url": venue})
+        self.assertEqual(event["eventAttendanceMode"], mode)
+
+
+if __name__ == "__main__":
+    unittest.main()

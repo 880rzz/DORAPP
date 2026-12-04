@@ -2,6 +2,8 @@
 import json,re,sys
 from urllib.parse import quote
 from pathlib import Path
+from profile_evidence import austria_canonical, primary_entity_id, verified_public_roles
+from audit_profile_surfaces import audit as audit_profile_surfaces
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://www.diaszporaterkep.hu"
 org=json.loads((ROOT/"data/organizations.json").read_text(encoding="utf-8"))
@@ -90,15 +92,16 @@ def check_page(path,canonical,entity_id=None):
         errors.append(f"entity schema id mismatch: {path}")
 
 for x in org.get("organizations",[]):
-    url=f'{BASE}/szervezetek/{x["id"]}.html'
-    check_page(f'szervezetek/{x["id"]}.html',url,url+"#organization")
+    url=austria_canonical("organizations", x)
+    check_page(f'szervezetek/{x["id"]}.html',url,primary_entity_id(url, "#organization"))
+    if verified_public_roles(x.get("people")) != (x.get("people") or []):
+        errors.append(f"public people lack substantiated role and source: {x['id']}")
 for x in edu.get("institutions",[]):
-    url=f'{BASE}/oktatas/{x["id"]}.html'
-    check_page(f'oktatas/{x["id"]}.html',url,url+"#education")
+    url=austria_canonical("education", x)
+    check_page(f'oktatas/{x["id"]}.html',url,primary_entity_id(url, "#education"))
 for x in ev.get("events",[]):
-    encoded=quote(x["id"])
-    url=f'{BASE}/esemenyek/{encoded}.html'
-    check_page(f'esemenyek/{x["id"]}.html',url,url+"#event")
+    url=austria_canonical("events", x)
+    check_page(f'esemenyek/{x["id"]}.html',url)
 
 expected_event_pages={f'{x["id"]}.html' for x in ev.get("events",[])}
 for path in (ROOT/"esemenyek").glob("*.html"):
@@ -163,9 +166,9 @@ for country in globaldb.get("countries",[]):
             graph=payload.get("@graph",[])
             page=next(x for x in graph if x.get("@type")=="ProfilePage")
             entity=next(x for x in graph if x.get("@type")=="Organization" and x.get("@id")==f"{BASE}/countries/{iso}/organizations/{item['id']}.html#entity")
-            if not page.get("publisher") or not page.get("dateModified") or page.get("inLanguage")!="hu":
+            if page.get("publisher",{}).get("@id")!=BASE+"/#publisher" or page.get("inLanguage")!="hu":
                 errors.append(f"profile E-E-A-T schema incomplete: {iso}/{item['id']}")
-            if not entity.get("areaServed") or not entity.get("mainEntityOfPage"):
+            if not entity.get("mainEntityOfPage"):
                 errors.append(f"organization entity schema incomplete: {iso}/{item['id']}")
         except Exception as ex:
             errors.append(f"invalid global organization profile schema: {iso}/{item['id']} -> {ex}")
@@ -189,11 +192,11 @@ for country in globaldb.get("countries",[]):
         try:
             payload=json.loads(blocks[0].replace("<\\/","</"))
             graph=payload.get("@graph",[])
-            page=next(x for x in graph if x.get("@type")=="ProfilePage")
-            entity=next(x for x in graph if x.get("@type")=="EducationalOrganization")
-            if not page.get("publisher") or not page.get("dateModified") or page.get("inLanguage")!="hu":
+            page=next(x for x in graph if x.get("@type") in {"ProfilePage","WebPage"} and x.get("@id","").endswith("#page"))
+            entity=next(x for x in graph if x.get("@type") in {"EducationalOrganization","Course","Place","Thing"} and x.get("@id","").endswith("#entity"))
+            if page.get("publisher",{}).get("@id")!=BASE+"/#publisher" or page.get("inLanguage")!="hu":
                 errors.append(f"education profile E-E-A-T schema incomplete: {iso}/{item['id']}")
-            if not entity.get("areaServed") or not entity.get("mainEntityOfPage"):
+            if not entity.get("mainEntityOfPage"):
                 errors.append(f"education entity schema incomplete: {iso}/{item['id']}")
         except Exception as ex:
             errors.append(f"invalid global education profile schema: {iso}/{item['id']} -> {ex}")
@@ -305,6 +308,10 @@ for iso in ("at", "nl", "be", "us"):
     page = (ROOT / "countries" / iso / "index.html").read_text(encoding="utf-8")
     if 'country-map-viewport' not in page or 'data-country-map-zoom-in' not in page: errors.append(f"{iso}: shared country map controller markup missing")
     if 'id="kereso"' in page and page.index('id="kereso"') > page.index('id="terkep"'): errors.append(f"{iso}: search must remain above map")
+
+profile_report=audit_profile_surfaces(ROOT)
+errors.extend(profile_report["errors"])
+print(f'profile_surface_audit={profile_report["profile_html_files"]}; aliases={profile_report.get("compatibility_aliases",0)}; image_tags={profile_report.get("image_tags",0)}')
 
 print(f"static_output organizations={len(org.get('organizations',[]))} education={len(edu.get('institutions',[]))} events={len(ev.get('events',[]))}")
 if errors:
