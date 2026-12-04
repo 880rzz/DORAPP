@@ -7,6 +7,7 @@ from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from zoneinfo import ZoneInfo
 from html import unescape
+from html.parser import HTMLParser
 from email.utils import parsedate_to_datetime
 from event_time import upcoming, archived
 from event_aliases import normalize_event_alias
@@ -355,17 +356,47 @@ def apply_editorial_event_details(rows):
     return rows
 
 
+class DetailLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.base = None
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        href = values.get("href")
+        if not href:
+            return
+        if tag == "base" and self.base is None:
+            self.base = href
+        elif tag in {"a", "area"} or (tag == "link" and values.get("type") == "text/calendar"):
+            self.hrefs.append(href)
+
+
+DETAIL_RESOURCE = re.compile(r"\.(?:css|js|mjs|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4)(?:$)", re.I)
+
+
 def links(html,base):
     root = urldefrag(base)[0]
     host = urlsplit(root).netloc.casefold()
+    inventory = DetailLinks()
+    inventory.feed(html)
+    try:
+        link_base = urllib.parse.urljoin(root, inventory.base) if inventory.base else root
+    except ValueError:
+        link_base = root
     out, seen = [], {root}
-    for href in re.findall(r'href=["\']([^"\']+)["\']', html, re.I):
+    for href in inventory.hrefs:
+        if href.lstrip().startswith("#"):
+            continue
         try:
-            url = urldefrag(urllib.parse.urljoin(root, unescape(href)))[0]
+            url = urldefrag(urllib.parse.urljoin(link_base, href))[0]
             p = urlsplit(url)
         except ValueError:
             continue
         if p.scheme not in ("https", "http") or p.netloc.casefold() != host or url in seen:
+            continue
+        if DETAIL_RESOURCE.search(p.path):
             continue
         if p.path.lower().endswith(".ics") or EVENT_HINT.search(p.path+"?"+p.query):
             seen.add(url)

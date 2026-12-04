@@ -60,3 +60,14 @@ class EventDetailBudgetTests(unittest.TestCase):
             with self.assertRaises(HTTPError):
                 calendar.fetch(self.root)
         self.assertEqual(urlopen.call_count, 1)
+
+    def test_calendar_assets_do_not_fill_slots_and_relative_links_use_html_base(self):
+        html = ("<base href='https://example.test/'>"
+                "<link rel='stylesheet' href='events/calendar.css'>"
+                "<link rel='alternate' type='text/calendar' href='events/feed.ics'>"
+                "<a href='events/logo.png?size=2'>Image</a>"
+                "<a href='events/2026-12/item#more'>Details</a>")
+        self.assertEqual(calendar.links(html, self.root + "/2026-10"),
+                         [self.root + "/feed.ics", self.root + "/2026-12/item"])
+        self.assertEqual(calendar.links("<base href='https://other.example/'>"
+                                        "<a href='events/one'>Other site</a>", self.root), [])
