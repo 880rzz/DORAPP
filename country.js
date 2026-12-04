@@ -397,19 +397,58 @@
     $("#countryReset")?.addEventListener("click",()=>{
       activeRegion="";
       ids.forEach(id=>{const el=$(id);if(el)el.value="";});
+      const url = new URL(location.href);
+      url.searchParams.delete("city");
+      url.searchParams.delete("q");
+      history.replaceState(history.state,"",url);
       buildOptions(); apply();
     });
+  }
+
+  function restoreSearchFilters(){
+    const parameters = new URLSearchParams(location.search);
+    const city = norm(parameters.get("city") || "");
+    const cityField = $("#countryCity");
+    if(city && cityField){
+      const option = [...cityField.options].find(item => norm(item.value) === city);
+      if(option) cityField.value = option.value;
+    }
+    const queryField = $("#countryQuery");
+    if(queryField) queryField.value = (parameters.get("q") || "").trim().slice(0,200);
   }
 
   async function init(){
     eventTime = await import("./event-time.mjs");
     const base=`../../data/countries/${iso}`;
+    const expected = await fetch("../../data/countries/datasets.json",{cache:"no-cache"})
+      .then(r=>r.ok ? r.json() : null)
+      .then(data=>Array.isArray(data?.[iso]) ? new Set(data[iso]) : null)
+      .catch(()=>null);
+    const fields = {"organizations.json":["organizations","items"],"education.json":["institutions","education","items"],"events.json":["events","items"]};
+    const absent = [];
+    let registryPromise;
+    async function expectedZero(filename){
+      registryPromise ||= fetch("../../data/global.json",{cache:"no-cache"})
+        .then(r=>r.ok ? r.json() : null)
+        .then(data=>data?.countries?.find(c=>c.iso2 === iso)?.counts)
+        .catch(()=>null);
+      const key = {"organizations.json":"entities","education.json":"education","events.json":"events"}[filename];
+      return (await registryPromise)?.[key] === 0;
+    }
     async function loadDataset(filename, fallback){
+      if(expected && !expected.has(filename)){
+        absent.push(filename);
+        return fallback;
+      }
       try {
         const response=await fetch(base+"/"+filename,{cache:"no-store"});
+        if(response.status === 404 && !expected && await expectedZero(filename)){
+          absent.push(filename);
+          return fallback;
+        }
         if(!response.ok) throw new Error("HTTP "+response.status);
         const data=await response.json();
-        if(!data || typeof data!=="object" || Array.isArray(data)) throw new Error("Invalid JSON object");
+        if(!data || !fields[filename].some(key=>Array.isArray(data[key]))) throw new Error("Invalid dataset");
         return data;
       } catch(error) {
         console.error("[DORAPP] Country dataset unavailable",iso,filename,error);
@@ -426,11 +465,19 @@
       loadDataset("education.json",{institutions:[]}),
       loadDataset("events.json",{events:[]})
     ]);
+    if(absent.length){
+      const labels = {"organizations.json":"szervezetek","education.json":"oktatás","events.json":"programok"};
+      const note = document.createElement("p");
+      note.className = "country-status-banner";
+      note.textContent = "Ehhez az országhoz még nincs közzétett adat az alábbi területeken: " + absent.map(key=>labels[key]).join(", ") + ".";
+      (document.querySelector("#content")||document.querySelector("main")||document.body).prepend(note);
+    }
     orgs=o.organizations||o.items||[];
     education=e.institutions||e.education||e.items||[];
     events=v.events||v.items||[];
     regionNames=Object.fromEntries((o.states||o.regions||[]).filter(x=>x?.id).map(x=>[x.id,x.name||x.label||x.id]));
     buildOptions();
+    restoreSearchFilters();
     bindRegionMap();
     bindSubdivisionSvg();
     bindFilters();

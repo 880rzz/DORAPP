@@ -7,6 +7,7 @@ from datetime import datetime,timezone,timedelta
 from zoneinfo import ZoneInfo
 from html import unescape
 from event_time import upcoming, archived
+from event_aliases import normalize_event_alias
 
 ROOT=Path(__file__).resolve().parents[1]
 ORG_FILE=ROOT/"data/organizations.json"
@@ -283,9 +284,10 @@ def merge_event(a,b):
             out[k]=clean_text(str(out[k]).replace("\\\\n"," ").replace("\\\\, ",", ").replace("\\\\,",","))
     return out
 
-def dedupe_events(items):
+def dedupe_events(items, country=None):
     merged={}
     for e in items:
+        e = normalize_event_alias(e, country) if country else e
         k=event_key(e)
         merged[k]=merge_event(merged[k],e) if k in merged else e
     by_source={}
@@ -488,7 +490,7 @@ def main():
                     collected.extend(e for e in subevents if futureish(e["startDate"],e.get("endDate")))
                 except Exception:
                     continue
-            collected=dedupe_events(collected)
+            collected=dedupe_events(collected, "at")
             collected=[e for e in collected if source_event_allowed(e,source_cfg)]
             row["eventsFound"]=len(collected)
             row["status"]="ok-events" if collected else "ok-no-structured-event"
@@ -534,7 +536,7 @@ def main():
             for e in collected:
                 merged[e["id"]]=e
     health.sort(key=lambda x:(x["organizationId"],x["source"]))
-    events=sorted(apply_editorial_event_details(keep_published_archive(dedupe_events(merged.values()),old.get("events",[]))),key=lambda e:str(e.get("startDate","")))
+    events=sorted(apply_editorial_event_details(keep_published_archive(dedupe_events(merged.values(), "at"),[e for e in old.get("events",[]) if normalize_event_alias(e,"at")["id"] == e["id"]])),key=lambda e:str(e.get("startDate","")))
     for e in events:
         existing=list(e.get("programCategories") or [])
         inferred=classify_program_categories(e)

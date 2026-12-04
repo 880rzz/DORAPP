@@ -168,6 +168,30 @@ await spain.waitForSelector('#countryDirectoryResults a[href="organizations/kult
 report.interactions.spainOrganizationSearch=await spain.locator('#countryDirectoryResults a[href="organizations/kultkapocs.html"]').count()===1;
 await spain.close();
 
+const cityLink=await context.newPage();
+await cityLink.goto(base+"/countries/at/?city=graz",{waitUntil:"networkidle"});
+report.interactions.countryCityDeepLink=await cityLink.locator("#countryCity").inputValue()==="Graz" &&
+  await cityLink.locator("#countryOrgGrid article").count()>0 &&
+  (await cityLink.locator("#countryOrgGrid article").allTextContents()).every(t=>t.includes("Graz"));
+await cityLink.goto(base+"/countries/at/?q=Bécsi%20Magyar%20Iskola",{waitUntil:"networkidle"});
+report.interactions.countryQueryDeepLink=await cityLink.locator("#countryQuery").inputValue()==="Bécsi Magyar Iskola" &&
+  (await cityLink.locator("#countryOrgGrid").textContent()).includes("Bécsi Magyar Iskola");
+await cityLink.locator("#countryReset").click();
+report.interactions.countryDeepLinkReset=!new URL(cityLink.url()).searchParams.has("q") && await cityLink.locator("#countryQuery").inputValue()==="";
+await cityLink.close();
+
+const noData=await context.newPage();
+let ignoredRequests=0;
+noData.on("request",r=>{if(/data\/countries\/li\/(organizations|education)\.json/.test(r.url())) ignoredRequests++});
+await noData.goto(base+"/countries/li/",{waitUntil:"networkidle"});
+report.interactions.expectedMissingDatasetIsNotAnOutage=ignoredRequests===0 &&
+  await noData.getByText(/még nincs közzétett adat/).isVisible() &&
+  await noData.locator("p.country-status-banner[role=alert]").count()===0;
+await noData.route("**/data/countries/at/organizations.json",r=>r.fulfill({status:404}));
+await noData.goto(base+"/countries/at/",{waitUntil:"networkidle"});
+report.interactions.expectedCountryDataset404IsAnOutage=(await noData.locator("p.country-status-banner[role=alert]").textContent()).includes("organizations.json");
+await noData.close();
+
 // Verify that transient API failures are not represented as genuine empty results.
 const failurePage=await context.newPage();
 await failurePage.route("**/data/global-search-index.json",route=>route.abort());

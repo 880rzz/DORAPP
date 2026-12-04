@@ -2,6 +2,7 @@
 import json, html
 from pathlib import Path
 from event_time import archived
+from event_aliases import write_event_alias_pages
 from global_profile_schema import EVENT_STATUS_LABELS, PUBLISHER, PUBLISHER_ID, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT, iso_date_or_datetime, public_http_url, verified_event_schema
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -27,6 +28,7 @@ def main():
         if not iso: continue
         country_name=c.get("name",{}).get("hu") or c.get("name",{}).get("en") or iso.upper()
         doc=read(DATA/"countries"/iso/"events.json",{"events":[]})
+        ids=set()
         for e in [*doc.get("events",doc.get("items",[])), *doc.get("archive",[])]:
             eid=e.get("id")
             name=e.get("name") or e.get("title")
@@ -74,6 +76,8 @@ def main():
             body=f'''<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="author" content="Központi Szövetség"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{url}"><link rel="alternate" type="text/plain" href="../../../llms.txt" title="LLM információ"><meta property="og:type" content="website"><meta property="og:site_name" content="DORAPP"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SOCIAL_IMAGE}"><meta property="og:image:alt" content="{SOCIAL_IMAGE_ALT}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SOCIAL_IMAGE}"><meta name="twitter:image:alt" content="{SOCIAL_IMAGE_ALT}"><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="/design-editorial.css?v=20261015-2"><script type="application/ld+json">{jsonld}</script></head><body><a class="skip" href="#content">Ugrás a tartalomhoz</a><header class="topbar"><div class="wrap navrow"><a class="brand" href="../"><span class="mark">HU</span><span>DORAPP</span></a></div></header><main id="content"><section class="hero"><div class="wrap"><div class="eyebrow">{esc(country_name)} · {esc(start or "Időpont ellenőrzés alatt")}</div><h1>{esc(name)}</h1><p class="lead">{esc(desc)}</p><div class="hero-actions">{source_link}</div></div></section><section class="section"><div class="wrap trust-grid"><div><h2>Programadatok</h2></div><div><p>{details}</p></div></div></section></main><footer><div class="wrap footer-grid"><div><b>DORAPP</b><p>Forrásalapú magyar diaszpóra-címtár és programnaptár.</p></div><div><a href="../../../forrasok.html">Források és módszertan</a><br><a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a></div><div class="site-credit">A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:marketing@kozpontiszovetseg.at">marketing@kozpontiszovetseg.at</a></div></div></footer><script src="../../../ui.js?v=20261204-legal-1" defer></script></body></html>'''
             (out/f"{eid}.html").write_text(body,encoding="utf-8")
             generated+=1
+            ids.add(eid)
+        write_event_alias_pages(ROOT/"countries"/iso/"events",iso,ids)
     print(f"Generated worldwide event profiles={generated}")
 
 if __name__=="__main__":

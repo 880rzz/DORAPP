@@ -85,4 +85,13 @@ global_db={
   "countries":countries
 }
 (DATA/"global.json").write_text(json.dumps(global_db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+# Known empty datasets are not deployment failures. Preserve expected fetches
+# when the registry advertises records, even if a generated file is missing.
+dataset_fields={"organizations.json":"entities","education.json":"education","events.json":"events"}
+manifest={}
+for c in countries:
+    iso=c["iso2"]
+    manifest[iso]=[name for name,key in dataset_fields.items()
+                   if c["counts"].get(key,0)>0 or (DATA/"countries"/iso/name).is_file()]
+(DATA/"countries"/"datasets.json").write_text(json.dumps(manifest,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 print(f"Global registry: {len(countries)} ISO entries; research metadata preserved")
