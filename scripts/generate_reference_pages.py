@@ -2,6 +2,7 @@
 import json, html
 from collections import Counter
 from pathlib import Path
+from event_time import archived, upcoming
 from profile_evidence import austria_canonical, canonical_mirror_graph
 from urllib.parse import quote
 from encyclopedia import load_registry, render_directory
@@ -49,7 +50,7 @@ events=EV.get("events",[])
 categories=ORG.get("categoryDefinitions",[])
 DATA_MODIFIED=max(str(x or "")[:10] for x in (ORG.get("updated"),EDU.get("updated"),EV.get("updated")) if x)
 
-expected_event_files={f'{event["id"]}.html' for event in events}
+expected_event_files={f'{event["id"]}.html' for event in [*events,*EV.get("archive",[])]}
 for path in EVENT_DIR.glob("*.html"):
     if path.name not in expected_event_files:
         path.unlink()
@@ -116,7 +117,7 @@ def offer_schema(e):
     if e.get("availability"): x["availability"]=e["availability"]
     return x
 
-for e in events:
+for e in [*events,*EV.get("archive",[])]:
     oid=e.get("organizationId")
     org=org_by_id.get(oid,{})
     url=austria_canonical("events", e)
@@ -147,6 +148,8 @@ for e in events:
     ]}
     schema=canonical_mirror_graph(ROOT, url, schema)
     details=[]
+    if archived(e.get("startDate"), e.get("endDate")):
+        details.append('<p><strong>Archív program:</strong> ez az esemény már elmúlt.</p>')
     if e.get("startDate"): details.append(f'<p><strong>Kezdés:</strong> {esc(e.get("startDate"))}</p>')
     if e.get("endDate"): details.append(f'<p><strong>Vége:</strong> {esc(e.get("endDate"))}</p>')
     if e.get("venue") or e.get("address"): details.append(f'<p><strong>Helyszín:</strong> {esc(" · ".join(x for x in [e.get("venue"),e.get("address")] if x))}</p>')
@@ -155,6 +158,7 @@ for e in events:
     if e.get("price") is not None: details.append(f'<p><strong>Ár:</strong> {esc(e.get("price"))} {esc(e.get("priceCurrency") or "")}</p>')
     links=[]
     if e.get("registrationUrl"): links.append(f'<a class="btn primary" href="{esc(e.get("registrationUrl"))}" target="_blank" rel="noopener external">Regisztráció / jegy ↗</a>')
+    if e.get("editorialSourceUrl"): links.append(f'<a class="btn" href="{esc(e["editorialSourceUrl"])}" target="_blank" rel="noopener external">Kiegészítő forrás ↗</a>')
     if e.get("sourceUrl"): links.append(f'<a class="btn" href="{esc(e.get("sourceUrl"))}" target="_blank" rel="noopener external">Programforrás ↗</a>')
     if oid: links.append(f'<a class="btn" href="../szervezetek/{esc(oid)}.html">Szervező profilja →</a>')
     body=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Program · {esc(states.get(e.get("state"),{}).get("name") or e.get("state"))}</div><h1>{esc(e.get("name"))}</h1><p class="lead">{esc(org.get("name") or e.get("organizer") or "")}</p><div class="hero-actions">{"".join(links)}</div></div></section>
@@ -166,7 +170,7 @@ for e in events:
 for sid,s in states.items():
     s_org=[o for o in orgs if o.get("state")==sid]
     s_edu=[x for x in education if x.get("state")==sid]
-    s_ev=[e for e in events if e.get("state")==sid]
+    s_ev=[e for e in events if e.get("state")==sid and upcoming(e.get("startDate"), e.get("endDate"))]
     url=f"{BASE}/tartomanyok/{sid}.html"
     desc=f'{s["name"]} magyar szervezetei, oktatási lehetőségei és ellenőrzött programjai egy forrásalapú címtárban.'
     items=[]
@@ -257,6 +261,18 @@ def status_label(value):
 
 event_health=status_counts(SOURCE_HEALTH.get("sources",[]))
 edu_health=status_counts(EDU_HEALTH.get("sites",[]))
+coverage_path=ROOT/"data/countries/event-source-coverage.json"
+coverage=json.loads(coverage_path.read_text(encoding="utf-8")) if coverage_path.exists() else {}
+calendar=json.loads((ROOT/"data/global-events.json").read_text(encoding="utf-8"))
+non_at_ingest=[]
+for report_file in (ROOT/"data/countries").glob("*/event-source-health.json"):
+    report_data=json.loads(report_file.read_text(encoding="utf-8"))
+    non_at_ingest.extend((report_data.get("updated"), row) for row in report_data.get("sources", []))
+ingest_counts=status_counts([r for _,r in non_at_ingest])
+ingest_attempted=len(non_at_ingest)
+ingest_ok=sum(ingest_counts.get(k, 0) for k in ("ok-events","ok-no-structured-event"))
+ingest_dates=[t for t,_ in non_at_ingest if t]
+def number(n): return esc(n) if isinstance(n,int) and not isinstance(n,bool) else "nincs adat"
 quality_url=BASE+"/adatminoseg.html"
 quality_desc="A globális DORAPP-lefedettség, a kutatási státuszok és a külön jelölt ausztriai forrásaudit nyilvános összefoglalója."
 quality_schema={"@context":"https://schema.org","@graph":[
@@ -277,6 +293,11 @@ quality_body=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Á
 <p><a href="data/global.json">Országnyilvántartás (JSON) →</a> · <a href="data/global-events.json">Globális naptár (JSON) →</a></p>
 </div></div></section>
 <section class="section muted"><div class="wrap trust-grid"><div><h2>Ausztria részletesen</h2></div><div><p><strong>{len(orgs)}</strong> nyilvántartott közösség és intézmény<br><strong>{len(hungarian_entities)}</strong> magyar közösségi és foglalkozásrekord<br><strong>{len(community_entities)}</strong> közösség vagy programszervező<br><strong>{len(activities)}</strong> rendszeres közösségi program<br><strong>{len(host_institutions)}</strong> osztrák intézmény igazolt magyar szolgáltatással<br><strong>{len(education)}</strong> oktatási lehetőség<br><strong>{len(events)}</strong> forrással rendelkező program<br><strong>{len(states)}</strong> osztrák tartomány</p><p>Szervezeti adat frissítve: {esc(ORG.get("updated"))}<br>Oktatási adat frissítve: {esc(EDU.get("updated"))}<br>Eseményadat frissítve: {esc(EV.get("updated"))}</p></div></div></section>
+<section class="section"><div class="wrap trust-grid"><div><h2>Eseményfrissítés: három külön mérés</h2></div><div>
+<p><strong>1. Elérhetőség:</strong> {number(coverage.get("uniqueUrlsReachable"))} elért cím / {number(coverage.get("uniqueUrlsAttempted"))} megpróbált cím; {number(coverage.get("organizationsWithoutSourceOnRecord"))} szervezethez nincs rögzített eseményforrás. Mérési idő: {esc(coverage.get("checkedAt") or "nincs adat")}. <a href="data/countries/event-source-coverage.json">Forrásnapló</a>.</p>
+<p><strong>2. Automatikus beolvasás:</strong> Ausztriában {len(SOURCE_HEALTH.get("sources", []))} forráspróba, ebből {event_health.get("ok-events",0)} adott feldolgozható közelgő eseményt. Ausztrián kívül {ingest_ok} technikailag lefutott beolvasás / {ingest_attempted} naplózott forráspróba; {ingest_counts.get("ok-events",0)} adott eseményt. A naplók legutóbbi időpontja: {esc(max(ingest_dates,default="nincs adat"))}. Az összesítés eltérő frissítési időpontú jelentéseket tartalmazhat.</p>
+<p><strong>3. Naptárállomány:</strong> {number(calendar.get("count"))} közelgő program a legutóbbi generáláskor, {esc(calendar.get("generatedAt") or "nincs adat")}. Ez állományadat, nem az újonnan felvett események száma vagy bizonyíték arra, hogy minden beolvasott találat megjelent.</p>
+</div></div></section>
 <section class="section muted"><div class="wrap trust-grid"><div><h2>Ausztriai eseményforrások</h2></div><div><ul class="source-list">{event_rows}</ul><p>A technikai hiba nem jelenti automatikusan azt, hogy a forrás vagy a szervezet megszűnt. 403/429, TLS-, DNS- és timeout-hibát külön technikai állapotként kezelünk.</p></div></div></section>
 <section class="section"><div class="wrap trust-grid"><div><h2>Ausztriai oktatási webaudit</h2></div><div><ul class="source-list">{edu_rows}</ul><p>A saját honlapon nem talált kulcsszó nem írja felül az intézményi, hatósági vagy közszolgálati forrásból igazolt magyar oktatást.</p></div></div></section>
 <section class="section muted"><div class="wrap trust-grid"><div><h2>Hivatkozások állapota</h2></div><div><p><strong>{LINK_AUDIT.get("internalLinksChecked",0)}</strong> belső hivatkozás ellenőrizve · <strong>{len(LINK_AUDIT.get("internalErrors",[]))}</strong> belső hiba</p><ul class="source-list">{link_rows}</ul><p>A külső oldal technikai hibája ellenőrzendő tétel, nem bizonyíték a szervezet megszűnésére.</p></div></div></section>

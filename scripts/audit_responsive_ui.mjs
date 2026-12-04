@@ -103,15 +103,21 @@ await page.keyboard.press("Enter");
 await page.waitForSelector("#worldCountryList a");
 report.interactions.countryListDisclosure=await page.locator(".country-directory").getAttribute("open")!==null && (await page.locator("#worldCountryList a").count())===249;
 await page.locator(".country-directory summary").click();
+await page.locator("[data-open-country-list]").click();
+report.interactions.worldMapFallbackList=await page.locator('#worldCountryList a[href="countries/li/"]').isVisible();
+await page.locator(".country-directory summary").click();
 await page.locator("#globalSearch").focus();
 await page.locator("#globalSearch").fill("Ausztria");
 await page.waitForSelector("#globalSearchSuggestions button");
 report.interactions.searchIndexFetchedOnDemand=searchIndexRequests===1;
 report.interactions.searchSuggestions=await page.locator("#globalSearchSuggestions button").count()>0;
 await page.locator("#globalSearch").press("ArrowDown");
-report.interactions.searchKeyboardActive=await page.locator("#globalSearchSuggestions button.active").count()===1;
+const activeOption=page.locator("#globalSearchSuggestions button.active");
+report.interactions.searchKeyboardActive=await activeOption.count()===1
+  && await page.locator("#globalSearch").getAttribute("aria-activedescendant")===await activeOption.getAttribute("id");
 await page.locator("#globalSearch").press("Escape");
-report.interactions.searchEscape=await page.locator("#globalSearchSuggestions").getAttribute("hidden")!==null;
+report.interactions.searchEscape=await page.locator("#globalSearchSuggestions").getAttribute("hidden")!==null
+  && await page.locator("#globalSearch").getAttribute("aria-activedescendant")===null;
 await page.locator("#organizationSearch").fill("___nincs_ilyen_szervezet___");
 await page.waitForTimeout(150);
 report.interactions.directoryEmpty=await page.locator("#organizationEmpty").isVisible();

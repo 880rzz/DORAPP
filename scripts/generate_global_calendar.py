@@ -4,6 +4,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
+from event_time import upcoming, instant
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -19,21 +20,6 @@ def country_label(country):
     names = country.get("name") or {}
     return names.get("hu") or names.get("en") or str(country.get("iso2", "")).upper()
 
-def parse_start(value):
-    if not value:
-        return None
-    raw = str(value).replace("Z", "+00:00")
-    try:
-        dt = datetime.fromisoformat(raw)
-    except Exception:
-        try:
-            dt = datetime.fromisoformat(raw[:10] + "T00:00:00+00:00")
-        except Exception:
-            return None
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    return dt
-
 registry = read_json(DATA / "global.json", {"countries": []})
 now = datetime.now(timezone.utc)
 events = []
@@ -46,9 +32,7 @@ for country in registry.get("countries", []):
     payload = read_json(DATA / "countries" / iso / "events.json", {})
     for event in payload.get("events", payload.get("items", [])):
         start_raw = event.get("startDate") or event.get("date")
-        start = parse_start(start_raw)
-        end = parse_start(event.get("endDate"))
-        if start is None or (end or start) < now:
+        if not instant(start_raw) or not upcoming(start_raw, event.get("endDate"), now=now):
             continue
         eid = event.get("id")
         name = event.get("name") or event.get("title")
@@ -71,7 +55,7 @@ for country in registry.get("countries", []):
             "href": f"countries/{iso}/events/{quote(str(eid))}.html",
         })
 
-events.sort(key=lambda e: (str(e.get("startDate") or ""), str(e.get("countryLabel") or ""), str(e.get("name") or "")))
+events.sort(key=lambda e: (instant(e["startDate"]), str(e.get("countryLabel") or ""), str(e.get("name") or "")))
 out = {
     "schemaVersion": 1,
     "generatedAt": now.isoformat(),

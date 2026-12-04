@@ -10,6 +10,7 @@
   const collator = new Intl.Collator("hu",{sensitivity:"base"});
   const uniq = (a) => [...new Set(a.filter(Boolean).map(x=>String(x).trim()).filter(Boolean))].sort(collator.compare);
 
+  let eventTime;
   let orgs=[], education=[], events=[], activeRegion="";
   let regionNames={};
 
@@ -65,7 +66,7 @@
     if(orgSel) orgSel.innerHTML='<option value="">Minden szervezet</option>'+orgs.filter(scope).filter(x=>x.entityClass!=="activity").sort((a,b)=>collator.compare(a.name||"",b.name||"")).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
     const acts=uniq(orgs.filter(scope).flatMap(activitiesOf));
     if(actSel) actSel.innerHTML='<option value="">Minden tevékenység</option>'+acts.map(x=>`<option>${esc(x)}</option>`).join("");
-    if(progSel) progSel.innerHTML='<option value="">Minden program</option>'+events.filter(scope).sort((a,b)=>String(a.startDate||"").localeCompare(String(b.startDate||""))).map(x=>`<option value="${esc(x.id)}">${esc(x.name||x.title)}</option>`).join("");
+    if(progSel) progSel.innerHTML='<option value="">Minden program</option>'+events.filter(e=>scope(e)&&eventTime.upcomingEvent(e)).sort(eventTime.compareEvents).map(x=>`<option value="${esc(x.id)}">${esc(x.name||x.title)}</option>`).join("");
   }
 
   function filters(){
@@ -125,7 +126,7 @@
   function renderEvents(){
     const f=filters(), now=new Date();
     const list=events.filter(e=>{
-      if(e.endDate && new Date(e.endDate)<now) return false;
+      if(!eventTime.upcomingEvent(e, +now)) return false;
       if(f.region && regionOf(e)!==f.region) return false;
       if(f.city && e.city!==f.city) return false;
       if(f.program && e.id!==f.program) return false;
@@ -133,10 +134,10 @@
       if(f.address && !norm([e.address,e.venue,e.city,e.region].filter(Boolean).join(" ")).includes(f.address)) return false;
       if(f.query && !norm([e.name,e.title,e.organizer,e.city,e.region,e.venue,e.description,...(e.categories||[])].filter(Boolean).join(" ")).includes(f.query)) return false;
       return true;
-    }).sort((a,b)=>String(a.startDate||a.date||"").localeCompare(String(b.startDate||b.date||"")));
+    }).sort(eventTime.compareEvents);
     const grid=$("#countryEventGrid"), count=$("#countryEventCount"), empty=$("#countryEventEmpty");
     if(count) count.textContent=`${list.length} közelgő program`;
-    if(grid) grid.innerHTML=list.map(e=>`<article class="event"><div class="date">${esc(e.startDate||e.date||"")}</div><h3>${esc(e.name||e.title)}</h3><p>${esc([e.organizer,e.city,e.venue].filter(Boolean).join(" · "))}</p><div class="event-links"><a href="events/${encodeURIComponent(e.id)}.html">Program részletei →</a>${e.sourceUrl?`<a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener external">Eredeti forrás ↗</a>`:""}</div></article>`).join("");
+    if(grid) grid.innerHTML=list.map(e=>`<article class="event"><div class="date">${esc(eventTime.localEventLabel(e.startDate||e.date))}</div><h3>${esc(e.name||e.title)}</h3><p>${esc([e.organizer,e.city,e.venue].filter(Boolean).join(" · "))}</p><div class="event-links"><a href="events/${encodeURIComponent(e.id)}.html">Program részletei →</a>${e.sourceUrl?`<a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener external">Eredeti forrás ↗</a>`:""}</div></article>`).join("");
     if(empty) empty.hidden=!!list.length;
   }
 
@@ -175,7 +176,7 @@
     root.innerHTML=[
       ...orgList.map(o=>card("Szervezet",o.id,o.name,[o.city,regionLabel(regionOf(o))].filter(Boolean).join(" · "),snippet(o.summary||o.intro||o.description,"Szervezeti adatlap és ellenőrzött elérhetőségek."),"")),
       ...eduList.map(x=>card("Oktatás",x.id,x.name,[x.city,regionLabel(regionOf(x))].filter(Boolean).join(" · "),snippet(x.summary||x.intro||x.description,"Oktatási intézmény adatai és elérhetőségei."),"")),
-      ...eventList.map(e=>card("Program",e.id,e.name||e.title,[e.city,e.venue].filter(Boolean).join(" · "),snippet(e.description||e.summary||e.intro,"A program részletei és forrásai az adatlapon."),e.startDate||e.date||""))
+      ...eventList.filter(e=>eventTime.upcomingEvent(e)).map(e=>card("Program",e.id,e.name||e.title,[e.city,e.venue].filter(Boolean).join(" · "),snippet(e.description||e.summary||e.intro,"A program részletei és forrásai az adatlapon."),e.startDate||e.date||""))
     ].join("");
   }
 
@@ -401,6 +402,7 @@
   }
 
   async function init(){
+    eventTime = await import("./event-time.mjs");
     const base=`../../data/countries/${iso}`;
     async function loadDataset(filename, fallback){
       try {

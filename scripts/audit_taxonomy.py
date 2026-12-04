@@ -101,7 +101,7 @@ def main():
             flags.append("conflicting-verified-period")
         if flags: edu_flags.append({"id":x.get("id"),"name":x.get("name"),"flags":flags})
     event_flags=[]
-    for e in evdb.get("events",[]):
+    for e in [*evdb.get("events",[]),*evdb.get("archive",[])]:
         flags=[]
         if not e.get("programCategories"): flags.append("missing-program-category")
         if not e.get("sourceUrl"): flags.append("missing-source")
@@ -114,7 +114,7 @@ def main():
         "organizationPagesChecked":sum(x["pagesChecked"] for x in rows),
         "education":len(edudb.get("institutions",[])),
         "educationFlags":len(edu_flags),
-        "events":len(evdb.get("events",[])),
+        "events":len(evdb.get("events",[]))+len(evdb.get("archive",[])),
         "eventFlags":len(event_flags)
       },
       "organizations":rows,

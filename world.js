@@ -1,3 +1,4 @@
+let eventTime;
 const READY = new Set(["reviewed","verified-zero"]);
 const TYPE_LABELS = {
   country: "Ország",
@@ -40,6 +41,7 @@ function renderSuggestions(){
   if(!root || !input) return;
   const q = normalize(input.value);
   activeIndex = -1;
+  input.removeAttribute("aria-activedescendant");
 
   if(!q){
     activeSuggestions = [];
@@ -66,6 +68,7 @@ function renderSuggestions(){
   };
 
   activeSuggestions = (searchIndex.items || [])
+    .filter(item => item.type !== "program" || eventTime.upcomingEvent(item.startDate ? item : {...item,startDate:item.meta?.split(" · ")[0]}))
     .map(item => ({item, score: score(item)}))
     .filter(x => x.score > 0)
     .sort((a,b) => b.score - a.score || String(a.item.label).localeCompare(String(b.item.label),"hu"))
@@ -81,7 +84,7 @@ function renderSuggestions(){
 
   root.innerHTML = activeSuggestions.map((item,i) => {
     const meta = [typeLabel(item), item.countryLabel, item.city].filter(Boolean).join(" · ");
-    return '<button type="button" role="option" aria-selected="false" data-index="'+i+'"><span><strong>'+esc(item.label)+'</strong><small>'+esc(meta)+'</small></span><b>→</b></button>';
+    return '<button type="button" role="option" id="global-option-'+i+'" aria-selected="false" data-index="'+i+'"><span><strong>'+esc(item.label)+'</strong><small>'+esc(meta)+'</small></span><b>→</b></button>';
   }).join("");
   root.hidden = false;
   input.setAttribute("aria-expanded","true");
@@ -98,7 +101,10 @@ function updateActive(){
     const on = i === activeIndex;
     b.classList.toggle("active",on);
     b.setAttribute("aria-selected",on ? "true":"false");
-    if(on) b.scrollIntoView({block:"nearest"});
+    if(on){
+      $("#globalSearch")?.setAttribute("aria-activedescendant",b.id);
+      b.scrollIntoView({block:"nearest"});
+    }
   });
 }
 
@@ -112,30 +118,27 @@ function bindSearch(){
   const input = $("#globalSearch");
   if(!input) return;
   input.addEventListener("input", renderSuggestions);
+  const close = () => {
+    $("#globalSearchSuggestions").hidden = true;
+    input.setAttribute("aria-expanded","false");
+    input.removeAttribute("aria-activedescendant");
+    activeIndex = -1;
+  };
   input.addEventListener("keydown", e => {
-    if(!activeSuggestions.length) return;
-    if(e.key === "ArrowDown"){
+    if(e.key === "Escape"){close(); return;}
+    if(!activeSuggestions.length || $("#globalSearchSuggestions").hidden) return;
+    if(e.key === "ArrowDown" || e.key === "ArrowUp"){
       e.preventDefault();
-      activeIndex = (activeIndex + 1) % activeSuggestions.length;
-      updateActive();
-    }else if(e.key === "ArrowUp"){
-      e.preventDefault();
-      activeIndex = (activeIndex - 1 + activeSuggestions.length) % activeSuggestions.length;
+      const last = activeSuggestions.length - 1;
+      activeIndex = e.key === "ArrowDown" ? (activeIndex >= last ? 0 : activeIndex + 1) : (activeIndex <= 0 ? last : activeIndex - 1);
       updateActive();
     }else if(e.key === "Enter" && activeIndex >= 0){
       e.preventDefault();
       chooseSuggestion(activeIndex);
-    }else if(e.key === "Escape"){
-      $("#globalSearchSuggestions").hidden = true;
-      input.setAttribute("aria-expanded","false");
     }
   });
   input.addEventListener("blur", () => {
-    setTimeout(() => {
-      const root = $("#globalSearchSuggestions");
-      if(root) root.hidden = true;
-      input.setAttribute("aria-expanded","false");
-    },120);
+    setTimeout(() => { if(document.activeElement !== input) close(); },120);
   });
   input.addEventListener("focus", () => {
     if(input.value.trim()) renderSuggestions();
@@ -401,7 +404,19 @@ function bindWorldMap(){
       el.addEventListener("blur",out);
       addMapCountLabel(doc,el,country,ready);
     });
+    const mapCoverage=$("#worldMapCoverage");
+    const count=(registry.countries || []).length - processed.size;
+    if(mapCoverage && count > 0) mapCoverage.textContent=count+" ország és terület a teljes listából választható ki.";
+
   };
+  document.querySelectorAll("[data-open-country-list]").forEach(button => button.addEventListener("click", () => {
+    const directory = $(".country-directory");
+    if(!directory) return;
+    directory.open = true;
+    if(!$("#worldCountryList a")) renderCountryList();
+    directory.querySelector("summary")?.focus();
+    directory.scrollIntoView({block:"nearest"});
+  }));
   obj.addEventListener("load", decorateMap);
   if(obj.contentDocument?.readyState === "complete"){
     decorateMap();
@@ -409,17 +424,10 @@ function bindWorldMap(){
   applyTransform();
 }
 
-function formatDate(value){
-  if(!value) return "";
-  const d = new Date(value);
-  if(Number.isNaN(d.getTime())) return String(value);
-  return new Intl.DateTimeFormat("hu-HU",{year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(d);
-}
-
 function populateCalendarCountries(){
   const select = $("#globalCalendarCountry");
   if(!select) return;
-  const countries = [...new Map((globalEvents.events||[]).map(e => [e.country,e.countryLabel])).entries()]
+  const countries = [...new Map((globalEvents.events||[]).filter(e=>eventTime.upcomingEvent(e)).map(e => [e.country,e.countryLabel])).entries()]
     .sort((a,b) => String(a[1]).localeCompare(String(b[1]),"hu"));
   select.innerHTML = '<option value="">Minden ország</option>' + countries.map(([iso,label]) => '<option value="'+esc(iso)+'">'+esc(label)+'</option>').join("");
 }
@@ -432,13 +440,14 @@ function renderGlobalCalendar(){
   const country = $("#globalCalendarCountry")?.value || "";
   const q = normalize($("#globalCalendarSearch")?.value || "");
   const rows = (globalEvents.events || []).filter(e => {
+    if(!eventTime.upcomingEvent(e)) return false;
     if(country && e.country !== country) return false;
     if(!q) return true;
     return normalize([e.name,e.countryLabel,e.city,e.region,e.venue,e.organizer,(e.categories||[]).join(" ")].filter(Boolean).join(" ")).includes(q);
   });
   if(countEl) countEl.textContent = rows.length+" közelgő program";
   if(empty) empty.hidden = !!rows.length;
-  root.innerHTML = rows.map(e => '<article class="global-event-card"><div class="global-event-meta">'+esc(e.countryLabel)+' · '+esc(formatDate(e.startDate))+'</div><h3>'+esc(e.name)+'</h3><p>'+esc([e.city,e.venue,e.organizer].filter(Boolean).join(" · "))+'</p><a href="'+esc(e.href)+'">Program részletei →</a></article>').join("");
+  root.innerHTML = rows.map(e => '<article class="global-event-card"><div class="global-event-meta">'+esc(e.countryLabel)+' · '+esc(eventTime.localEventLabel(e.startDate))+'</div><h3>'+esc(e.name)+'</h3><p>'+esc([e.city,e.venue,e.organizer].filter(Boolean).join(" · "))+'</p><a href="'+esc(e.href)+'">Program részletei →</a></article>').join("");
 }
 
 function bindCalendar(){
@@ -622,6 +631,7 @@ function loadWhenNear(selector,load){
 }
 
 async function init(){
+  eventTime = await import("./event-time.mjs");
   const legacyHashRoutes = {
     "#naptar":"countries/at/#programok",
     "#oktatas":"countries/at/#oktatas",

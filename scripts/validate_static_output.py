@@ -99,11 +99,11 @@ for x in org.get("organizations",[]):
 for x in edu.get("institutions",[]):
     url=austria_canonical("education", x)
     check_page(f'oktatas/{x["id"]}.html',url,primary_entity_id(url, "#education"))
-for x in ev.get("events",[]):
+for x in [*ev.get("events",[]),*ev.get("archive",[])]:
     url=austria_canonical("events", x)
     check_page(f'esemenyek/{x["id"]}.html',url)
 
-expected_event_pages={f'{x["id"]}.html' for x in ev.get("events",[])}
+expected_event_pages={f'{x["id"]}.html' for x in [*ev.get("events",[]),*ev.get("archive",[])]}
 for path in (ROOT/"esemenyek").glob("*.html"):
     if path.name not in expected_event_pages:
         errors.append(f"stale generated event page: esemenyek/{path.name}")
@@ -264,7 +264,7 @@ taxonomy_audit=json.loads((ROOT/"data/taxonomy-audit.json").read_text(encoding="
 for key,expected in (
     ("organizations",len(org.get("organizations",[]))),
     ("education",len(edu.get("institutions",[]))),
-    ("events",len(ev.get("events",[]))),
+    ("events",len(ev.get("events",[]))+len(ev.get("archive",[]))),
 ):
     if taxonomy_audit.get("summary",{}).get(key)!=expected:
         errors.append(f"stale taxonomy-audit count: {key}")
