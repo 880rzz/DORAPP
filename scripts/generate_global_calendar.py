@@ -5,6 +5,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 from event_time import upcoming, instant
+from search_public_fields import (
+    event_category_fields, public_event_address, public_location, read_taxonomy,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -21,6 +24,7 @@ def country_label(country):
     return names.get("hu") or names.get("en") or str(country.get("iso2", "")).upper()
 
 registry = read_json(DATA / "global.json", {"countries": []})
+program_taxonomy = read_taxonomy(DATA / "events.json", "programCategoryDefinitions")
 now = datetime.now(timezone.utc)
 events = []
 
@@ -38,6 +42,8 @@ for country in registry.get("countries", []):
         name = event.get("name") or event.get("title")
         if not eid or not name:
             continue
+        classifications = event_category_fields(event, program_taxonomy)
+        address = public_event_address(event)
         events.append({
             "id": eid,
             "country": iso,
@@ -47,10 +53,12 @@ for country in registry.get("countries", []):
             "endDate": event.get("endDate"),
             "city": event.get("city"),
             "region": event.get("region"),
-            "venue": event.get("venue"),
+            "venue": public_location(event.get("venue")) or None,
+            **({"address": address} if address else {}),
             "organizer": event.get("organizer"),
             "organizerId": event.get("organizerId") or event.get("organizationId"),
-            "categories": event.get("categories") or [],
+            "categories": [],
+            **classifications,
             "sourceUrl": event.get("sourceUrl"),
             "href": f"countries/{iso}/events/{quote(str(eid))}.html",
         })

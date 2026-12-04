@@ -81,6 +81,9 @@ const pageFor = async (width, mode) => {
     return route.continue();
   });
   await page.goto(base.href,{waitUntil:"domcontentloaded"});
+  assert.equal(await page.locator("#worldMapViewport").isVisible(),false,"No map in the idle landing view");
+  await page.locator("#atlasBrowse > summary").click();
+  assert.equal(await page.locator("#atlasBrowse").getAttribute("open"),"");
   return page;
 };
 const mapFrame = page => page.frame({name:"worldMap"});
@@ -156,6 +159,7 @@ try {
     });
     await check(width,"No page errors, page does not overflow",async()=>{
       await p.goto(base.href,{waitUntil:"domcontentloaded"});
+      await p.locator("#atlasBrowse > summary").click();
       await p.locator("#worldCoverageFilter:enabled").waitFor();
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth),true);
       assert.deepEqual(pageErrors,[]);

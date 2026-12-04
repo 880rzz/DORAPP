@@ -808,6 +808,7 @@ async function init(){
     return;
   }
   registry=g;
+  window.dispatchEvent(new CustomEvent("dorapp:registry",{detail:g.countries}));
   await loadCompletionEvidence();
   const countryDirectory=$(".country-directory");
   const showCountryList=()=>{
@@ -817,14 +818,31 @@ async function init(){
   };
   if(countryDirectory?.open) showCountryList();
   else countryDirectory?.addEventListener("toggle",showCountryList);
-  bindWorldMap();
+  const atlas = $("#atlasBrowse");
+  const activateAtlas = () => {
+    if(atlas && !atlas.open) return;
+    const map=$("#worldMap");
+    if(map?.dataset.mapSrc && !map.hasAttribute("data")) map.setAttribute("data",map.dataset.mapSrc);
+    bindWorldMap();
+    atlas?.removeEventListener("toggle",activateAtlas);
+  };
+  if(!atlas || atlas.open) activateAtlas();
+  else atlas.addEventListener("toggle",activateAtlas);
 
   const initialQuery = new URLSearchParams(location.search).get("q");
   if(initialQuery && $("#globalSearch")){
     $("#globalSearch").value=initialQuery;
-    void ensureSearchIndex();
+    if(!atlas || atlas.open) void ensureSearchIndex();
+    else {
+      const loadLegacyQuery=()=>{
+        if(!atlas.open)return;
+        atlas.removeEventListener("toggle",loadLegacyQuery);
+        void ensureSearchIndex();
+      };
+      atlas.addEventListener("toggle",loadLegacyQuery);
+    }
   }
-  // The atlas appears immediately; load larger directory data only near usable filters or on focus/input.
+  // The full directories load only near usable filters or on focus/input.
   loadWhenNear(".global-organization-filters",()=>{void ensureSearchIndex();});
   loadWhenNear(".global-calendar-filters",()=>{void ensureCalendar();});
 }

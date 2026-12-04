@@ -143,9 +143,78 @@ async function targets(page, suite, paths) {
   }
 }
 
+const revealHomeSection=async(page,id)=>{
+ const panel=page.locator("#"+id);
+ if(await panel.getAttribute("open")===null) await panel.locator(":scope > summary").click();
+};
+
+async function discovery(context,suite) {
+ const requests=[];
+ const track=req=>requests.push(new URL(req.url()).pathname);
+ context.on("request",track);
+ const page=await open(context,"/");
+ const q=page.locator("#discoveryQuery"), city=page.locator("#discoveryCity");
+ const country=page.locator("#discoveryCountry"), category=page.locator("#discoveryCategory");
+ const organization=page.locator("#discoveryOrganizations"), events=page.locator("#discoveryEvents");
+ const orgPaths=()=>visiblePaths(page,"#discoveryOrganizationsList li a");
+ const eventPaths=()=>visiblePaths(page,"#discoveryEventsList li a");
+ await inventory(page,suite,["discoveryQuery","discoveryCountry","discoveryCity","discoveryCategory"],"#discoveryForm");
+ record(suite,"idle-no-result-cards",await page.locator("#discoveryResults").isVisible(),false);
+ record(suite,"idle-no-legacy-lists",await page.locator(".discovery-browse > details[open]").count(),0);
+ record(suite,"idle-no-database-fetch",requests.filter(p=>["/data/global-search-index.json","/data/global-events.json"].includes(p)),[]);
+ await country.focus();
+ await page.waitForFunction(()=>document.querySelector("#discoveryCountry")?.options.length===250);
+ record(suite,"country-options-do-not-load-result-feeds",requests.filter(p=>["/data/global-search-index.json","/data/global-events.json"].includes(p)),[]);
+ await city.fill("Bécs");
+ await waitText(page,"#discoveryEventCount","2 találat");
+ record(suite,"city-alias-keeps-only-vienna-events",await eventPaths(),[route.eventA,route.eventB]);
+ await country.selectOption("at");
+ await category.selectOption("org:kultura");
+ await waitText(page,"#discoveryOrganizationCount","1 találat");
+ record(suite,"city-country-and-organization-category",await orgPaths(),[route.primary]);
+ record(suite,"organization-category-hides-event-lane",await events.isVisible(),false);
+ await category.selectOption("event:kezmuves");
+ await waitText(page,"#discoveryEventCount","1 találat");
+ record(suite,"city-country-and-event-category",await eventPaths(),[route.eventA]);
+ record(suite,"event-category-hides-organization-lane",await organization.isVisible(),false);
+ await category.selectOption("");
+ await q.fill("koris ter"); await q.press("Enter");
+ await waitText(page,"#discoveryStatus","1 szervezeti vagy oktatási adatlap");
+ record(suite,"address-signal-organization-exact-route",await orgPaths(),[route.primary]);
+ record(suite,"address-signal-event-exact-route",await eventPaths(),[route.eventA]);
+ await q.fill("mar lejart"); await q.press("Enter");
+ await waitText(page,"#discoveryEventCount","0 találat");
+ record(suite,"past-events-not-exposed",await eventPaths(),[]);
+ await page.locator("#discoveryClear").click();
+ record(suite,"clear-all-filters",[await q.inputValue(),await city.inputValue(),await country.inputValue(),await category.inputValue()],["","","",""]);
+ record(suite,"clear-returns-idle",await page.locator("#discoveryResults").isVisible(),false);
+ record(suite,"clear-restores-keyboard-focus",await q.evaluate(el=>document.activeElement===el));
+ await page.goto(base+"/?city=B%C3%A9cs&country=at",{waitUntil:"domcontentloaded"});
+ await waitText(page,"#discoveryEventCount","2 találat");
+ record(suite,"city-country-deep-link",[await city.inputValue(),await country.inputValue()],["Bécs","at"]);
+ record(suite,"city-country-deep-link-targets",await eventPaths(),[route.eventA,route.eventB]);
+ record(suite,"result-layout-no-overflow",await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await targets(page,suite,await eventPaths());
+ await page.close();
+ context.off("request",track);
+
+ const degraded=await open(context,"/",[["**/data/global-events.json",r=>r.fulfill({status:503,body:"test unavailable"})]]);
+ await degraded.locator("#discoveryQuery").fill("Diófa Műhely");
+ await degraded.locator("#discoveryQuery").press("Enter");
+ await waitText(degraded,"#discoveryStatus","átmenetileg nem elérhető");
+ record(suite,"calendar-failure-keeps-organization-data",await visiblePaths(degraded,"#discoveryOrganizationsList li a"),[route.primary,route.cityB]);
+ record(suite,"calendar-failure-not-reported-as-zero",await degraded.locator("#discoveryEventCount").textContent(),"");
+ await degraded.unroute("**/data/global-events.json");
+ await degraded.locator("#discoveryQuery").press("Enter");
+ await waitText(degraded,"#discoveryEventCount","2 találat");
+ record(suite,"calendar-retry-keeps-real-feed-results",await visiblePaths(degraded,"#discoveryEventsList li a"),[route.eventA,route.eventD]);
+ await degraded.close();
+}
+
 async function home(context,suite) {
  const page=await open(context,"/");
- await inventory(page,suite,["globalSearch","organizationCountry","organizationType","organizationSearch","globalCalendarCountry","globalCalendarSearch","worldCoverageFilter"],"main");
+ await inventory(page,suite,["discoveryQuery","discoveryCountry","discoveryCity","discoveryCategory","globalSearch","organizationCountry","organizationType","organizationSearch","globalCalendarCountry","globalCalendarSearch","worldCoverageFilter"],"main");
+ await revealHomeSection(page,"atlasBrowse");
  const q=page.locator("#globalSearch"), options=page.locator("#globalSearchSuggestions [role=option]");
  for(const [input,label,dest] of [
   ["  Ausztria  ","Ausztria",route.at],
@@ -169,6 +238,7 @@ async function home(context,suite) {
   record(suite,"suggestion-route-"+label,page.url(),want.href);
   record(suite,"suggestion-main-"+label,await page.locator("main").count(),1);
   await page.goto(base+"/",{waitUntil:"domcontentloaded"});
+  await revealHomeSection(page,"atlasBrowse");
   await page.locator("#globalSearch").waitFor();
  }
  await q.fill("maR lejart");
@@ -182,6 +252,7 @@ async function home(context,suite) {
  await q.fill("   ");
  record(suite,"whitespace-search-dismiss",await page.locator("#globalSearchSuggestions").isVisible(),false);
  await page.goto(base+"/?q=Ausztria",{waitUntil:"domcontentloaded"});
+ await revealHomeSection(page,"atlasBrowse");
  await options.first().waitFor({timeout:8000});
  record(suite,"home-search-deep-query",await q.inputValue(),"Ausztria");
  await q.press("Escape");
@@ -191,6 +262,7 @@ async function home(context,suite) {
  record(suite,"registry-directory-count",await page.locator("#worldCountryList a").count(),249);
  record(suite,"registry-liechtenstein-target",await page.locator('#worldCountryList a[href="countries/li/"]').count(),1);
 
+ await revealHomeSection(page,"directoryBrowse");
  const oq=page.locator("#organizationSearch"), oc=page.locator("#organizationCountry"), ot=page.locator("#organizationType");
  const orgCards=page.locator("#organizationDirectory article");
  await oq.focus();
@@ -232,6 +304,7 @@ async function home(context,suite) {
  await oq.fill("muhely diofa");
  record(suite,"global-directory-word-order",await globalOrgCount(),2);
  record(suite,"global-directory-word-order-targets",sorted(await orgPaths()),sorted([route.primary,route.cityB]));
+ await revealHomeSection(page,"calendarBrowse");
  const cq=page.locator("#globalCalendarSearch"), cc=page.locator("#globalCalendarCountry");
  await cq.focus();
  await page.waitForFunction(()=>document.querySelector("#globalCalendarCountry")?.options.length>=3,null,{timeout:8000});
@@ -389,12 +462,15 @@ async function errors(context,suite) {
   ["**/data/global-search-index.json",r=>r.fulfill({status:503,body:"test unavailable"})],
   ["**/data/global-events.json",r=>r.fulfill({status:503,body:"test unavailable"})]
  ]);
+ await revealHomeSection(homePage,"directoryBrowse");
  await homePage.locator("#organizationSearch").fill("Diófa");
  await waitText(homePage,"#organizationCount","nem tölthetők be");
  record(suite,"search-error-not-no-results",[await homePage.locator("#organizationCount").getAttribute("role"),await homePage.locator("#organizationEmpty").isVisible()],["alert",false]);
+ await revealHomeSection(homePage,"atlasBrowse");
  await homePage.locator("#globalSearch").fill("Diófa");
  await waitText(homePage,"#globalSearchSuggestions","átmenetileg nem érhető el");
  record(suite,"atlas-error-not-no-results",await homePage.locator("#globalSearchSuggestions [role=status]").count(),1);
+ await revealHomeSection(homePage,"calendarBrowse");
  await homePage.locator("#globalCalendarSearch").fill("Diófa");
  await waitText(homePage,"#globalCalendarCount","nem tölthető be");
  record(suite,"calendar-error-not-no-results",[await homePage.locator("#globalCalendarCount").getAttribute("role"),await homePage.locator("#globalCalendarEmpty").isVisible()],["alert",false]);
@@ -419,7 +495,7 @@ async function errors(context,suite) {
 
 try {
  for(const width of widths) {
-   for(const [name,run] of Object.entries({home,country,wiki,errors})) {
+   for(const [name,run] of Object.entries({discovery,home,country,wiki,errors})) {
      const suite={name,width,cases:[]}; report.suites.push(suite);
      const ctx=await browser.newContext({viewport:{width,height:width===320 ? 844 : 1000},hasTouch:width===320});
      ctx.setDefaultTimeout(9000);
