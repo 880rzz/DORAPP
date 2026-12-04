@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-04T02:48:15+00:00",
-  "pages": 1212,
-  "internalLinksChecked": 11398,
+  "updated": "2026-12-04T07:36:30+00:00",
+  "pages": 1207,
+  "internalLinksChecked": 11381,
   "internalErrors": [],
-  "externalLinksDiscovered": 1263,
-  "externalLinksChecked": 1263,
+  "externalLinksDiscovered": 1305,
+  "externalLinksChecked": 1305,
   "externalStatusCounts": {
-    "ok": 1153,
-    "network-error": 8,
-    "site-blocked": 28,
+    "ok": 1184,
+    "network-error": 9,
+    "not-found": 35,
     "http-error": 9,
-    "tls-error": 20,
-    "not-found": 28,
-    "timeout": 4,
-    "rate-limited": 13
+    "tls-error": 21,
+    "rate-limited": 13,
+    "site-blocked": 17,
+    "timeout": 17
   },
   "externalResults": [
     {
@@ -54,9 +54,9 @@
     },
     {
       "url": "http://www.hhrf.org/emae/",
-      "status": "ok",
-      "httpStatus": 202,
-      "resolvedUrl": "http://www.hhrf.org/emae/"
+      "status": "not-found",
+      "httpStatus": 404,
+      "resolvedUrl": "https://hhrf.org/emae/"
     },
     {
       "url": "http://www.hungariandetroit.com/",
@@ -114,80 +114,80 @@
     },
     {
       "url": "https://amaped.at/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://amaped.at/"
     },
     {
       "url": "https://amaped.at/2018/07/25/hat-magyar-egyesulet-egy-kozos-helyen-egy-kozos-jov-ert/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://amaped.at/2018/07/25/hat-magyar-egyesulet-egy-kozos-helyen-egy-kozos-jov-ert/"
     },
     {
       "url": "https://amaped.at/2019/09/17/2019-ben-is-megnyitotta-kapuit-az-amaped/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://amaped.at/2019/09/17/2019-ben-is-megnyitotta-kapuit-az-amaped/"
     },
     {
       "url": "https://amaped.at/2023/09/15/indul-a-tanev/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://amaped.at/2023/09/15/indul-a-tanev/"
     },
     {
       "url": "https://amaped.at/2026/02/11/szeretettel-varunk-mindenkit-foglalkozasainkon-a-tavaszi-felevben-is/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://amaped.at/2026/02/11/szeretettel-varunk-mindenkit-foglalkozasainkon-a-tavaszi-felevben-is/"
     },
     {
       "url": "https://amaped.at/category/locations/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://amaped.at/category/locations/"
     },
     {
       "url": "https://amaped.at/courses/ovodai-foglalkozas-2/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://amaped.at/courses/ovodai-foglalkozas-2/"
     },
     {
       "url": "https://amaped.at/hirek/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://amaped.at/hirek/"
     },
     {
       "url": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/"
     },
     {
       "url": "https://amaped.at/rendezvenyek-2/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://amaped.at/rendezvenyek-2/"
     },
     {
       "url": "https://amaped.at/rendezvenyek/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://amaped.at/rendezvenyek/"
     },
     {
       "url": "https://amaped.at/rolunk/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://amaped.at/rolunk/"
     },
     {
       "url": "https://amaped.at/tanfolyamok/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://amaped.at/tanfolyamok/"
     },
     {
@@ -306,9 +306,9 @@
     },
     {
       "url": "https://barcelonaesgrima.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://barcelonaesgrima.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://barcelonaesgrima.blogspot.com/&q=EgSstvLwGJ_aydgGIi1IzQuVhJsstETsj0ukXhngse48LRZ9w0hhew3q5ECB24wuKCzbcT6yve0410QyAnJSWgFDYJm_2aavx5reLA"
     },
     {
       "url": "https://beinvolved.indiana.edu/organization/hcaiu",
@@ -875,6 +875,12 @@
       "resolvedUrl": "https://culture.hu/hu/wien"
     },
     {
+      "url": "https://culture.hu/hu/wien/aboutus-hu",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://culture.hu/hu/wien/aboutus-hu"
+    },
+    {
       "url": "https://culture.hu/hu/wien/elerhetoseg",
       "status": "ok",
       "httpStatus": 200,
@@ -951,6 +957,24 @@
       "status": "tls-error",
       "httpStatus": null,
       "resolvedUrl": "https://damaklub.dk/rolunk/"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Collegium_Hungaricum_B%C3%A9cs",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://de.wikipedia.org/wiki/Collegium_Hungaricum_B%C3%A9cs"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Radio_MORA",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://de.wikipedia.org/wiki/Radio_MORA"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Zsolt_K._Lengyel",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://de.wikipedia.org/wiki/Zsolt_K._Lengyel"
     },
     {
       "url": "https://denmark.hunyouth.org/",
@@ -1055,6 +1079,96 @@
       "resolvedUrl": "https://eindhoveni-ovisuli.nl/kapcsolat/"
     },
     {
+      "url": "https://en.wikipedia.org/wiki/%C3%81gnes_Heller",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/%C3%81gnes_Heller"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Anna_Porter",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/Anna_Porter"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Embassy_of_Hungary%2C_Ottawa",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/Embassy_of_Hungary%2C_Ottawa"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Embassy_of_Hungary%2C_Washington%2C_D.C.",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/Embassy_of_Hungary%2C_Washington%2C_D.C."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ferenc_Chorin_Jr",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/Ferenc_Chorin_Jr"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/George_Jonas",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/George_Jonas"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/George_de_Hevesy",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/George_de_Hevesy"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Holy_Cross_Hungarian_Roman_Catholic_Church",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/Holy_Cross_Hungarian_Roman_Catholic_Church"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hungarian_House_of_New_York",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/Hungarian_House_of_New_York"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/J%C3%B3zsef_Mindszenty",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/J%C3%B3zsef_Mindszenty"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/K%C3%BClf%C3%B6ldi_Magyar_Cserk%C3%A9szsz%C3%B6vets%C3%A9g",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/K%C3%BClf%C3%B6ldi_Magyar_Cserk%C3%A9szsz%C3%B6vets%C3%A9g"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Kati_Marton",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/Kati_Marton"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/P%C3%A1zm%C3%A1neum",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/P%C3%A1zm%C3%A1neum"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/S%C3%A1ndor_M%C3%A1rai",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/S%C3%A1ndor_M%C3%A1rai"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/William_Penn_Association",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://en.wikipedia.org/wiki/William_Penn_Association"
+    },
+    {
       "url": "https://epa.hu/04000/04031/00620/pdf/EPA04031_eletunk_2025_11.pdf",
       "status": "ok",
       "httpStatus": 200,
@@ -1079,6 +1193,12 @@
       "resolvedUrl": "https://epa.oszk.hu/05000/05033/00011/pdf/EPA05033_haromka_2025_6.pdf"
     },
     {
+      "url": "https://es.wikipedia.org/wiki/Ladislao_Biro",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://es.wikipedia.org/wiki/Ladislao_Biro"
+    },
+    {
       "url": "https://eu-brusszel.mfa.gov.hu/en",
       "status": "http-error",
       "httpStatus": 503,
@@ -1099,19 +1219,19 @@
     {
       "url": "https://europaclub.at/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://europaclub.at/"
     },
     {
       "url": "https://europaclub.at/de/kontakt/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://europaclub.at/de/kontakt/"
     },
     {
       "url": "https://europaclub.at/rolunk/europa-club-tortenete/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://europaclub.at/rolunk/europa-club-tortenete/"
     },
     {
@@ -1241,6 +1361,12 @@
       "resolvedUrl": "https://folklorama.ca/artist/karpat-hungarian-folk-dancers-of-winnipeg/"
     },
     {
+      "url": "https://fr.wikipedia.org/wiki/Vera_Moln%C3%A1r",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://fr.wikipedia.org/wiki/Vera_Moln%C3%A1r"
+    },
+    {
       "url": "https://gemeinden.erzbistum-koeln.de/st-aposteln/gemeinde/glaubensgemeinschaften/ungarngemeinde.html",
       "status": "ok",
       "httpStatus": 200,
@@ -1287,6 +1413,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://hacusa.org/creative-cultural-exchange-inc/"
+    },
+    {
+      "url": "https://hacusa.org/hangarian-scouts-association-in-exteris/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://hacusa.org/hangarian-scouts-association-in-exteris/"
     },
     {
       "url": "https://hacusa.org/hungarian-cultural-society-of-connecticut/",
@@ -1367,22 +1499,34 @@
       "resolvedUrl": "https://hd.gorogkatolikus.hu/Magyar-gorogkatolikus-lelkeszseg-alakult-Becsben-2023-junius-06"
     },
     {
+      "url": "https://hdke.hu/tudastar/enciklopedia/chorin-ferenc/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://hdke.hu/tudastar/enciklopedia/chorin-ferenc/"
+    },
+    {
       "url": "https://hhrf.org/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://hhrf.org/"
     },
     {
       "url": "https://hhrf.org/about/mission-statement/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://hhrf.org/about/mission-statement/"
     },
     {
       "url": "https://hhrf.org/contact/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://hhrf.org/contact/"
+    },
+    {
+      "url": "https://historicdetroit.org/buildings/holy-cross-hungarian-catholic-church",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://historicdetroit.org/buildings/holy-cross-hungarian-catholic-church"
     },
     {
       "url": "https://hmgy.nl/",
@@ -1399,7 +1543,7 @@
     {
       "url": "https://hollandiaimagyarok.nl/rendezveny/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://hollandiaimagyarok.nl/rendezveny/"
     },
     {
@@ -1425,6 +1569,30 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://hu.euronews.com/2026/10/15/3-napon-at-29-filmmel-hangolodhatunk-az-56-os-forradalom-70-evfordulojara"
+    },
+    {
+      "url": "https://hu.wikipedia.org/wiki/Ausztriai_Magyar_Egyes%C3%BCletek_%C3%A9s_Szervezetek_K%C3%B6zponti_Sz%C3%B6vets%C3%A9ge",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://hu.wikipedia.org/wiki/Ausztriai_Magyar_Egyes%C3%BCletek_%C3%A9s_Szervezetek_K%C3%B6zponti_Sz%C3%B6vets%C3%A9ge"
+    },
+    {
+      "url": "https://hu.wikipedia.org/wiki/B%C3%A1nhalmi_Norbert",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://hu.wikipedia.org/wiki/B%C3%A1nhalmi_Norbert"
+    },
+    {
+      "url": "https://hu.wikipedia.org/wiki/B%C3%A9csi_Magyar_Iskola",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://hu.wikipedia.org/wiki/B%C3%A9csi_Magyar_Iskola"
+    },
+    {
+      "url": "https://hu.wikipedia.org/wiki/VIPACH",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://hu.wikipedia.org/wiki/VIPACH"
     },
     {
       "url": "https://huclub.org/",
@@ -1776,8 +1944,8 @@
     },
     {
       "url": "https://kinti.app/magyar/magyar-kozosseg/spanyolorszag",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "site-blocked",
+      "httpStatus": 403,
       "resolvedUrl": "https://kinti.app/magyar/magyar-kozosseg/spanyolorszag"
     },
     {
@@ -1854,15 +2022,15 @@
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgSstvLwGLTaydgGIi0dc8m7AouP7Wm7qP05vmQotCmTs6o-X8Ei8TEVAozt_9peHQzqGgP9Q2Q4_KEyAnJSWgFDYJ3br-y4xrfYAQ"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html&q=EgSstvLwGLTaydgGIi0BE9eQ3MYiULdeWkArIDXT9ArFQ7vPAh3K6aLdYb2_ASNfhbbtubrTxmp0P7gyAnJSWgFDYN2Rjea1ufrbDg"
     },
     {
       "url": "https://kormany.hu/hirek/gyorssegely-a-magyar-kormanytol-a-foldrenges-sujtotta-venezuelanak",
@@ -2012,13 +2180,19 @@
       "url": "https://leaninfemspace.at/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://leaninfemspace.at/hu/mentorprogram/"
+      "resolvedUrl": "https://leaninfemspace.at/en/what-we-do/mentorprogramme/"
     },
     {
       "url": "https://lexikon.katolikus.hu/M/Magyar%20Pax%20Romana%20Katolikus%20%C3%89rtelmis%C3%A9gi%20Mozgalom.html",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://lexikon.katolikus.hu/M/Magyar%20Pax%20Romana%20Katolikus%20%C3%89rtelmis%C3%A9gi%20Mozgalom.html"
+    },
+    {
+      "url": "https://lexikon.katolikus.hu/P/P%C3%A1zm%C3%A1neum.html",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://lexikon.katolikus.hu/P/P%C3%A1zm%C3%A1neum.html"
     },
     {
       "url": "https://lima.mfa.gov.hu/",
@@ -2208,8 +2382,8 @@
     },
     {
       "url": "https://manyoki.de/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://manyoki.de/"
     },
     {
@@ -2220,8 +2394,8 @@
     },
     {
       "url": "https://mb.211.ca/detail/44798881/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://mb.211.ca/detail/44798881/"
     },
     {
@@ -2304,8 +2478,8 @@
     },
     {
       "url": "https://ms-herrenried.edupage.org/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "network-error",
+      "httpStatus": null,
       "resolvedUrl": "https://ms-herrenried.edupage.org/"
     },
     {
@@ -2339,6 +2513,12 @@
       "resolvedUrl": "https://munchen.mfa.gov.hu/hu/magyar_anyanyelvi_oktatas"
     },
     {
+      "url": "https://museo.bn.gov.ar/noticias/ladislao-biro-un-heroe-nacionalizado",
+      "status": "tls-error",
+      "httpStatus": null,
+      "resolvedUrl": "https://museo.bn.gov.ar/noticias/ladislao-biro-un-heroe-nacionalizado"
+    },
+    {
       "url": "https://nanaimomagyarhaz.com/",
       "status": "ok",
       "httpStatus": 200,
@@ -2370,20 +2550,20 @@
     },
     {
       "url": "https://ne-felejts.weebly.com/",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://ne-felejts.weebly.com/"
     },
     {
       "url": "https://ne-felejts.weebly.com/events",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://ne-felejts.weebly.com/events"
     },
     {
       "url": "https://ne-felejts.weebly.com/uumlber-uns.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://ne-felejts.weebly.com/uumlber-uns.html"
     },
     {
@@ -2483,6 +2663,12 @@
       "resolvedUrl": "https://pazmaneum.hu/"
     },
     {
+      "url": "https://pazmaneum.katolikus.hu/?lang=en&page_id=160",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://pazmaneum.hu/"
+    },
+    {
       "url": "https://pazmaneum.katolikus.hu/?page_id=21",
       "status": "ok",
       "httpStatus": 200,
@@ -2490,8 +2676,8 @@
     },
     {
       "url": "https://pccnw.ca/churches/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://pccnw.ca/churches/"
     },
     {
@@ -2499,6 +2685,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://pccweb.ca/westminster-presbytery/congregations/"
+    },
+    {
+      "url": "https://pen.org/profile/kati-marton/",
+      "status": "site-blocked",
+      "httpStatus": 403,
+      "resolvedUrl": "https://pen.org/profile/kati-marton/"
     },
     {
       "url": "https://petofiprogram.hu/hirek/nagy-gyorgy-attila-van-jovoje-az-innsbrucki-magyar-kozossegnek",
@@ -2510,7 +2702,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=cf139fd46de4a30ca147bb0e194d286c"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=50ffd2c2d2e0015fada4ab00dbd1cb44"
     },
     {
       "url": "https://podiverzum.hu/podcast/orf-magyarok-podcast/idoutazas-es-megemlekezes-az-alsoori-cserkeszdelutanon-deaf57f3",
@@ -2651,16 +2843,22 @@
       "resolvedUrl": "https://rolunk.at/aktualis/az-alsoori-enekkar-magyarorszagon-es-a-lugasban-enekelt/"
     },
     {
-      "url": "https://rolunk.at/aktualis/egesz-napos-program-kereteben-nyitjak-meg-a-felsoori-nepcsoportok-hazat/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/aktualis/egesz-napos-program-kereteben-nyitjak-meg-a-felsoori-nepcsoportok-hazat/"
-    },
-    {
       "url": "https://rolunk.at/aktualis/egy-eves-a-vorarlbergi-magyar-egyesulet/",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://rolunk.at/aktualis/egy-eves-a-vorarlbergi-magyar-egyesulet/"
+    },
+    {
+      "url": "https://rolunk.at/aktualis/elhunyt-tarcsai-helga-a-napraforgok-egykori-elnoke/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/aktualis/elhunyt-tarcsai-helga-a-napraforgok-egykori-elnoke/"
+    },
+    {
+      "url": "https://rolunk.at/aktualis/hatartalan-grenzenlos-alkototabor-jazz-koncert-es-szabadsag-napja-a-salzung-szervezeseben/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/aktualis/hatartalan-grenzenlos-alkototabor-jazz-koncert-es-szabadsag-napja-a-salzung-szervezeseben/"
     },
     {
       "url": "https://rolunk.at/aktualis/kuzdelem-a-magyar-anyanyelvi-oktatasert-karintiaban/",
@@ -2705,16 +2903,16 @@
       "resolvedUrl": "https://rolunk.at/aktualis/oszinditas-a-nezsideri-pikniken/"
     },
     {
-      "url": "https://rolunk.at/aktualis/tanctabor-tovabbkepzes-olvashow-a-bunte-schule-iden-vegzett-magyar-diakjaival-indul-a-tanev-a-becsi-magyar-iskolaegyesuletnel/",
+      "url": "https://rolunk.at/aktualis/salzburgi-programok-osszel/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/aktualis/tanctabor-tovabbkepzes-olvashow-a-bunte-schule-iden-vegzett-magyar-diakjaival-indul-a-tanev-a-becsi-magyar-iskolaegyesuletnel/"
+      "resolvedUrl": "https://rolunk.at/aktualis/salzburgi-programok-osszel/"
     },
     {
-      "url": "https://rolunk.at/aktualis/uj-elnok-az-allando-konferencia-elen/",
+      "url": "https://rolunk.at/aktualis/uj-online-felulettel-bovult-a-44-eves-becsi-naplo/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/aktualis/uj-elnok-az-allando-konferencia-elen/"
+      "resolvedUrl": "https://rolunk.at/aktualis/uj-online-felulettel-bovult-a-44-eves-becsi-naplo/"
     },
     {
       "url": "https://rolunk.at/allgemein/az-ausztriai-magyar-egyesuletek-pedagogusai-is-reszt-vettek-a-xi-modszertani-konferencian/",
@@ -2723,28 +2921,10 @@
       "resolvedUrl": "https://rolunk.at/allgemein/az-ausztriai-magyar-egyesuletek-pedagogusai-is-reszt-vettek-a-xi-modszertani-konferencian/"
     },
     {
-      "url": "https://rolunk.at/artikel-mit-ubersetzung/elkezdodtek-a-bontasi-munkalatok-kovetkezo-fazisaba-lepett-a-nepcsoportok-haza/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/artikel-mit-ubersetzung/elkezdodtek-a-bontasi-munkalatok-kovetkezo-fazisaba-lepett-a-nepcsoportok-haza/"
-    },
-    {
-      "url": "https://rolunk.at/artikel-mit-ubersetzung/haus-der-volksgruppen-in-oberwart-wird-feierlich-eroffnet/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/artikel-mit-ubersetzung/haus-der-volksgruppen-in-oberwart-wird-feierlich-eroffnet/"
-    },
-    {
       "url": "https://rolunk.at/artikel-mit-ubersetzung/kirchenhistorischer-wert-das-neue-gesangbuch-von-unterwart/",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://rolunk.at/artikel-mit-ubersetzung/kirchenhistorischer-wert-das-neue-gesangbuch-von-unterwart/"
-    },
-    {
-      "url": "https://rolunk.at/artikel-mit-ubersetzung/lesen-als-gemeinsame-sprache-ungarischsprachige-bibliothek-in-linz/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/artikel-mit-ubersetzung/lesen-als-gemeinsame-sprache-ungarischsprachige-bibliothek-in-linz/"
     },
     {
       "url": "https://rolunk.at/artikel-mit-ubersetzung/tag-der-offenen-tur-des-unterwarter-heimathauses/",
@@ -2765,46 +2945,52 @@
       "resolvedUrl": "https://rolunk.at/category/aktualis/"
     },
     {
-      "url": "https://rolunk.at/esemenyek/a-karacsony-titkai-a-fecske-klub-titkok-nyomaban-sorozata/",
+      "url": "https://rolunk.at/esemenyek/20-eves-az-ori-banda/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/esemenyek/a-karacsony-titkai-a-fecske-klub-titkok-nyomaban-sorozata/"
+      "resolvedUrl": "https://rolunk.at/esemenyek/20-eves-az-ori-banda/"
     },
     {
-      "url": "https://rolunk.at/esemenyek/a-karacsony-titkai-fecske-klub/",
+      "url": "https://rolunk.at/esemenyek/kvizest-oius-rendezvenye/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/esemenyek/a-karacsony-titkai-fecske-klub/"
+      "resolvedUrl": "https://rolunk.at/esemenyek/kvizest-oius-rendezvenye/"
     },
     {
-      "url": "https://rolunk.at/esemenyek/bornemisza-peter-tarsasag-hollos-jozsef-eloadasa/",
+      "url": "https://rolunk.at/esemenyek/napraforgok-becsi-magyar-neptanc-es-nepzene-egyesulet-tanchaz/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/esemenyek/bornemisza-peter-tarsasag-hollos-jozsef-eloadasa/"
+      "resolvedUrl": "https://rolunk.at/esemenyek/napraforgok-becsi-magyar-neptanc-es-nepzene-egyesulet-tanchaz/"
     },
     {
-      "url": "https://rolunk.at/esemenyek/fecske-klub-titkok-nyomaban-a-boszorkanyok-titkai/",
+      "url": "https://rolunk.at/esemenyek/ori-banda-jubilaum-es-mulatsag/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/esemenyek/fecske-klub-titkok-nyomaban-a-boszorkanyok-titkai/"
+      "resolvedUrl": "https://rolunk.at/esemenyek/ori-banda-jubilaum-es-mulatsag/"
     },
     {
-      "url": "https://rolunk.at/esemenyek/meghivo-bornemisza-peter-tarsasag/",
+      "url": "https://rolunk.at/esemenyek/rutkai-bori-banda-hello-telapo-mikulasvaro-tancos-babos-koncert/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/esemenyek/meghivo-bornemisza-peter-tarsasag/"
+      "resolvedUrl": "https://rolunk.at/esemenyek/rutkai-bori-banda-hello-telapo-mikulasvaro-tancos-babos-koncert/"
     },
     {
-      "url": "https://rolunk.at/esemenyek/tanckucko-grazi-magyar-egyesulet/",
+      "url": "https://rolunk.at/fiatalok/a-zene-elni-segit-ringato-az-amaped-ben/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/esemenyek/tanckucko-grazi-magyar-egyesulet/"
+      "resolvedUrl": "https://rolunk.at/fiatalok/a-zene-elni-segit-ringato-az-amaped-ben/"
     },
     {
-      "url": "https://rolunk.at/fiatalok/olvashow-becsben-videki-resztvevok-szemevel/",
+      "url": "https://rolunk.at/fiatalok/jogaztak-a-gyerekek-az-evzaro-nevenincs-pikniken/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/fiatalok/olvashow-becsben-videki-resztvevok-szemevel/"
+      "resolvedUrl": "https://rolunk.at/fiatalok/jogaztak-a-gyerekek-az-evzaro-nevenincs-pikniken/"
+    },
+    {
+      "url": "https://rolunk.at/fiatalok/magyar-mint-szarmazasi-nyelv-oktatasa-az-amaped-nel/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/fiatalok/magyar-mint-szarmazasi-nyelv-oktatasa-az-amaped-nel/"
     },
     {
       "url": "https://rolunk.at/fiatalok/petofi-200-szavaloverseny-innsbruckban/",
@@ -2813,22 +2999,16 @@
       "resolvedUrl": "https://rolunk.at/fiatalok/petofi-200-szavaloverseny-innsbruckban/"
     },
     {
-      "url": "https://rolunk.at/fiatalok/sikerrel-zarult-a-harmadik-olvashow/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/fiatalok/sikerrel-zarult-a-harmadik-olvashow/"
-    },
-    {
-      "url": "https://rolunk.at/fiatalok/titkok-nyomaban-a-boszorkanyok-titkai-a-fecske-klubban/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/fiatalok/titkok-nyomaban-a-boszorkanyok-titkai-a-fecske-klubban/"
-    },
-    {
       "url": "https://rolunk.at/korabbi-cikkek/",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://rolunk.at/korabbi-cikkek/"
+    },
+    {
+      "url": "https://rolunk.at/kultura/a-becsi-naplo-estjen-mutatkozott-be-masreti-kato-zoltan/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/kultura/a-becsi-naplo-estjen-mutatkozott-be-masreti-kato-zoltan/"
     },
     {
       "url": "https://rolunk.at/kultura/az-olvasas-mint-kozos-nyelv-magyar-nyelvu-konyvtar-linzben/",
@@ -2837,22 +3017,16 @@
       "resolvedUrl": "https://rolunk.at/kultura/az-olvasas-mint-kozos-nyelv-magyar-nyelvu-konyvtar-linzben/"
     },
     {
-      "url": "https://rolunk.at/kultura/az-olvashow-iden-ballal-varazsolta-el-a-becsi-magyar-gyerekeket/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/kultura/az-olvashow-iden-ballal-varazsolta-el-a-becsi-magyar-gyerekeket/"
-    },
-    {
-      "url": "https://rolunk.at/kultura/barsy-irma-pincenaplo-konyvbemutato-a-bornemisza-tarsasagnal/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/kultura/barsy-irma-pincenaplo-konyvbemutato-a-bornemisza-tarsasagnal/"
-    },
-    {
       "url": "https://rolunk.at/kultura/burgenlandi-neptancosok-a-csillag-szuletik-szinpadan/",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://rolunk.at/kultura/burgenlandi-neptancosok-a-csillag-szuletik-szinpadan/"
+    },
+    {
+      "url": "https://rolunk.at/kultura/delibab-galamusor-kamasznaploval/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/kultura/delibab-galamusor-kamasznaploval/"
     },
     {
       "url": "https://rolunk.at/kultura/galaval-unnepelt-a-delibab/",
@@ -2861,16 +3035,16 @@
       "resolvedUrl": "https://rolunk.at/kultura/galaval-unnepelt-a-delibab/"
     },
     {
-      "url": "https://rolunk.at/kultura/grazi-magyarok-a-musikvereinban/",
+      "url": "https://rolunk.at/kultura/huszeves-az-ori-banda-mulatsaggal-unnepeltek-a-jubileumot/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/kultura/grazi-magyarok-a-musikvereinban/"
+      "resolvedUrl": "https://rolunk.at/kultura/huszeves-az-ori-banda-mulatsaggal-unnepeltek-a-jubileumot/"
     },
     {
-      "url": "https://rolunk.at/kultura/magyar-gorog-katolikus-lelkeszseg-becsben/",
+      "url": "https://rolunk.at/kultura/megujult-benedek-elek-tankonyvet-mutatott-be-az-amaped-csaladi-napjan/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/kultura/magyar-gorog-katolikus-lelkeszseg-becsben/"
+      "resolvedUrl": "https://rolunk.at/kultura/megujult-benedek-elek-tankonyvet-mutatott-be-az-amaped-csaladi-napjan/"
     },
     {
       "url": "https://rolunk.at/kultura/minden-magyarok-tanca-a-csalafinta-neptanccsoport-budapesten-szerepelt/",
@@ -2903,16 +3077,16 @@
       "resolvedUrl": "https://rolunk.at/kultura/uj-rendezovel-keszul-az-idei-eloadas/"
     },
     {
-      "url": "https://rolunk.at/magazin/a-lehetetlen-csupan-egy-szo/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/magazin/a-lehetetlen-csupan-egy-szo/"
-    },
-    {
       "url": "https://rolunk.at/magazin/aktiv-apukak-sztereotipiadontogetes-es-hatalmas-farsangi-buli-felso-ausztriaban/",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://rolunk.at/magazin/aktiv-apukak-sztereotipiadontogetes-es-hatalmas-farsangi-buli-felso-ausztriaban/"
+    },
+    {
+      "url": "https://rolunk.at/magazin/ausztria-a-masodik-hazank-lett-beszelgetes-foldvari-zsuzsa-ujsagiroval/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/magazin/ausztria-a-masodik-hazank-lett-beszelgetes-foldvari-zsuzsa-ujsagiroval/"
     },
     {
       "url": "https://rolunk.at/magazin/bemutatkozik-a-mi-magyarok-egymasert-video/",
@@ -2925,18 +3099,6 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://rolunk.at/magazin/ismet-egyutt-unnepeltuk-nemzeti-unnepunket-nickelsdorfban/"
-    },
-    {
-      "url": "https://rolunk.at/magazin/koltozik-a-bornemisza-peter-tarsasag/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/magazin/koltozik-a-bornemisza-peter-tarsasag/"
-    },
-    {
-      "url": "https://rolunk.at/magazin/meg-a-sajat-eskuvomre-is-egy-oldtimerrel-erkeztem-vendegsegben-andreas-solymosnal-es-a-grazi-nosztalgiavillamosoknal/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/magazin/meg-a-sajat-eskuvomre-is-egy-oldtimerrel-erkeztem-vendegsegben-andreas-solymosnal-es-a-grazi-nosztalgiavillamosoknal/"
     },
     {
       "url": "https://rolunk.at/magazin/okoskodni-egy-jo-pofa-sor-mellett/",
@@ -2963,16 +3125,16 @@
       "resolvedUrl": "https://rolunk.at/magazin/ti-is-tancoltok-csardast/"
     },
     {
+      "url": "https://rolunk.at/nepcsoportunk-cikk-oldal-4/magyar-egyesuletek-becsben/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/nepcsoportunk-cikk-oldal-4/magyar-egyesuletek-becsben/"
+    },
+    {
       "url": "https://rolunk.at/nepcsoportunk/20-tagegyesuletet-fog-ossze-az-ausztriai-magyar-szervezetek-kerekasztala/",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://rolunk.at/nepcsoportunk/20-tagegyesuletet-fog-ossze-az-ausztriai-magyar-szervezetek-kerekasztala/"
-    },
-    {
-      "url": "https://rolunk.at/nepcsoportunk/2025-ben-nyitja-meg-kapujat-a-burgenlandi-nepcsoportok-haza-felsoorott/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/nepcsoportunk/2025-ben-nyitja-meg-kapujat-a-burgenlandi-nepcsoportok-haza-felsoorott/"
     },
     {
       "url": "https://rolunk.at/nepcsoportunk/achtungarn-magyar-kulturalis-kavalkad-a-praterben/",
@@ -2993,6 +3155,12 @@
       "resolvedUrl": "https://rolunk.at/nepcsoportunk/ausztriai-magyarok-a-tanchaztalalkozon/"
     },
     {
+      "url": "https://rolunk.at/nepcsoportunk/eloszor-tartott-tisztujito-kozgyulest-a-kozponti-szovetseg-felsopulyan/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/nepcsoportunk/eloszor-tartott-tisztujito-kozgyulest-a-kozponti-szovetseg-felsopulyan/"
+    },
+    {
       "url": "https://rolunk.at/nepcsoportunk/grazi-magyar-egyesulet/",
       "status": "ok",
       "httpStatus": 200,
@@ -3011,6 +3179,12 @@
       "resolvedUrl": "https://rolunk.at/nepcsoportunk/iden-mar-22-eves-a-magyaroktatas-felso-ausztriaban/"
     },
     {
+      "url": "https://rolunk.at/nepcsoportunk/indul-a-tanev-az-amaped-ben/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/nepcsoportunk/indul-a-tanev-az-amaped-ben/"
+    },
+    {
       "url": "https://rolunk.at/nepcsoportunk/isten-eltessen-sokaig-delibab-becsi-magyar-kulturegyesulet-delibab-75-cimu-film/",
       "status": "ok",
       "httpStatus": 200,
@@ -3023,10 +3197,10 @@
       "resolvedUrl": "https://rolunk.at/nepcsoportunk/jot-tett-a-generaciovaltas-interju-kovacs-denessel-g/"
     },
     {
-      "url": "https://rolunk.at/nepcsoportunk/kik-irjak-a-rolunk-at-magazint/",
+      "url": "https://rolunk.at/nepcsoportunk/kozosseg-es-kultura-salzung-hatartalanul/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://rolunk.at/nepcsoportunk/kik-irjak-a-rolunk-at-magazint/"
+      "resolvedUrl": "https://rolunk.at/nepcsoportunk/kozosseg-es-kultura-salzung-hatartalanul/"
     },
     {
       "url": "https://rolunk.at/nepcsoportunk/kuwu-avagy-a-legfiatalabb-ausztriai-magyar-egyesulet/",
@@ -3045,6 +3219,18 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://rolunk.at/nepcsoportunk/sziveben-magyar/"
+    },
+    {
+      "url": "https://rolunk.at/nepcsoportunk/uj-elnokseg-az-ausztriai-magyar-egyesuletek-es-szervezetek-kozponti-szovetsegenek-elen/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/nepcsoportunk/uj-elnokseg-az-ausztriai-magyar-egyesuletek-es-szervezetek-kozponti-szovetsegenek-elen/"
+    },
+    {
+      "url": "https://rolunk.at/nepcsoportunk/uj-korszak-elott-a-becsi-naplo/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://rolunk.at/nepcsoportunk/uj-korszak-elott-a-becsi-naplo/"
     },
     {
       "url": "https://rolunk.at/nepcsoportunk/van-meg-magyar-szo-ezen-a-videken-55-eves-a-burgenlandi-magyar-kulturegyesulet/",
@@ -3371,6 +3557,12 @@
       "resolvedUrl": "https://tiszaensemble.org/"
     },
     {
+      "url": "https://toronto.citynews.ca/2016/01/10/author-columnist-george-jonas-dead-at-age-80-national-post/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://toronto.citynews.ca/2016/01/10/author-columnist-george-jonas-dead-at-age-80-national-post/"
+    },
+    {
       "url": "https://toronto.mfa.gov.hu/en/articles/extramural-consular-days-to-be-held-in-windsor",
       "status": "ok",
       "httpStatus": 200,
@@ -3477,6 +3669,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://ungarische-gemeinde.de/bemutatkozas"
+    },
+    {
+      "url": "https://ungarisches-institut.de/personen/lengyel.html",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://ungarisches-institut.de/personen/lengyel.html"
     },
     {
       "url": "https://ungarischlernen.at/?lang=de",
@@ -4249,7 +4447,7 @@
     {
       "url": "https://vspurkersdorf.ac.at/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://vspurkersdorf.ac.at/"
     },
     {
@@ -4263,6 +4461,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/"
+    },
+    {
+      "url": "https://washington.mfa.gov.hu/en",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://washington.mfa.gov.hu/en"
     },
     {
       "url": "https://washington.mfa.gov.hu/en/consulates",
@@ -4511,6 +4715,12 @@
       "resolvedUrl": "https://wpalife.org/about/"
     },
     {
+      "url": "https://wpalife.org/about/our-history/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://wpalife.org/about/our-history/"
+    },
+    {
       "url": "https://wukk.de/hu/",
       "status": "ok",
       "httpStatus": 200,
@@ -4739,6 +4949,12 @@
       "resolvedUrl": "https://www.bundeskanzleramt.gv.at/dam/jcr%3Ad4110980-34c3-4a55-a05d-6316411f6b8b/vg_foerderung_2014.pdf"
     },
     {
+      "url": "https://www.burgenland.at/fileadmin/user_upload/Downloads/Buerger_und_Service/Medienverzeichnis_2025.pdf",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.burgenland.at/fileadmin/user_upload/Downloads/Buerger_und_Service/Medienverzeichnis_2025.pdf"
+    },
+    {
       "url": "https://www.burgenland.at/news-detail/lh-doskozil-laedt-bevoelkerung-zur-eroeffnung-des-jahrhundertprojekts-haus-der-volksgruppen/",
       "status": "ok",
       "httpStatus": 200,
@@ -4914,8 +5130,8 @@
     },
     {
       "url": "https://www.daytonohio.gov/1012/Immigrant-Community-Associations-Contact",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.daytonohio.gov/1012/Immigrant-Community-Associations-Contact"
     },
     {
@@ -4980,20 +5196,20 @@
     },
     {
       "url": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html"
     },
     {
       "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf"
     },
     {
       "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
     },
     {
@@ -5010,14 +5226,14 @@
     },
     {
       "url": "https://www.erzdioezese-wien.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.erzdioezese-wien.at/"
     },
     {
       "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien"
     },
     {
@@ -5090,13 +5306,13 @@
       "url": "https://www.facebook.com/CreativeCulturalExchange/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FCreativeCulturalExchange%2F"
+      "resolvedUrl": "https://www.facebook.com/CreativeCulturalExchange/"
     },
     {
       "url": "https://www.facebook.com/EKThollandiai/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FEKThollandiai%2F"
+      "resolvedUrl": "https://www.facebook.com/EKThollandiai/"
     },
     {
       "url": "https://www.facebook.com/Europa-Club-B%C3%A9cs-478055442397522/",
@@ -5108,7 +5324,7 @@
       "url": "https://www.facebook.com/FHBCHDetroit/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FFHBCHDetroit%2F"
+      "resolvedUrl": "https://www.facebook.com/FHBCHDetroit/"
     },
     {
       "url": "https://www.facebook.com/Fels%C5%91%C5%91ri-Reform%C3%A1tus-Ifj%C3%BAs%C3%A1gi-Olvas%C3%B3k%C3%B6r-421949981307391/",
@@ -5120,61 +5336,61 @@
       "url": "https://www.facebook.com/Grazi.Magyar.Egyesuelet",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FGrazi.Magyar.Egyesuelet"
+      "resolvedUrl": "https://www.facebook.com/Grazi.Magyar.Egyesuelet"
     },
     {
       "url": "https://www.facebook.com/HMagyarok/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FHMagyarok%2F"
+      "resolvedUrl": "https://www.facebook.com/HMagyarok/"
     },
     {
       "url": "https://www.facebook.com/HagaiMagyarKatolikusok/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FHagaiMagyarKatolikusok%2F"
+      "resolvedUrl": "https://www.facebook.com/HagaiMagyarKatolikusok/"
     },
     {
       "url": "https://www.facebook.com/HollandiaiMagyarSz/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FHollandiaiMagyarSz%2F"
+      "resolvedUrl": "https://www.facebook.com/HollandiaiMagyarSz/"
     },
     {
       "url": "https://www.facebook.com/HungaroMediaAT",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FHungaroMediaAT"
+      "resolvedUrl": "https://www.facebook.com/HungaroMediaAT"
     },
     {
       "url": "https://www.facebook.com/IMIKE2019UJKV/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FIMIKE2019UJKV%2F"
+      "resolvedUrl": "https://www.facebook.com/IMIKE2019UJKV/"
     },
     {
       "url": "https://www.facebook.com/InnsbruckiMagyarCserkeszek/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FInnsbruckiMagyarCserkeszek%2F"
+      "resolvedUrl": "https://www.facebook.com/InnsbruckiMagyarCserkeszek/"
     },
     {
       "url": "https://www.facebook.com/MDEVUS",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FMDEVUS"
+      "resolvedUrl": "https://www.facebook.com/MDEVUS"
     },
     {
       "url": "https://www.facebook.com/MittelburgenlaendischerUngarischerKulturverein/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FMittelburgenlaendischerUngarischerKulturverein%2F"
+      "resolvedUrl": "https://www.facebook.com/MittelburgenlaendischerUngarischerKulturverein/"
     },
     {
       "url": "https://www.facebook.com/OEIUS",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FOEIUS"
+      "resolvedUrl": "https://www.facebook.com/OEIUS"
     },
     {
       "url": "https://www.facebook.com/Salzburgi.Magyar.Neptancegyuttes/",
@@ -5186,19 +5402,19 @@
       "url": "https://www.facebook.com/Svung.Wien",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FSvung.Wien"
+      "resolvedUrl": "https://www.facebook.com/Svung.Wien"
     },
     {
       "url": "https://www.facebook.com/VereinBMME/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVereinBMME%2F"
+      "resolvedUrl": "https://www.facebook.com/VereinBMME/"
     },
     {
       "url": "https://www.facebook.com/VorarlbergerLandesbibliothek",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVorarlbergerLandesbibliothek"
+      "resolvedUrl": "https://www.facebook.com/VorarlbergerLandesbibliothek"
     },
     {
       "url": "https://www.facebook.com/Zweisprachiger-Theaterverein-und-Kulturkreis-Unterwart-110195580434233/",
@@ -5438,13 +5654,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3D9r6fPtnkKMA5j70Y%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=9r6fPtnkKMA5j70Y"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3Dhev7KfA7vPgSLNKJ%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=hev7KfA7vPgSLNKJ"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3Dygy3yMSSYKrwrvtC&rdid=ygy3yMSSYKrwrvtC"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DcgWG0SxQlqwIxh6R&rdid=cgWG0SxQlqwIxh6R"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -5681,6 +5897,12 @@
       "resolvedUrl": "https://www.heliconsociety.com/html/about_us.html"
     },
     {
+      "url": "https://www.histoire-immigration.fr/paris-et-nulle-part-ailleurs/vera-molnar",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.histoire-immigration.fr/paris-et-nulle-part-ailleurs/vera-molnar"
+    },
+    {
       "url": "https://www.hlenet.org/directory",
       "status": "ok",
       "httpStatus": 200,
@@ -5689,14 +5911,14 @@
     {
       "url": "https://www.hollandiaimagyarok.nl/",
       "status": "ok",
-      "httpStatus": 202,
-      "resolvedUrl": "https://www.hollandiaimagyarok.nl/"
+      "httpStatus": 200,
+      "resolvedUrl": "https://hollandiaimagyarok.nl/"
     },
     {
       "url": "https://www.hollandiaimagyarok.nl/a-kikotozes-3-resz-hollandiai-magyarok-podcast/",
-      "status": "ok",
-      "httpStatus": 202,
-      "resolvedUrl": "https://www.hollandiaimagyarok.nl/a-kikotozes-3-resz-hollandiai-magyarok-podcast/"
+      "status": "not-found",
+      "httpStatus": 410,
+      "resolvedUrl": "https://hollandiaimagyarok.nl/a-kikotozes-3-resz-hollandiai-magyarok-podcast/"
     },
     {
       "url": "https://www.hongaarsefederatie.nl/",
@@ -5843,6 +6065,18 @@
       "resolvedUrl": "https://www.hungarianhouse.org/event-list"
     },
     {
+      "url": "https://www.hungarianhouse.org/our-history",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.hungarianhouse.org/our-history"
+    },
+    {
+      "url": "https://www.hungarianhouse.org/our-mission",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.hungarianhouse.org/our-mission"
+    },
+    {
       "url": "https://www.hungarianlibrary.org/",
       "status": "ok",
       "httpStatus": 200,
@@ -5970,62 +6204,62 @@
     },
     {
       "url": "https://www.instagram.com/hungaromedia",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fhungaromedia&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/imike_ujkv/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fimike_ujkv%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/mdevus/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmdevus%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/napraforgok.becs",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fnapraforgok.becs&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/radiohu.hu/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fradiohu.hu%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/salzburgi.neptanc/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fsalzburgi.neptanc%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/schulverein",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fschulverein&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/stadtbibliothek.innsbruck/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fstadtbibliothek.innsbruck%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/violadancebrussels",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fvioladancebrussels&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/vorarlbergerlandesbibliothek",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fvorarlbergerlandesbibliothek&is_from_rle"
     },
     {
@@ -6431,12 +6665,6 @@
       "resolvedUrl": "https://www.magyariskola.at/event-details/becscraft-2026"
     },
     {
-      "url": "https://www.magyariskola.at/event-details/becsi-magyar-mikulas",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://www.magyariskola.at/event-details/becsi-magyar-mikulas"
-    },
-    {
       "url": "https://www.magyariskola.at/event-details/fecskeklub-2026",
       "status": "ok",
       "httpStatus": 200,
@@ -6564,44 +6792,44 @@
     },
     {
       "url": "https://www.martinus.at/",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/geschichte",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/geschichte"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/kalender",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/kalender"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html"
     },
     {
       "url": "https://www.martinus.at/pfarre/1127/kalender",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1127/kalender"
     },
     {
       "url": "https://www.martinus.at/unterwart",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/unterwart"
     },
     {
@@ -6905,6 +7133,12 @@
       "resolvedUrl": "https://www.ph-burgenland.at/studium/hochschullehrgaenge/zweisprachiger-unterricht-deutsch/ungarisch-neustart-2026/27"
     },
     {
+      "url": "https://www.poetryfoundation.org/poets/sandor-marai",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.poetryfoundation.org/poets/sandor-marai"
+    },
+    {
       "url": "https://www.postage.dk/virksomhed/1205415-alba-hungarica/",
       "status": "ok",
       "httpStatus": 200,
@@ -6939,6 +7173,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://www.protestans.be/events-1/online-istentisztelet-2026-12-06-17-00"
+    },
+    {
+      "url": "https://www.psychology.su.se/english/about-the-university/prizes-and-academic-ceremonies/nobel-prize/nobel-laureates-from-stockholm-university",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.psychology.su.se/english/about-the-university/prizes-and-academic-ceremonies/nobel-prize/nobel-laureates-from-stockholm-university"
     },
     {
       "url": "https://www.radio-mora.at/",
@@ -7098,8 +7338,8 @@
     },
     {
       "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
     },
     {
@@ -7221,6 +7461,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://www.ucc.org/church/west-side-hungarian-reformed-church-ucc/"
+    },
+    {
+      "url": "https://www.uibk.ac.at/en/about-us/profile/history/portrait-agnes-heller/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.uibk.ac.at/en/about-us/profile/history/portrait-agnes-heller/"
     },
     {
       "url": "https://www.ungarisches-institut.de/",
@@ -7551,6 +7797,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://www.wukv.at/tarka-barka-dalkor/"
+    },
+    {
+      "url": "https://www.yorku.ca/laps/newsroom/2022/06/21/honorary-degree-recipient-anna-porter-addressed-the-graduands-of-laps/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.yorku.ca/laps/newsroom/2022/06/21/honorary-degree-recipient-anna-porter-addressed-the-graduands-of-laps/"
     },
     {
       "url": "https://www.youtube.com/@arcfam",
