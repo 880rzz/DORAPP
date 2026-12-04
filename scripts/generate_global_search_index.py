@@ -131,8 +131,6 @@ for country in registry.get("countries", []):
         aliases = strings(org.get("aliases")) + strings(org.get("alternateNames"))
         if city:
             cities[norm(city)] = city
-        for service_city in place.get("serviceCities", []):
-            cities[norm(service_city)] = service_city
         add({
             "type": "organization",
             "id": oid,

@@ -78,7 +78,12 @@ for(const width of widths){
     if(row.status>=400||!row.designLoaded||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain)report.failures.push(row);
     if(screenshotWidths.has(width)&&screenshotRoutes.has(route)){
       const slug=route.replace(/^\/+|\/+$/g,"").replace(/[^a-z0-9]+/gi,"-")||"home";
-      await page.screenshot({path:`artifacts/ui-screenshots/${slug}-${width}.png`,fullPage:true});
+      // Long documents at ultra-wide widths can exceed Chromium's bitmap limit.
+      // Keep auditing the whole DOM, but cap the screenshot artifact's pixel area.
+      const pageHeight=await page.evaluate(()=>document.documentElement.scrollHeight);
+      const fullPage=pageHeight<=8192 && pageHeight*width<=12_000_000;
+      await page.screenshot({path:`artifacts/ui-screenshots/${slug}-${width}.png`,fullPage});
+      row.screenshotMode=fullPage?"whole-page":"viewport";
     }
     await page.close();
   }
