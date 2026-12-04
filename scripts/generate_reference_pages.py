@@ -3,6 +3,7 @@ import json, html
 from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
+from encyclopedia import load_registry, render_directory
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://www.diaszporaterkep.hu"
@@ -23,7 +24,7 @@ HEALTH={"territories":len(COUNTRIES),
     "calendarRecords":len(GLOBAL_EVENTS["events"]),
     "calendarCountryCount":len({e["country"] for e in GLOBAL_EVENTS["events"]}),
     "calendarGeneratedAt":GLOBAL_EVENTS["generatedAt"]}
-GLOBAL_PATHS={"countryRegistry":"/data/global.json","searchIndex":"/data/global-search-index.json","calendar":"/data/global-events.json"}
+GLOBAL_PATHS={"countryRegistry":"/data/global.json","searchIndex":"/data/global-search-index.json","calendar":"/data/global-events.json","wikipediaDirectory":"/wikipedia/","wikipediaRegistry":"/data/encyclopedia.json"}
 GLOBAL_NAME="DORAPP | Magyar diaszpóra világtérkép és programnaptár"
 GLOBAL_DESC="Forrásalapú világtérkép, magyar közösségi címtár és programnaptár. A nyilvántartott területek és a kutatás tényleges lefedettsége külön érték."
 ORG_DIR=ROOT/"szervezetek"
@@ -270,3 +271,5 @@ quality_body=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Á
 (ROOT/"adatminoseg.html").write_text(shell("DORAPP adatminőség és transzparencia",quality_desc,quality_url,quality_body,quality_schema,prefix="",worldwide=True),encoding="utf-8")
 
 print(f"events={len(events)} states={len(states)} categories={len(categories)} entity=1 ai_entry=1 quality=1")
+
+render_directory(load_registry())
