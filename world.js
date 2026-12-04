@@ -540,7 +540,7 @@ function bindWorldMap(){
   }));
   const mapUnavailable = () => {mapFailed = true; refreshFilter();};
   obj.addEventListener("error",mapUnavailable);
-  obj.addEventListener("load",decorateMap);
+  obj.addEventListener("load", decorateMap);
   if(obj.contentDocument?.readyState === "complete") decorateMap();
   window.setTimeout(() => {if(!decoratedDocument) mapUnavailable();},5000);
   applyTransform();
