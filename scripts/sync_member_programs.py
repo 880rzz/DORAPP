@@ -11,6 +11,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from event_time import archived
+from event_aliases import normalize_event_alias
 from update_events import partition_events
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -130,9 +131,17 @@ def sync(payload):
     imported = event_records(payload, orgs)
     doc = json.loads(EVENTS.read_text(encoding="utf-8"))
     previous = doc["events"]
+    normalized_imports = {}
+    for e in imported:
+        item=normalize_event_alias(e, "at")
+        # Prefer an exact canonical record over a repeated legacy-spelling record.
+        if item["id"] not in normalized_imports or item["id"] == e["id"]:
+            normalized_imports[item["id"]]=item
+    imported=list(normalized_imports.values())
+    previous_current = [e for e in previous if normalize_event_alias(e,"at")["id"] == e["id"]]
     canonical_by_id = {e["id"]: e for e in imported}
     canonical_ids = set(canonical_by_id)
-    for e in previous:
+    for e in previous_current:
         if e["id"] in canonical_ids and e.get("sourceType") != MARKER:
             authoritative = canonical_by_id[e["id"]]
             # Existing DORAPP-verified association events may migrate once,
@@ -140,7 +149,7 @@ def sync(payload):
             if any(str(e.get(k) or "") != str(authoritative.get(k) or "")
                    for k in ("organizationId", "name", "startDate", "sourceUrl")):
                 raise ValueError("Program ID collision with independent DORAPP event: " + e["id"])
-    new_events = [e for e in previous if (e.get("sourceType") != MARKER or archived(e.get("startDate"), e.get("endDate"))) and e["id"] not in canonical_ids] + imported
+    new_events = [e for e in previous_current if (e.get("sourceType") != MARKER or archived(e.get("startDate"), e.get("endDate"))) and e["id"] not in canonical_ids] + imported
     current, archive = partition_events(new_events, doc.get("archive", []))
     if current != previous or archive != doc.get("archive", []):
         doc["events"] = current

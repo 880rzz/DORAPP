@@ -4,6 +4,7 @@ from urllib.parse import quote
 from pathlib import Path
 from profile_evidence import austria_canonical, primary_entity_id, verified_public_roles
 from audit_profile_surfaces import audit as audit_profile_surfaces
+from event_aliases import event_alias_records
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://www.diaszporaterkep.hu"
 org=json.loads((ROOT/"data/organizations.json").read_text(encoding="utf-8"))
@@ -103,7 +104,26 @@ for x in [*ev.get("events",[]),*ev.get("archive",[])]:
     url=austria_canonical("events", x)
     check_page(f'esemenyek/{x["id"]}.html',url)
 
-expected_event_pages={f'{x["id"]}.html' for x in [*ev.get("events",[]),*ev.get("archive",[])]}
+active_event_ids={x["id"] for x in [*ev.get("events",[]),*ev.get("archive",[])]}
+event_aliases=event_alias_records("at",active_event_ids)
+expected_event_pages={f"{eid}.html" for eid in active_event_ids | set(event_aliases)}
+for old,new in event_aliases.items():
+    expected_target=f"{BASE}/countries/at/events/{quote(new)}.html"
+    for folder in ("esemenyek","countries/at/events"):
+        page=ROOT/folder/f"{old}.html"
+        if not page.exists():
+            errors.append(f"missing reviewed event alias: {folder}/{old}")
+            continue
+        copy=page.read_text(encoding="utf-8")
+        if f'<meta http-equiv="refresh" content="0;url={expected_target}">' not in copy or '<meta name="robots" content="noindex,follow">' not in copy:
+            errors.append(f"invalid reviewed event alias: {folder}/{old}")
+manifest=json.loads((ROOT/"data/countries/datasets.json").read_text(encoding="utf-8"))
+for c in globaldb["countries"]:
+    iso=c["iso2"]
+    expected={f for f,k in (("organizations.json","entities"),("education.json","education"),("events.json","events"))
+              if c["counts"].get(k,0) or (ROOT/"data/countries"/iso/f).is_file()}
+    if set(manifest.get(iso,[]))!=expected or iso not in manifest:
+        errors.append(f"incorrect country dataset manifest: {iso}")
 for path in (ROOT/"esemenyek").glob("*.html"):
     if path.name not in expected_event_pages:
         errors.append(f"stale generated event page: esemenyek/{path.name}")

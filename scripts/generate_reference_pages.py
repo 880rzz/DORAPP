@@ -3,6 +3,7 @@ import json, html
 from collections import Counter
 from pathlib import Path
 from event_time import archived, upcoming
+from event_aliases import event_alias_records, write_event_alias_pages
 from profile_evidence import austria_canonical, canonical_mirror_graph
 from urllib.parse import quote
 from encyclopedia import load_registry, render_directory
@@ -50,7 +51,8 @@ events=EV.get("events",[])
 categories=ORG.get("categoryDefinitions",[])
 DATA_MODIFIED=max(str(x or "")[:10] for x in (ORG.get("updated"),EDU.get("updated"),EV.get("updated")) if x)
 
-expected_event_files={f'{event["id"]}.html' for event in [*events,*EV.get("archive",[])]}
+all_event_ids={event["id"] for event in [*events,*EV.get("archive",[])]}
+expected_event_files={f"{ident}.html" for ident in all_event_ids | set(event_alias_records("at",all_event_ids))}
 for path in EVENT_DIR.glob("*.html"):
     if path.name not in expected_event_files:
         path.unlink()
@@ -166,6 +168,8 @@ for e in [*events,*EV.get("archive",[])]:
     title_places = [e.get("name"), e.get("city"), str(e.get("startDate") or "")[:10]]
     event_title = " · ".join(str(part) for part in title_places if part) + " | Magyar program Ausztriában"
     (EVENT_DIR/f'{e["id"]}.html').write_text(shell(event_title,schema_event["description"],url,body,schema),encoding="utf-8")
+
+write_event_alias_pages(EVENT_DIR,"at",all_event_ids)
 
 for sid,s in states.items():
     s_org=[o for o in orgs if o.get("state")==sid]

@@ -99,7 +99,3 @@ jobs:
               fi
             done
           fi
-      - name: Notify IndexNow after validated build
-        if: success()
-        continue-on-error: true
-        run: python scripts/submit_indexnow.py
