@@ -1,5 +1,17 @@
 let eventTime;
-const READY = new Set(["reviewed","verified-zero"]);
+const COMPLETION_STATES = new Set(["reviewed", "verified-zero"]);
+const COVERAGE = {
+  reviewed: {label:"Áttekintett ország", css:"ready", fill:"#91cbaa", hover:"#62ad87"},
+  "verified-zero": {label:"Dokumentáltan nincs igazolt találat", css:"zero", fill:"#d96b67", hover:"#c84f4b"},
+  "in-progress": {label:"Kutatás alatt", css:"building", fill:"#e6bb74", hover:"#d7a34d"},
+  untouched: {label:"Még nem kutatott", css:"unresearched", fill:"#d9dde1", hover:"#c4cbd1"}
+};
+const REVIEW_CATEGORIES = ["associations-and-umbrellas","informal-communities","nurseries-and-schools",
+  "universities-and-student-groups","folk-dance-music-choirs-theatre","scouts","churches-and-religious-services",
+  "family-youth-senior-groups","media-and-publications","libraries-book-clubs",
+  "private-organizers-recurring-initiatives","host-institutions-with-Hungarian-services"];
+const ZERO_CATEGORIES = ["organizations","education","media","religious","scouting","cultural","events","historical"];
+const completionByIso = new Map();
 const TYPE_LABELS = {
   country: "Ország",
   city: "Város",
@@ -25,8 +37,78 @@ function countryLabel(c){
   return n.hu || n.en || String(c.iso2 || "").toUpperCase();
 }
 
-function isReady(c){
-  return READY.has(c.researchStatus || "");
+const positiveCount = value => Number.isSafeInteger(value) && value > 0;
+const validAuditDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value) && Number.isFinite(Date.parse(value));
+const orgCount = country => positiveCount(country.counts?.organizations) ? country.counts.organizations : 0;
+const hasPublishedRecord = country => ["organizations","activities","entities","events","education"].some(key => positiveCount(country.counts?.[key]));
+const reviewedRow = row => typeof row?.status === "string" && /^reviewed(?:$|-)/.test(row.status);
+const sourceUrl = source => {
+  const url = typeof source === "string" ? source : source?.url;
+  try {
+    let parsed = new URL(url);
+    return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : "";
+  } catch (_) { return ""; }
+};
+
+function validCompletion(country, evidence){
+  if(evidence?.country !== country.iso2 || evidence.status !== country.researchStatus) return false;
+  if(!Array.isArray(evidence.coverage) || !evidence.coverage.length || !evidence.coverage.every(reviewedRow)) return false;
+  if(evidence.unresolvedStrongCandidates != null &&
+     (!Array.isArray(evidence.unresolvedStrongCandidates) || evidence.unresolvedStrongCandidates.length)) return false;
+  if(evidence.regionalCoverage != null &&
+     (!Array.isArray(evidence.regionalCoverage) || !evidence.regionalCoverage.every(reviewedRow))) return false;
+
+  const zero = country.researchStatus === "verified-zero";
+  const categories = new Set(evidence.coverage.map(row => row.category));
+  if(!(zero ? ZERO_CATEGORIES : REVIEW_CATEGORIES).every(category => categories.has(category))) return false;
+  if(zero){
+    const negative = evidence.negativeEvidence || {};
+    const sources = Array.isArray(negative.sources) ? new Set(negative.sources.map(sourceUrl).filter(Boolean)) : new Set();
+    return !hasPublishedRecord(country) && !evidence.canonicalOrganizationIds?.length &&
+      !evidence.canonicalEducationIds?.length && sources.size >= 2 &&
+      typeof negative.queryScope === "string" && !!negative.queryScope.trim() &&
+      typeof negative.method === "string" && !!negative.method.trim() &&
+      validAuditDate(negative.checkedAt) && validAuditDate(negative.nextReviewAt) &&
+      Date.parse(negative.nextReviewAt) >= Date.parse(negative.checkedAt);
+  }
+  return validAuditDate(evidence.assessedAt) &&
+    Array.isArray(evidence.canonicalOrganizationIds) && Array.isArray(evidence.canonicalEducationIds) &&
+    evidence.canonicalOrganizationIds.length === orgCount(country) &&
+    evidence.canonicalEducationIds.length === (country.counts?.education || 0) &&
+    hasPublishedRecord(country);
+}
+
+function countryCoverage(country){
+  const reported = country.researchStatus;
+  const evidence = completionByIso.get(country.iso2);
+  if(COMPLETION_STATES.has(reported) && validCompletion(country, evidence)) return reported;
+  if(reported === "researching" || reported === "partial" || COMPLETION_STATES.has(reported) ||
+     validAuditDate(country.lastResearchAttemptAt) || validAuditDate(country.lastBroadVerifiedAt) ||
+     positiveCount(country.discoveryCandidateCount) || hasPublishedRecord(country)) return "in-progress";
+  return "untouched";
+}
+
+function coverageText(country, status = countryCoverage(country)){
+  const label = COVERAGE[status].label;
+  const count = orgCount(country);
+  const evidence = completionByIso.get(country.iso2);
+  if(status === "verified-zero") return label + " · " + evidence.negativeEvidence.checkedAt.slice(0,10);
+  if(status === "untouched" || (status === "in-progress" && !count)) return label;
+  return label + " · " + count + " nyilvántartott szervezet";
+}
+
+async function loadCompletionEvidence(){
+  await Promise.all((registry.countries || []).filter(country => COMPLETION_STATES.has(country.researchStatus) &&
+    /^[a-z]{2}$/.test(country.iso2) &&
+    // The legacy mirror contains records, but has no completion dossier without a recorded broad assessment.
+    (country.canonicalDataMode !== "legacy-compatibility-mirror" || validAuditDate(country.lastBroadVerifiedAt))).map(async country => {
+    try {
+      const response = await fetch("data/countries/"+country.iso2+"/research-completion.json",{
+        signal: AbortSignal.timeout?.(5000)
+      });
+      if(response.ok) completionByIso.set(country.iso2, await response.json());
+    } catch (_) { /* Unavailable evidence cannot prove completion or zero. */ }
+  }));
 }
 
 function typeLabel(item){
@@ -145,24 +227,29 @@ function bindSearch(){
   });
 }
 
+const coverageFilter = () => $("#worldCoverageFilter")?.value || "";
+const coverageMatches = status => !coverageFilter() || coverageFilter() === status;
+
 function renderCountryList(){
   const root = $("#worldCountryList");
   if(!root) return;
-  const rows = [...(registry.countries || [])].sort((a,b) => countryLabel(a).localeCompare(countryLabel(b),"hu"));
-  root.innerHTML = rows.map(c => {
-    const ready = isReady(c);
-    const count = c.counts?.organizations || 0;
-    const status = c.researchStatus === "verified-zero" ? "Lezárt kutatás · nincs igazolt szervezet" : (ready ? count+" ellenőrzött szervezet" : count+" ellenőrzött · kutatás alatt");
-    return '<a href="'+esc(c.route)+'" class="'+(ready?'country-ready':'country-building')+'"><strong>'+esc(countryLabel(c))+'</strong><span>'+esc(status)+'</span></a>';
-  }).join("");
+  const rows = [...(registry.countries || [])].map(country => ({country, status:countryCoverage(country)}))
+    .filter(({status}) => coverageMatches(status))
+    .sort((a,b) => countryLabel(a.country).localeCompare(countryLabel(b.country),"hu"));
+  const summary = $("#worldCountryCount");
+  if(summary) summary.textContent = rows.length + " ország és terület";
+  root.innerHTML = rows.length ? rows.map(({country, status}) =>
+    '<a href="'+esc(country.route)+'" class="country-'+COVERAGE[status].css+'" data-coverage-status="'+status+'"><strong>'+
+    esc(countryLabel(country))+'</strong><span>'+esc(coverageText(country,status))+'</span></a>'
+  ).join("") : '<p class="world-country-empty">Ebben az állapotban nincs ország vagy terület.</p>';
 }
 
-function addMapCountLabel(doc, el, country, ready){
+function addMapCountLabel(doc, el, country, status){
   let box;
-  try{ box = el.getBBox(); }catch(_){ return; }
-  if(!box || !Number.isFinite(box.x) || !Number.isFinite(box.y)) return;
-  const count = Number(country.counts?.organizations || 0);
-  if(count <= 0) return;
+  try{ box = el.getBBox(); }catch(_){ return null; }
+  if(!box || !Number.isFinite(box.x) || !Number.isFinite(box.y)) return null;
+  const count = orgCount(country);
+  if(!count) return null;
   const ns = "http://www.w3.org/2000/svg";
   const text = doc.createElementNS(ns,"text");
   text.setAttribute("x", String(box.x + box.width/2));
@@ -172,7 +259,7 @@ function addMapCountLabel(doc, el, country, ready){
   text.setAttribute("font-family","Arial, sans-serif");
   text.setAttribute("font-weight","800");
   text.setAttribute("font-size", box.width < 8 || box.height < 8 ? "4.2" : "6.2");
-  text.setAttribute("fill", ready ? "#24475d" : "#5f6166");
+  text.setAttribute("fill", status === "reviewed" ? "#24475d" : "#5f6166");
   text.setAttribute("stroke","#ffffff");
   text.setAttribute("stroke-width","2");
   text.setAttribute("paint-order","stroke");
@@ -180,6 +267,7 @@ function addMapCountLabel(doc, el, country, ready){
   text.setAttribute("aria-hidden","true");
   text.textContent = String(count);
   (el.parentNode || doc.documentElement).appendChild(text);
+  return text;
 }
 
 function bindWorldMap(){
@@ -300,7 +388,6 @@ function bindWorldMap(){
     surface.addEventListener("pointerdown",e=>{
       pointers.set(e.pointerId,point(e));
       moved=false;
-      try{surface.setPointerCapture(e.pointerId);}catch(_){}
       if(pointers.size===1 && scale>1){
         dragStart={px:e.clientX,py:e.clientY,x,y};
         viewport.classList.add("is-dragging");
@@ -323,7 +410,11 @@ function bindWorldMap(){
       }else if(dragStart && scale>1){
         const dx=e.clientX-dragStart.px;
         const dy=e.clientY-dragStart.py;
-        if(Math.abs(dx)+Math.abs(dy)>4) moved=true;
+        if(!moved && Math.abs(dx)+Math.abs(dy)<=4) return;
+        if(!moved){
+          moved = true;
+          try{surface.setPointerCapture(e.pointerId);}catch(_){}
+        }
         x=dragStart.x+dx;
         y=dragStart.y+dy;
         applyTransform();
@@ -342,73 +433,103 @@ function bindWorldMap(){
     surface.addEventListener("wheel",e=>{e.preventDefault();setScale(scale*(e.deltaY<0?1.18:1/1.18));},{passive:false});
   };
 
+  let decoratedDocument;
+  let mapRows = [];
+  let mapFailed = false;
+  const statusEl = $("#worldMapStatus");
+  const defaultMapStatus = statusEl?.textContent || "";
+  const mapCoverage = $("#worldMapCoverage");
+
+  const refreshFilter = () => {
+    const isFiltered = !!coverageFilter();
+    let mappedCount = 0;
+    for(const row of mapRows){
+      const on = coverageMatches(row.status);
+      mappedCount += Number(on);
+      row.el.setAttribute("tabindex",on ? "0" : "-1");
+      row.el.style.pointerEvents = on ? "" : "none";
+      row.el.style.opacity = on ? "" : ".22";
+      if(on) row.el.removeAttribute("aria-hidden");
+      else row.el.setAttribute("aria-hidden","true");
+      if(row.countLabel) row.countLabel.style.display = on ? "" : "none";
+    }
+    const matched = (registry.countries || []).filter(country => coverageMatches(countryCoverage(country))).length;
+    const fallbackCount = matched - mappedCount;
+    if(mapCoverage){
+      mapCoverage.textContent = mapFailed ? "A térkép nem tölthető be. Az országlista továbbra is használható." :
+        (isFiltered ? mappedCount+" találat a térképen. " : "") +
+        (fallbackCount > 0 ? fallbackCount+" ország és terület a teljes listából választható ki." : "");
+    }
+    if(statusEl) statusEl.textContent = mapFailed ? "Válassz országot a listából." : defaultMapStatus;
+    if($(".country-directory")?.open) renderCountryList();
+  };
+
+  const paint = (el, fill) => {
+    if(el.matches?.("path,polygon,rect,circle,ellipse")) el.style.fill = fill;
+    el.querySelectorAll?.("path,polygon,rect,circle,ellipse").forEach(n => n.style.fill = fill);
+  };
+
   const decorateMap = () => {
     const doc = obj.contentDocument;
-    if(!doc) return;
+    if(!doc || doc === decoratedDocument || doc.documentElement?.localName !== "svg") return;
+    decoratedDocument = doc;
+    mapFailed = false;
     bindEmbeddedPan(doc.documentElement);
-    const byIso = Object.fromEntries((registry.countries || []).map(c => [String(c.iso2||"").toLowerCase(),c]));
-    const paint = (el,fill) => {
-      if(el.matches?.("path,polygon,rect,circle,ellipse")) el.style.fill = fill;
-      el.querySelectorAll?.("path,polygon,rect,circle,ellipse").forEach(n => n.style.fill = fill);
-    };
-    const base = "#d9dde1";
-    const readyColor = "#91cbaa";
-    const readyHover = "#62ad87";
-    const researchingColor = "#e6bb74";
-    const researchingHover = "#d7a34d";
-    const zeroColor = "#d96b67";
-    const zeroHover = "#c84f4b";
-    const buildingHover = "#c4cbd1";
-
+    const byIso = new Map((registry.countries || []).map(c => [String(c.iso2||"").toLowerCase(),c]));
+    const processed = new Set();
+    const ns = "http://www.w3.org/2000/svg";
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     doc.documentElement.style.background = "#fff";
     doc.querySelectorAll("path,polygon,rect,circle,ellipse").forEach(el => {
-      el.style.fill = base;
+      // Geography without a corresponding registry record is not a research claim.
+      el.style.fill = "#f4f4f2";
       el.style.stroke = "#ffffff";
       el.style.strokeWidth = ".65";
-      el.style.transition = "fill .14s ease";
+      el.style.transition = reducedMotion ? "none" : "fill .14s ease";
     });
-
-    const processed = new Set();
+    mapRows = [];
     doc.querySelectorAll("[id]").forEach(el => {
       const iso = String(el.id||"").toLowerCase();
-      const country = byIso[iso];
+      const country = byIso.get(iso);
       if(!country || processed.has(iso)) return;
       processed.add(iso);
-      const ready = isReady(country);
-      const count = Number(country.counts?.organizations || 0);
-      const verifiedZero = country.researchStatus === "verified-zero";
-      const researching = ["researching", "partial"].includes(country.researchStatus);
-      const baseFill = verifiedZero ? zeroColor : (ready ? readyColor : (researching ? researchingColor : base));
-      paint(el,baseFill);
-      const label = countryLabel(country);
-      const status = verifiedZero ? "lezárt kutatás · jelenleg nincs igazolt magyar vonatkozás" : (ready ? count+" ellenőrzött szervezet · áttekintett ország" : (researching ? count+" ellenőrzött szervezet · kutatás alatt" : "még nem kutatott ország"));
-      el.setAttribute("aria-label",label+" · "+status);
-
-      const statusEl = $("#worldMapStatus");
-      const over = () => {
-        paint(el,verifiedZero ? zeroHover : (ready ? readyHover : (researching ? researchingHover : buildingHover)));
-        if(statusEl) statusEl.textContent = label+" · "+status;
-      };
-      const out = () => paint(el,baseFill);
-      el.addEventListener("mouseenter",over);
-      el.addEventListener("mouseleave",out);
-      el.style.cursor = "pointer";
-      el.setAttribute("tabindex","0");
+      const status = countryCoverage(country);
+      const presentation = COVERAGE[status];
+      const label = countryLabel(country)+" · "+coverageText(country,status);
+      paint(el,presentation.fill);
+      const title = doc.createElementNS(ns,"title");
+      title.textContent = label;
+      el.prepend(title);
+      el.dataset.coverageStatus = status;
+      el.setAttribute("aria-label",label);
       el.setAttribute("role","link");
-      const go = () => location.href = country.route;
+      el.style.cursor = "pointer";
+      let hovering = false;
+      let focused = false;
+      const draw = () => {
+        paint(el,hovering || focused ? presentation.hover : presentation.fill);
+        el.style.outline = focused ? "2px solid #18382f" : "";
+        if(statusEl && (hovering || focused)) statusEl.textContent = label;
+      };
+      el.addEventListener("mouseenter",() => {hovering = true; draw();});
+      el.addEventListener("mouseleave",() => {hovering = false; draw();});
+      el.addEventListener("focus",() => {focused = true; draw();});
+      el.addEventListener("blur",() => {focused = false; draw();});
+      const go = () => {if(coverageMatches(status)) location.href = country.route;};
       el.addEventListener("click",go);
       el.addEventListener("keydown",e => {
         if(e.key === "Enter" || e.key === " "){e.preventDefault();go();}
       });
-      el.addEventListener("focus",over);
-      el.addEventListener("blur",out);
-      addMapCountLabel(doc,el,country,ready);
+      mapRows.push({el, status, countLabel:addMapCountLabel(doc,el,country,status)});
     });
-    const mapCoverage=$("#worldMapCoverage");
-    const count=(registry.countries || []).length - processed.size;
-    if(mapCoverage && count > 0) mapCoverage.textContent=count+" ország és terület a teljes listából választható ki.";
-
+    refreshFilter();
   };
+  $("#worldCoverageFilter")?.removeAttribute("disabled");
+  $("#worldCoverageFilter")?.addEventListener("change", () => {
+    const directory = $(".country-directory");
+    if(directory) directory.open = true;
+    refreshFilter();
+  });
   document.querySelectorAll("[data-open-country-list]").forEach(button => button.addEventListener("click", () => {
     const directory = $(".country-directory");
     if(!directory) return;
@@ -417,10 +538,11 @@ function bindWorldMap(){
     directory.querySelector("summary")?.focus();
     directory.scrollIntoView({block:"nearest"});
   }));
-  obj.addEventListener("load", decorateMap);
-  if(obj.contentDocument?.readyState === "complete"){
-    decorateMap();
-  }
+  const mapUnavailable = () => {mapFailed = true; refreshFilter();};
+  obj.addEventListener("error",mapUnavailable);
+  obj.addEventListener("load",decorateMap);
+  if(obj.contentDocument?.readyState === "complete") decorateMap();
+  window.setTimeout(() => {if(!decoratedDocument) mapUnavailable();},5000);
   applyTransform();
 }
 
@@ -668,15 +790,25 @@ async function init(){
       if(!r.ok)throw new Error("global-registry-unavailable");
       return r.json();
     });
+    if(!Array.isArray(g?.countries) || !g.countries.length) throw new Error("global-registry-invalid");
   } catch (_) {
     const status=$("#worldMapStatus");
     if(status){
       status.textContent="Az országadatok átmenetileg nem érhetők el. Frissítsd az oldalt a próbálkozáshoz.";
       status.setAttribute("role","alert");
     }
+    $("#worldMapViewport")?.setAttribute("hidden","");
+    $(".world-map-toolbar")?.setAttribute("hidden","");
+    $("[data-open-country-list]")?.setAttribute("hidden","");
+    $("#worldCoverageFilter")?.setAttribute("disabled","");
+    const directory = $(".country-directory");
+    if(directory) directory.open = true;
+    const list = $("#worldCountryList");
+    if(list) list.textContent = "Az országlista átmenetileg nem érhető el.";
     return;
   }
   registry=g;
+  await loadCompletionEvidence();
   const countryDirectory=$(".country-directory");
   const showCountryList=()=>{
     if(!countryDirectory?.open) return;

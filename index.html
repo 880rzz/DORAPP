@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.diaszporaterkep.hu/og-diaszpora.jpg">
 <link rel="alternate" type="text/plain" href="llms.txt" title="DORAPP LLM információ">
-<link rel="stylesheet" href="styles.css?v=20261017-map-status-1">
+<link rel="stylesheet" href="styles.css?v=coverage-1">
 <link rel="stylesheet" href="/design-editorial.css?v=20261015-2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#publisher","name":"Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége","url":"https://www.kozpontiszovetseg.at/","identifier":{"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"},"knowsAbout":["magyar diaszpóra","magyar közösségek","magyar kulturális és oktatási szervezetek"]},{"@type":"WebSite","@id":"https://www.diaszporaterkep.hu/#website","name":"DORAPP","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.diaszporaterkep.hu/?q={search_term_string}"},"query-input":"required name=search_term_string"},"creator":{"@id":"https://www.diaszporaterkep.hu/#creator"}},{"@type":["CollectionPage","Dataset"],"@id":"https://www.diaszporaterkep.hu/#page","name":"DORAPP magyar diaszpóra szervezetjegyzék és programnaptár","description":"Forrásalapú, országonként és szervezettípusonként kereshető magyar diaszpóra-adatbázis és programnaptár.","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","isPartOf":{"@id":"https://www.diaszporaterkep.hu/#website"},"publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"about":{"@type":"Thing","name":"Magyar diaszpóra közösségek, intézmények és programok világszerte"},"license":"https://www.diaszporaterkep.hu/forrasok.html"},{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#creator","name":"Bécsi Magyar Iskola – Be Smart Kids Club","url":"https://www.diaszporaterkep.hu/impresszum.html#keszito"}]}
@@ -73,25 +73,42 @@
             <span id="worldMapZoomValue" aria-live="polite">100%</span>
           </div>
         </div>
-        <div id="worldMapViewport" class="world-map-viewport">
-          <object id="worldMap" class="world-map" data="assets/world-map.svg" type="image/svg+xml" aria-label="Interaktív, nagyítható világtérkép országválasztó"></object>
+        <div class="world-map-controls">
+          <button class="btn" type="button" data-open-country-list>Ország kiválasztása listából</button>
+          <label for="worldCoverageFilter">Kutatási állapot
+            <select id="worldCoverageFilter" aria-controls="worldMapViewport worldCountryList" disabled>
+              <option value="">Minden állapot</option>
+              <option value="reviewed">Áttekintett ország</option>
+              <option value="verified-zero">Dokumentáltan nincs igazolt találat</option>
+              <option value="in-progress">Kutatás alatt</option>
+              <option value="untouched">Még nem kutatott</option>
+            </select>
+          </label>
         </div>
-        <div id="worldMapStatus" class="world-map-status" aria-live="polite">Válassz országot a térképen. Nagyítani a + gombbal vagy két ujjal tudsz.</div>
-        <p id="worldMapCoverage"></p><button class="btn" type="button" data-open-country-list>Összes ország és terület listája</button>
+        <div id="worldMapViewport" class="world-map-viewport">
+          <object id="worldMap" class="world-map" data="assets/world-map.svg" type="image/svg+xml" aria-label="Interaktív, nagyítható világtérkép országválasztó">
+            <p>A térkép helyett használd az országlistát.</p>
+          </object>
+        </div>
+        <div id="worldMapStatus" class="world-map-status" aria-live="polite">Válassz országot a térképen vagy a listából. Nagyítani a + gombbal vagy két ujjal tudsz.</div>
+        <p id="worldMapCoverage" role="status"></p>
+        <noscript><p>Az interaktív térképhez JavaScript szükséges. Az országoldalak a <a href="sitemap.xml">webhelytérképből</a> is elérhetők.</p></noscript>
       </div>
       <div class="atlas-aside">
         <details class="country-directory">
           <summary>Válassz országot listából</summary>
+          <p id="worldCountryCount" class="world-country-count" role="status"></p>
           <div id="worldCountryList" class="world-country-list" aria-label="Országok listája"></div>
         </details>
         <p class="atlas-key-title">Jelmagyarázat</p>
         <div class="world-legend" aria-label="Térkép jelmagyarázat">
-          <span><i class="legend-ready"></i>Áttekintett ország</span>
-          <span><i class="legend-zero"></i>Dokumentáltan nincs igazolt találat</span>
-          <span><i class="legend-building"></i>Kutatás alatt</span>
-          <span><i class="legend-unresearched"></i>Még nem kutatott</span>
-          <span><b>#</b>Ellenőrzött szervezetek száma</span>
+          <span><i aria-hidden="true" class="legend-ready"></i>Áttekintett ország</span>
+          <span><i aria-hidden="true" class="legend-zero"></i>Dokumentáltan nincs igazolt találat</span>
+          <span><i aria-hidden="true" class="legend-building"></i>Kutatás alatt</span>
+          <span><i aria-hidden="true" class="legend-unresearched"></i>Még nem kutatott</span>
+          <span><b aria-hidden="true">#</b>Nyilvántartott szervezetek száma</span>
         </div>
+        <p class="world-legend-note">Az állapot a kutatás lefedettségét jelzi. A dokumentált nulla a megjelölt kutatási körre és időpontra vonatkozik; nem azt jelenti, hogy az országban nincsenek magyar közösségek.</p>
       </div>
     </div>
 
@@ -162,7 +179,7 @@
   </div>
 </footer>
 
-<script src="world.js?v=20261204-calendar-1" defer></script>
+<script src="world.js?v=coverage-1" defer></script>
 <script src="ui.js?v=20261204-legal-1" defer></script>
 </body>
 </html>
