@@ -2,9 +2,9 @@
    Shared visual layer. The base stylesheet retains component structure and interaction states.
    Keep atlas type, surfaces, focus and spacing here; do not encode data or map status here. */
 :root {
-  --bg:#fff; --text:#1d1d1f; --muted:#55555c;
-  --accent:#0057b7; --accent-strong:#00478f;
-  --max:1160px; --radius:10px; --header-height:64px;
+  --bg:#fff; --text:#1d1d1f; --muted:#6e6e73;
+  --accent:#245a81; --accent-strong:#174563;
+  --max:1280px; --radius:10px; --header-height:64px;
   --paper:#f5f5f7; --soft:#eeeef1; --line:#d6d6dc; --input-line:#82828c;
   --atlas-ink:var(--text); --atlas-link:var(--accent); --atlas-muted:var(--muted);
   /* Select the local Apple system face without redistributing any font. */
