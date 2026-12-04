@@ -68,7 +68,7 @@ def footer(prefix="../", worldwide=False):
     summary="Forrásalapú világtérkép, szervezetjegyzék és programnaptár." if worldwide else "Forrásalapú címtár, oktatási adatbázis és programnaptár egész Ausztriából."
     return f'''<footer><div class="wrap footer-grid">
     <div><b>{esc(name)}</b><p>{esc(summary)}</p></div>
-    <div><a href="{prefix}forrasok.html">Módszertan és források</a><br><a href="https://www.kozpontiszovetseg.at/kapcsolat" target="_blank" rel="noopener external">Impresszum / kapcsolat ↗</a><br><a href="https://www.kozpontiszovetseg.at/post/gdpr-ai-trust" target="_blank" rel="noopener external">GDPR & AI Trust ↗</a></div>
+    <div><a href="{prefix}forrasok.html">Módszertan és források</a><br><a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a></div>
     <div>A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:marketing@kozpontiszovetseg.at">marketing@kozpontiszovetseg.at</a></div>
     </div></footer>'''
 
@@ -88,7 +88,7 @@ def shell(title,description,canonical,body,schema,prefix="../",worldwide=False):
 <script type="application/ld+json">{jsonld(schema)}</script></head><body>
 <a class="skip" href="#main">Ugrás a tartalomhoz</a>
 <header class="topbar"><div class="wrap navrow"><a class="brand" href="{home}"><span class="mark">{mark}</span><span>{brand}</span></a><nav><a href="{home}#vilag">Térkép</a><a href="{home}#szervezetek">Közösségek</a><a href="{home}countries/at/#oktatas">Oktatás</a><a href="{home}#programnaptar">Programok</a></nav></div></header>
-<main id="main">{body}</main>{footer(prefix,worldwide)}<script src="{prefix}ui.js?v=20261015-trust-contact-1" defer></script></body></html>'''
+<main id="main">{body}</main>{footer(prefix,worldwide)}<script src="{prefix}ui.js?v=20261204-legal-1" defer></script></body></html>'''
 
 def place_schema(e):
     addr=e.get("address")

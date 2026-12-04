@@ -133,7 +133,7 @@ def render_directory(registry):
 </div><p id="wikiCount" class="result-count" role="status">{len(rows)} ellenőrzött hivatkozás</p><p id="wikiEmpty" hidden>Nincs találat ezekkel a szűrőkkel.</p>
 <ul class="wiki-results" aria-label="Ellenőrzött Wikipédia-hivatkozások">{entries}</ul>
 </div></section></main>
-<footer><div class="wrap"><p>A DORAPP válogatása. A Wikipédia külső forrás; a jelölés nem jelent Wikipédia-támogatást vagy partnerséget. <a href="/forrasok.html">Forráskezelés</a></p></div></footer></body></html>''', encoding="utf-8")
+<footer><div class="wrap"><p>A DORAPP válogatása. A Wikipédia külső forrás; a jelölés nem jelent Wikipédia-támogatást vagy partnerséget. <a href="/forrasok.html">Forráskezelés</a> <a href="/impresszum.html">Impresszum</a> · <a href="/impresszum.html#adatvedelem">Adatvédelem</a></p></div></footer></body></html>''', encoding="utf-8")
 
 def public_related_people(registry, country, record_id, existing):
     key = organization_key(country, record_id)

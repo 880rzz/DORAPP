@@ -17,6 +17,7 @@ const routes=[
   "/tartomanyok/wien.html",
   "/forrasok.html",
   "/adatminoseg.html",
+  "/impresszum.html",
   "/countries/at/organizations/becsi-magyar-iskola.html",
   "/countries/at/education/abis-linz-hungarian.html"
 ];
@@ -212,6 +213,21 @@ const countBeforeReload=analyticsRequests.length;
 await consentPage.reload({waitUntil:"networkidle"});
 report.interactions.noNewAnalyticsAfterWithdrawal=analyticsRequests.length===countBeforeReload && (await disabled());
 await consentContext.close();
+
+const legalContext=await browser.newContext();
+await legalContext.addInitScript(()=>localStorage.setItem("dorapp_analytics_consent","granted"));
+const legalPage=await legalContext.newPage();
+let searchAnalyticsRequests=0;
+await legalPage.route("**/gtag/js?**",route=>{searchAnalyticsRequests++;return route.abort();});
+await legalPage.goto(base+"/?q=marai", {waitUntil:"networkidle"});
+report.interactions.atlasSearchTermsNotSent=searchAnalyticsRequests===0;
+const legalLink=legalPage.locator("footer").getByRole("link",{name:"Impresszum",exact:true});
+report.interactions.legalFooterLink=(await legalLink.count())===1;
+await legalPage.goto(base+"/impresszum.html", {waitUntil:"domcontentloaded"});
+report.interactions.legalAttribution=await legalPage.locator("#keszito").getByText("Be Smart Kids Club",{exact:true}).isVisible()
+  && await legalPage.locator("#fenntarto").getByText("Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",{exact:true}).isVisible();
+report.interactions.legalPrivacyContact=(await legalPage.locator("#adatvedelem a[href='mailto:iroda@kozpontiszovetseg.at']").count())===1;
+await legalContext.close();
 
 const wiki = await context.newPage();
 await wiki.setViewportSize({width:390,height:844});

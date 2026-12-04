@@ -40,10 +40,11 @@
   }
 
   function loadAnalytics(){
-    if(window.__dorappGaLoaded) return;
+    // Do not load measurement on an atlas search URL, even with stored consent.
+    if(window.__dorappGaLoaded || new URLSearchParams(location.search).has("q")) return;
     window.__dorappGaLoaded=true;
     gtag("js",new Date());
-    gtag("config",GA_ID,{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+    gtag("config",GA_ID,{page_location:location.origin+location.pathname,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
     const s=document.createElement("script");
     s.async=true;
     s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(GA_ID);
@@ -75,7 +76,7 @@
     wrap.className="consent-banner";
     wrap.setAttribute("role","dialog");
     wrap.setAttribute("aria-label","Analitikai sütik beállítása");
-    wrap.innerHTML='<div class="consent-copy"><strong>Adatvédelmi beállítások</strong><p>Az oldal alapfunkciói követés nélkül működnek. A Google Analytics csak az Ön hozzájárulása után töltődik be.</p></div><div class="consent-actions"><button type="button" class="consent-reject">Csak szükséges</button><button type="button" class="consent-accept">Analitika engedélyezése</button></div>';
+    wrap.innerHTML='<div class="consent-copy"><strong>Adatvédelmi beállítások</strong><p>Az oldal alapfunkciói követés nélkül működnek. A Google Analytics csak az Ön hozzájárulása után töltődik be. <a href="/impresszum.html#adatvedelem">Adatvédelem</a></p></div><div class="consent-actions"><button type="button" class="consent-reject">Csak szükséges</button><button type="button" class="consent-accept">Analitika engedélyezése</button></div>';
     document.body.appendChild(wrap);
     wrap.querySelector(".consent-reject").addEventListener("click",()=>setConsent("denied"));
     wrap.querySelector(".consent-accept").addEventListener("click",()=>setConsent("granted"));
@@ -91,6 +92,12 @@
     }else if(saved!=="denied") showConsent();
 
     const footer=document.querySelector("footer .footer-grid");
+    if(footer && !footer.querySelector('a[href="/impresszum.html"]')){
+      const links=document.createElement("div");
+      links.className="legal-links";
+      links.innerHTML='<a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a>';
+      footer.appendChild(links);
+    }
     if(footer && !document.querySelector(".consent-settings")){
       const b=document.createElement("button");
       b.type="button";
