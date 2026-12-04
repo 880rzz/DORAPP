@@ -4,6 +4,7 @@ import json
 import unicodedata
 from pathlib import Path
 from urllib.parse import quote
+from event_time import upcoming
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -165,6 +166,9 @@ for country in registry.get("countries", []):
             cities[norm(city)] = city
 
     for event in events:
+        start = event.get("startDate") or event.get("date")
+        if not upcoming(start, event.get("endDate")):
+            continue
         eid = event.get("id")
         name = event.get("name") or event.get("title")
         city = event.get("city") or ""
@@ -176,6 +180,8 @@ for country in registry.get("countries", []):
         if eid and name:
             add({
                 "type": "program",
+                "startDate": start,
+                "endDate": event.get("endDate"),
                 "id": eid,
                 "label": name,
                 "country": iso,

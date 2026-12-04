@@ -10,6 +10,8 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
+from event_time import archived
+from update_events import partition_events
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -138,9 +140,11 @@ def sync(payload):
             if any(str(e.get(k) or "") != str(authoritative.get(k) or "")
                    for k in ("organizationId", "name", "startDate", "sourceUrl")):
                 raise ValueError("Program ID collision with independent DORAPP event: " + e["id"])
-    new_events = [e for e in previous if e.get("sourceType") != MARKER and e["id"] not in canonical_ids] + imported
-    if new_events != previous:
-        doc["events"] = sorted(new_events, key=lambda e: (str(e.get("startDate", "")), str(e.get("id", ""))))
+    new_events = [e for e in previous if (e.get("sourceType") != MARKER or archived(e.get("startDate"), e.get("endDate"))) and e["id"] not in canonical_ids] + imported
+    current, archive = partition_events(new_events, doc.get("archive", []))
+    if current != previous or archive != doc.get("archive", []):
+        doc["events"] = current
+        doc["archive"] = archive
         doc["updated"] = datetime.now().astimezone().isoformat()
         EVENTS.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Federation source synced: %d pending leads; %d verified events" %

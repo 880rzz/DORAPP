@@ -72,7 +72,7 @@ for c in globaldb.get("countries",[]):
     if vp.exists():
         try: vdoc=json.loads(vp.read_text(encoding="utf-8"))
         except Exception: vdoc={}
-        for e in vdoc.get("events",vdoc.get("items",[])):
+        for e in [*vdoc.get("events",vdoc.get("items",[])), *vdoc.get("archive",[])]:
             if e.get("id"):
                 urls.append((f"{BASE}/countries/{iso}/events/{quote(str(e['id']))}.html",str(e.get("verifiedAt") or global_updated)[:10]))
 

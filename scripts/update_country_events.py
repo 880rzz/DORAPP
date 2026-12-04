@@ -165,11 +165,13 @@ def refresh_country(country: str) -> tuple[int, int]:
                 merged[event["id"]] = event
 
     health.sort(key=lambda row: (row["entityType"], row["entityId"], row["source"]))
-    events = sorted(core.dedupe_events(merged.values()), key=lambda event: str(event.get("startDate", "")))
+    previous = [internal_event(e) for e in old_doc.get("events", old_doc.get("items", []))]
+    events = sorted(core.keep_published_archive(core.dedupe_events(merged.values()), previous), key=lambda event: str(event.get("startDate", "")))
     for event in events:
         event["programCategories"] = list(
             dict.fromkeys(list(event.get("programCategories") or []) + core.classify_program_categories(event))
         )
+    events, archive = core.partition_events(events, [internal_event(e) for e in old_doc.get("archive", [])])
     now = datetime.now(timezone.utc).isoformat()
     events_path.write_text(
         json.dumps(
@@ -178,6 +180,7 @@ def refresh_country(country: str) -> tuple[int, int]:
                 "verificationStatus": "automated-source-refresh-with-manual-provenance",
                 "programCategoryDefinitions": core.PROGRAM_CATEGORY_DEFINITIONS,
                 "events": [country_event(event, country) for event in events],
+                "archive": [country_event(event, country) for event in archive],
             },
             ensure_ascii=False,
             indent=2,

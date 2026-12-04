@@ -6,6 +6,7 @@ from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from zoneinfo import ZoneInfo
 from html import unescape
+from event_time import upcoming, archived
 
 ROOT=Path(__file__).resolve().parents[1]
 ORG_FILE=ROOT/"data/organizations.json"
@@ -297,24 +298,45 @@ def dedupe_events(items):
             by_source[k]=merge_event(by_source[k],e) if k in by_source else e
     return passthrough+list(by_source.values())
 
-def futureish(start,end=None):
-    """Keep dated future/current events; reject missing or malformed dates.
+def futureish(start, end=None):
+    """Compatibility entry point for ingestion code and tests."""
+    return upcoming(start, end)
 
-    Date-only events remain visible through their final calendar day (UTC).
-    """
-    value = end or start
-    if not isinstance(value, str) or not value.strip():
-        return False
-    try:
-        s = value.strip().replace("Z", "+00:00")
-        d = datetime.fromisoformat(s)
-        if len(s) == 10 and s[4] == "-" and s[7] == "-":
-            d = d.replace(hour=23, minute=59, second=59, microsecond=999999)
-        if d.tzinfo is None:
-            d = d.replace(tzinfo=timezone.utc)
-        return d >= datetime.now(timezone.utc)
-    except (TypeError, ValueError, OverflowError):
-        return False
+
+def keep_published_archive(rows, previous):
+    """Never let an expired event lose its already published canonical URL."""
+    by_id = {e["id"]:e for e in rows}
+    for e in previous:
+        if e.get("id") and archived(e.get("startDate") or e.get("date"), e.get("endDate")):
+            by_id.setdefault(e["id"], e)
+    return list(by_id.values())
+
+
+def partition_events(rows, existing_archive=()):
+    """Expose only active records to old consumers, retaining stable IDs separately."""
+    active = {}
+    archived_rows = {e["id"]:e for e in existing_archive if e.get("id")}
+    for e in rows:
+        key = e["id"]
+        if archived(e.get("startDate") or e.get("date"), e.get("endDate")):
+            archived_rows[key] = e
+        else:
+            active[key] = e
+            archived_rows.pop(key, None)
+    order = lambda e: (str(e.get("startDate") or e.get("date") or ""), e["id"])
+    return sorted(active.values(),key=order), sorted(archived_rows.values(),key=order)
+
+
+def apply_editorial_event_details(rows):
+    path = ROOT/"data/event-editorial-details.json"
+    overrides = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    for e in rows:
+        override = overrides.get(e.get("id"))
+        if override and e.get("sourceUrl") == override["eventSource"]:
+            e["description"] = override["description"]
+            e["editorialSourceUrl"] = override["editorialSource"]
+    return rows
+
 
 def links(html,base):
     host=urllib.parse.urlparse(base).netloc
@@ -512,13 +534,14 @@ def main():
             for e in collected:
                 merged[e["id"]]=e
     health.sort(key=lambda x:(x["organizationId"],x["source"]))
-    events=sorted(dedupe_events(merged.values()),key=lambda e:str(e.get("startDate","")))
+    events=sorted(apply_editorial_event_details(keep_published_archive(dedupe_events(merged.values()),old.get("events",[]))),key=lambda e:str(e.get("startDate","")))
     for e in events:
         existing=list(e.get("programCategories") or [])
         inferred=classify_program_categories(e)
         e["programCategories"]=list(dict.fromkeys(existing+inferred))
+    events, archive = partition_events(events, old.get("archive", []))
     now=datetime.now(timezone.utc).isoformat()
-    EVENT_FILE.write_text(json.dumps({"updated":now,"programCategoryDefinitions":PROGRAM_CATEGORY_DEFINITIONS,"events":events},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    EVENT_FILE.write_text(json.dumps({"updated":now,"programCategoryDefinitions":PROGRAM_CATEGORY_DEFINITIONS,"events":events,"archive":archive},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     HEALTH_FILE.write_text(json.dumps({"updated":now,"sources":health},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"organizations={len(orgdb['organizations'])} sources={len(health)} events={len(events)}")
 

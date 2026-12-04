@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json, html
 from pathlib import Path
+from event_time import archived
 from global_profile_schema import EVENT_STATUS_LABELS, PUBLISHER, PUBLISHER_ID, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT, iso_date_or_datetime, public_http_url, verified_event_schema
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -26,7 +27,7 @@ def main():
         if not iso: continue
         country_name=c.get("name",{}).get("hu") or c.get("name",{}).get("en") or iso.upper()
         doc=read(DATA/"countries"/iso/"events.json",{"events":[]})
-        for e in doc.get("events",doc.get("items",[])):
+        for e in [*doc.get("events",doc.get("items",[])), *doc.get("archive",[])]:
             eid=e.get("id")
             name=e.get("name") or e.get("title")
             if not eid or not name: continue
@@ -53,6 +54,10 @@ def main():
                 ]}
             ]}
             detail_rows=[]
+            if archived(start, e.get("endDate")):
+                detail_rows.append('<strong>Archív program:</strong> ez az esemény már elmúlt.')
+            if public_http_url(e.get("editorialSourceUrl")):
+                detail_rows.append(f'<a href="{esc(e["editorialSourceUrl"])}" target="_blank" rel="noopener external">Az előadás kiegészítő forrása ↗</a>')
             location=event["location"] if event else {}
             if location.get("@type")=="VirtualLocation":
                 detail_rows.append(f'<strong>Helyszín:</strong> <a href="{esc(location["url"])}" target="_blank" rel="noopener external">Online esemény ↗</a>')
