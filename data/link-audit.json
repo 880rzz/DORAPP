@@ -1,18 +1,19 @@
 {
-  "updated": "2026-12-04T12:23:26+00:00",
-  "pages": 1215,
-  "internalLinksChecked": 13909,
+  "updated": "2026-12-04T12:44:29+00:00",
+  "pages": 1217,
+  "internalLinksChecked": 13926,
   "internalErrors": [],
   "externalLinksDiscovered": 1325,
   "externalLinksChecked": 1325,
   "externalStatusCounts": {
-    "ok": 1214,
-    "not-found": 38,
-    "network-error": 7,
-    "http-error": 13,
-    "tls-error": 21,
-    "site-blocked": 15,
-    "timeout": 17
+    "ok": 1213,
+    "not-found": 37,
+    "network-error": 8,
+    "http-error": 8,
+    "tls-error": 20,
+    "site-blocked": 18,
+    "rate-limited": 2,
+    "timeout": 19
   },
   "externalResults": [
     {
@@ -461,20 +462,20 @@
     },
     {
       "url": "https://buechereien.wien.gv.at/",
-      "status": "http-error",
-      "httpStatus": 400,
+      "status": "site-blocked",
+      "httpStatus": 403,
       "resolvedUrl": "https://buechereien.wien.gv.at/"
     },
     {
       "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien",
-      "status": "http-error",
-      "httpStatus": 400,
+      "status": "site-blocked",
+      "httpStatus": 403,
       "resolvedUrl": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien"
     },
     {
       "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien/Standorte-%C3%96ffnungszeiten/Zweigstellen/Kinderb%C3%BCcherei-der-Weltsprachen",
-      "status": "http-error",
-      "httpStatus": 400,
+      "status": "site-blocked",
+      "httpStatus": 403,
       "resolvedUrl": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien/Standorte-%C3%96ffnungszeiten/Zweigstellen/Kinderb%C3%BCcherei-der-Weltsprachen"
     },
     {
@@ -1001,8 +1002,8 @@
     },
     {
       "url": "https://dk.linkedin.com/in/enik%C5%91bl%C3%A9nesi",
-      "status": "http-error",
-      "httpStatus": 999,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://dk.linkedin.com/in/enik%C5%91bl%C3%A9nesi"
     },
     {
@@ -1349,8 +1350,8 @@
     },
     {
       "url": "https://find-and-update.company-information.service.gov.uk/company/CE021486",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://find-and-update.company-information.service.gov.uk/company/CE021486"
     },
     {
@@ -2003,8 +2004,8 @@
     },
     {
       "url": "https://kmcssz.org/",
-      "status": "http-error",
-      "httpStatus": 503,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://kmcssz.org/"
     },
     {
@@ -2075,9 +2076,9 @@
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgQUO-OlGO3qytgGIi1G8eOgoS56gkZaPhGQOp4ADJpNHeiIoisl3FdkzdpSmTPhvh3P967SR3JBA4kyAnJSWgFDYKCj_PbNh6rd7wE"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
@@ -2135,8 +2136,8 @@
     },
     {
       "url": "https://kossuthfoundation.org/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://kossuthfoundation.org/"
     },
     {
@@ -2531,8 +2532,8 @@
     },
     {
       "url": "https://ms-herrenried.edupage.org/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "network-error",
+      "httpStatus": null,
       "resolvedUrl": "https://ms-herrenried.edupage.org/"
     },
     {
@@ -2755,7 +2756,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=a1eeb9a9d3af74f5d02d0d5eb565e930"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=298e0d2c0e883690d17dd3f28edb41dc"
     },
     {
       "url": "https://podiverzum.hu/podcast/orf-magyarok-podcast/idoutazas-es-megemlekezes-az-alsoori-cserkeszdelutanon-deaf57f3",
@@ -5731,13 +5732,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DnLOoeLk9FlL8xDYN%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=nLOoeLk9FlL8xDYN"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DTyBSOFiudrrUnLnv%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=TyBSOFiudrrUnLnv"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3Dy3PfAANHGmwp15ks&rdid=y3PfAANHGmwp15ks"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3D3V0fPxDbZX2AhIGI&rdid=3V0fPxDbZX2AhIGI"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -6569,9 +6570,9 @@
     },
     {
       "url": "https://www.kossuthclub.ca/index.php/en/about-us/about-the-club",
-      "status": "not-found",
-      "httpStatus": 404,
-      "resolvedUrl": "https://kossuthclub.ca/en/about-us/about-the-club"
+      "status": "timeout",
+      "httpStatus": null,
+      "resolvedUrl": "https://www.kossuthclub.ca/index.php/en/about-us/about-the-club"
     },
     {
       "url": "https://www.kozpontiszovetseg.at/",
@@ -6802,12 +6803,6 @@
       "resolvedUrl": "https://www.magyariskola.at/event-details/iskolabaden-2026"
     },
     {
-      "url": "https://www.magyariskola.at/event-details/kicsi-svung-bemutatja-narnia-nyomaban",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://www.magyariskola.at/event-details/kicsi-svung-bemutatja-narnia-nyomaban"
-    },
-    {
       "url": "https://www.magyariskola.at/event-details/kicsisvung-2026",
       "status": "ok",
       "httpStatus": 200,
@@ -6830,6 +6825,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://www.magyariskola.at/event-details/magyaroktatas-kedd-2026"
+    },
+    {
+      "url": "https://www.magyariskola.at/event-details/narnia-nyomaban?lang=en",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.magyariskola.at/event-details/narnia-nyomaban?lang=en"
     },
     {
       "url": "https://www.magyariskola.at/event-details/rekreacio-2026",
@@ -6899,7 +6900,7 @@
     },
     {
       "url": "https://www.magyarszo.at/",
-      "status": "tls-error",
+      "status": "timeout",
       "httpStatus": null,
       "resolvedUrl": "https://www.magyarszo.at/"
     },
