@@ -31,8 +31,8 @@ jobs:
           RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
         run: |
           set -euo pipefail
-          previous=$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW_ID}/runs?branch=main&status=success&per_page=100" |
-            jq -r --argjson n "$RUN_NUMBER" '[.[].workflow_runs[] | select(.run_number < $n)] | sort_by(.run_number) | last | .head_sha // empty')
+          previous=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW_ID}/runs?branch=main&status=success&per_page=100" |
+            jq -r --argjson n "$RUN_NUMBER" '[.workflow_runs[] | select(.run_number < $n)] | sort_by(.run_number) | last | .head_sha // empty')
           if [ -n "$previous" ]; then
             git fetch --no-tags --depth=1 origin "$previous"
             python scripts/submit_indexnow.py --base "$previous"

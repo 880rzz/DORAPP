@@ -63,5 +63,15 @@ out = {
     "count": len(events),
     "events": events,
 }
-(DATA / "global-events.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+path = DATA / "global-events.json"
+previous = read_json(path, {})
+# Generated time denotes a changed published feed, not a check attempt. Rebuilds
+# with identical events must not manufacture a commit and interrupt Pages.
+def payload(data):
+    return {k:v for k,v in data.items() if k != "generatedAt"}
+if payload(previous) == payload(out) and previous.get("generatedAt"):
+    out["generatedAt"] = previous["generatedAt"]
+rendered = json.dumps(out, ensure_ascii=False, indent=2) + "\n"
+if not path.exists() or path.read_text(encoding="utf-8") != rendered:
+    path.write_text(rendered, encoding="utf-8")
 print(f"Global future events: {len(events)}")
