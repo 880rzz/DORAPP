@@ -22,6 +22,7 @@ global_updated=max(x for x in (org_updated,edu_updated,event_updated) if x)
 urls=[
     (f"{BASE}/",global_updated),
     (f"{BASE}/forrasok.html",global_updated),
+    (f"{BASE}/impresszum.html","2026-12-04"),
     (f"{BASE}/llms.txt",global_updated),
     (f"{BASE}/ai.txt",global_updated),
     (f"{BASE}/adatminoseg.html",global_updated),
