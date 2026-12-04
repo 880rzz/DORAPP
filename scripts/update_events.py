@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-from urllib.parse import urlsplit
+from urllib.parse import urldefrag, urlsplit
 import json,re,time,urllib.request,urllib.parse,threading
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from zoneinfo import ZoneInfo
 from html import unescape
+from html.parser import HTMLParser
+from email.utils import parsedate_to_datetime
 from event_time import upcoming, archived
 from event_aliases import normalize_event_alias
 
@@ -16,6 +18,7 @@ EVENT_FILE=ROOT/"data/events.json"
 HEALTH_FILE=ROOT/"data/source-health.json"
 UA="Mozilla/5.0 (compatible; DORAPP-AustriaHungarianPrograms/1.4; +https://github.com/880rzz/DORAPP)"
 HOST_MIN_INTERVAL=1.5
+MAX_EVENT_DETAIL_PAGES=12
 _HOST_GUARD=threading.Lock()
 _HOST_LOCKS={}
 _HOST_LAST={}
@@ -39,6 +42,20 @@ PROGRAM_CATEGORY_DEFINITIONS=[
     {"id":"kozosseg","label":"Közösségi program"}
 ]
 EVENT_HINT=re.compile(r"(event|events|event-details|veranstaltung|termine|program|programme|esemeny|rendezveny|calendar)",re.I)
+
+def retry_delay(header, now=None):
+    if not header:
+        return 0
+    if header.isascii() and header.isdecimal():
+        return int(header)
+    try:
+        retry_at = parsedate_to_datetime(header)
+        if retry_at is None or retry_at.tzinfo is None:
+            return 0
+        return max(0, (retry_at - (now or datetime.now(timezone.utc))).total_seconds())
+    except (TypeError, ValueError, OverflowError):
+        return 0
+
 
 def fetch(url:str)->tuple[str,str]:
     last=None
@@ -64,15 +81,13 @@ def fetch(url:str)->tuple[str,str]:
             transient_network=code is None
             should_retry=(transient_http and attempt<2) or (transient_network and attempt<1)
             if should_retry:
-                retry_after=0.0
                 headers=getattr(ex,"headers",None)
-                if headers:
-                    try:
-                        retry_after=float(headers.get("Retry-After") or 0)
-                    except (TypeError,ValueError):
-                        retry_after=0.0
+                retry_after=retry_delay(headers.get("Retry-After") if headers else None)
+                if retry_after > 30:
+                    # Defer this request rather than retrying before the source permits it.
+                    raise
                 fallback=5.0*(attempt+1) if code==429 else 2.0*(attempt+1)
-                time.sleep(max(fallback,min(retry_after,30.0)))
+                time.sleep(max(fallback,retry_after))
                 continue
             raise
     raise last
@@ -341,16 +356,53 @@ def apply_editorial_event_details(rows):
     return rows
 
 
+class DetailLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.base = None
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        href = values.get("href")
+        if not href:
+            return
+        if tag == "base" and self.base is None:
+            self.base = href
+        elif tag in {"a", "area"} or (tag == "link" and values.get("type") == "text/calendar"):
+            self.hrefs.append(href)
+
+
+DETAIL_RESOURCE = re.compile(r"\.(?:css|js|mjs|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4)(?:$)", re.I)
+
+
 def links(html,base):
-    host=urllib.parse.urlparse(base).netloc
-    out=[]
-    for href in re.findall(r'href=["\']([^"\']+)["\']',html,re.I):
-        u=urllib.parse.urljoin(base,unescape(href))
-        p=urllib.parse.urlparse(u)
-        if p.scheme not in ("http","https") or p.netloc!=host: continue
-        if u.lower().endswith(".ics") or EVENT_HINT.search(p.path+"?"+p.query):
-            if u not in out: out.append(u)
-    return out[:6]
+    root = urldefrag(base)[0]
+    host = urlsplit(root).netloc.casefold()
+    inventory = DetailLinks()
+    inventory.feed(html)
+    try:
+        link_base = urllib.parse.urljoin(root, inventory.base) if inventory.base else root
+    except ValueError:
+        link_base = root
+    out, seen = [], {root}
+    for href in inventory.hrefs:
+        if href.lstrip().startswith("#"):
+            continue
+        try:
+            url = urldefrag(urllib.parse.urljoin(link_base, href))[0]
+            p = urlsplit(url)
+        except ValueError:
+            continue
+        if p.scheme not in ("https", "http") or p.netloc.casefold() != host or url in seen:
+            continue
+        if DETAIL_RESOURCE.search(p.path):
+            continue
+        if p.path.lower().endswith(".ics") or EVENT_HINT.search(p.path+"?"+p.query):
+            seen.add(url)
+            out.append(url)
+    return out
+
 
 def unfold_ics(text):
     lines=text.replace("\r\n","\n").replace("\r","\n").split("\n"); out=[]
@@ -492,7 +544,7 @@ def audit_calendar_source(org, source_cfg, country=None):
     row = {
         "organizationId": org["id"], "source": source, "checkedAt": datetime.now(timezone.utc).isoformat(),
         "status": "unknown", "eventsFound": 0, "pagesChecked": 0,
-        "detailPagesAttempted": 0, "detailIssues": {},
+        "detailPagesAttempted": 0, "detailCandidatesFound": 0, "detailIssues": {},
     }
     if source_cfg.get("inclusionRule") and not source_cfg.get("includeRegex"):
         row.update(status="configuration-error", error="inclusionRule requires includeRegex before automatic ingestion")
@@ -507,7 +559,13 @@ def audit_calendar_source(org, source_cfg, country=None):
         if is_pdf(source, media_type):
             row.update(status="parser-gap", error="PDF event source requires a dedicated parser")
             return row, []
-        for url in dict.fromkeys(candidates):
+        candidates = list(dict.fromkeys(candidates))
+        row["detailCandidatesFound"] = len(candidates)
+        selected = candidates[:MAX_EVENT_DETAIL_PAGES]
+        issues = row["detailIssues"]
+        if len(candidates) > len(selected):
+            issues["detail-budget"] = len(candidates) - len(selected)
+        for url in selected:
             row["detailPagesAttempted"] += 1
             try:
                 subevents, _, sub_type = collect_page(url, org, source)
@@ -518,8 +576,12 @@ def audit_calendar_source(org, source_cfg, country=None):
             except Exception as ex:
                 issue = source_error_status(ex)
             if issue:
-                issues = row["detailIssues"]
                 issues[issue] = issues.get(issue, 0) + 1
+                if issue == "rate-limited":
+                    remaining = len(selected) - row["detailPagesAttempted"]
+                    if remaining:
+                        issues["rate-limited-deferred"] = remaining
+                    break
         collected = [e for e in events if futureish(e["startDate"], e.get("endDate"))]
         collected = [e for e in dedupe_events(collected, country) if source_event_allowed(e, source_cfg)]
         row["eventsFound"] = len(collected)
