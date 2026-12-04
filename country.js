@@ -82,6 +82,12 @@
     };
   }
 
+  function matchesQuery(query, fields){
+    if(!query) return true;
+    const hay=norm(fields.filter(Boolean).join(" "));
+    return query.split(/\s+/).every(token=>hay.includes(token));
+  }
+
   function matchingOrg(o,f){
     if(o.entityClass==="activity") return false;
     if(f.region && regionOf(o)!==f.region) return false;
@@ -91,10 +97,7 @@
     if(f.contact && !norm([o.contactName,o.email,o.phone].filter(Boolean).join(" ")).includes(f.contact)) return false;
     if(f.address && !norm([o.address,o.city,o.region,o.state,...(o.serviceLocations||[]).flatMap(x=>[x.address,x.city,x.label])].filter(Boolean).join(" ")).includes(f.address)) return false;
     if(f.program && !events.some(e=>(e.organizerId===o.id||e.organizationId===o.id)&&e.id===f.program)) return false;
-    if(f.query){
-      const hay=norm([o.name,o.city,o.region,o.state,o.type,o.intro,o.summary,o.email,o.phone,o.address,...activitiesOf(o),...(o.targetGroups||[])].filter(Boolean).join(" "));
-      if(!f.query.split(/\s+/).every(t=>hay.includes(t))) return false;
-    }
+    if(!matchesQuery(f.query,[o.name,o.city,o.region,o.state,o.type,o.intro,o.summary,o.email,o.phone,o.address,...activitiesOf(o),...(o.targetGroups||[])])) return false;
     return true;
   }
 
@@ -112,7 +115,7 @@
     if(f.region && regionOf(x)!==f.region) return false;
     if(f.city && x.city!==f.city) return false;
     if(f.address && !norm([x.venue,x.address,x.city,x.region,x.state].filter(Boolean).join(" ")).includes(f.address)) return false;
-    if(f.query && !norm([x.name,x.city,x.region,x.type,x.intro,x.summary,x.venue].filter(Boolean).join(" ")).includes(f.query)) return false;
+    if(!matchesQuery(f.query,[x.name,x.city,x.region,x.type,x.intro,x.summary,x.venue])) return false;
     return true;
   }
   function renderEducation(){
@@ -130,7 +133,7 @@
     if(f.program && e.id!==f.program) return false;
     if(f.org && !(e.organizerId===f.org||e.organizationId===f.org)) return false;
     if(f.address && !norm([e.address,e.venue,e.city,e.region].filter(Boolean).join(" ")).includes(f.address)) return false;
-    if(f.query && !norm([e.name,e.title,e.organizer,e.city,e.region,e.venue,e.description,...(e.categories||[])].filter(Boolean).join(" ")).includes(f.query)) return false;
+    if(!matchesQuery(f.query,[e.name,e.title,e.organizer,e.city,e.region,e.venue,e.description,...(e.categories||[])])) return false;
     return true;
   }
 
@@ -147,12 +150,15 @@
   }
 
   function renderDirectoryResults(f,matchingEventList){
-    const orgList=orgs.filter(o=>matchingOrg(o,f)).slice(0,12);
-    const eduList=education.filter(x=>matchingEducation(x,f)).slice(0,8);
+    const matchedOrgs=orgs.filter(o=>matchingOrg(o,f));
+    const matchedEducation=education.filter(x=>matchingEducation(x,f));
+    const orgList=matchedOrgs.slice(0,12);
+    const eduList=matchedEducation.slice(0,8);
     const eventList=matchingEventList.slice(0,8);
     const root=$("#countryDirectoryResults"), count=$("#countryDirectoryCount");
-    const total=orgList.length+eduList.length+eventList.length;
-    if(count) count.textContent=`${total} közvetlen találat az aktuális szűrésben`;
+    const total=matchedOrgs.length+matchedEducation.length+matchingEventList.length;
+    const shown=orgList.length+eduList.length+eventList.length;
+    if(count) count.textContent=`${total} közvetlen találat az aktuális szűrésben${shown<total?` · ${shown} az előnézetben; a teljes listák lejjebb találhatók.`:""}`;
     if(!root) return;
     const snippet = (value, fallback) => {
       const plain=String(value||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();

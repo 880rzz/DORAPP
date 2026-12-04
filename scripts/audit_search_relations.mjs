@@ -334,6 +334,23 @@ async function country(context,suite) {
  await page.goto(base+route.at+"?city=Nincs%20ilyen%20hely",{waitUntil:"domcontentloaded"});
  await waitText(page,"#countryDirectoryCount","közvetlen találat");
  record(suite,"invalid-city-does-not-select-wrong-city",await page.locator("#countryCity").inputValue(),"");
+ await page.locator("#countryQuery").fill("Műhely Diófa");
+ record(suite,"country-query-reversed-all-types",[
+  await page.locator("#countryOrgGrid article").count(),
+  await page.locator("#countryEducationGrid article").count(),
+  await page.locator("#countryEventGrid article").count()
+ ],[2,1,2]);
+ await page.route("**/data/countries/at/organizations.json",r=>r.fulfill({json:{
+   states:[{id:"wien",name:"Bécs"}],
+   organizations:Array.from({length:15},(_,i)=>({...orgs[0],id:"preview-"+i,name:"Próbaszervezet "+i}))
+ }}));
+ await page.goto(base+route.at,{waitUntil:"domcontentloaded"});
+ await waitText(page,"#countryDirectoryCount","közvetlen találat");
+ record(suite,"country-preview-count-separates-shown-from-total",[
+   count(await page.locator("#countryDirectoryCount").textContent()),
+   await page.locator("#countryDirectoryResults a[href]").count(),
+   (await page.locator("#countryDirectoryCount").textContent()).includes("17 az előnézetben")
+ ],[20,17,true]);
  await page.close();
 }
 
