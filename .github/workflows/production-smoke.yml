@@ -45,6 +45,7 @@ jobs:
           git worktree add --detach "$snapshot" "$RELEASE_SHA"
           status=0
           python scripts/diagnose_dorapp.py --root "$snapshot" --output "$RUNNER_TEMP/dorapp-live-diagnostics.json" || status=1
+          python scripts/audit_dorapp_graph.py --root "$snapshot" --output "$RUNNER_TEMP/dorapp-live-graph.json" || status=1
           python scripts/audit_profile_surfaces.py --root "$snapshot" --report "$RUNNER_TEMP/dorapp-live-profiles.json" || status=1
           git worktree remove "$snapshot"
           exit "$status"
@@ -56,6 +57,7 @@ jobs:
           path: |
             ${{ runner.temp }}/dorapp-live-diagnostics.json
             ${{ runner.temp }}/dorapp-live-profiles.json
+            ${{ runner.temp }}/dorapp-live-graph.json
           retention-days: 30
           if-no-files-found: warn
       - name: Verify representative live routes and trust surfaces

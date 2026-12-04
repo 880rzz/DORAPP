@@ -2,6 +2,8 @@
 import json, sys
 from pathlib import Path
 
+from validate_civic_records import has_civic_documentation
+
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"
 errors=[]
@@ -95,9 +97,12 @@ for c in g.get("countries",[]):
 
                 evidence=o.get("evidenceSources") or []
                 trusted=[e for e in evidence if e.get("type") in TRUSTED_EVIDENCE and e.get("url")]
-                if not trusted:
+                civic = has_civic_documentation(o)
+                if o.get("organizationForm") == "informal-public" and not civic:
+                    errors.append(f"informal public record missing identity evidence: {iso}/{oid}")
+                if not trusted and not civic:
                     errors.append(f"missing trusted evidence: {iso}/{oid}")
-                if not o.get("website") and len(trusted)<2:
+                if not civic and not o.get("website") and len(trusted)<2:
                     errors.append(f"no official website and insufficient corroboration: {iso}/{oid}")
 
                 profile=ROOT/"countries"/iso/"organizations"/f"{oid}.html"

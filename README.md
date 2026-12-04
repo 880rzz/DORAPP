@@ -47,6 +47,13 @@ A DORAPP saját, országos adatmodellre épül, BMI-specifikus függés nélkül
 - A PR-ellenőrzés és a publikáló adatfrissítők külön kezelik a blokkoló szerkezeti hibát és a bizonyítékhiányt. A PR-ellenőrzés az új és módosított szervezeti és oktatási állítások mezőszintű forrását is megköveteli.
 - A napi élő ellenőrzés a ténylegesen publikált GitHub Pages-verziót veszi alapul. A részletes diagnózis jelentése nem kerül a nyilvános webhelyre. Az automatikus audit a formát és az ellenőrizhetőséget vizsgálja, nem állítja, hogy a forrás minden tényt igazol.
 
+### Keresők és civil kutatás
+
+- [Keresőkapcsolatok és diaszpóra-kutatási rend](docs/DORAPP-SEARCH-AND-DISCOVERY-CONTRACT.md)
+- Adatkapcsolati audit: `python scripts/audit_dorapp_graph.py --output /tmp/dorapp-graph.json`.
+- Keresőmezők és találati útvonalak: helyi HTTP-szerver és Playwright mellett `node scripts/audit_search_relations.mjs`, a tesztesetek és a teszteletlen határok külön jelentésben maradnak.
+- A hivatalos és civil jelöltek felderítési sora: `python scripts/discover_civic_initiatives.py --country at --output /tmp/dorapp-civic-research.json`. Nem írja a webhely adatfájljait, és nem publikál nem igazolt jelöltet.
+
 ## Napi curator
 
 `.github/workflows/austria-hungarian-program-curator.yml`

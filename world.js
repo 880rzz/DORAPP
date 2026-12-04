@@ -488,11 +488,12 @@ function renderOrganizations(resetLimit = false){
   if(resetLimit) organizationLimit = 24;
   const country = $("#organizationCountry")?.value || "";
   const type = $("#organizationType")?.value || "";
-  const q = normalize($("#organizationSearch")?.value || "");
+  const tokens = normalize($("#organizationSearch")?.value || "").split(/\s+/).filter(Boolean);
   const rows = organizationItems().filter(item => {
     if(country && item.country !== country) return false;
     if(type && organizationType(item) !== type) return false;
-    return !q || String(item.search || "").includes(q);
+    const search = normalize(item.search || item.label || "");
+    return tokens.every(token => search.includes(token));
   }).sort((a,b) => String(a.label).localeCompare(String(b.label),"hu"));
   const visible = rows.slice(0,organizationLimit);
   const count = $("#organizationCount");
@@ -537,7 +538,7 @@ function ensureSearchIndex(){
       .then(([data, wiki])=>{
         const labels = new Map((registry.countries || []).map(c=>[c.iso2, countryLabel(c)]));
         for(const item of data.items || []){
-          const row = item.type === "organization" && wiki?.organizations?.[item.country + "/" + item.id];
+          const row = item.type === "organization" && item.subtype !== "education" && wiki?.organizations?.[item.country + "/" + item.id];
           if(row){
             const titles = (row.wikipedia || []).map(url=>{
               try{return decodeURIComponent(new URL(url).pathname.split("/wiki/")[1] || "").replaceAll("_"," ");}

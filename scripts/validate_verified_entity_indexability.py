@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
+from validate_civic_records import has_civic_documentation
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 BASE = "https://www.diaszporaterkep.hu"
@@ -23,7 +25,7 @@ def eligible(organization, country_reviewed):
         return False
     if organization.get("status") in NOT_PUBLIC:
         return False
-    if country_reviewed:
+    if country_reviewed or has_civic_documentation(organization):
         return True
     return bool(organization.get("profileVerifiedAt") and any(
         isinstance(source, dict) and source.get("url") and source.get("type") in TRUSTED

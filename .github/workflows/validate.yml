@@ -2,6 +2,9 @@ name: Validate DORAPP
 on:
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Weekly behavioral regression sweep; offline graph checks also run daily.
+    - cron: "11 8 * * 1"
 permissions:
   contents: read
 jobs:
@@ -17,7 +20,9 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: python scripts/validate_field_evidence.py --base "$BASE_SHA"
+        run: |
+          python scripts/validate_field_evidence.py --base "$BASE_SHA"
+          python scripts/validate_civic_records.py --base "$BASE_SHA"
       - name: Validate GitHub Actions workflow syntax
         run: |
           python -m pip install --disable-pip-version-check PyYAML==6.0.2
@@ -97,6 +102,7 @@ jobs:
         run: |
           status=0
           python scripts/diagnose_dorapp.py --output "$RUNNER_TEMP/dorapp-diagnostics.json" || status=1
+          python scripts/audit_dorapp_graph.py --output "$RUNNER_TEMP/dorapp-relationship-graph.json" || status=1
           python scripts/audit_profile_surfaces.py --report "$RUNNER_TEMP/dorapp-profile-surfaces.json" || status=1
           exit "$status"
       - name: Preserve diagnostic evidence
@@ -107,6 +113,7 @@ jobs:
           path: |
             ${{ runner.temp }}/dorapp-diagnostics.json
             ${{ runner.temp }}/dorapp-profile-surfaces.json
+            ${{ runner.temp }}/dorapp-relationship-graph.json
           retention-days: 30
           if-no-files-found: warn
       - name: Install browser and Lighthouse audit dependencies
@@ -117,6 +124,8 @@ jobs:
         run: |
           python -m http.server 4173 > /tmp/dorapp-http.log 2>&1 &
           node scripts/audit_responsive_ui.mjs
+      - name: Audit search fields and cross-record browser behavior
+        run: node scripts/audit_search_relations.mjs
       - name: Measure Lighthouse
         run: |
           npx lighthouse http://127.0.0.1:4173/index.html --output=json --output-path=artifacts/lighthouse-home.json --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --quiet
