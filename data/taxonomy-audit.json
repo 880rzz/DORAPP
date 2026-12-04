@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-04T14:15:08.273939+00:00",
+  "updated": "2026-12-04T14:19:01.136133+00:00",
   "summary": {
     "organizations": 163,
     "organizationFlags": 1,
-    "organizationPagesChecked": 338,
+    "organizationPagesChecked": 322,
     "education": 112,
     "educationFlags": 0,
     "events": 41,
@@ -133,15 +133,15 @@
       "errors": [
         {
           "url": "https://www.martinus.at/",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/unterwart",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -270,23 +270,24 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "neptanc",
-        "szinhaz",
-        "media",
-        "egyhaz",
-        "diak",
-        "irodalom",
-        "muveszet",
-        "sport",
         "csalad"
       ],
-      "pagesChecked": 3,
-      "checkedUrls": [
-        "https://amaped.at/",
-        "https://amaped.at/rendezvenyek/",
-        "https://amaped.at/rolunk/"
+      "pagesChecked": 0,
+      "checkedUrls": [],
+      "errors": [
+        {
+          "url": "https://amaped.at/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://amaped.at/rendezvenyek/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://amaped.at/rolunk/",
+          "error": "HTTP Error 403: Forbidden"
+        }
       ],
-      "errors": [],
       "flags": []
     },
     {
@@ -299,20 +300,22 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "neptanc",
-        "szinhaz",
-        "irodalom",
         "csalad"
       ],
-      "pagesChecked": 2,
-      "checkedUrls": [
-        "https://amaped.at/",
-        "https://amaped.at/tanfolyamok/"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
+          "url": "https://amaped.at/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://amaped.at/tanfolyamok/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
           "url": "https://amaped.at/2026/02/11/szeretettel-varunk-mindenkit-foglalkozasainkon-a-tavaszi-felevben-is/",
-          "error": "HTTP Error 404: Not Found"
+          "error": "HTTP Error 403: Forbidden"
         }
       ],
       "flags": []
@@ -327,20 +330,22 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "neptanc",
-        "szinhaz",
-        "irodalom",
         "csalad"
       ],
-      "pagesChecked": 2,
-      "checkedUrls": [
-        "https://amaped.at/",
-        "https://amaped.at/tanfolyamok/"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
+          "url": "https://amaped.at/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://amaped.at/tanfolyamok/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
           "url": "https://amaped.at/2023/09/15/indul-a-tanev/",
-          "error": "HTTP Error 404: Not Found"
+          "error": "HTTP Error 403: Forbidden"
         }
       ],
       "flags": []
@@ -355,20 +360,22 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "neptanc",
-        "szinhaz",
-        "irodalom",
         "csalad"
       ],
-      "pagesChecked": 2,
-      "checkedUrls": [
-        "https://amaped.at/",
-        "https://amaped.at/tanfolyamok/"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
+          "url": "https://amaped.at/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://amaped.at/tanfolyamok/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
           "url": "https://amaped.at/2023/09/15/indul-a-tanev/",
-          "error": "HTTP Error 404: Not Found"
+          "error": "HTTP Error 403: Forbidden"
         }
       ],
       "flags": []
@@ -383,18 +390,18 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "szinhaz",
-        "irodalom",
         "csalad"
       ],
-      "pagesChecked": 1,
-      "checkedUrls": [
-        "https://amaped.at/"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
+          "url": "https://amaped.at/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
           "url": "https://amaped.at/2026/02/11/szeretettel-varunk-mindenkit-foglalkozasainkon-a-tavaszi-felevben-is/",
-          "error": "HTTP Error 404: Not Found"
+          "error": "HTTP Error 403: Forbidden"
         }
       ],
       "flags": []
@@ -924,17 +931,13 @@
         "irodalom",
         "muveszet"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://brandart.studio/",
         "https://www.brandart.studio/",
         "https://www.brandart.studio/tagfelvetel"
       ],
-      "errors": [
-        {
-          "url": "https://brandart.studio/",
-          "error": "<urlopen error timed out>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -1016,16 +1019,18 @@
         "media",
         "egyhaz",
         "irodalom",
-        "muveszet",
-        "sport",
-        "csalad"
+        "sport"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 1,
       "checkedUrls": [
-        "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
         "https://volksgruppen.orf.at/magyarok/stories/3361229/"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
+          "error": "<urlopen error timed out>"
+        }
+      ],
       "flags": []
     },
     {
@@ -1142,15 +1147,20 @@
       ],
       "activityCategories": [],
       "signals": [
-        "egyhaz",
-        "irodalom"
+        "egyhaz"
       ],
-      "pagesChecked": 2,
-      "checkedUrls": [
-        "https://pazmaneum.katolikus.hu/",
-        "https://pazmaneum.katolikus.hu/?page_id=21"
+      "pagesChecked": 0,
+      "checkedUrls": [],
+      "errors": [
+        {
+          "url": "https://pazmaneum.katolikus.hu/",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://pazmaneum.katolikus.hu/?page_id=21",
+          "error": "<urlopen error timed out>"
+        }
       ],
-      "errors": [],
       "flags": []
     },
     {
@@ -1457,22 +1467,9 @@
         "kultura"
       ],
       "activityCategories": [],
-      "signals": [
-        "oktatas",
-        "neptanc",
-        "szinhaz",
-        "media",
-        "egyhaz",
-        "diak",
-        "irodalom",
-        "muveszet"
-      ],
-      "pagesChecked": 3,
-      "checkedUrls": [
-        "https://europaclub.at/",
-        "https://europaclub.at/rolunk/europa-club-tortenete/",
-        "https://europaclub.at/de/kontakt/"
-      ],
+      "signals": [],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [],
       "flags": []
     },
@@ -1573,15 +1570,15 @@
       "errors": [
         {
           "url": "https://www.martinus.at/pfarre/1122",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -1830,20 +1827,19 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "nepzene",
         "media",
-        "egyhaz",
         "irodalom",
-        "muveszet",
-        "sport",
-        "csalad"
+        "sport"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 1,
       "checkedUrls": [
-        "https://www.burgenland.at/service/medienservice/aktuelle-meldungen/detail/lh-doskozil-haus-der-volksgruppen-setzt-meilenstein-fuer-vielfalt-und-zusammenhalt/",
         "https://burgenland.orf.at/stories/3372614/"
       ],
       "errors": [
+        {
+          "url": "https://www.burgenland.at/service/medienservice/aktuelle-meldungen/detail/lh-doskozil-haus-der-volksgruppen-setzt-meilenstein-fuer-vielfalt-und-zusammenhalt/",
+          "error": "<urlopen error timed out>"
+        },
         {
           "url": "https://www.oberwart.gv.at/stadt/termine/detail/termin/50-jahre-volksgruppengesetz-erreichtes-status-quo",
           "error": "HTTP Error 404: Not Found"
@@ -2012,17 +2008,13 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
         "https://www.grazimagyaregyesuelet.at/magyar-katolikus-k%C3%B6z%C3%B6ss%C3%A9g-magyar-evang%C3%A9likus-gy%C3%BClekezet/",
-        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar"
+        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar",
+        "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
       ],
-      "errors": [
-        {
-          "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-          "error": "<urlopen error timed out>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2077,13 +2069,17 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
-        "https://diaszpora.katolikus.hu/kozossegek/ungarnseelsorgezentrum-d-diozese-linz",
         "https://rolunk.at/kultura/nem-csak-a-sajat-levesunket-melegitjuk-kozossegepito-kuldetes-felso-ausztriaban-es-azon-tul/",
         "https://rolunk.at/ausztriai-magyar-egyesuletek/"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://diaszpora.katolikus.hu/kozossegek/ungarnseelsorgezentrum-d-diozese-linz",
+          "error": "<urlopen error timed out>"
+        }
+      ],
       "flags": []
     },
     {
@@ -2097,16 +2093,14 @@
       "signals": [
         "egyhaz"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
+      ],
       "errors": [
         {
-          "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
-          "error": "<urlopen error timed out>"
-        },
-        {
           "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -2128,15 +2122,18 @@
         "irodalom",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 1,
       "checkedUrls": [
-        "https://katolikus.at/",
-        "https://diaszpora.katolikus.hu/kozossegek/wiener-ungarische-katholische-gemeinde"
+        "https://katolikus.at/"
       ],
       "errors": [
         {
+          "url": "https://diaszpora.katolikus.hu/kozossegek/wiener-ungarische-katholische-gemeinde",
+          "error": "<urlopen error timed out>"
+        },
+        {
           "url": "https://archiv.katolikus.hu/ujember/Archivum/2003.08.17/1502.html",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -2476,16 +2473,12 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 2,
       "checkedUrls": [
+        "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
         "https://hd.gorogkatolikus.hu/Magyar-gorogkatolikus-lelkeszseg-alakult-Becsben-2023-junius-06"
       ],
-      "errors": [
-        {
-          "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
-          "error": "<urlopen error timed out>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2508,7 +2501,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error timed out>"
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
         }
       ],
       "flags": []
@@ -3224,17 +3217,18 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
-        "egyhaz",
-        "diak",
-        "irodalom"
+        "egyhaz"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 1,
       "checkedUrls": [
-        "https://lexikon.katolikus.hu/M/Magyar%20Pax%20Romana%20Katolikus%20%C3%89rtelmis%C3%A9gi%20Mozgalom.html",
         "https://www.icmica-miic.org/2012/03/oesterreich/"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://lexikon.katolikus.hu/M/Magyar%20Pax%20Romana%20Katolikus%20%C3%89rtelmis%C3%A9gi%20Mozgalom.html",
+          "error": "<urlopen error timed out>"
+        }
+      ],
       "flags": []
     },
     {
