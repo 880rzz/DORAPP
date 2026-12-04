@@ -1,30 +1,30 @@
-/* Search-first home only. Reuse the editorial atlas system for the inner pages. */
+/* Search-first home. Typography, surfaces and controls use the shared DÖR system. */
 .world-home .discovery-shell { width:min(calc(100% - var(--gutter) * 2), 1000px) }
-.discovery-hero { background:var(--paper); border-bottom:1px solid var(--line); padding:clamp(36px,5.4vw,70px) 0 clamp(35px,4.7vw,62px) }
-.discovery-intro { max-width:76ch; margin-bottom:clamp(24px,3.8vw,40px) }
+.discovery-hero { background:var(--paper); border-bottom:1px solid var(--line); padding:var(--hero-space) 0 }
+.discovery-intro { max-width:76ch; margin-bottom:clamp(20px,3vw,32px) }
 .discovery-intro .eyebrow { margin:0 0 12px }
-.discovery-intro h1,.discovery-results-title,.discovery-result-head h3 { margin:0; color:var(--atlas-ink); font-family:var(--atlas-serif); font-weight:600 }
-.discovery-intro h1 { font-size:clamp(2rem,4.7vw,3.8rem); letter-spacing:-.025em; line-height:1.04; text-wrap:balance }
-.discovery-intro p:last-child { color:var(--atlas-muted); font-size:clamp(1rem,1.45vw,1.19rem); line-height:1.55; margin:15px 0 0; max-width:58ch }
+.discovery-intro h1,.discovery-results-title,.discovery-result-head h3 { margin:0; color:var(--atlas-ink); font-family:var(--atlas-font); font-weight:650 }
+.discovery-intro h1 { font-size:var(--type-title); letter-spacing:-.026em; line-height:1.12; text-wrap:balance }
+.discovery-intro p:last-child { color:var(--atlas-muted); font-size:clamp(1rem,.95rem + .26vw,1.125rem); line-height:1.55; margin:15px 0 0; max-width:58ch }
 .discovery-form { max-width:850px }
 .discovery-query-label,.discovery-filters label { color:var(--atlas-ink); display:grid; gap:6px; min-width:0; font-size:.875rem; font-weight:700 }
 .discovery-main-field { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:7px }
 .discovery-main-field input,.discovery-filters input,.discovery-filters select { background:#fff; min-width:0; width:100%; min-height:46px; border:1px solid var(--input-line); padding:9px 11px; border-radius:var(--radius); color:var(--text); font:inherit; font-size:1rem; font-weight:500 }
-.discovery-main-field input { min-height:56px; padding-inline:15px }
+.discovery-main-field input { min-height:52px; padding-inline:15px }
 .discovery-form input::placeholder { color:var(--atlas-muted); opacity:1 }
-.discovery-submit { min-width:112px; min-height:56px; font-size:1rem; line-height:1.2 }
+.discovery-submit { min-width:112px; min-height:52px; font-size:1rem; line-height:1.2 }
 .discovery-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:17px }
 .discovery-clear { padding:0; margin-top:4px }
 .world-home :is(#discoveryResults,#discoveryOrganizations,#discoveryEvents,#discoveryClear)[hidden] { display:none }
-.discovery-results { padding:clamp(28px,5vw,56px) 0 }
-.discovery-results-title { font-size:clamp(1.7rem,3vw,2.25rem); line-height:1.15 }
+.discovery-results { padding:var(--section-space) 0 }
+.discovery-results-title { font-size:var(--type-section); line-height:1.2 }
 .discovery-status { color:var(--atlas-muted); margin:8px 0 20px; line-height:1.5 }
 .discovery-status:empty { display:none }
 .discovery-results-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,4vw,42px); margin-block-start:18px }
 .discovery-results-grid:has(> [hidden]) { grid-template-columns:minmax(0,1fr) }
 .discovery-result-group { min-width:0 }
 .discovery-result-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; padding:0 0 10px; border-bottom:1px solid var(--input-line) }
-.discovery-result-head h3 { font-size:clamp(1.25rem,2.4vw,1.65rem); line-height:1.25 }
+.discovery-result-head h3 { font-size:var(--type-card); line-height:1.35 }
 .discovery-count { color:var(--atlas-muted); font-size:.875rem }
 .discovery-result-list { min-width:0; overflow-wrap:anywhere; color:var(--atlas-muted); line-height:1.5 }
 .discovery-result-list :where(ul,ol) { margin:0; list-style:none; padding:0 }
@@ -37,8 +37,9 @@
 .discovery-disclosure { border-bottom:1px solid var(--line) }
 .discovery-disclosure:first-child { border-top:1px solid var(--line) }
 .discovery-disclosure > summary { cursor:pointer; color:var(--atlas-link); min-height:48px; display:flex; gap:12px; justify-content:space-between; align-items:center; padding:9px 1px; font-size:1rem; font-weight:650; list-style:none }
+.discovery-disclosure > summary > span:first-child { min-width:0; overflow-wrap:anywhere }
 .discovery-disclosure > summary::-webkit-details-marker { display:none }
-.discovery-disclosure-icon { display:grid; place-items:center; flex:0 0 28px; min-height:28px; border:1px solid var(--line); border-radius:var(--radius); color:var(--atlas-link); font-size:1.15rem; line-height:1; font-weight:500 }
+.discovery-disclosure-icon { display:grid; place-items:center; flex:0 0 28px; min-height:28px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--atlas-ink); font-size:1.05rem; line-height:1; font-weight:500 }
 .discovery-disclosure-icon::after { content:"+" }
 .discovery-disclosure[open] .discovery-disclosure-icon::after { content:"−" }
 .discovery-disclosure > summary:hover span:first-child { text-decoration:underline; text-underline-offset:.18em }

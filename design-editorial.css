@@ -2,40 +2,48 @@
    Shared visual layer. The base stylesheet retains component structure and interaction states.
    Keep atlas type, surfaces, focus and spacing here; do not encode data or map status here. */
 :root {
-  --bg:#fff; --text:#1d1d1f; --muted:#6e6e73; --accent:#245a81; --accent-strong:#174563;
-  --max:1280px; --radius:5px; --header-height:64px;
-  --paper:#f8f7f2; --soft:#f3f2ed; --line:#d6d7ce; --input-line:#82877e;
-  --atlas-ink:#22362e; --atlas-link:#23513d; --atlas-muted:#535b54;
-  --atlas-serif:Georgia,"Times New Roman",serif;
+  --bg:#fff; --text:#1d1d1f; --muted:#55555c;
+  --accent:#0057b7; --accent-strong:#00478f;
+  --max:1160px; --radius:10px; --header-height:64px;
+  --paper:#f5f5f7; --soft:#eeeef1; --line:#d6d6dc; --input-line:#82828c;
+  --atlas-ink:var(--text); --atlas-link:var(--accent); --atlas-muted:var(--muted);
+  /* Select the local Apple system face without redistributing any font. */
+  --atlas-font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --type-title:clamp(1.75rem,1.30rem + 1.65vw,2.375rem);
+  --type-section:clamp(1.35rem,1.10rem + .9vw,1.75rem);
+  --type-card:clamp(1.05rem,.98rem + .25vw,1.18rem);
+  --type-body:1rem;
+  --type-small:.875rem;
   --gutter:clamp(16px,4vw,36px);
-  --section-space:clamp(36px,5.4vw,76px);
+  --section-space:clamp(30px,4.2vw,58px);
+  --hero-space:clamp(30px,5vw,60px);
 }
 html { scroll-padding-top:calc(var(--header-height) + 16px); overflow-y:scroll }
-body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:0 }
+body { margin:0; background:var(--bg); color:var(--text); font-family:var(--atlas-font); font-size:var(--type-body); line-height:1.55; letter-spacing:0 }
 .wrap { width:min(calc(100% - var(--gutter) * 2),var(--max)); margin-inline:auto }
-h1,h2,h3,h4 { letter-spacing:0 }
+h1,h2,h3,h4 { font-family:inherit; letter-spacing:-.014em; color:var(--atlas-ink); overflow-wrap:anywhere }
 :where(a,button,summary,input,select,textarea):focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 main a:not(.btn) { text-underline-offset:.18em }
-.topbar { background:var(--paper); border-bottom:1px solid var(--line); backdrop-filter:none }
+.topbar { background:var(--bg); border-bottom:1px solid var(--line); backdrop-filter:none }
 .navrow { height:var(--header-height); gap:16px }
-.brand { gap:10px; white-space:nowrap; color:var(--atlas-ink); font-weight:750 }
-.mark { flex:0 0 auto; width:34px; height:34px; border:1px solid var(--atlas-link); border-radius:var(--radius); background:transparent; color:var(--atlas-link) }
+.brand { gap:10px; white-space:nowrap; color:var(--atlas-ink); font-weight:650 }
+.mark { flex:0 0 auto; width:34px; height:34px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--atlas-ink) }
 .topbar nav { gap:clamp(14px,2.4vw,28px) }
 .topbar nav a { display:flex; align-items:center; min-height:44px; font-size:.875rem; color:var(--atlas-ink) }
 .topbar nav a:hover,.topbar nav a:focus-visible { text-decoration:underline; text-underline-offset:.25em }
 .menu-toggle { border-radius:var(--radius) }
 
-.eyebrow { color:var(--atlas-link); font-size:.75rem; letter-spacing:.075em; font-weight:700 }
-.hero { padding:clamp(28px,5vw,68px) 0; border-bottom:1px solid var(--line); background:var(--paper) }
+.eyebrow { color:var(--atlas-muted); font-size:.8125rem; letter-spacing:.035em; font-weight:600; text-transform:none }
+.hero { padding:var(--hero-space) 0; border-bottom:1px solid var(--line); background:var(--paper) }
 body[data-country] .hero { contain:layout paint style }
 .hero h1,.world-intro h1,.section h2,.global-organization-head h2,.global-calendar-head h2 {
-  font-family:var(--atlas-serif); font-weight:600; color:var(--atlas-ink); letter-spacing:0;
+  font-family:var(--atlas-font); font-weight:650; color:var(--atlas-ink); letter-spacing:-.023em;
 }
-.hero h1,.world-intro h1 { margin:9px 0 12px; font-size:clamp(2rem,4vw,3.55rem); line-height:1.04; text-wrap:balance; overflow-wrap:break-word }
-.hero h1 { max-width:28ch }
+.hero h1,.world-intro h1 { margin:9px 0 12px; font-size:var(--type-title); line-height:1.12; text-wrap:balance; overflow-wrap:break-word }
+.hero h1 { max-width:34ch }
 .hero h1 span,.world-intro h1 span { color:inherit }
 .lead,.hero-proof,.hero-note { max-width:76ch; color:var(--atlas-muted); line-height:1.6 }
-.lead { font-size:clamp(1.02rem,1.3vw,1.18rem) }
+.lead { font-size:clamp(1rem,.95rem + .26vw,1.125rem) }
 .hero-note { border-radius:var(--radius); background:var(--bg); padding:20px }
 .hero-actions { gap:10px; margin-top:22px }
 .btn,.text-btn,.organization-more,.directory-reset,.world-map-toolbar button,.country-map-toolbar button {
@@ -43,13 +51,13 @@ body[data-country] .hero { contain:layout paint style }
 }
 .btn { border-color:var(--input-line); color:var(--atlas-link); background:var(--bg); padding:10px 15px }
 .btn.primary { background:var(--atlas-link); border-color:var(--atlas-link); color:#fff }
-.btn.primary:hover { background:var(--atlas-ink); border-color:var(--atlas-ink) }
+.btn.primary:hover { background:var(--accent-strong); border-color:var(--accent-strong) }
 .btn:not(.primary):hover,.organization-more:hover,.directory-reset:hover { background:var(--soft); border-color:var(--atlas-link) }
 .text-btn { color:var(--atlas-link); text-underline-offset:.18em }
 .section,.global-organizations-section,.global-calendar-section { padding:var(--section-space) 0 }
 .section.muted,.muted,.global-organizations-section { background:var(--paper) }
-.section h2,.global-organization-head h2,.global-calendar-head h2 { font-size:clamp(1.65rem,2.5vw,2.45rem); line-height:1.15; margin-block:8px 14px }
-.section h3 { letter-spacing:0 }
+.section h2,.global-organization-head h2,.global-calendar-head h2 { font-size:var(--type-section); line-height:1.2; margin-block:6px 12px }
+.section h3 { font-size:var(--type-card); line-height:1.35; letter-spacing:-.012em; font-weight:650 }
 .section p,.section li { line-height:1.66 }
 .section-head { gap:24px; margin-bottom:22px }
 .section-head p { color:var(--atlas-muted); max-width:68ch }
@@ -62,17 +70,16 @@ body[data-country] .hero { contain:layout paint style }
 .world-gateway-inner { display:grid; gap:0 }
 .atlas-masthead { display:grid; grid-template-columns:minmax(0,1.24fr) minmax(0,1fr); gap:clamp(22px,5vw,64px); align-items:end; margin-bottom:clamp(20px,2.4vw,28px) }
 .world-intro { max-width:none }
-.world-intro h1 { font-size:clamp(2rem,3.55vw,3.2rem) }
 .world-intro p { margin:0; max-width:56ch; color:var(--atlas-muted); font-size:clamp(1rem,1.2vw,1.12rem); line-height:1.5 }
 .global-search { width:100%; min-width:0; max-width:none; margin:0 }
 .global-search>label { margin-bottom:7px; color:var(--atlas-ink); font-size:.875rem; font-weight:700 }
 .global-search-control input { min-height:52px; padding:12px 48px 12px 14px; border:1px solid var(--input-line); border-radius:var(--radius); font-size:1rem; box-shadow:none }
 .global-search-icon { right:15px; color:var(--atlas-link) }
 .global-search-hint { margin:6px 0 0; color:var(--atlas-muted); font-size:.81rem; line-height:1.4 }
-.global-search-suggestions { top:calc(100% - 18px); max-height:min(50svh,440px); padding:4px; border-radius:var(--radius); border-color:var(--input-line); box-shadow:0 8px 20px #22362e20 }
+.global-search-suggestions { top:calc(100% - 18px); max-height:min(50svh,440px); padding:4px; border-radius:var(--radius); border-color:var(--input-line); box-shadow:0 8px 20px #2020301a }
 .global-search-suggestions button { min-height:44px; gap:10px; border-radius:0 }
 .global-search-suggestions button + button { border-top:1px solid var(--line) }
-.global-search-suggestions button.active { background:#e9efe9 }
+.global-search-suggestions button.active { background:#e8f1fc }
 .global-search-suggestions button:focus-visible { outline-offset:-2px }
 
 .atlas-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(205px,.29fr); gap:clamp(16px,2.3vw,30px); align-items:start }
@@ -89,11 +96,12 @@ body[data-country] .hero { contain:layout paint style }
 .world-map-toolbar button:focus-visible,.country-map-toolbar button:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
 .world-map-toolbar span,.country-map-toolbar span { color:var(--atlas-muted) }
 .world-map-viewport,.country-map-viewport { border-radius:2px; background:#fff }
-.world-map-viewport { height:clamp(320px,47vw,586px); border:1px solid #e8e9e3 }
+.world-map-viewport { height:clamp(320px,47vw,586px); border:1px solid var(--line) }
 .world-map-status { padding:8px 4px 1px; min-height:31px; color:var(--atlas-muted); line-height:1.45; font-size:.83rem }
 .world-map-shell:fullscreen .atlas-map-head,.world-map-shell.map-fullscreen-fallback .atlas-map-head { margin:0 }
 .world-map-shell:fullscreen .world-map-viewport,.world-map-shell.map-fullscreen-fallback .world-map-viewport { height:100% }
 .world-legend { display:grid; gap:9px; margin-top:9px; color:var(--atlas-muted); line-height:1.4 }
+.world-legend span { min-width:0; overflow-wrap:anywhere }
 .world-legend i { flex:0 0 14px; border-radius:2px }
 .world-legend .legend-ready { background:#91cbaa }
 .world-legend .legend-building { background:#e6bb74 }
@@ -122,7 +130,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible { border-color:v
 .global-organization-list { gap:0 }
 .global-organization-row { height:auto; min-height:0; padding-block:17px; overflow:visible; border-color:var(--line); animation:none }
 .global-organization-row:nth-child(odd) { border-color:var(--line) }
-.global-organization-row:hover { background:#e9eee7 }
+.global-organization-row:hover { background:var(--paper) }
 .global-organization-copy { overflow:visible }
 .global-organization-row h3 { display:block; overflow:visible; margin:4px 0; font-size:1.05rem; line-height:1.35; overflow-wrap:anywhere }
 .global-organization-row h3 a,.global-organization-link { color:var(--atlas-link) }
@@ -135,7 +143,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible { border-color:v
   min-height:0; border:1px solid var(--line); border-radius:var(--radius); box-shadow:none; background:#fff;
 }
 .card,.event,.article-card,.global-event-card,.umbrella-card,.choice-card,.directory-result { padding:clamp(14px,1.8vw,22px) }
-.card h3,.event h3,.article-card h3,.global-event-card h3 { display:block; overflow:visible; font-size:1.09rem; line-height:1.35; text-wrap:wrap; overflow-wrap:anywhere }
+.card h3,.event h3,.article-card h3,.global-event-card h3 { display:block; overflow:visible; font-size:var(--type-card); line-height:1.35; text-wrap:wrap; overflow-wrap:anywhere }
 .card p,.event p,.global-event-card p { color:var(--atlas-muted) }
 .fit-text-long { font-size:.96rem!important; line-height:1.4!important }
 .fit-text-very-long { font-size:.9rem!important; line-height:1.45!important; overflow-wrap:anywhere }
@@ -144,7 +152,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible { border-color:v
 .links,.event-links { gap:10px 14px }
 .choice-card:hover { border-color:var(--atlas-link); transform:none; box-shadow:none }
 .choice-card.primary-choice { background:var(--atlas-link); border-color:var(--atlas-link) }
-.choice-card.primary-choice span,.choice-card.primary-choice small { color:#f1f5f0 }
+.choice-card.primary-choice span,.choice-card.primary-choice small { color:#f4f7fb }
 .country-map-board { min-height:0 }
 .country-region-button { border-radius:var(--radius); min-height:44px; height:auto; overflow:visible }
 .country-region-button span { min-width:0; overflow-wrap:anywhere; line-height:1.28 }
@@ -159,15 +167,31 @@ footer { padding:38px 0 52px; border-top:1px solid var(--line); background:var(-
 footer a { display:inline-flex; align-items:center; min-height:24px; color:var(--atlas-ink) }
 footer a:hover { color:var(--atlas-link) }
 .footer-grid { gap:24px }
-.consent-banner { border-color:var(--line); border-radius:var(--radius); box-shadow:0 8px 24px #22362e24 }
+.footer-grid > * { min-width:0; overflow-wrap:anywhere }
+.footer-grid a { max-width:100%; overflow-wrap:anywhere }
+.consent-banner { border-color:var(--line); border-radius:var(--radius); box-shadow:0 8px 24px #20203021 }
+.consent-settings { width:fit-content; max-width:100%; text-align:start; overflow-wrap:anywhere }
 .consent-actions button { min-height:44px; border-radius:var(--radius); border-color:var(--input-line) }
 .consent-actions .consent-accept { background:var(--atlas-link); border-color:var(--atlas-link) }
+/* The same system applies to generated country and detail pages, not only the homepage. */
+main > .wrap { min-width:0 }
+:where(.card,.event,.article-card,.directory-result,.directory-result-card,.event-directory-card,.wiki-item) { overflow-wrap:anywhere }
+body[data-country] .directory-card-kind,body[data-country] .event-card-category {
+  color:var(--atlas-muted); letter-spacing:.025em; text-transform:none; font-size:.8125rem;
+}
+body[data-country] .directory-card-location,body[data-country] .event-card-meta,
+body[data-country] .event-card-source { color:var(--atlas-muted) }
+body[data-country] .directory-card-date,body[data-country] .event-card-date { color:var(--atlas-ink) }
+.wiki-filters input,.wiki-filters select { border-color:var(--input-line); color:var(--text); border-radius:var(--radius) }
+.wiki-results h2 { font-size:var(--type-card); line-height:1.35 }
+.wiki-meta,.wiki-source,.map-credit { font-size:var(--type-small) }
+button,input,select,textarea { font-family:inherit }
 body:not(.world-home) main { overflow:clip }
 body:not(.world-home) .hero-actions a,body:not(.world-home) .trust-grid a { overflow-wrap:anywhere }
 
 @media(max-width:900px) {
   .trust-grid { grid-template-columns:1fr; gap:14px }
-  .topbar nav { top:calc(var(--header-height) + 5px); gap:0; border-radius:var(--radius); background:var(--paper); border-color:var(--line); box-shadow:0 8px 24px #22362e20; backdrop-filter:none }
+  .topbar nav { top:calc(var(--header-height) + 5px); gap:0; border-radius:var(--radius); background:var(--paper); border-color:var(--line); box-shadow:0 8px 24px #2020301a; backdrop-filter:none }
   .topbar nav a { border-radius:0 }
   .topbar nav a + a { border-top:1px solid var(--line) }
   .global-calendar-head { flex-direction:column; align-items:stretch }
@@ -192,10 +216,9 @@ body:not(.world-home) .hero-actions a,body:not(.world-home) .trust-grid a { over
   .footer-grid { gap:18px }
 }
 @media(max-width:390px) {
-  .world-intro h1,.hero h1 { font-size:clamp(1.75rem,8vw,2.1rem) }
   .country-map-board { grid-template-columns:minmax(0,1fr) }
   .global-organization-row { gap:8px }
-  .global-organization-link { font-size:.8rem }
+  .global-organization-link { font-size:var(--type-small) }
   .global-organization-filters label,.global-calendar-filters label { min-width:0 }
 }
 @media(prefers-reduced-motion:reduce) {
