@@ -79,6 +79,7 @@ jobs:
           python scripts/generate_sitemap.py
           python scripts/validate_global.py
           python scripts/validate_static_output.py
+          python scripts/diagnose_dorapp.py --output "$RUNNER_TEMP/dorapp-diagnostics.json"
       - name: Commit source-backed changes
         run: |
           if [ -z "$(git status --porcelain -- data/organizations.json data/member-event-sources-ecosystem.json data/events.json data/member-programs-ecosystem.json data/source-health.json data/articles.json data/taxonomy-audit.json data/global.json data/global-search-index.json data/global-events.json data/countries countries assets/maps sitemap.xml szervezetek oktatas esemenyek tartomanyok kategoriak entity.jsonld ai-entry.json adatminoseg.html)" ]; then
@@ -125,6 +126,7 @@ jobs:
               python scripts/generate_sitemap.py
               python scripts/validate_global.py
               python scripts/validate_static_output.py
+              python scripts/diagnose_dorapp.py --output "$RUNNER_TEMP/dorapp-diagnostics.json"
               git add data/organizations.json data/member-event-sources-ecosystem.json data/events.json data/member-programs-ecosystem.json data/source-health.json data/articles.json data/taxonomy-audit.json data/education-site-health.json data/global.json data/global-search-index.json data/global-events.json data/countries countries assets/maps sitemap.xml szervezetek oktatas esemenyek tartomanyok kategoriak entity.jsonld ai-entry.json adatminoseg.html
               if git diff --cached --quiet; then
                 echo "No data changes remain after rebasing"

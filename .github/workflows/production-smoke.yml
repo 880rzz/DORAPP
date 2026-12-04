@@ -8,6 +8,9 @@ on:
     workflows: ["Validate and persist DORAPP static build"]
     types: [completed]
   workflow_dispatch:
+  schedule:
+    # UTC, after the scheduled data refreshes; verify latest completed Pages SHA.
+    - cron: "43 7 * * *"
 
 permissions:
   contents: read
@@ -30,8 +33,31 @@ jobs:
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          EXPECTED_SHA: ${{ github.event_name != 'schedule' && (github.event.workflow_run.head_sha || github.sha) || '' }}
         run: python scripts/pages_release.py --expected "$EXPECTED_SHA"
+      - name: Diagnose the data actually deployed
+        env:
+          RELEASE_SHA: ${{ steps.release.outputs.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$RELEASE_SHA"
+          snapshot="$RUNNER_TEMP/dorapp-pages-snapshot"
+          git worktree add --detach "$snapshot" "$RELEASE_SHA"
+          status=0
+          python scripts/diagnose_dorapp.py --root "$snapshot" --output "$RUNNER_TEMP/dorapp-live-diagnostics.json" || status=1
+          python scripts/audit_profile_surfaces.py --root "$snapshot" --report "$RUNNER_TEMP/dorapp-live-profiles.json" || status=1
+          git worktree remove "$snapshot"
+          exit "$status"
+      - name: Preserve deployed diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dorapp-deployed-diagnostics
+          path: |
+            ${{ runner.temp }}/dorapp-live-diagnostics.json
+            ${{ runner.temp }}/dorapp-live-profiles.json
+          retention-days: 30
+          if-no-files-found: warn
       - name: Verify representative live routes and trust surfaces
         env:
           RELEASE_SHA: ${{ steps.release.outputs.sha }}
