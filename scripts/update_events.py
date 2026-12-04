@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
+from urllib.parse import urlsplit
 import json,re,time,urllib.request,urllib.parse,threading
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
@@ -468,6 +469,67 @@ def source_event_allowed(event, source_cfg):
         return True
     return any(re.search(pattern,haystack,re.I) for pattern in included)
 
+def source_error_status(ex):
+    code=getattr(ex,"code",None)
+    msg=str(ex)
+    if code in (401,403):
+        status="site-blocked"
+    elif code==404:
+        status="not-found"
+    elif code==429:
+        status="rate-limited"
+    elif "CERTIFICATE_VERIFY_FAILED" in msg or "SSL:" in msg:
+        status="tls-error"
+    elif any(s in msg for s in ("Network is unreachable","No address associated with hostname","Name or service not known","Connection refused","timed out")):
+        status="network-error"
+    else:
+        status="error"
+    return status
+
+def audit_calendar_source(org, source_cfg, country=None):
+    """Distinguish empty feeds from incomplete detail retrieval; keep valid items."""
+    source = source_cfg["url"]
+    row = {
+        "organizationId": org["id"], "source": source, "checkedAt": datetime.now(timezone.utc).isoformat(),
+        "status": "unknown", "eventsFound": 0, "pagesChecked": 0,
+        "detailPagesAttempted": 0, "detailIssues": {},
+    }
+    if source_cfg.get("inclusionRule") and not source_cfg.get("includeRegex"):
+        row.update(status="configuration-error", error="inclusionRule requires includeRegex before automatic ingestion")
+        return row, []
+
+    def is_pdf(url, media_type):
+        return media_type.split(";", 1)[0].strip().lower() == "application/pdf" or urlsplit(url).path.lower().endswith(".pdf")
+
+    try:
+        events, candidates, media_type = collect_page(source, org, source)
+        row["pagesChecked"] = 1
+        if is_pdf(source, media_type):
+            row.update(status="parser-gap", error="PDF event source requires a dedicated parser")
+            return row, []
+        for url in dict.fromkeys(candidates):
+            row["detailPagesAttempted"] += 1
+            try:
+                subevents, _, sub_type = collect_page(url, org, source)
+                row["pagesChecked"] += 1
+                issue = "parser-gap" if is_pdf(url, sub_type) else None
+                if issue is None:
+                    events.extend(subevents)
+            except Exception as ex:
+                issue = source_error_status(ex)
+            if issue:
+                issues = row["detailIssues"]
+                issues[issue] = issues.get(issue, 0) + 1
+        collected = [e for e in events if futureish(e["startDate"], e.get("endDate"))]
+        collected = [e for e in dedupe_events(collected, country) if source_event_allowed(e, source_cfg)]
+        row["eventsFound"] = len(collected)
+        row["status"] = "partial" if row["detailIssues"] else ("ok-events" if collected else "ok-no-structured-event")
+        return row, collected
+    except Exception as ex:
+        row.update(status=source_error_status(ex), error=str(ex)[:220])
+        return row, []
+
+
 def main():
     orgdb=json.loads(ORG_FILE.read_text(encoding="utf-8"))
     old=json.loads(EVENT_FILE.read_text(encoding="utf-8")) if EVENT_FILE.exists() else {"events":[]}
@@ -476,40 +538,6 @@ def main():
         event["startDate"]=normalize_iso_datetime(event.get("startDate"))
         event["endDate"]=normalize_iso_datetime(event.get("endDate"))
     health=[]
-    def audit_source(org,source_cfg):
-        source=source_cfg["url"]
-        row={"organizationId":org["id"],"source":source,"checkedAt":datetime.now(timezone.utc).isoformat(),
-             "status":"unknown","eventsFound":0,"pagesChecked":0}
-        collected=[]
-        try:
-            events,candidates,_=collect_page(source,org,source); row["pagesChecked"]=1
-            collected.extend(e for e in events if futureish(e["startDate"],e.get("endDate")))
-            for u in candidates:
-                try:
-                    subevents,_,_=collect_page(u,org,source); row["pagesChecked"]+=1
-                    collected.extend(e for e in subevents if futureish(e["startDate"],e.get("endDate")))
-                except Exception:
-                    continue
-            collected=dedupe_events(collected, "at")
-            collected=[e for e in collected if source_event_allowed(e,source_cfg)]
-            row["eventsFound"]=len(collected)
-            row["status"]="ok-events" if collected else "ok-no-structured-event"
-        except Exception as ex:
-            code=getattr(ex,"code",None)
-            msg=str(ex)
-            if code in (401,403):
-                row["status"]="site-blocked"
-            elif code==429:
-                row["status"]="rate-limited"
-            elif "CERTIFICATE_VERIFY_FAILED" in msg or "SSL:" in msg:
-                row["status"]="tls-error"
-            elif any(s in msg for s in ("Network is unreachable","No address associated with hostname","Name or service not known","Connection refused","timed out")):
-                row["status"]="network-error"
-            else:
-                row["status"]="error"
-            row["error"]=msg[:220]
-        return row,collected
-
     def ingest_sources(org):
         """Return the canonical set of automatic event sources.
 
@@ -529,7 +557,7 @@ def main():
 
     jobs=[(org,source_cfg) for org in orgdb["organizations"] for source_cfg in ingest_sources(org)]
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futures=[pool.submit(audit_source,org,source_cfg) for org,source_cfg in jobs]
+        futures=[pool.submit(audit_calendar_source,org,source_cfg,"at") for org,source_cfg in jobs]
         for future in as_completed(futures):
             row,collected=future.result()
             health.append(row)

@@ -61,68 +61,10 @@ def internal_event(event: dict) -> dict:
     return result
 
 
-def audit_source(entity: dict, source_cfg: dict):
-    source = source_cfg["url"]
-    row = {
-        "entityId": entity["id"],
-        "entityType": entity["_entityType"],
-        "source": source,
-        "checkedAt": datetime.now(timezone.utc).isoformat(),
-        "status": "unknown",
-        "eventsFound": 0,
-        "pagesChecked": 0,
-    }
-    if source_cfg.get("inclusionRule") and not source_cfg.get("includeRegex"):
-        row["status"] = "configuration-error"
-        row["error"] = "inclusionRule requires includeRegex before automatic ingestion"
-        return row, []
-
-    collected = []
-    try:
-        events, candidates, content_type = core.collect_page(source, entity, source)
-        row["pagesChecked"] = 1
-        if content_type == "application/pdf" or source.lower().endswith(".pdf"):
-            row["status"] = "parser-gap"
-            row["error"] = "PDF event source requires a dedicated parser"
-            return row, []
-        collected.extend(e for e in events if core.futureish(e["startDate"], e.get("endDate")))
-        for url in candidates:
-            try:
-                subevents, _, sub_type = core.collect_page(url, entity, source)
-                row["pagesChecked"] += 1
-                if sub_type != "application/pdf" and not url.lower().endswith(".pdf"):
-                    collected.extend(
-                        e for e in subevents if core.futureish(e["startDate"], e.get("endDate"))
-                    )
-            except Exception:
-                continue
-        collected = core.dedupe_events(collected)
-        collected = [e for e in collected if core.source_event_allowed(e, source_cfg)]
-        row["eventsFound"] = len(collected)
-        row["status"] = "ok-events" if collected else "ok-no-structured-event"
-    except Exception as ex:
-        code = getattr(ex, "code", None)
-        message = str(ex)
-        if code in (401, 403):
-            row["status"] = "site-blocked"
-        elif code == 429:
-            row["status"] = "rate-limited"
-        elif "CERTIFICATE_VERIFY_FAILED" in message or "SSL:" in message:
-            row["status"] = "tls-error"
-        elif any(
-            token in message
-            for token in (
-                "Network is unreachable",
-                "No address associated with hostname",
-                "Name or service not known",
-                "Connection refused",
-                "timed out",
-            )
-        ):
-            row["status"] = "network-error"
-        else:
-            row["status"] = "error"
-        row["error"] = message[:220]
+def audit_source(entity: dict, source_cfg: dict, country=None):
+    row, collected = core.audit_calendar_source(entity, source_cfg, country)
+    row["entityId"] = row.pop("organizationId")
+    row["entityType"] = entity["_entityType"]
     return row, collected
 
 
@@ -157,7 +99,7 @@ def refresh_country(country: str) -> tuple[int, int]:
 
     health = []
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = [pool.submit(audit_source, entity, source_cfg) for entity, source_cfg in jobs]
+        futures = [pool.submit(audit_source, entity, source_cfg, country) for entity, source_cfg in jobs]
         for future in as_completed(futures):
             row, collected = future.result()
             health.append(row)
