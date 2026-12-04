@@ -636,8 +636,13 @@ async function init(){
   bindOrganizationDirectory();
   bindCalendar();
 
-  $("#globalSearch")?.addEventListener("focus",()=>{void ensureSearchIndex();});
-  $("#globalSearch")?.addEventListener("input",()=>{void ensureSearchIndex();});
+  const globalSearch = $("#globalSearch");
+  globalSearch?.addEventListener("focus",()=>{void ensureSearchIndex();});
+  globalSearch?.addEventListener("input",()=>{void ensureSearchIndex();});
+  // A fast keystroke or an autofocus action can precede this deferred initialization.
+  if(globalSearch && (globalSearch.value.trim() || document.activeElement === globalSearch)){
+    void ensureSearchIndex();
+  }
   for(const id of ["#organizationCountry","#organizationType","#organizationSearch"]){
     $(id)?.addEventListener("focus",()=>{void ensureSearchIndex();});
     $(id)?.addEventListener("input",()=>{void ensureSearchIndex();});
