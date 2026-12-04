@@ -55,6 +55,7 @@ jobs:
           python scripts/audit_human_language.py
           python scripts/audit_ecosystem_quality.py
           python scripts/validate_static_output.py
+          python scripts/diagnose_dorapp.py --output "$RUNNER_TEMP/dorapp-diagnostics.json"
       - name: Persist generated profiles and sitemap
         run: |
           if [ -z "$(git status --porcelain -- data/organizations.json data/member-event-sources-ecosystem.json data/events.json data/member-programs-ecosystem.json sitemap.xml szervezetek oktatas esemenyek tartomanyok kategoriak entity.jsonld ai-entry.json adatminoseg.html data/global.json data/global-search-index.json data/global-events.json data/countries countries assets/maps wikipedia/index.html)" ]; then

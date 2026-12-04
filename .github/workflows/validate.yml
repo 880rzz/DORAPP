@@ -10,6 +10,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require evidence for new or changed public data fields
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python scripts/validate_field_evidence.py --base "$BASE_SHA"
       - name: Validate GitHub Actions workflow syntax
         run: |
           python -m pip install --disable-pip-version-check PyYAML==6.0.2
@@ -84,6 +92,23 @@ jobs:
                   assert required in page, f"{iso}: missing {required}"
           print(f"Verified country map/directory/calendar parity: {len(registry['countries'])} countries")
           PY
+      - name: Diagnose country, entity, event and profile integrity
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          python scripts/diagnose_dorapp.py --output "$RUNNER_TEMP/dorapp-diagnostics.json" || status=1
+          python scripts/audit_profile_surfaces.py --report "$RUNNER_TEMP/dorapp-profile-surfaces.json" || status=1
+          exit "$status"
+      - name: Preserve diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dorapp-data-and-profile-diagnostics
+          path: |
+            ${{ runner.temp }}/dorapp-diagnostics.json
+            ${{ runner.temp }}/dorapp-profile-surfaces.json
+          retention-days: 30
+          if-no-files-found: warn
       - name: Install browser and Lighthouse audit dependencies
         run: |
           npm install --no-save playwright@1.55.0 lighthouse@12.8.2

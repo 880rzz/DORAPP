@@ -40,6 +40,13 @@ A DORAPP saját, országos adatmodellre épül, BMI-specifikus függés nélkül
 - `data/articles.json` — szervezeti cikk- és háttéranyag-index
 - `docs/PROFILE_STEWARD.md` — forrásalapú történeti és profilbővítési szabályok
 
+## Adatminőség és öndiagnózis
+
+- [Belső adatellenőrzési és kiadási szabályzat](docs/DORAPP-VERIFICATION-CONTRACT.md)
+- Helyi öndiagnózis: `python scripts/diagnose_dorapp.py --output /tmp/dorapp-diagnostics.json`
+- A PR-ellenőrzés és a publikáló adatfrissítők külön kezelik a blokkoló szerkezeti hibát és a bizonyítékhiányt. A PR-ellenőrzés az új és módosított szervezeti és oktatási állítások mezőszintű forrását is megköveteli.
+- A napi élő ellenőrzés a ténylegesen publikált GitHub Pages-verziót veszi alapul. A részletes diagnózis jelentése nem kerül a nyilvános webhelyre. Az automatikus audit a formát és az ellenőrizhetőséget vizsgálja, nem állítja, hogy a forrás minden tényt igazol.
+
 ## Napi curator
 
 `.github/workflows/austria-hungarian-program-curator.yml`

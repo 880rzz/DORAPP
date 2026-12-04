@@ -180,6 +180,33 @@ await cityLink.locator("#countryReset").click();
 report.interactions.countryDeepLinkReset=!new URL(cityLink.url()).searchParams.has("q") && await cityLink.locator("#countryQuery").inputValue()==="";
 await cityLink.close();
 
+// The same eligible event set must feed the full calendar and its compact
+// preview: neither expired records nor a nonmatching address may take slots.
+const matchingEventPage=await context.newPage();
+await matchingEventPage.setViewportSize({width:320,height:844});
+await matchingEventPage.clock.setFixedTime(new Date("2030-01-02T12:00:00Z"));
+const fixtureEvent=(id,name,startDate,address)=>({id,name,startDate,address,city:"Wien",region:"wien"});
+const matchingEventsFixture=[
+  ...Array.from({length:9},(_,i)=>fixtureEvent("expired-"+i,"Lejárt próba "+i,"2030-01-01","Atlas próbatér")),
+  fixtureEvent("further-out","Későbbi próba","2030-01-04T17:00:00+01:00","Másik próbatér"),
+  fixtureEvent("matching-address","Korábbi próba","2030-01-03T17:00:00+01:00","Atlas próbatér")
+];
+await matchingEventPage.route("**/data/countries/at/events.json",route=>route.fulfill({json:{events:matchingEventsFixture}}));
+await matchingEventPage.goto(base+"/countries/at/",{waitUntil:"networkidle"});
+const previewEvents=matchingEventPage.locator('#countryDirectoryResults a[href^="events/"]');
+const upcomingGrid=matchingEventPage.locator('#countryEventGrid article');
+report.interactions.countryUpcomingPreviewBeforeLimit=await previewEvents.count()===2 && await upcomingGrid.count()===2
+  && await previewEvents.first().getAttribute("href")==="events/matching-address.html";
+report.interactions.countryPreviewDateMatchesCalendar=await previewEvents.count()===2
+  && (await previewEvents.first().locator(".directory-card-date").textContent())==="Időpont: "+await upcomingGrid.first().locator(".date").textContent();
+await matchingEventPage.locator("#countryAddress").fill("Atlas próbatér");
+report.interactions.countryPreviewAndCalendarSameAddress=await previewEvents.count()===1 && await upcomingGrid.count()===1
+  && await previewEvents.first().getAttribute("href")==="events/matching-address.html";
+await matchingEventPage.locator("#countryAddress").fill("___nem_letezo_helyszin___");
+report.interactions.countryAddressNoUnrelatedPreview=await previewEvents.count()===0 && await upcomingGrid.count()===0
+  && await matchingEventPage.locator("#countryDirectoryCount").textContent()==="0 közvetlen találat az aktuális szűrésben";
+await matchingEventPage.close();
+
 const noData=await context.newPage();
 let ignoredRequests=0;
 noData.on("request",r=>{if(/data\/countries\/li\/(organizations|education)\.json/.test(r.url())) ignoredRequests++});

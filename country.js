@@ -123,36 +123,33 @@
     if(grid) grid.innerHTML=list.map(x=>`<article class="card"><div class="meta">${esc(regionLabel(regionOf(x)))} · ${esc(x.city||"")}</div><h3>${esc(x.name)}</h3><p>${esc(x.summary||x.intro||x.type||"Magyar oktatási lehetőség")}</p><div class="links"><a href="education/${encodeURIComponent(x.id)}.html">Teljes adatlap →</a>${x.website?`<a href="${esc(x.website)}" target="_blank" rel="noopener external">Weboldal ↗</a>`:""}</div></article>`).join("");
     if(empty) empty.hidden=!!list.length;
   }
-  function renderEvents(){
-    const f=filters(), now=new Date();
-    const list=events.filter(e=>{
-      if(!eventTime.upcomingEvent(e, +now)) return false;
-      if(f.region && regionOf(e)!==f.region) return false;
-      if(f.city && e.city!==f.city) return false;
-      if(f.program && e.id!==f.program) return false;
-      if(f.org && !(e.organizerId===f.org||e.organizationId===f.org)) return false;
-      if(f.address && !norm([e.address,e.venue,e.city,e.region].filter(Boolean).join(" ")).includes(f.address)) return false;
-      if(f.query && !norm([e.name,e.title,e.organizer,e.city,e.region,e.venue,e.description,...(e.categories||[])].filter(Boolean).join(" ")).includes(f.query)) return false;
-      return true;
-    }).sort(eventTime.compareEvents);
+  function matchingEvent(e,f,now){
+    if(!eventTime.upcomingEvent(e, now)) return false;
+    if(f.region && regionOf(e)!==f.region) return false;
+    if(f.city && e.city!==f.city) return false;
+    if(f.program && e.id!==f.program) return false;
+    if(f.org && !(e.organizerId===f.org||e.organizationId===f.org)) return false;
+    if(f.address && !norm([e.address,e.venue,e.city,e.region].filter(Boolean).join(" ")).includes(f.address)) return false;
+    if(f.query && !norm([e.name,e.title,e.organizer,e.city,e.region,e.venue,e.description,...(e.categories||[])].filter(Boolean).join(" ")).includes(f.query)) return false;
+    return true;
+  }
+
+  function matchingEvents(f,now){
+    return events.filter(e=>matchingEvent(e,f,now)).sort(eventTime.compareEvents);
+  }
+
+  function renderEvents(eventList){
+    const list=eventList;
     const grid=$("#countryEventGrid"), count=$("#countryEventCount"), empty=$("#countryEventEmpty");
     if(count) count.textContent=`${list.length} közelgő program`;
     if(grid) grid.innerHTML=list.map(e=>`<article class="event"><div class="date">${esc(eventTime.localEventLabel(e.startDate||e.date))}</div><h3>${esc(e.name||e.title)}</h3><p>${esc([e.organizer,e.city,e.venue].filter(Boolean).join(" · "))}</p><div class="event-links"><a href="events/${encodeURIComponent(e.id)}.html">Program részletei →</a>${e.sourceUrl?`<a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener external">Eredeti forrás ↗</a>`:""}</div></article>`).join("");
     if(empty) empty.hidden=!!list.length;
   }
 
-  function renderDirectoryResults(){
-    const f=filters();
+  function renderDirectoryResults(f,matchingEventList){
     const orgList=orgs.filter(o=>matchingOrg(o,f)).slice(0,12);
     const eduList=education.filter(x=>matchingEducation(x,f)).slice(0,8);
-    const eventList=events.filter(e=>{
-      if(f.region && regionOf(e)!==f.region) return false;
-      if(f.city && e.city!==f.city) return false;
-      if(f.program && e.id!==f.program) return false;
-      if(f.org && !(e.organizerId===f.org||e.organizationId===f.org)) return false;
-      if(f.query && !norm([e.name,e.title,e.city,e.venue,e.organizer,e.description].filter(Boolean).join(" ")).includes(f.query)) return false;
-      return true;
-    }).slice(0,8);
+    const eventList=matchingEventList.slice(0,8);
     const root=$("#countryDirectoryResults"), count=$("#countryDirectoryCount");
     const total=orgList.length+eduList.length+eventList.length;
     if(count) count.textContent=`${total} közvetlen találat az aktuális szűrésben`;
@@ -163,7 +160,7 @@
     };
     const card = (kind, id, title, location, description, date) => {
       const path=kind==="Program"?"events":kind==="Oktatás"?"education":"organizations";
-      const dateLine=date ? `<span class="directory-card-date">Időpont: ${esc(date)}</span>` : "";
+      const dateLine=date ? `<span class="directory-card-date">Időpont: ${esc(eventTime.localEventLabel(date))}</span>` : "";
       return `<a class="directory-result directory-result-card" href="${path}/${encodeURIComponent(id)}.html" aria-label="${esc(kind+": "+title+" – adatlap")}">
         <span class="directory-card-kind">${esc(kind)}</span>
         <strong class="directory-card-title">${esc(title)}</strong>
@@ -176,15 +173,17 @@
     root.innerHTML=[
       ...orgList.map(o=>card("Szervezet",o.id,o.name,[o.city,regionLabel(regionOf(o))].filter(Boolean).join(" · "),snippet(o.summary||o.intro||o.description,"Szervezeti adatlap és ellenőrzött elérhetőségek."),"")),
       ...eduList.map(x=>card("Oktatás",x.id,x.name,[x.city,regionLabel(regionOf(x))].filter(Boolean).join(" · "),snippet(x.summary||x.intro||x.description,"Oktatási intézmény adatai és elérhetőségei."),"")),
-      ...eventList.filter(e=>eventTime.upcomingEvent(e)).map(e=>card("Program",e.id,e.name||e.title,[e.city,e.venue].filter(Boolean).join(" · "),snippet(e.description||e.summary||e.intro,"A program részletei és forrásai az adatlapon."),e.startDate||e.date||""))
+      ...eventList.map(e=>card("Program",e.id,e.name||e.title,[e.city,e.venue].filter(Boolean).join(" · "),snippet(e.description||e.summary||e.intro,"A program részletei és forrásai az adatlapon."),e.startDate||e.date||""))
     ].join("");
   }
 
   function apply(){
-    renderDirectoryResults();
+    const f=filters();
+    const eventList=matchingEvents(f,Date.now());
+    renderDirectoryResults(f,eventList);
     renderOrganizations();
     renderEducation();
-    renderEvents();
+    renderEvents(eventList);
   }
 
   function regionCounts(){

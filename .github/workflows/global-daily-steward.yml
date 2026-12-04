@@ -92,9 +92,9 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/verify_first_party_sites.py
 
-      - name: Promote location-verified entities
+      - name: Keep researched organizations pending editorial evidence review
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: python scripts/promote_verified_entities.py
+        run: echo "Candidate research is retained; new canonical organizations require a field-evidence PR."
 
       - name: Refresh Ökoszisztéma federation source catalog
         if: env.RUN_EVENT_REFRESH == 'true'
@@ -149,6 +149,7 @@ jobs:
           node --check member-programs.js
           python scripts/validate_directory.py
           python scripts/validate_static_output.py
+          python scripts/diagnose_dorapp.py --output "$RUNNER_TEMP/dorapp-diagnostics.json"
 
       - name: Commit material changes safely
         run: |
@@ -181,7 +182,7 @@ jobs:
                 python scripts/global_country_research.py
                 python scripts/verify_discovery_candidates.py
                 python scripts/verify_first_party_sites.py
-                python scripts/promote_verified_entities.py
+                echo 'Retaining candidates for the field-evidence PR review'
               fi
               if [ "${RUN_EVENT_REFRESH}" = "true" ]; then
                 python scripts/sync_member_sources.py
@@ -218,6 +219,7 @@ jobs:
             node --check member-programs.js
             python scripts/validate_directory.py
             python scripts/validate_static_output.py
+            python scripts/diagnose_dorapp.py --output "$RUNNER_TEMP/dorapp-diagnostics.json"
             git add data/organizations.json data/member-event-sources-ecosystem.json data/events.json data/member-programs-ecosystem.json data/global.json data/research-state.json data/verification-queue.json data/promotion-ready.json data/daily-runs data/countries data/global-search-index.json data/global-events.json data/link-audit.json data/human-language-audit.json data/ecosystem-quality-audit.json countries assets/maps sitemap.xml szervezetek oktatas esemenyek tartomanyok kategoriak entity.jsonld ai-entry.json adatminoseg.html
             if [ -f data/global-press-review-queue.json ]; then git add data/global-press-review-queue.json; fi
             if git diff --cached --quiet; then
