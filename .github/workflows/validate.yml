@@ -62,6 +62,9 @@ jobs:
           python -m json.tool data/global.json >/dev/null
           python -m json.tool data/global-search-index.json >/dev/null
           python -m json.tool data/global-events.json >/dev/null
+          python scripts/audit_site_links.py --no-write
+          python scripts/audit_human_language.py
+          python scripts/audit_ecosystem_quality.py
           python scripts/validate_static_output.py
           python - <<'PY'
           import json
