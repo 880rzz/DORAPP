@@ -102,6 +102,7 @@ try {
       assert.equal(await p.locator("#worldCountryList a").count(),249);
       assert.match(await p.locator("#worldCountryCount").textContent(),/249/);
     });
+    await p.mouse.move(2,2);
     for(const [iso,status] of expected){
       await check(width,`classification and presentation: ${iso} / ${status}`,async()=>{
         const [row,shape] = selectors(p,iso);
@@ -115,7 +116,12 @@ try {
         assert.equal(await shape.getAttribute("data-coverage-status"),status);
         assert.equal(await shape.getAttribute("aria-label"),await shape.locator(":scope > title").textContent());
         assert.ok((await shape.getAttribute("aria-label")).includes(text[status]));
-        assert.equal(await shape.evaluate(e=>getComputedStyle(e.matches("g") ? e.querySelector("path,polygon") : e).fill),colors[status]);
+        // Browser style sampling can race a real fill transition; require the exact settled paint.
+        await mapFrame(p).waitForFunction(({iso,color}) => {
+          const country=document.getElementById(iso);
+          const paint=country?.matches("g") ? country.querySelector("path,polygon") : country;
+          return !!paint && getComputedStyle(paint).fill===color;
+        }, {iso,color:colors[status]}, {timeout:3000});
         assert.equal(await p.locator(".legend-"+swatches[status]).evaluate(e=>getComputedStyle(e).backgroundColor),colors[status]);
       });
     }
