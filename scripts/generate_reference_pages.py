@@ -2,6 +2,7 @@
 import json, html
 from collections import Counter
 from pathlib import Path
+from profile_evidence import austria_canonical, canonical_mirror_graph
 from urllib.parse import quote
 from encyclopedia import load_registry, render_directory
 
@@ -61,6 +62,12 @@ PUBLISHER={
   "identifier":{"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"}
 }
 
+CREATOR={
+  "@type":"Organization","@id":BASE+"/#creator",
+  "name":"Bécsi Magyar Iskola – Be Smart Kids Club",
+  "url":BASE+"/impresszum.html#keszito"
+}
+
 def esc(v): return html.escape(str(v or ""),quote=True)
 def jsonld(data): return json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
 def footer(prefix="../", worldwide=False):
@@ -83,7 +90,7 @@ def shell(title,description,canonical,body,schema,prefix="../",worldwide=False):
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="https://www.diaszporaterkep.hu/og-diaszpora.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:image" content="https://www.diaszporaterkep.hu/og-diaszpora.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}">
+<meta property="og:image" content="https://www.diaszporaterkep.hu/og-diaszpora.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="DORAPP – Magyar diaszpóra-térkép"><meta name="twitter:image" content="https://www.diaszporaterkep.hu/og-diaszpora.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}">
 <link rel="stylesheet" href="{prefix}styles.css"><link rel="stylesheet" href="/design-editorial.css?v=20261015-2">
 <script type="application/ld+json">{jsonld(schema)}</script></head><body>
 <a class="skip" href="#main">Ugrás a tartalomhoz</a>
@@ -112,13 +119,13 @@ def offer_schema(e):
 for e in events:
     oid=e.get("organizationId")
     org=org_by_id.get(oid,{})
-    url=f'{BASE}/esemenyek/{quote(e["id"])}.html'
+    url=austria_canonical("events", e)
     location=place_schema(e)
     schema_event={
       "@type":"Event","@id":url+"#event","name":e.get("name"),"startDate":e.get("startDate"),
       "url":url,"description":e.get("description") or f'{e.get("name")} – {org.get("name") or e.get("organizer") or "magyar közösségi program"}',
       "inLanguage":"hu-AT",
-      "organizer":{"@type":"Organization","name":org.get("name") or e.get("organizer"),"url":f'{BASE}/szervezetek/{quote(oid)}.html' if oid else None}
+      "organizer":{"@type":"Organization","name":org.get("name") or e.get("organizer"),**({"url":austria_canonical("organizations", org)} if org else {})}
     }
     if e.get("endDate"): schema_event["endDate"]=e["endDate"]
     if location: schema_event["location"]=location
@@ -138,6 +145,7 @@ for e in events:
         {"@type":"ListItem","position":3,"name":e.get("name"),"item":url}
       ]}
     ]}
+    schema=canonical_mirror_graph(ROOT, url, schema)
     details=[]
     if e.get("startDate"): details.append(f'<p><strong>Kezdés:</strong> {esc(e.get("startDate"))}</p>')
     if e.get("endDate"): details.append(f'<p><strong>Vége:</strong> {esc(e.get("endDate"))}</p>')
@@ -147,11 +155,13 @@ for e in events:
     if e.get("price") is not None: details.append(f'<p><strong>Ár:</strong> {esc(e.get("price"))} {esc(e.get("priceCurrency") or "")}</p>')
     links=[]
     if e.get("registrationUrl"): links.append(f'<a class="btn primary" href="{esc(e.get("registrationUrl"))}" target="_blank" rel="noopener external">Regisztráció / jegy ↗</a>')
-    if e.get("sourceUrl"): links.append(f'<a class="btn" href="{esc(e.get("sourceUrl"))}" target="_blank" rel="noopener external">Hivatalos forrás ↗</a>')
+    if e.get("sourceUrl"): links.append(f'<a class="btn" href="{esc(e.get("sourceUrl"))}" target="_blank" rel="noopener external">Programforrás ↗</a>')
     if oid: links.append(f'<a class="btn" href="../szervezetek/{esc(oid)}.html">Szervező profilja →</a>')
     body=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Program · {esc(states.get(e.get("state"),{}).get("name") or e.get("state"))}</div><h1>{esc(e.get("name"))}</h1><p class="lead">{esc(org.get("name") or e.get("organizer") or "")}</p><div class="hero-actions">{"".join(links)}</div></div></section>
 <section class="section"><div class="wrap trust-grid"><div><h2>Programinformáció</h2></div><div>{"".join(details)}</div></div></section>'''
-    (EVENT_DIR/f'{e["id"]}.html').write_text(shell(f'{e.get("name")} | Magyar program Ausztriában',schema_event["description"],url,body,schema),encoding="utf-8")
+    title_places = [e.get("name"), e.get("city"), str(e.get("startDate") or "")[:10]]
+    event_title = " · ".join(str(part) for part in title_places if part) + " | Magyar program Ausztriában"
+    (EVENT_DIR/f'{e["id"]}.html').write_text(shell(event_title,schema_event["description"],url,body,schema),encoding="utf-8")
 
 for sid,s in states.items():
     s_org=[o for o in orgs if o.get("state")==sid]
@@ -195,10 +205,11 @@ entity={
  "@graph":[
    {"@type":"WebSite","@id":BASE+"/#website","name":GLOBAL_NAME,"url":BASE+"/","inLanguage":"hu","publisher":{"@id":BASE+"/#publisher"}},
    PUBLISHER,
+   CREATOR,
    {"@type":"Dataset","@id":BASE+"/#global-dataset","name":"DORAPP – globális magyar közösségi címtár","description":GLOBAL_DESC,
-    "url":BASE+"/","inLanguage":"hu","creator":{"@id":BASE+"/#publisher"},
+    "url":BASE+"/","inLanguage":"hu","creator":{"@id":BASE+"/#creator"},
     "distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":BASE+path} for path in GLOBAL_PATHS.values()]},
-   {"@type":"Dataset","@id":BASE+"/#dataset","name":"Ausztriai magyar közösségek, oktatás, programok és magyar szolgáltatást nyújtó intézmények","description":"Forrásalapú országos adatbázis az Ausztriában működő magyar közösségekről, oktatási helyekről, nyilvános eseményekről és külön jelölt osztrák fogadóintézményekről, amelyek igazolt magyar szolgáltatást vagy gyűjteményt kínálnak.","url":BASE+"/","inLanguage":"hu-AT","creator":{"@id":BASE+"/#publisher"},"dateModified":DATA_MODIFIED,"spatialCoverage":{"@type":"Country","name":"Austria"},"keywords":["ausztriai magyarok","magyar szervezetek Ausztriában","magyar programok Ausztriában","magyar oktatás Ausztriában","diaszpóra"],
+   {"@type":"Dataset","@id":BASE+"/#dataset","name":"Ausztriai magyar közösségek, oktatás, programok és magyar szolgáltatást nyújtó intézmények","description":"Forrásalapú országos adatbázis az Ausztriában működő magyar közösségekről, oktatási helyekről, nyilvános eseményekről és külön jelölt osztrák fogadóintézményekről, amelyek igazolt magyar szolgáltatást vagy gyűjteményt kínálnak.","url":BASE+"/","inLanguage":"hu-AT","creator":{"@id":BASE+"/#creator"},"dateModified":DATA_MODIFIED,"spatialCoverage":{"@type":"Country","name":"Austria"},"keywords":["ausztriai magyarok","magyar szervezetek Ausztriában","magyar programok Ausztriában","magyar oktatás Ausztriában","diaszpóra"],
     "distribution":[
       {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":BASE+"/data/organizations.json"},
       {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":BASE+"/data/education.json"},
@@ -213,6 +224,8 @@ ai_entry={
  "canonical":BASE+"/",
  "language":"hu",
  "publisher":{"name":PUBLISHER["name"],"url":PUBLISHER["url"],"zvr":"079797621"},
+ "creator":{"name":CREATOR["name"],"url":CREATOR["url"]},
+ "legalNotice":BASE+"/impresszum.html","privacyNotice":BASE+"/impresszum.html#adatvedelem",
  "purpose":GLOBAL_DESC,
  "globalCoverage":HEALTH,
  "globalData":{key:BASE+path for key,path in GLOBAL_PATHS.items()},
@@ -223,7 +236,7 @@ ai_entry={
    "organizations":BASE+"/data/organizations.json","education":BASE+"/data/education.json","events":BASE+"/data/events.json","articles":BASE+"/data/articles.json",
    "entityGraph":BASE+"/entity.jsonld","methodology":BASE+"/forrasok.html","dataQuality":BASE+"/adatminoseg.html","llms":BASE+"/llms.txt","aiTrust":BASE+"/ai.txt","sitemap":BASE+"/sitemap.xml"
  },
- "citationPolicy":"A szervezeti vagy eseményadatlapot és a hozzá rendelt forrást idézd. A kutatás alatt álló terület nem üres, és az áttekintett nem jelent teljes népszámlálást."
+ "citationPolicy":"Az adatlap canonical URL-jét és a hozzá rendelt forrást idézd. Az osztrák kompatibilitási másolat önmagában nem új rekord. A kutatás alatt álló terület nem üres, és az áttekintett nem jelent teljes népszámlálást."
 }
 (ROOT/"ai-entry.json").write_text(json.dumps(ai_entry,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
