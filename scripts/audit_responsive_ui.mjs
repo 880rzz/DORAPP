@@ -161,6 +161,15 @@ await page.locator("#globalSearch").press("Escape");
 report.interactions.searchEscape=await page.locator("#globalSearchSuggestions").getAttribute("hidden")!==null
   && await page.locator("#globalSearch").getAttribute("aria-activedescendant")===null;
 await revealHomeSection(page,"directoryBrowse");
+report.interactions.directoryWarmFullBleed=await page.locator("#directoryBrowse > .global-organizations-section").evaluate(section=>{
+  const style=getComputedStyle(section);
+  const paint=getComputedStyle(section,"::before");
+  const rect=section.getBoundingClientRect();
+  return style.backgroundColor==="rgb(247, 243, 235)" &&
+    paint.boxShadow.includes("rgb(247, 243, 235)") && paint.pointerEvents==="none" &&
+    paint.clipPath.startsWith("inset(0px") && rect.left>0 && rect.right<innerWidth &&
+    document.documentElement.scrollWidth<=innerWidth+2;
+});
 await page.locator("#organizationSearch").fill("___nincs_ilyen_szervezet___");
 await page.waitForTimeout(150);
 report.interactions.directoryEmpty=await page.locator("#organizationEmpty").isVisible();
