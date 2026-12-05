@@ -60,7 +60,9 @@
 .discovery-disclosure[open] .discovery-disclosure-icon::after { content:"−" }
 .discovery-disclosure > summary:hover span:first-child { text-decoration:underline; text-underline-offset:.18em }
 /* The home browse panels paint to the viewport edges without widening their contents. */
-.discovery-disclosure > :is(.world-gateway,.global-organizations-section,.global-calendar-section) {
+#atlasBrowse > .world-gateway,
+#directoryBrowse > .global-organizations-section,
+#calendarBrowse > .global-calendar-section {
   --browse-surface:#f7f3eb;
   position:relative;
   isolation:isolate;
@@ -68,7 +70,9 @@
   border-color:#dcd3c4;
   padding-block:clamp(18px,3vw,30px);
 }
-.discovery-disclosure > :is(.world-gateway,.global-organizations-section,.global-calendar-section)::before {
+#atlasBrowse > .world-gateway::before,
+#directoryBrowse > .global-organizations-section::before,
+#calendarBrowse > .global-calendar-section::before {
   content:"";
   position:absolute;
   inset:0;
