@@ -108,11 +108,27 @@
     }
   }
 
+  function initAtlasBrand(){
+    const brand=document.querySelector(".topbar .brand");
+    if(!brand || brand.querySelector(".brand-wordmark")) return;
+    const mark=document.createElement("span");
+    mark.className="mark";
+    mark.setAttribute("aria-hidden","true");
+    const wordmark=document.createElement("span");
+    wordmark.className="brand-wordmark";
+    wordmark.textContent="DORAPP";
+    const subtitle=document.createElement("small");
+    subtitle.textContent="DIASZPÓRA TÉRKÉP";
+    wordmark.appendChild(subtitle);
+    brand.replaceChildren(mark,wordmark);
+  }
+
   function initMobileNav(){
     const row=document.querySelector(".navrow");
     const nav=row?.querySelector("nav");
     if(!row||!nav||row.querySelector(".menu-toggle")) return;
     if(!nav.id) nav.id="site-nav";
+    if(!nav.hasAttribute("aria-label")) nav.setAttribute("aria-label","Fő navigáció");
     const btn=document.createElement("button");
     btn.type="button";
     btn.className="menu-toggle";
@@ -122,10 +138,12 @@
     btn.innerHTML='<span></span><span></span><span></span>';
     row.insertBefore(btn,nav);
 
-    const close=()=>{
+    const close=(restoreFocus=false)=>{
+      const wasOpen=btn.getAttribute("aria-expanded")==="true";
       btn.setAttribute("aria-expanded","false");
       btn.setAttribute("aria-label","Menü megnyitása");
       document.body.classList.remove("menu-open");
+      if(wasOpen && restoreFocus) btn.focus();
     };
     btn.addEventListener("click",()=>{
       const open=btn.getAttribute("aria-expanded")==="true";
@@ -137,8 +155,13 @@
       }
     });
     nav.addEventListener("click",e=>{if(e.target.closest("a")) close()});
-    document.addEventListener("keydown",e=>{if(e.key==="Escape") close()});
-    window.addEventListener("resize",()=>{if(window.innerWidth>760) close()},{passive:true});
+    document.addEventListener("keydown",e=>{
+      if(e.key!=="Escape" || btn.getAttribute("aria-expanded")!=="true") return;
+      const fromMenu=nav.contains(document.activeElement);
+      if(fromMenu) e.preventDefault();
+      close(fromMenu);
+    });
+    window.addEventListener("resize",()=>{if(window.innerWidth>900) close()},{passive:true});
   }
 
 
@@ -199,6 +222,7 @@
   }
 
   document.addEventListener("DOMContentLoaded",()=>{
+    initAtlasBrand();
     ensureFooterCredit();
     initMobileNav();
     initConsent();
