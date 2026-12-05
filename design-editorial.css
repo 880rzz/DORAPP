@@ -27,7 +27,7 @@ html { scroll-padding-top:calc(var(--header-height) + 16px); overflow-y:scroll }
 body { margin:0; background:var(--bg); color:var(--text); font-family:var(--atlas-font); font-size:var(--type-body); line-height:1.55; letter-spacing:0 }
 .wrap { width:min(calc(100% - var(--gutter) * 2),var(--max)); margin-inline:auto }
 h1,h2,h3,h4 { font-family:inherit; letter-spacing:-.014em; color:var(--atlas-ink); word-break:normal; overflow-wrap:break-word; hyphens:none }
-h1,h2 { font-family:var(--atlas-serif); font-weight:400 }
+h1,h2 { font-family:var(--atlas-serif); font-weight:400; background:linear-gradient(115deg,var(--accent) 10%,var(--bronze-ink) 92%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent }
 :where(a,button,summary,input,select,textarea):focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 main a:not(.btn) { text-underline-offset:.18em }
 .topbar { background:var(--bg); border-bottom:1px solid var(--line); backdrop-filter:none }

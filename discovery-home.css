@@ -8,7 +8,7 @@
 .discovery-masthead { display:grid; grid-template-columns:minmax(0,1fr) clamp(260px,38vw,560px); align-items:center; gap:clamp(24px,5vw,70px); margin-bottom:28px; min-height:clamp(250px,28vw,360px); background:linear-gradient(90deg,rgb(245 242 234 / .98) 0%,rgb(245 242 234 / .88) 45%,rgb(245 242 234 / .56) 100%),url("assets/diaspora-hero-atlas.webp") right center / cover no-repeat; border-radius:6px; overflow:hidden }
 .discovery-intro { min-width:0 }
 .discovery-intro .eyebrow { margin:0 0 13px; font-size:.72rem; letter-spacing:.16em }
-.discovery-intro h1 { margin:0; color:var(--atlas-ink); font-family:var(--atlas-serif); font-size:clamp(2.15rem,1.25rem + 2.45vw,3.8rem); font-weight:400; letter-spacing:-.04em; line-height:1.06; word-break:normal; overflow-wrap:normal; text-wrap:balance }
+.discovery-intro h1 { margin:0; color:var(--atlas-ink); background:linear-gradient(115deg,var(--accent) 10%,var(--bronze-ink) 92%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; font-family:var(--atlas-serif); font-size:clamp(2.15rem,1.25rem + 2.45vw,3.8rem); font-weight:400; letter-spacing:-.04em; line-height:1.06; word-break:normal; overflow-wrap:normal; text-wrap:balance }
 .discovery-intro h1 span { display:block }
 .discovery-intro p:last-child { color:var(--atlas-muted); font-size:clamp(1rem,.95rem + .25vw,1.125rem); line-height:1.6; margin:17px 0 0; max-width:67ch }
 .discovery-compass { display:none }
@@ -54,7 +54,7 @@
 .atlas-discovery { padding-top:24px; border-top:1px solid var(--line); scroll-margin-top:calc(var(--header-height) + 18px) }
 .atlas-section-head { display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:24px }
 .atlas-section-head .eyebrow { margin:0 0 4px; font-size:.7rem; letter-spacing:.17em }
-.atlas-section-head h2 { margin:0; font-family:var(--atlas-serif); font-size:clamp(1.7rem,1.2rem + 1.7vw,2.65rem); font-weight:400; letter-spacing:-.035em; line-height:1.18; overflow-wrap:normal; text-wrap:balance }
+.atlas-section-head h2 { margin:0; color:var(--atlas-ink); background:linear-gradient(115deg,var(--accent) 10%,var(--bronze-ink) 92%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; font-family:var(--atlas-serif); font-size:clamp(1.7rem,1.2rem + 1.7vw,2.65rem); font-weight:400; letter-spacing:-.035em; line-height:1.18; overflow-wrap:normal; text-wrap:balance }
 .atlas-view-switch { display:flex; flex:0 0 auto; align-self:center; padding:3px; border:1px solid var(--input-line); border-radius:6px; gap:3px }
 .atlas-view-switch button { min-width:86px; min-height:44px; padding:8px 18px; border:0; border-radius:4px; background:transparent; color:var(--atlas-ink); font:inherit; font-size:.875rem; cursor:pointer }
 .atlas-view-switch button[aria-pressed="true"] { background:var(--accent); color:var(--bg) }
@@ -109,7 +109,7 @@
 
 /* A concise, usable invitation to the existing directories. */
 .community-band { padding:30px 0 32px; background:var(--accent); color:var(--bg) }
-.community-band h2 { margin:0 0 22px; color:var(--bg); font-family:var(--atlas-serif); font-weight:400; font-size:clamp(1.8rem,1.45rem + 1.25vw,2.65rem); line-height:1.15; letter-spacing:-.025em; text-wrap:balance }
+.community-band h2 { margin:0 0 22px; color:var(--bg); background:none; -webkit-text-fill-color:currentColor; font-family:var(--atlas-serif); font-weight:400; font-size:clamp(1.8rem,1.45rem + 1.25vw,2.65rem); line-height:1.15; letter-spacing:-.025em; text-wrap:balance }
 .community-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
 .community-links a { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:16px; align-items:center; min-height:64px; color:inherit; text-decoration:none; padding:5px 22px 5px 0; border-inline-end:1px solid rgb(245 242 234 / .3) }
 .community-links a:last-child { border-inline-end:0; padding-inline-end:0 }
