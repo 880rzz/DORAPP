@@ -7,7 +7,7 @@
 <title>DORAPP | Magyar diaszpóra világtérkép és programnaptár</title>
 <meta name="description" content="Magyar közösségek, szervezetek és programok világszerte. Keress országra, városra, szervezetre, tevékenységre vagy programra, vagy válassz országot a térképen.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F5F2EA">
 <link rel="canonical" href="https://www.diaszporaterkep.hu/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DORAPP | Magyar diaszpóra világtérkép">
@@ -19,8 +19,8 @@
 <meta name="twitter:image" content="https://www.diaszporaterkep.hu/og-diaszpora.jpg">
 <link rel="alternate" type="text/plain" href="llms.txt" title="DORAPP LLM információ">
 <link rel="stylesheet" href="styles.css?v=coverage-1">
-<link rel="stylesheet" href="/design-editorial.css?v=20261015-2">
-<link rel="stylesheet" href="discovery-home.css?v=atlas-hero-1">
+<link rel="stylesheet" href="/design-editorial.css?v=atlas-20261205-1">
+<link rel="stylesheet" href="discovery-home.css?v=atlas-20261205-1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#publisher","name":"Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége","url":"https://www.kozpontiszovetseg.at/","identifier":{"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"},"knowsAbout":["magyar diaszpóra","magyar közösségek","magyar kulturális és oktatási szervezetek"]},{"@type":"WebSite","@id":"https://www.diaszporaterkep.hu/#website","name":"DORAPP","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.diaszporaterkep.hu/?q={search_term_string}"},"query-input":"required name=search_term_string"},"creator":{"@id":"https://www.diaszporaterkep.hu/#creator"}},{"@type":["CollectionPage","Dataset"],"@id":"https://www.diaszporaterkep.hu/#page","name":"DORAPP magyar diaszpóra szervezetjegyzék és programnaptár","description":"Forrásalapú, országonként és szervezettípusonként kereshető magyar diaszpóra-adatbázis és programnaptár.","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","isPartOf":{"@id":"https://www.diaszporaterkep.hu/#website"},"publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"about":{"@type":"Thing","name":"Magyar diaszpóra közösségek, intézmények és programok világszerte"},"license":"https://www.diaszporaterkep.hu/forrasok.html"},{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#creator","name":"Bécsi Magyar Iskola – Be Smart Kids Club","url":"https://www.diaszporaterkep.hu/impresszum.html#keszito"}]}
 </script>
@@ -29,12 +29,12 @@
 <a class="skip" href="#main">Ugrás a tartalomhoz</a>
 <header class="topbar">
   <div class="wrap navrow">
-    <a class="brand" href="./"><span class="mark">HU</span><span>DORAPP</span></a>
+    <a class="brand" href="./" aria-label="DORAPP – Diaszpóra Térkép, főoldal"><span class="mark" aria-hidden="true"></span><span class="brand-wordmark">DORAPP<small>DIASZPÓRA TÉRKÉP</small></span></a>
     <nav aria-label="Fő navigáció">
-      <a href="#kereses" data-discovery-focus>Keresés</a>
       <a href="#atlasBrowse">Világtérkép</a>
-      <a href="forrasok.html">Források</a>
-      <a href="/impresszum.html">Mi ez a térkép?</a>
+      <a href="#directoryBrowse">Közösségek</a>
+      <a href="#calendarBrowse">Programok</a>
+      <a href="/impresszum.html">A térképről</a>
     </nav>
   </div>
 </header>
@@ -44,19 +44,20 @@
   <div class="wrap discovery-shell">
     <div class="discovery-masthead">
       <div class="discovery-intro">
-        <p class="eyebrow">Diaszpóra Térkép</p>
-        <h1 id="discoveryTitle">Magyar közösségek a világban</h1>
+        <p class="eyebrow">Közel egymáshoz. Bárhol a világban.</p>
+        <h1 id="discoveryTitle"><span>Magyar közösségek</span> <span>a világban.</span></h1>
         <p>Találj magyar szervezeteket és közelgő programokat ország, város vagy téma szerint.</p>
       </div>
-      <img class="discovery-art" src="assets/dor-atlas-hero.svg" width="600" height="340" alt="">
+      <img class="discovery-compass" src="assets/atlas-compass.svg" width="240" height="240" alt="" aria-hidden="true">
     </div>
     <form id="discoveryForm" class="discovery-form" role="search" aria-label="Szervezetek és programok keresése" action="./">
-      <label class="discovery-query-label" for="discoveryQuery">Mit keresel?</label>
-      <div class="discovery-main-field">
-        <input id="discoveryQuery" name="q" type="search" autocomplete="off" placeholder="Név, város, cím vagy téma…">
-        <button class="btn primary discovery-submit" type="submit">Keresés</button>
-      </div>
-      <div class="discovery-filters">
+      <label class="discovery-query-field" for="discoveryQuery">
+        <span class="visually-hidden">Mit keresel?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="discoveryQuery" name="q" type="search" autocomplete="off" placeholder="Név, város vagy téma…">
+      </label>
+      <button id="discoveryFiltersToggle" class="btn discovery-filter-toggle" type="button" aria-controls="discoveryFilters" aria-expanded="false" hidden>Szűrők</button>
+      <div id="discoveryFilters" class="discovery-filters">
         <label for="discoveryCountry">Ország
           <select id="discoveryCountry" name="country"><option value="">Minden ország</option></select>
         </label>
@@ -67,9 +68,16 @@
           <select id="discoveryCategory" name="category"><option value="">Minden kategória</option></select>
         </label>
       </div>
+      <button class="btn primary discovery-submit" type="submit">Keresés <span aria-hidden="true">→</span></button>
       <button id="discoveryClear" class="text-btn discovery-clear" type="button" hidden>Szűrők törlése</button>
       <noscript><p>A közös kereséshez JavaScript szükséges. Az országoldalakat a <a href="sitemap.xml">webhelytérképen</a> is megtalálod.</p></noscript>
     </form>
+    <div class="discovery-quicklinks" aria-label="Gyorskeresés témára">
+      <span>Gyorskeresés:</span>
+      <a href="?q=iskola#kereses" data-discovery-query="iskola">Oktatás</a>
+      <a href="?q=kult%C3%BAra#kereses" data-discovery-query="kultúra">Kultúra</a>
+      <a href="?q=egyes%C3%BClet#kereses" data-discovery-query="egyesület">Közösségi élet</a>
+    </div>
   </div>
 </section>
 <section id="discoveryResults" class="discovery-results" aria-labelledby="discoveryResultsTitle" hidden>
@@ -95,25 +103,20 @@
   </div>
 </section>
 <section class="wrap discovery-shell discovery-browse" aria-label="Böngészési lehetőségek">
-  <details id="atlasBrowse" class="discovery-disclosure">
-    <summary><span>Világtérkép és országlista</span><span class="discovery-disclosure-icon" aria-hidden="true"></span></summary>
-    <section id="vilag" class="world-gateway">
+  <section id="atlasBrowse" class="atlas-discovery" data-atlas-layout="map" aria-labelledby="atlasTitle">
+    <div class="atlas-section-head">
+      <div><p class="eyebrow">Fedezd fel</p><h2 id="atlasTitle">Egy világ. Közös kapcsolódások.</h2></div>
+      <div class="atlas-view-switch" role="group" aria-label="Böngészési nézet" hidden>
+        <button type="button" data-atlas-view="map" aria-pressed="true" aria-controls="atlasPanels">Térkép</button>
+        <button type="button" data-atlas-view="list" aria-pressed="false" aria-controls="atlasPanels">Lista</button>
+      </div>
+    </div>
+    <div id="vilag" class="world-gateway">
       <div class="world-gateway-inner">
-          <div class="global-search" role="search">
-            <label for="globalSearch">Gyorskeresés a világatlaszban</label>
-            <div class="global-search-control">
-              <input id="globalSearch" type="search" role="combobox" autocomplete="off" spellcheck="false"
-                placeholder="Pl. Hollandia, Amszterdam, magyar iskola…"
-                aria-describedby="globalSearchHint" aria-autocomplete="list" aria-controls="globalSearchSuggestions" aria-expanded="false">
-              <span class="global-search-icon" aria-hidden="true">⌕</span>
-            </div>
-            <div id="globalSearchSuggestions" class="global-search-suggestions" role="listbox" hidden></div>
-            <p id="globalSearchHint" class="global-search-hint">Ország, város, szervezet, személy vagy program neve.</p>
-          </div>
-        <div class="atlas-panel">
+        <div id="atlasPanels" class="atlas-panel">
           <div class="world-map-shell">
             <div class="atlas-map-head">
-              <p class="atlas-map-title" role="heading" aria-level="2">Világtérkép</p>
+              <p class="atlas-map-title">Magyar közösségek világszerte</p>
               <div class="world-map-toolbar" aria-label="Térkép nagyítása">
                 <button id="worldMapZoomIn" type="button" aria-label="Nagyítás">+</button>
                 <button id="worldMapZoomOut" type="button" aria-label="Kicsinyítés">−</button>
@@ -140,30 +143,73 @@
                 </select>
               </label>
             </div>
+            <details class="atlas-legend-details">
+              <summary>Mit jelentenek a térkép színei?</summary>
+              <div class="world-legend" aria-label="Térkép jelmagyarázat">
+                <span><i aria-hidden="true" class="legend-ready"></i>Áttekintett ország</span>
+                <span><i aria-hidden="true" class="legend-zero"></i>Dokumentáltan nincs igazolt találat</span>
+                <span><i aria-hidden="true" class="legend-building"></i>Kutatás alatt</span>
+                <span><i aria-hidden="true" class="legend-unresearched"></i>Még nem kutatott</span>
+                <span><b aria-hidden="true">#</b>Nyilvántartott szervezetek száma</span>
+              </div>
+              <p class="world-legend-note">Az állapot a kutatás lefedettségét jelzi. A dokumentált nulla a megjelölt kutatási körre és időpontra vonatkozik; nem azt jelenti, hogy az országban nincsenek magyar közösségek.</p>
+            </details>
             <noscript><p>Az interaktív térképhez JavaScript szükséges. Az országoldalak a <a href="sitemap.xml">webhelytérképből</a> is elérhetők.</p></noscript>
           </div>
           <div class="atlas-aside">
+            <p class="eyebrow">Országválasztó</p>
+            <h3>Merre keresel?</h3>
+            <div class="atlas-country-picks" aria-label="Országok gyors elérése">
+              <a href="countries/at/">Ausztria <span aria-hidden="true">→</span></a>
+              <a href="countries/nl/">Hollandia <span aria-hidden="true">→</span></a>
+              <a href="countries/be/">Belgium <span aria-hidden="true">→</span></a>
+              <a href="countries/us/">Egyesült Államok <span aria-hidden="true">→</span></a>
+              <a href="countries/ca/">Kanada <span aria-hidden="true">→</span></a>
+            </div>
             <details class="country-directory">
-              <summary>Válassz országot listából</summary>
+              <summary>Összes ország</summary>
+              <div class="global-search" role="search">
+                <label for="globalSearch">Keresés az atlaszban</label>
+                <div class="global-search-control">
+                  <input id="globalSearch" type="search" role="combobox" autocomplete="off" spellcheck="false"
+                    placeholder="Ország, város, szervezet…"
+                    aria-describedby="globalSearchHint" aria-autocomplete="list" aria-controls="globalSearchSuggestions" aria-expanded="false">
+                  <span class="global-search-icon" aria-hidden="true">⌕</span>
+                </div>
+                <div id="globalSearchSuggestions" class="global-search-suggestions" role="listbox" hidden></div>
+                <p id="globalSearchHint" class="global-search-hint">Ország, város, szervezet, személy vagy program neve.</p>
+              </div>
               <p id="worldCountryCount" class="world-country-count" role="status"></p>
               <div id="worldCountryList" class="world-country-list" aria-label="Országok listája"></div>
             </details>
-            <p class="atlas-key-title">Jelmagyarázat</p>
-            <div class="world-legend" aria-label="Térkép jelmagyarázat">
-              <span><i aria-hidden="true" class="legend-ready"></i>Áttekintett ország</span>
-              <span><i aria-hidden="true" class="legend-zero"></i>Dokumentáltan nincs igazolt találat</span>
-              <span><i aria-hidden="true" class="legend-building"></i>Kutatás alatt</span>
-              <span><i aria-hidden="true" class="legend-unresearched"></i>Még nem kutatott</span>
-              <span><b aria-hidden="true">#</b>Nyilvántartott szervezetek száma</span>
-            </div>
-            <p class="world-legend-note">Az állapot a kutatás lefedettségét jelzi. A dokumentált nulla a megjelölt kutatási körre és időpontra vonatkozik; nem azt jelenti, hogy az országban nincsenek magyar közösségek.</p>
           </div>
         </div>
 
         <p class="map-credit">Térképgeometria: Simple World Map (Al MacDonald / Fritz Lekschas), CC BY-SA 3.0.</p>
       </div>
-    </section>
-  </details>
+    </div>
+  </section>
+</section>
+<section class="community-band" aria-labelledby="communityTitle">
+  <div class="wrap discovery-shell">
+    <h2 id="communityTitle">Kapcsolódj a magyar közösségekhez.</h2>
+    <div class="community-links">
+      <a href="#directoryBrowse">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="24" cy="12" r="5"/><circle cx="10" cy="17" r="4"/><circle cx="38" cy="17" r="4"/><path d="M14 39v-7c0-6 4-10 10-10s10 4 10 10v7M2 39v-6c0-5 3-9 8-9M46 39v-6c0-5-3-9-8-9"/></svg>
+        <span><strong>Közösségek</strong><small>Szervezetek és intézmények</small></span><span class="community-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="#calendarBrowse">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="6" y="10" width="36" height="31" rx="2"/><path d="M6 20h36M15 5v10M33 5v10M14 27h5M24 27h5M14 34h5"/></svg>
+        <span><strong>Programok</strong><small>Találkozások és események</small></span><span class="community-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="adatminoseg.html">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m24 7 20 9-20 9L4 16zM4 24l20 9 20-9M4 32l20 9 20-9"/></svg>
+        <span><strong>Átlátható források</strong><small>Ismerd meg az adataink hátterét</small></span><span class="community-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="wrap discovery-shell discovery-directories" aria-label="Részletes szervezetjegyzék és programnaptár">
   <details id="directoryBrowse" class="discovery-disclosure">
     <summary><span>Szervezetjegyzék böngészése</span><span class="discovery-disclosure-icon" aria-hidden="true"></span></summary>
     <section id="szervezetek" class="global-organizations-section">
@@ -234,8 +280,8 @@
   </div>
 </footer>
 
-<script src="world.js?v=coverage-1" defer></script>
-<script type="module" src="discovery.mjs"></script>
-<script src="ui.js?v=20261204-legal-1" defer></script>
+<script src="world.js?v=atlas-20261205-1" defer></script>
+<script type="module" src="discovery.mjs?v=atlas-20261205-1"></script>
+<script src="ui.js?v=atlas-20261205-1" defer></script>
 </body>
 </html>

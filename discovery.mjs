@@ -109,6 +109,21 @@ function setup(){
   const query=byId("discoveryQuery"), city=byId("discoveryCity"), country=byId("discoveryCountry"),
     category=byId("discoveryCategory"), clear=byId("discoveryClear"), area=byId("discoveryResults"), status=byId("discoveryStatus"),
     orgSection=byId("discoveryOrganizations"), eventSection=byId("discoveryEvents");
+  const filterPanel=byId("discoveryFilters"), filterToggle=byId("discoveryFiltersToggle");
+  const mobile=matchMedia("(max-width:760px)");
+  let filtersExpanded=!!(urlDefaults.get("country") || urlDefaults.get("city") || urlDefaults.get("category"));
+  const syncFilterPanel=()=>{
+    if(!filterPanel || !filterToggle)return;
+    const expanded=!mobile.matches || filtersExpanded;
+    filterToggle.hidden=!mobile.matches;
+    if(!expanded && filterPanel.contains(document.activeElement))filterToggle.focus();
+    filterToggle.setAttribute("aria-expanded",String(expanded));
+    (filterToggle.querySelector("[data-filter-label]") || filterToggle).textContent=expanded ? "Szűrők bezárása" : "Szűrők";
+    filterPanel.hidden=!expanded;
+  };
+  filterToggle?.addEventListener("click",()=>{filtersExpanded=!filtersExpanded;syncFilterPanel();});
+  mobile.addEventListener("change",syncFilterPanel);
+  syncFilterPanel();
   let session=0, results, errors, counts, filters, timer, loadedCountries=[], categoriesLoaded=false;
   const updateCountryOptions=rows=>{
     if(country.options.length>1)return;
@@ -186,23 +201,40 @@ function setup(){
     });
   });
   clear.addEventListener("click",()=>{form.reset();query.value="";city.value="";query.focus();void search();});
+  document.querySelectorAll("[data-discovery-query]").forEach(link=>link.addEventListener("click",event=>{
+    if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();
+    query.value=limitInput(link.dataset.discoveryQuery);
+    category.value="";
+    query.focus({preventScroll:true});
+    void search();
+  }));
   document.querySelectorAll("[data-discovery-focus]").forEach(el=>el.addEventListener("click",()=>requestAnimationFrame(()=>query.focus({preventScroll:true}))));
   function restoreBrowseAnchor(){
     const ids = {atlasBrowse:"atlasBrowse",vilag:"atlasBrowse",directoryBrowse:"directoryBrowse",szervezetek:"directoryBrowse",calendarBrowse:"calendarBrowse",programnaptar:"calendarBrowse"};
     const key=location.hash.slice(1);
-    const details=Object.hasOwn(ids,key) && byId(ids[key]);
-    if(details){details.open=true;requestAnimationFrame(()=>byId(key)?.scrollIntoView({block:"start"}));}
+    const target=Object.hasOwn(ids,key) && byId(ids[key]);
+    if(target){
+      if(target.tagName==="DETAILS")target.open=true;
+      requestAnimationFrame(()=>byId(key)?.scrollIntoView({block:"start"}));
+    }
   }
   document.querySelectorAll('a[href="#atlasBrowse"],a[href="#directoryBrowse"],a[href="#calendarBrowse"]').forEach(el=>{
-    el.addEventListener("click",()=>{const details=byId(el.hash.slice(1));if(details)details.open=true;});
+    el.addEventListener("click",()=>{const details=byId(el.hash.slice(1));if(details?.tagName==="DETAILS")details.open=true;});
   });
   window.addEventListener("hashchange",restoreBrowseAnchor);restoreBrowseAnchor();
   query.value=limitInput(urlDefaults.get("q"));city.value=limitInput(urlDefaults.get("city"));
-  const hasDefaults = !!(query.value || city.value || urlDefaults.get("country"));
-  if(hasDefaults)void loadCountries().then(()=>{
+  const initialCategory=limitInput(urlDefaults.get("category"));
+  const hasDefaults = !!(query.value || city.value || urlDefaults.get("country") || initialCategory);
+  if(hasDefaults)void loadCountries().then(async()=>{
     const initial=urlDefaults.get("country");
     if(initial && [...country.options].some(o=>o.value===initial))country.value=initial;
-    if(query.value || city.value || country.value)void search();
+    if(initialCategory){
+      const [index,calendar]=await Promise.allSettled([getIndex(),getEvents()]);
+      renderOptions((index.value || []).filter(x=>x.type==="organization"),(calendar.value || []).filter(event=>upcomingEvent(event)));
+      if([...category.options].some(option=>option.value===initialCategory))category.value=initialCategory;
+    }
+    if(query.value || city.value || country.value || category.value)void search();
   }).catch(()=>{if(query.value || city.value)void search();});
 }
 if(typeof document!=="undefined")setup();

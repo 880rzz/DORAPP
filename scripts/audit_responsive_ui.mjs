@@ -32,15 +32,33 @@ const browser=await chromium.launch({headless:true,
 const context=await browser.newContext();
 await context.addInitScript(()=>localStorage.setItem("dorapp_analytics_consent","denied"));
 const revealHomeSection=async(page,id)=>{
+  if(id==="atlasBrowse"){
+    const mapButton=page.locator('[data-atlas-view="map"]');
+    if(await mapButton.getAttribute("aria-pressed")!=="true") await mapButton.click();
+    await page.waitForFunction(()=>document.querySelector("#atlasBrowse")?.dataset.atlasLayout==="map");
+    return;
+  }
   const panel=page.locator("#"+id);
   if(await panel.getAttribute("open")===null) await panel.locator(":scope > summary").click();
 };
+const openCountryDirectory=async(page)=>{
+  const directory=page.locator(".country-directory");
+  if(await directory.getAttribute("open")===null) await directory.locator(":scope > summary").click();
+  await page.waitForSelector("#worldCountryList a");
+};
 const searchFirstScreen=page=>page.evaluate(()=>{
   const q=document.querySelector("#discoveryQuery")?.getBoundingClientRect();
-  const ids=["atlasBrowse","directoryBrowse","calendarBrowse"];
+  const ids=["directoryBrowse","calendarBrowse"];
+  const mobile=matchMedia("(max-width:760px)").matches;
+  const mode=mobile?"list":"map";
   return Boolean(q && q.top>=0 && q.bottom<innerHeight*0.7 &&
     document.querySelector("#discoveryResults")?.hidden &&
-    ids.every(id=>!document.getElementById(id)?.open));
+    ids.every(id=>!document.getElementById(id)?.open) &&
+    document.querySelector("#atlasBrowse")?.tagName==="SECTION" &&
+    document.querySelector("#atlasBrowse")?.dataset.atlasLayout===mode &&
+    document.querySelector('[data-atlas-view="'+mode+'"]')?.getAttribute("aria-pressed")==="true" &&
+    !document.querySelector(".country-directory")?.open &&
+    document.querySelectorAll(".atlas-country-picks a").length===5);
 });
 
 for(const width of widths){
@@ -71,29 +89,27 @@ for(const width of widths){
         hasHeader:!!document.querySelector(".topbar"),
         hasFooter:!!document.querySelector("footer"),
         hasMain:!!document.querySelector("main"),
-        hero: (() => {
-          if (!document.body.classList.contains("world-home")) return null;
-          const image=document.querySelector(".discovery-art");
-          const title=document.querySelector("#discoveryTitle");
-          const search=document.querySelector("#discoveryQuery");
-          if (!image || !title || !search) return {pass:false};
-          const img=image.getBoundingClientRect();
-          const heading=title.getBoundingClientRect();
-          const field=search.getBoundingClientRect();
-          const mobile=matchMedia("(max-width:640px)").matches;
-          return {
-            width:Math.round(img.width), height:Math.round(img.height),
-            pass:image.complete&&image.naturalWidth===600&&image.getAttribute("alt")===""&&
-              img.width>0&&img.height>0&&img.left>=0&&img.right<=innerWidth+1&&
-              img.bottom<=field.top&&field.bottom<innerHeight*0.7&&
-              (mobile ? heading.bottom<img.top && img.height<img.width/2 : heading.right<=img.left)
-          };
+        atlasTheme:getComputedStyle(root).getPropertyValue("--accent").trim().toLowerCase()==="#183f35",
+        homeLayout:(()=>{
+          if(!document.body.classList.contains("world-home")) return null;
+          const mobile=matchMedia("(max-width:760px)").matches;
+          const mode=mobile?"list":"map";
+          const map=document.querySelector("#worldMapViewport");
+          const visibleMap=!!map&&visible(map);
+          // The desktop filter wrapper uses display:contents, so measure its usable controls.
+          const visibleFilters=["#discoveryCountry","#discoveryCity","#discoveryCategory"]
+            .every(selector=>{const field=document.querySelector(selector);return !!field&&visible(field);});
+          return document.querySelector("#atlasBrowse")?.dataset.atlasLayout===mode &&
+            document.querySelector('[data-atlas-view="'+mode+'"]')?.getAttribute("aria-pressed")==="true" &&
+            document.querySelector('[data-atlas-view="'+(mobile?"map":"list")+'"]')?.getAttribute("aria-pressed")==="false" &&
+            visibleMap===!mobile && visibleFilters===!mobile &&
+            document.querySelectorAll(".atlas-country-picks a").length===5;
         })()
       };
     });
     const row={width,route,status:response?.status()||0,...audit};
     report.pages.push(row);
-    if(row.status>=400||!row.designLoaded||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.hero?.pass))report.failures.push(row);
+    if(row.status>=400||!row.designLoaded||!row.atlasTheme||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.homeLayout))report.failures.push(row);
     if(screenshotWidths.has(width)&&screenshotRoutes.has(route)){
       const slug=route.replace(/^\/+|\/+$/g,"").replace(/[^a-z0-9]+/gi,"-")||"home";
       // Long documents at ultra-wide widths can exceed Chromium's bitmap limit.
@@ -107,55 +123,61 @@ for(const width of widths){
   }
 }
 
-const warmFullBleed=(page,id)=>page.locator("#"+id+" > section").evaluate(section=>{
-  const style=getComputedStyle(section);
-  const paint=getComputedStyle(section,"::before");
-  const rect=section.getBoundingClientRect();
-  return style.backgroundColor==="rgb(247, 243, 235)" &&
-    paint.boxShadow.includes("rgb(247, 243, 235)") && paint.pointerEvents==="none" &&
-    paint.clipPath.startsWith("inset(0px") && rect.left>0 && rect.right<innerWidth &&
-    document.documentElement.scrollWidth<=innerWidth+2;
-});
-
 const desktopAtlas=await context.newPage();
 await desktopAtlas.setViewportSize({width:1440,height:960});
 await desktopAtlas.goto(base+"/index.html",{waitUntil:"networkidle"});
 report.interactions.searchFirstDesktop=await searchFirstScreen(desktopAtlas);
 await revealHomeSection(desktopAtlas,"atlasBrowse");
-report.interactions.atlasWarmFullBleedDesktop=await warmFullBleed(desktopAtlas,"atlasBrowse");
 const atlasDesktop=await desktopAtlas.evaluate(()=>{
   const map=document.querySelector(".world-map-shell").getBoundingClientRect();
-  const list=document.querySelector(".country-directory").getBoundingClientRect();
-  const search=document.querySelector("#globalSearch").getBoundingClientRect();
+  const list=document.querySelector(".atlas-aside").getBoundingClientRect();
   const primary=document.querySelector("#discoveryQuery").getBoundingClientRect();
-  return { mapTop:map.top, mapRight:map.right, mapWidth:map.width, listTop:list.top, listLeft:list.left, searchBottom:search.bottom, primaryBottom:primary.bottom };
+  return { mapTop:map.top, mapRight:map.right, mapWidth:map.width, listTop:list.top, listLeft:list.left, primaryBottom:primary.bottom };
 });
-report.interactions.atlasDesktopWayfinding=atlasDesktop.listLeft>atlasDesktop.mapRight&&Math.abs(atlasDesktop.listTop-atlasDesktop.mapTop)<30&&atlasDesktop.mapWidth>600&&atlasDesktop.primaryBottom<atlasDesktop.searchBottom&&atlasDesktop.searchBottom<atlasDesktop.mapTop;
+report.interactions.atlasDesktopWayfinding=atlasDesktop.listLeft>atlasDesktop.mapRight&&Math.abs(atlasDesktop.listTop-atlasDesktop.mapTop)<30&&atlasDesktop.mapWidth>600&&atlasDesktop.primaryBottom<atlasDesktop.mapTop;
 console.log("Atlas desktop geometry",JSON.stringify(atlasDesktop));
-await revealHomeSection(desktopAtlas,"directoryBrowse");
-report.interactions.directoryWarmFullBleedDesktop=await warmFullBleed(desktopAtlas,"directoryBrowse");
-await revealHomeSection(desktopAtlas,"calendarBrowse");
-report.interactions.calendarWarmFullBleedDesktop=await warmFullBleed(desktopAtlas,"calendarBrowse");
+await desktopAtlas.locator('[data-atlas-view="list"]').click();
+report.interactions.atlasDesktopListView=!(await desktopAtlas.locator("#worldMapViewport").isVisible()) &&
+  await desktopAtlas.locator(".atlas-country-picks").isVisible() &&
+  await desktopAtlas.locator('[data-atlas-view="list"]').getAttribute("aria-pressed")==="true";
+await revealHomeSection(desktopAtlas,"atlasBrowse");
+report.interactions.atlasDesktopMapRestored=await desktopAtlas.locator("#worldMapViewport").isVisible();
 await desktopAtlas.close();
 
 
 const page=await context.newPage();
 await page.setViewportSize({width:390,height:844});
 let searchIndexRequests=0;
+let mapRequests=0;
 page.on("request",request=>{if(request.url().endsWith("/data/global-search-index.json")) searchIndexRequests++;});
+page.on("request",request=>{if(new URL(request.url()).pathname==="/assets/world-map.svg") mapRequests++;});
 await page.goto(base+"/index.html",{waitUntil:"networkidle"});
 report.interactions.atlasDoesNotPrefetchDirectory=searchIndexRequests===0;
+report.interactions.mobileListDoesNotLoadMap=mapRequests===0 && !(await page.locator("#worldMapViewport").isVisible());
 report.interactions.closedCountryListIsNotRendered=await page.locator("#worldCountryList a").count()===0;
 report.interactions.searchFirstMobile=await searchFirstScreen(page);
+await page.locator("#discoveryFiltersToggle").click();
+report.interactions.mobileFiltersOpen=await page.locator("#discoveryFilters").isVisible() &&
+  await page.locator("#discoveryFiltersToggle").getAttribute("aria-expanded")==="true";
+await page.locator("#discoveryFiltersToggle").click();
+report.interactions.mobileFiltersClose=!(await page.locator("#discoveryFilters").isVisible()) &&
+  await page.locator("#discoveryFiltersToggle").getAttribute("aria-expanded")==="false";
 await revealHomeSection(page,"atlasBrowse");
-report.interactions.atlasWarmFullBleedMobile=await warmFullBleed(page,"atlasBrowse");
+await page.waitForFunction(()=>document.querySelector("#worldMap")?.contentDocument?.querySelector("[data-coverage-status]"));
+report.interactions.mobileMapLoadedOnDemand=mapRequests===1;
 const atlas=await page.evaluate(()=>{
   const rect=selector=>document.querySelector(selector).getBoundingClientRect();
-  const map=rect(".world-map-viewport"), search=rect("#globalSearch");
-  const dir=rect(".country-directory"), primary=rect("#discoveryQuery");
-  return primary.bottom<search.top&&search.bottom<map.top&&map.bottom<dir.top&&map.width>=280;
+  const map=rect(".world-map-viewport");
+  const dir=rect(".atlas-aside"), primary=rect("#discoveryQuery");
+  return primary.bottom<map.top&&map.bottom<dir.top&&map.width>=280;
 });
 report.interactions.atlasMobileStacking=atlas;
+await page.locator('[data-atlas-view="list"]').click();
+report.interactions.mobileListRestored=!(await page.locator("#worldMapViewport").isVisible()) &&
+  await page.locator(".atlas-country-picks").isVisible() &&
+  await page.locator('[data-atlas-view="list"]').getAttribute("aria-pressed")==="true";
+await revealHomeSection(page,"atlasBrowse");
+report.interactions.mobileMapReusesAsset=mapRequests===1;
 await page.locator(".country-directory summary").focus();
 await page.keyboard.press("Enter");
 await page.waitForSelector("#worldCountryList a");
@@ -163,7 +185,6 @@ report.interactions.countryListDisclosure=await page.locator(".country-directory
 await page.locator(".country-directory summary").click();
 await page.locator("[data-open-country-list]").click();
 report.interactions.worldMapFallbackList=await page.locator('#worldCountryList a[href="countries/li/"]').isVisible();
-await page.locator(".country-directory summary").click();
 await page.locator("#globalSearch").focus();
 await page.locator("#globalSearch").fill("Ausztria");
 await page.waitForSelector("#globalSearchSuggestions button");
@@ -177,7 +198,6 @@ await page.locator("#globalSearch").press("Escape");
 report.interactions.searchEscape=await page.locator("#globalSearchSuggestions").getAttribute("hidden")!==null
   && await page.locator("#globalSearch").getAttribute("aria-activedescendant")===null;
 await revealHomeSection(page,"directoryBrowse");
-report.interactions.directoryWarmFullBleedMobile=await warmFullBleed(page,"directoryBrowse");
 await page.locator("#organizationSearch").fill("___nincs_ilyen_szervezet___");
 await page.waitForTimeout(150);
 report.interactions.directoryEmpty=await page.locator("#organizationEmpty").isVisible();
@@ -194,8 +214,6 @@ if(await toggle.count()){
   await page.keyboard.press("Escape");
   report.interactions.mobileMenu=opened&&await toggle.getAttribute("aria-expanded")==="false";
 }
-await revealHomeSection(page,"calendarBrowse");
-report.interactions.calendarWarmFullBleedMobile=await warmFullBleed(page,"calendarBrowse");
 await page.close();
 
 const deepLink=await context.newPage();
@@ -203,9 +221,30 @@ await deepLink.setViewportSize({width:390,height:844});
 await deepLink.goto(base+"/index.html?q=Ausztria",{waitUntil:"networkidle"});
 await deepLink.locator("#discoveryResults").waitFor();
 report.interactions.homeSearchDeepLink=(await deepLink.locator("#discoveryQuery").inputValue())==="Ausztria";
-await revealHomeSection(deepLink,"atlasBrowse");
+await openCountryDirectory(deepLink);
 await deepLink.waitForSelector("#globalSearchSuggestions button");
 report.interactions.atlasSearchDeepLink=(await deepLink.locator("#globalSearch").inputValue())==="Ausztria";
+await deepLink.goto(base+"/index.html?country=at&city=Wien",{waitUntil:"networkidle"});
+report.interactions.mobileFilterDeepLinkVisible=await deepLink.locator("#discoveryFilters").isVisible() &&
+  await deepLink.locator("#discoveryCountry").inputValue()==="at" &&
+  await deepLink.locator("#discoveryCity").inputValue()==="Wien";
+await deepLink.waitForFunction(()=>document.querySelectorAll('#discoveryCategory option[value^="org:"]').length>0);
+const categoryValue=await deepLink.locator("#discoveryCategory").evaluate(select=>[...select.options].find(option=>option.value.startsWith("org:")).value);
+await deepLink.goto(base+"/index.html?category="+encodeURIComponent(categoryValue),{waitUntil:"networkidle"});
+await deepLink.waitForFunction(value=>document.querySelector("#discoveryCategory")?.value===value,categoryValue);
+await deepLink.waitForSelector("#discoveryOrganizationsList li a");
+report.interactions.categoryOnlyDeepLinkRestored=await deepLink.locator("#discoveryCategory").isVisible() &&
+  await deepLink.locator("#discoveryFiltersToggle").getAttribute("aria-expanded")==="true" &&
+  await deepLink.locator("#discoveryCountry").inputValue()==="" &&
+  await deepLink.locator("#discoveryCity").inputValue()==="" &&
+  await deepLink.locator("#discoveryQuery").inputValue()==="" &&
+  !(await deepLink.locator("#discoveryEvents").isVisible());
+await deepLink.goto(base+"/index.html",{waitUntil:"networkidle"});
+await deepLink.locator('[data-discovery-query="iskola"]').click();
+await deepLink.locator("#discoveryResults").waitFor();
+await deepLink.waitForSelector("#discoveryOrganizationsList li a");
+report.interactions.quickTopicRunsSearch=await deepLink.locator("#discoveryQuery").inputValue()==="iskola" &&
+  await deepLink.locator("#discoveryOrganizationsList li a").count()>0;
 await deepLink.close();
 
 const country=await context.newPage();
@@ -372,7 +411,7 @@ await wiki.goto(base + "/countries/at/organizations/becsi-magyar-iskola.html", {
 report.interactions.wikiOrganizationProfile = await wiki.locator('.hero .wiki-badge[href*="B%C3%A9csi_Magyar_Iskola"]').count() === 1
   && await wiki.locator('.source-list .wiki-badge[href*="B%C3%A1nhalmi_Norbert"]').count() === 1;
 await wiki.goto(base + "/index.html", {waitUntil:"domcontentloaded"});
-await revealHomeSection(wiki,"atlasBrowse");
+await openCountryDirectory(wiki);
 await wiki.locator("#globalSearch").fill("marai sandor");
 await wiki.locator("#globalSearchSuggestions").getByRole("option", {name:/Márai Sándor/}).waitFor();
 await wiki.locator("#globalSearch").press("ArrowDown");

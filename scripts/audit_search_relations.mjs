@@ -144,6 +144,13 @@ async function targets(page, suite, paths) {
 }
 
 const revealHomeSection=async(page,id)=>{
+ if(id==="atlasBrowse"){
+  // The atlas is a permanent section; its advanced search lives in the country disclosure.
+  const directory=page.locator(".country-directory");
+  if(await directory.getAttribute("open")===null) await directory.locator(":scope > summary").click();
+  await page.locator("#globalSearch").waitFor();
+  return;
+ }
  const panel=page.locator("#"+id);
  if(await panel.getAttribute("open")===null) await panel.locator(":scope > summary").click();
 };
@@ -160,8 +167,10 @@ async function discovery(context,suite) {
  const eventPaths=()=>visiblePaths(page,"#discoveryEventsList li a");
  await inventory(page,suite,["discoveryQuery","discoveryCountry","discoveryCity","discoveryCategory"],"#discoveryForm");
  record(suite,"idle-no-result-cards",await page.locator("#discoveryResults").isVisible(),false);
- record(suite,"idle-no-legacy-lists",await page.locator(".discovery-browse > details[open]").count(),0);
+ record(suite,"idle-no-legacy-lists",await page.locator("#directoryBrowse[open],#calendarBrowse[open]").count(),0);
  record(suite,"idle-no-database-fetch",requests.filter(p=>["/data/global-search-index.json","/data/global-events.json"].includes(p)),[]);
+ const filtersToggle=page.locator("#discoveryFiltersToggle");
+ if(await filtersToggle.isVisible() && await filtersToggle.getAttribute("aria-expanded")!=="true") await filtersToggle.click();
  await country.focus();
  await page.waitForFunction(()=>document.querySelector("#discoveryCountry")?.options.length===250);
  record(suite,"country-options-do-not-load-result-feeds",requests.filter(p=>["/data/global-search-index.json","/data/global-events.json"].includes(p)),[]);
@@ -257,7 +266,7 @@ async function home(context,suite) {
  record(suite,"home-search-deep-query",await q.inputValue(),"Ausztria");
  await q.press("Escape");
  const directory=page.locator(".country-directory");
- await directory.locator("summary").click();
+ if(await directory.getAttribute("open")===null) await directory.locator("summary").click();
  await page.locator("#worldCountryList a").first().waitFor({timeout:8000});
  record(suite,"registry-directory-count",await page.locator("#worldCountryList a").count(),249);
  record(suite,"registry-liechtenstein-target",await page.locator('#worldCountryList a[href="countries/li/"]').count(),1);
