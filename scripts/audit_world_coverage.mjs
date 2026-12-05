@@ -11,8 +11,8 @@ const text = {
   "in-progress":"Kutatás alatt",
   untouched:"Még nem kutatott"
 };
-const colors = {reviewed:"rgb(145, 203, 170)","verified-zero":"rgb(217, 107, 103)",
-  "in-progress":"rgb(230, 187, 116)",untouched:"rgb(217, 221, 225)"};
+const colors = {reviewed:"rgb(140, 169, 148)","verified-zero":"rgb(185, 122, 107)",
+  "in-progress":"rgb(201, 181, 141)",untouched:"rgb(221, 220, 213)"};
 const swatches = {reviewed:"ready","verified-zero":"zero","in-progress":"building",untouched:"unresearched"};
 const expected = new Map([
   ["be","reviewed"], ["lr","untouched"], ["fr","verified-zero"], ["ma","in-progress"],
@@ -41,6 +41,11 @@ const check = async (width, name, test) => {
   try { await test(); results.push({width,name,status:"passed"}); }
   catch(e) { results.push({width,name,status:"failed",detail:e?.message || String(e)}); }
 };
+const showMap = async (page) => {
+  const control=page.locator('[data-atlas-view="map"]');
+  if(await control.getAttribute("aria-pressed")!=="true") await control.click();
+  await page.waitForFunction(()=>document.querySelector("#atlasBrowse")?.dataset.atlasLayout==="map");
+};
 const pageFor = async (width, mode) => {
   const page = await b.newPage({viewport:{width,height:960},deviceScaleFactor:1});
   page.setDefaultTimeout(7500);
@@ -54,8 +59,8 @@ const pageFor = async (width, mode) => {
       const response = await route.fetch();
       const json = await response.json();
       const replace = {
-        // Pin the untouched test case, since the research queue can mark Liberia as attempted.
-        // The separate normal run below still checks real country/list/map consistency.
+        // Keep this synthetic untouched case independent of the daily research queue.
+        // The separate normal run still validates the real registry/list/map agreement.
         lr:{researchStatus:"unresearched",counts:zeros,lastResearchAttemptAt:null,lastBroadVerifiedAt:null,discoveryCandidateCount:0},
         fr:{researchStatus:"verified-zero",counts:zeros},
         ma:{researchStatus:"verified-zero",counts:zeros},
@@ -83,10 +88,21 @@ const pageFor = async (width, mode) => {
     }
     return route.continue();
   });
-  await page.goto(base.href,{waitUntil:"domcontentloaded"});
-  assert.equal(await page.locator("#worldMapViewport").isVisible(),false,"No map in the idle landing view");
-  await page.locator("#atlasBrowse > summary").click();
-  assert.equal(await page.locator("#atlasBrowse").getAttribute("open"),"");
+  let mapRequests=0;
+  page.on("request",request=>{if(new URL(request.url()).pathname==="/assets/world-map.svg") mapRequests++;});
+  await page.goto(base.href,{waitUntil:"networkidle"});
+  const initialMode=width<=760?"list":"map";
+  assert.equal(await page.locator("#atlasBrowse").getAttribute("data-atlas-layout"),initialMode);
+  assert.equal(await page.locator('[data-atlas-view="'+initialMode+'"]').getAttribute("aria-pressed"),"true");
+  assert.equal(await page.locator(".atlas-country-picks").isVisible(),true);
+  if(width<=760){
+    assert.equal(await page.locator("#worldMapViewport").isVisible(),false,"Mobile starts with the usable country list");
+    assert.equal(mapRequests,0,"Mobile list does not download the unselected map");
+  }
+  await showMap(page);
+  if(mode!=="svg-unavailable"&&mode!=="registry-unavailable"){
+    await page.waitForFunction(()=>document.querySelector("#worldMap")?.contentDocument?.querySelector("[data-coverage-status]"));
+  }
   return page;
 };
 const mapFrame = page => page.frame({name:"worldMap"});
@@ -101,6 +117,11 @@ try {
     p.on("pageerror",error=>pageErrors.push(error.message));
     await p.locator("#worldCoverageFilter:enabled").waitFor();
     await mapFrame(p).locator('[id="fr"][data-coverage-status]').waitFor();
+    await p.locator(".atlas-legend-details > summary").click();
+    await check(width,"Map legend remains available and explains the research states",async()=>{
+      assert.equal(await p.locator(".world-legend").isVisible(),true);
+      for(const label of Object.values(text)) assert.ok((await p.locator(".world-legend").textContent()).includes(label));
+    });
     await check(width,"Native keyboard activates fallback button and focuses summary with full 249 entries",async()=>{
       await p.locator("[data-open-country-list]").focus();
       await p.keyboard.press("Enter");
@@ -152,6 +173,21 @@ try {
       assert.equal(await p.locator("#worldCountryList a").count(),249);
       assert.equal(await mapFrame(p).locator('[data-coverage-status][tabindex="-1"]').count(),0);
     });
+    await check(width,"Switching to the country list clears the hidden map-state filter",async()=>{
+      const filter=p.locator("#worldCoverageFilter");
+      await filter.selectOption("reviewed");
+      const filtered=await p.locator("#worldCountryList a").evaluateAll(rows=>rows.map(row=>row.dataset.coverageStatus));
+      assert.ok(filtered.length>0&&filtered.length<249);
+      assert.ok(filtered.every(status=>status==="reviewed"));
+      await p.locator('[data-atlas-view="list"]').click();
+      assert.equal(await filter.inputValue(),"");
+      assert.equal(await p.locator("#worldMapViewport").isVisible(),false);
+      assert.equal(await p.locator("#worldCountryList").isVisible(),true);
+      assert.equal(await p.locator("#worldCountryList a").count(),249);
+      assert.equal(await p.locator('[data-atlas-view="list"]').getAttribute("aria-pressed"),"true");
+      assert.equal(await mapFrame(p).locator('[data-coverage-status][tabindex="-1"]').count(),0);
+    });
+    await showMap(p);
     await check(width,"Map observes one focus label, shows visible outline, and Enter visits correct country",async()=>{
       const [,shape]=selectors(p,"be");
       await shape.focus();
@@ -162,7 +198,7 @@ try {
     });
     await check(width,"No page errors, page does not overflow",async()=>{
       await p.goto(base.href,{waitUntil:"domcontentloaded"});
-      await p.locator("#atlasBrowse > summary").click();
+      await showMap(p);
       await p.locator("#worldCoverageFilter:enabled").waitFor();
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth),true);
       assert.deepEqual(pageErrors,[]);
