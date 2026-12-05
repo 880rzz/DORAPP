@@ -133,7 +133,7 @@ def render_directory(registry):
 </div><p id="wikiCount" class="result-count" role="status">{len(rows)} ellenőrzött hivatkozás</p><p id="wikiEmpty" hidden>Nincs találat ezekkel a szűrőkkel.</p>
 <ul class="wiki-results" aria-label="Ellenőrzött Wikipédia-hivatkozások">{entries}</ul>
 </div></section></main>
-<footer><div class="wrap"><p>A DORAPP válogatása. A Wikipédia külső forrás; a jelölés nem jelent Wikipédia-támogatást vagy partnerséget. <a href="/forrasok.html">Forráskezelés</a> <a href="/impresszum.html">Impresszum</a> · <a href="/impresszum.html#adatvedelem">Adatvédelem</a></p></div></footer></body></html>''', encoding="utf-8")
+<footer><div class="wrap"><p>A DORAPP válogatása. A Wikipédia külső forrás; a jelölés nem jelent Wikipédia-támogatást vagy partnerséget. <a href="/forrasok.html">Forráskezelés</a> <a href="/impresszum.html">Impresszum</a> · <a href="/impresszum.html#adatvedelem">Adatvédelem</a></p><div class="site-credit" data-footer-imprint><strong>Készítő:</strong> <a href="https://www.magyariskola.at/">Bécsi Magyar Iskola</a> · Be Smart Kids Club<br><strong>Fenntartó és médiatulajdonos:</strong> <a href="https://www.kozpontiszovetseg.at/">Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége</a> · ZVR 079797621<br>Schwedenplatz 2, 1010 Wien · <a href="tel:+4315326048">+43 1 532 60 48</a> · <a href="mailto:iroda@kozpontiszovetseg.at">iroda@kozpontiszovetseg.at</a><br><strong>Iskolai ügyek:</strong> <a href="tel:+436503312090">+43 650 3312 090</a> · <a href="mailto:office@magyariskola.at">office@magyariskola.at</a></div></div></footer></body></html>''', encoding="utf-8")
 
 def public_related_people(registry, country, record_id, existing):
     key = organization_key(country, record_id)
