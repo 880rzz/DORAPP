@@ -60,6 +60,25 @@
 .discovery-disclosure[open] .discovery-disclosure-icon::after { content:"−" }
 .discovery-disclosure > summary:hover span:first-child { text-decoration:underline; text-underline-offset:.18em }
 .discovery-disclosure :where(.world-gateway,.global-organizations-section,.global-calendar-section) { background:transparent; padding:12px 0 22px }
+/* Full-width paint only: the contents keep the homepage reading gutter. */
+#directoryBrowse > .global-organizations-section {
+  --directory-surface:#f7f3eb;
+  position:relative;
+  isolation:isolate;
+  background:var(--directory-surface);
+  border-color:#dcd3c4;
+  padding-block:clamp(18px,3vw,30px);
+}
+#directoryBrowse > .global-organizations-section::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  box-shadow:0 0 0 100vmax var(--directory-surface);
+  clip-path:inset(0 -100vmax);
+}
+#directoryBrowse .global-organization-row:hover { background:#eee7db }
 .discovery-disclosure .global-search { max-width:520px; margin-bottom:16px }
 .discovery-other { display:flex; flex-wrap:wrap; gap:4px 24px; color:var(--atlas-link); margin:5px 0 0; font-size:.9rem }
 .discovery-other a { color:inherit; display:inline-flex; min-height:44px; align-items:center }
