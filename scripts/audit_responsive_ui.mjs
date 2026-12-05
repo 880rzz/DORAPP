@@ -107,11 +107,22 @@ for(const width of widths){
   }
 }
 
+const warmFullBleed=(page,id)=>page.locator("#"+id+" > section").evaluate(section=>{
+  const style=getComputedStyle(section);
+  const paint=getComputedStyle(section,"::before");
+  const rect=section.getBoundingClientRect();
+  return style.backgroundColor==="rgb(247, 243, 235)" &&
+    paint.boxShadow.includes("rgb(247, 243, 235)") && paint.pointerEvents==="none" &&
+    paint.clipPath.startsWith("inset(0px") && rect.left>0 && rect.right<innerWidth &&
+    document.documentElement.scrollWidth<=innerWidth+2;
+});
+
 const desktopAtlas=await context.newPage();
 await desktopAtlas.setViewportSize({width:1440,height:960});
 await desktopAtlas.goto(base+"/index.html",{waitUntil:"networkidle"});
 report.interactions.searchFirstDesktop=await searchFirstScreen(desktopAtlas);
 await revealHomeSection(desktopAtlas,"atlasBrowse");
+report.interactions.atlasWarmFullBleedDesktop=await warmFullBleed(desktopAtlas,"atlasBrowse");
 const atlasDesktop=await desktopAtlas.evaluate(()=>{
   const map=document.querySelector(".world-map-shell").getBoundingClientRect();
   const list=document.querySelector(".country-directory").getBoundingClientRect();
@@ -121,6 +132,10 @@ const atlasDesktop=await desktopAtlas.evaluate(()=>{
 });
 report.interactions.atlasDesktopWayfinding=atlasDesktop.listLeft>atlasDesktop.mapRight&&Math.abs(atlasDesktop.listTop-atlasDesktop.mapTop)<30&&atlasDesktop.mapWidth>600&&atlasDesktop.primaryBottom<atlasDesktop.searchBottom&&atlasDesktop.searchBottom<atlasDesktop.mapTop;
 console.log("Atlas desktop geometry",JSON.stringify(atlasDesktop));
+await revealHomeSection(desktopAtlas,"directoryBrowse");
+report.interactions.directoryWarmFullBleedDesktop=await warmFullBleed(desktopAtlas,"directoryBrowse");
+await revealHomeSection(desktopAtlas,"calendarBrowse");
+report.interactions.calendarWarmFullBleedDesktop=await warmFullBleed(desktopAtlas,"calendarBrowse");
 await desktopAtlas.close();
 
 
@@ -133,6 +148,7 @@ report.interactions.atlasDoesNotPrefetchDirectory=searchIndexRequests===0;
 report.interactions.closedCountryListIsNotRendered=await page.locator("#worldCountryList a").count()===0;
 report.interactions.searchFirstMobile=await searchFirstScreen(page);
 await revealHomeSection(page,"atlasBrowse");
+report.interactions.atlasWarmFullBleedMobile=await warmFullBleed(page,"atlasBrowse");
 const atlas=await page.evaluate(()=>{
   const rect=selector=>document.querySelector(selector).getBoundingClientRect();
   const map=rect(".world-map-viewport"), search=rect("#globalSearch");
@@ -161,15 +177,7 @@ await page.locator("#globalSearch").press("Escape");
 report.interactions.searchEscape=await page.locator("#globalSearchSuggestions").getAttribute("hidden")!==null
   && await page.locator("#globalSearch").getAttribute("aria-activedescendant")===null;
 await revealHomeSection(page,"directoryBrowse");
-report.interactions.directoryWarmFullBleed=await page.locator("#directoryBrowse > .global-organizations-section").evaluate(section=>{
-  const style=getComputedStyle(section);
-  const paint=getComputedStyle(section,"::before");
-  const rect=section.getBoundingClientRect();
-  return style.backgroundColor==="rgb(247, 243, 235)" &&
-    paint.boxShadow.includes("rgb(247, 243, 235)") && paint.pointerEvents==="none" &&
-    paint.clipPath.startsWith("inset(0px") && rect.left>0 && rect.right<innerWidth &&
-    document.documentElement.scrollWidth<=innerWidth+2;
-});
+report.interactions.directoryWarmFullBleedMobile=await warmFullBleed(page,"directoryBrowse");
 await page.locator("#organizationSearch").fill("___nincs_ilyen_szervezet___");
 await page.waitForTimeout(150);
 report.interactions.directoryEmpty=await page.locator("#organizationEmpty").isVisible();
@@ -186,6 +194,8 @@ if(await toggle.count()){
   await page.keyboard.press("Escape");
   report.interactions.mobileMenu=opened&&await toggle.getAttribute("aria-expanded")==="false";
 }
+await revealHomeSection(page,"calendarBrowse");
+report.interactions.calendarWarmFullBleedMobile=await warmFullBleed(page,"calendarBrowse");
 await page.close();
 
 const deepLink=await context.newPage();
