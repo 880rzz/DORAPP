@@ -1,10 +1,10 @@
 let eventTime;
 const COMPLETION_STATES = new Set(["reviewed", "verified-zero"]);
 const COVERAGE = {
-  reviewed: {label:"Áttekintett ország", css:"ready", fill:"#91cbaa", hover:"#62ad87"},
-  "verified-zero": {label:"Dokumentáltan nincs igazolt találat", css:"zero", fill:"#d96b67", hover:"#c84f4b"},
-  "in-progress": {label:"Kutatás alatt", css:"building", fill:"#e6bb74", hover:"#d7a34d"},
-  untouched: {label:"Még nem kutatott", css:"unresearched", fill:"#d9dde1", hover:"#c4cbd1"}
+  reviewed: {label:"Áttekintett ország", css:"ready", fill:"#8CA994", hover:"#6E9078"},
+  "verified-zero": {label:"Dokumentáltan nincs igazolt találat", css:"zero", fill:"#B97A6B", hover:"#A66456"},
+  "in-progress": {label:"Kutatás alatt", css:"building", fill:"#C9B58D", hover:"#B59C6E"},
+  untouched: {label:"Még nem kutatott", css:"unresearched", fill:"#DDDCD5", hover:"#C6C8BE"}
 };
 const REVIEW_CATEGORIES = ["associations-and-umbrellas","informal-communities","nurseries-and-schools",
   "universities-and-student-groups","folk-dance-music-choirs-theatre","scouts","churches-and-religious-services",
@@ -259,8 +259,8 @@ function addMapCountLabel(doc, el, country, status){
   text.setAttribute("font-family","Arial, sans-serif");
   text.setAttribute("font-weight","800");
   text.setAttribute("font-size", box.width < 8 || box.height < 8 ? "4.2" : "6.2");
-  text.setAttribute("fill", status === "reviewed" ? "#24475d" : "#5f6166");
-  text.setAttribute("stroke","#ffffff");
+  text.setAttribute("fill", "#183F35");
+  text.setAttribute("stroke","#F5F2EA");
   text.setAttribute("stroke-width","2");
   text.setAttribute("paint-order","stroke");
   text.setAttribute("pointer-events","none");
@@ -273,7 +273,8 @@ function addMapCountLabel(doc, el, country, status){
 function bindWorldMap(){
   const obj = $("#worldMap");
   const viewport = $("#worldMapViewport");
-  if(!obj || !viewport) return;
+  if(!obj || !viewport || obj.dataset.dorappBound) return;
+  obj.dataset.dorappBound="true";
 
   let scale = 1;
   let x = 0;
@@ -479,11 +480,11 @@ function bindWorldMap(){
     const processed = new Set();
     const ns = "http://www.w3.org/2000/svg";
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    doc.documentElement.style.background = "#fff";
+    doc.documentElement.style.background = "#F5F2EA";
     doc.querySelectorAll("path,polygon,rect,circle,ellipse").forEach(el => {
       // Geography without a corresponding registry record is not a research claim.
-      el.style.fill = "#f4f4f2";
-      el.style.stroke = "#ffffff";
+      el.style.fill = "#E8E5DC";
+      el.style.stroke = "#F5F2EA";
       el.style.strokeWidth = ".65";
       el.style.transition = reducedMotion ? "none" : "fill .14s ease";
     });
@@ -530,14 +531,6 @@ function bindWorldMap(){
     if(directory) directory.open = true;
     refreshFilter();
   });
-  document.querySelectorAll("[data-open-country-list]").forEach(button => button.addEventListener("click", () => {
-    const directory = $(".country-directory");
-    if(!directory) return;
-    directory.open = true;
-    if(!$("#worldCountryList a")) renderCountryList();
-    directory.querySelector("summary")?.focus();
-    directory.scrollIntoView({block:"nearest"});
-  }));
   const mapUnavailable = () => {mapFailed = true; refreshFilter();};
   obj.addEventListener("error",mapUnavailable);
   obj.addEventListener("load", decorateMap);
@@ -753,6 +746,46 @@ function loadWhenNear(selector,load){
   observer.observe(target);
 }
 
+function setupAtlasViews(){
+  const atlas=$("#atlasBrowse");
+  const buttons=[...document.querySelectorAll("[data-atlas-view]")];
+  const mobile=matchMedia("(max-width:760px)");
+  let chosen=false, ready=false, activated=false;
+  const activate=()=>{
+    if(!ready || activated || (atlas?.tagName==="DETAILS" && !atlas.open) || atlas?.dataset.atlasLayout==="list")return;
+    const map=$("#worldMap");
+    if(!map)return;
+    activated=true;
+    // Bind before assigning the URL so a cached SVG cannot outrun its load listener.
+    bindWorldMap();
+    if(map.dataset.mapSrc && !map.hasAttribute("data"))map.setAttribute("data",map.dataset.mapSrc);
+  };
+  const select=(view,manual=false)=>{
+    if(!atlas || !buttons.length)return;
+    if(manual)chosen=true;
+    // The full country list must not retain a filter whose control is hidden with the map.
+    const filter=$("#worldCoverageFilter");
+    if(view==="list" && filter?.value){
+      filter.value="";
+      filter.dispatchEvent(new Event("change",{bubbles:true}));
+    }
+    if(view==="list" && $(".world-map-shell")?.contains(document.activeElement)){
+      buttons.find(button=>button.dataset.atlasView==="list")?.focus();
+    }
+    atlas.dataset.atlasLayout=view;
+    buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.atlasView===view)));
+    activate();
+  };
+  if(buttons.length){
+    $(".atlas-view-switch").hidden=false;
+    buttons.forEach(button=>button.addEventListener("click",()=>select(button.dataset.atlasView,true)));
+    mobile.addEventListener("change",()=>{if(!chosen)select(mobile.matches ? "list" : "map");});
+    select(mobile.matches ? "list" : "map");
+  }
+  atlas?.addEventListener("toggle",activate);
+  return ()=>{ready=true;activate();};
+}
+
 async function init(){
   eventTime = await import("./event-time.mjs");
   const legacyHashRoutes = {
@@ -770,11 +803,31 @@ async function init(){
   bindCalendar();
 
   const globalSearch = $("#globalSearch");
+  const countryDirectory=$(".country-directory");
+  const atlasSearchVisible=()=>!globalSearch?.closest("details") || countryDirectory?.open;
   globalSearch?.addEventListener("focus",()=>{void ensureSearchIndex();});
   globalSearch?.addEventListener("input",()=>{void ensureSearchIndex();});
   // A fast keystroke or an autofocus action can precede this deferred initialization.
-  if(globalSearch && (globalSearch.value.trim() || document.activeElement === globalSearch)){
+  if(globalSearch && atlasSearchVisible() && (globalSearch.value.trim() || document.activeElement === globalSearch)){
     void ensureSearchIndex();
+  }
+  document.querySelectorAll("[data-open-country-list]").forEach(button=>button.addEventListener("click",()=>{
+    if(!countryDirectory)return;
+    countryDirectory.open=true;
+    if(registry.countries.length && !$("#worldCountryList a"))renderCountryList();
+    countryDirectory.querySelector("summary")?.focus();
+    countryDirectory.scrollIntoView({block:"nearest"});
+  }));
+  const initialQuery=new URLSearchParams(location.search).get("q");
+  if(initialQuery && globalSearch){
+    globalSearch.value=initialQuery.trim().slice(0,160);
+    const loadLegacyQuery=()=>{
+      if(!atlasSearchVisible())return;
+      countryDirectory?.removeEventListener("toggle",loadLegacyQuery);
+      void ensureSearchIndex();
+    };
+    if(atlasSearchVisible())loadLegacyQuery();
+    else countryDirectory?.addEventListener("toggle",loadLegacyQuery);
   }
   for(const id of ["#organizationCountry","#organizationType","#organizationSearch"]){
     $(id)?.addEventListener("focus",()=>{void ensureSearchIndex();});
@@ -810,7 +863,6 @@ async function init(){
   registry=g;
   window.dispatchEvent(new CustomEvent("dorapp:registry",{detail:g.countries}));
   await loadCompletionEvidence();
-  const countryDirectory=$(".country-directory");
   const showCountryList=()=>{
     if(!countryDirectory?.open) return;
     renderCountryList();
@@ -818,33 +870,13 @@ async function init(){
   };
   if(countryDirectory?.open) showCountryList();
   else countryDirectory?.addEventListener("toggle",showCountryList);
-  const atlas = $("#atlasBrowse");
-  const activateAtlas = () => {
-    if(atlas && !atlas.open) return;
-    const map=$("#worldMap");
-    if(map?.dataset.mapSrc && !map.hasAttribute("data")) map.setAttribute("data",map.dataset.mapSrc);
-    bindWorldMap();
-    atlas?.removeEventListener("toggle",activateAtlas);
-  };
-  if(!atlas || atlas.open) activateAtlas();
-  else atlas.addEventListener("toggle",activateAtlas);
-
-  const initialQuery = new URLSearchParams(location.search).get("q");
-  if(initialQuery && $("#globalSearch")){
-    $("#globalSearch").value=initialQuery;
-    if(!atlas || atlas.open) void ensureSearchIndex();
-    else {
-      const loadLegacyQuery=()=>{
-        if(!atlas.open)return;
-        atlas.removeEventListener("toggle",loadLegacyQuery);
-        void ensureSearchIndex();
-      };
-      atlas.addEventListener("toggle",loadLegacyQuery);
-    }
-  }
+  activateAtlas();
   // The full directories load only near usable filters or on focus/input.
   loadWhenNear(".global-organization-filters",()=>{void ensureSearchIndex();});
   loadWhenNear(".global-calendar-filters",()=>{void ensureCalendar();});
 }
 
+// Set the mobile list state before deferred data loading; the SVG is requested
+// once, only after the registry is ready and the user can actually see the map.
+const activateAtlas=setupAtlasViews();
 requestAnimationFrame(()=>requestAnimationFrame(init));
