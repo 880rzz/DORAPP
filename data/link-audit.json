@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-05T18:36:36+00:00",
-  "pages": 1225,
-  "internalLinksChecked": 13999,
+  "updated": "2026-12-05T18:47:48+00:00",
+  "pages": 1229,
+  "internalLinksChecked": 14051,
   "internalErrors": [],
-  "externalLinksDiscovered": 1356,
-  "externalLinksChecked": 1356,
+  "externalLinksDiscovered": 1363,
+  "externalLinksChecked": 1363,
   "externalStatusCounts": {
-    "ok": 1230,
-    "not-found": 43,
+    "ok": 1227,
+    "not-found": 38,
     "network-error": 7,
-    "http-error": 10,
+    "http-error": 9,
     "tls-error": 21,
     "site-blocked": 18,
-    "rate-limited": 23,
-    "timeout": 4
+    "timeout": 31,
+    "rate-limited": 12
   },
   "externalResults": [
     {
@@ -69,6 +69,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://1956.is/hu.html"
+    },
+    {
+      "url": "https://abr.business.gov.au/ABN/View/82550902987",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://abr.business.gov.au/ABN/View/82550902987"
     },
     {
       "url": "https://ahaa-amat.org/",
@@ -1560,8 +1566,8 @@
     },
     {
       "url": "https://hetmerfoldes.co.uk/rolunk/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://hetmerfoldes.co.uk/rolunk/"
     },
     {
@@ -1701,6 +1707,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://hungarianassociation.com/esemenyek/"
+    },
+    {
+      "url": "https://hungariancaritas.org.au/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://hungariancaritas.org.au/"
     },
     {
       "url": "https://hungarianchurchphoenix.org/",
@@ -2084,13 +2096,13 @@
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgSHEvNrGP6y0dgGIi2oKfsKwbUle_ouJpB2fBi5AON_ePNfiti7qbHBZbO0RFR4nKMclOeIXOEyLCgyAnJSWgFDYPvl2NGWnvD_XA"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgQ5l20nGIu40dgGIi1fwN7glOx0-kCmj4dcw7n0qOYc6y51o51QOew3cXCSFlcWqlMtiD-HgLWBTTAyAnJSWgFDYLqhyZGm1uP0iAE"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html&q=EgSHEvNrGP6y0dgGIi27wjkEzXJ6yHHhcf31wcMVHNJkEhSiAgkUP_lYxJC0utN9KJVKxATPb9pdahMyAnJSWgFDYI2gkdXKycS4HA"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html"
     },
     {
       "url": "https://kormany.hu/hirek/gyorssegely-a-magyar-kormanytol-a-foldrenges-sujtotta-venezuelanak",
@@ -2135,10 +2147,28 @@
       "resolvedUrl": "https://korosiprogram.hu/partnereink/edmontoni-magyar-kulturkor"
     },
     {
+      "url": "https://korosiprogram.hu/partnereink/halmstadi-baratsag-magyar-egyesulet-hbme",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://korosiprogram.hu/partnereink/halmstadi-baratsag-magyar-egyesulet-hbme"
+    },
+    {
+      "url": "https://korosiprogram.hu/partnereink/ljungby-petofi-magyar-egyesulet",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://korosiprogram.hu/partnereink/ljungby-petofi-magyar-egyesulet"
+    },
+    {
       "url": "https://korosiprogram.hu/partnereink/salzung-salzburgi-magyar-egyesulet",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://korosiprogram.hu/partnereink/salzung-salzburgi-magyar-egyesulet"
+    },
+    {
+      "url": "https://korosiprogram.hu/partnereink/svedorszagi-magyarok-orszagos-szovetsege-pannonia-klub-malmo",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://korosiprogram.hu/partnereink/svedorszagi-magyarok-orszagos-szovetsege-pannonia-klub-malmo"
     },
     {
       "url": "https://kossuthfoundation.org/",
@@ -2460,32 +2490,32 @@
     },
     {
       "url": "https://mde.hu/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://mde.hu/"
     },
     {
       "url": "https://mde.hu/at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://mde.hu/at/"
     },
     {
       "url": "https://mde.hu/becsi-esemenyek/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://mde.hu/becsi-esemenyek/"
     },
     {
       "url": "https://mde.hu/partnerek-tamogatok/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://mde.hu/partnerek-tamogatok/"
     },
     {
       "url": "https://mde.hu/rolunk/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://mde.hu/rolunk/"
     },
     {
@@ -2736,8 +2766,8 @@
     },
     {
       "url": "https://pccnw.ca/churches/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://pccnw.ca/churches/"
     },
     {
@@ -2762,7 +2792,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=2cb65ad76a3903f8bfed9097a0072757"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=50cfb5715dba252b58e2ec0d626c9524"
     },
     {
       "url": "https://podiverzum.hu/podcast/orf-magyarok-podcast/idoutazas-es-megemlekezes-az-alsoori-cserkeszdelutanon-deaf57f3",
@@ -2832,9 +2862,9 @@
     },
     {
       "url": "https://refmont.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://refmont.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://refmont.blogspot.com/&q=EgQ5l20nGJO40dgGIi2Z1X3jvcoWhwgR4CvPc8SW9FZKHIyu52iW_P5tJR-bqAo8-TeobJo-RyBwZboyAnJSWgFDYIr5rf-Z_vuMjgE"
     },
     {
       "url": "https://reformatus.at/",
@@ -3567,6 +3597,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://skinrotterdam.nl/wp-content/uploads/2024/04/Kerkengids-Rotterdam.pdf"
+    },
+    {
+      "url": "https://smosz.org/hirado/index.php/egyesuleti-beszamolok/negy-evtized-a-magyar-kozosseg-szolgalataban-a-petofi-ljungby-i-magyar-egyesulet-40-jubileumi-balja",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://smosz.org/hirado/index.php/egyesuleti-beszamolok/negy-evtized-a-magyar-kozosseg-szolgalataban-a-petofi-ljungby-i-magyar-egyesulet-40-jubileumi-balja"
     },
     {
       "url": "https://sprachenzentrum.univie.ac.at/de/kursbuchung?begonneneKurse=0&kathaupt=26&kfs_kursbereich=429&orderby=kurzbez&suchesetzen=false",
@@ -5124,32 +5160,32 @@
     },
     {
       "url": "https://www.burgenland.at/fileadmin/user_upload/Downloads/Buerger_und_Service/Medienverzeichnis_2025.pdf",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.burgenland.at/fileadmin/user_upload/Downloads/Buerger_und_Service/Medienverzeichnis_2025.pdf"
     },
     {
       "url": "https://www.burgenland.at/news-detail/lh-doskozil-laedt-bevoelkerung-zur-eroeffnung-des-jahrhundertprojekts-haus-der-volksgruppen/",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.burgenland.at/news-detail/lh-doskozil-laedt-bevoelkerung-zur-eroeffnung-des-jahrhundertprojekts-haus-der-volksgruppen/"
     },
     {
       "url": "https://www.burgenland.at/service/medienservice/aktuelle-meldungen/detail/lh-doskozil-haus-der-volksgruppen-setzt-meilenstein-fuer-vielfalt-und-zusammenhalt/",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.burgenland.at/service/medienservice/aktuelle-meldungen/detail/lh-doskozil-haus-der-volksgruppen-setzt-meilenstein-fuer-vielfalt-und-zusammenhalt/"
     },
     {
       "url": "https://www.burgenland.at/service/museen-burgen-und-schloesser-im-burgenland/museum-detail/heimathaus-unterwart/",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.burgenland.at/service/museen-burgen-und-schloesser-im-burgenland/museum-detail/heimathaus-unterwart/"
     },
     {
       "url": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/"
     },
     {
@@ -5382,20 +5418,20 @@
     },
     {
       "url": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html"
     },
     {
       "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-      "status": "http-error",
-      "httpStatus": 400,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf"
     },
     {
       "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
     },
     {
@@ -5412,14 +5448,14 @@
     },
     {
       "url": "https://www.erzdioezese-wien.at/",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.erzdioezese-wien.at/"
     },
     {
       "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien"
     },
     {
@@ -5612,7 +5648,7 @@
       "url": "https://www.facebook.com/alsoorienekkar",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/alsoorienekkar"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Falsoorienekkar"
     },
     {
       "url": "https://www.facebook.com/arcfam.be",
@@ -5624,19 +5660,19 @@
       "url": "https://www.facebook.com/borozdaensemble",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/borozdaensemble"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fborozdaensemble"
     },
     {
       "url": "https://www.facebook.com/danmagyaregyesulet",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/danmagyaregyesulet"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fdanmagyaregyesulet"
     },
     {
       "url": "https://www.facebook.com/evangelikusat/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/evangelikusat/"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fevangelikusat%2F"
     },
     {
       "url": "https://www.facebook.com/groups/1283180622014969/",
@@ -5702,13 +5738,13 @@
       "url": "https://www.facebook.com/hagaimagyarenekkar/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/hagaimagyarenekkar/"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhagaimagyarenekkar%2F"
     },
     {
       "url": "https://www.facebook.com/hccswpg/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/hccswpg/"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhccswpg%2F"
     },
     {
       "url": "https://www.facebook.com/hongaarskoor/",
@@ -5720,19 +5756,19 @@
       "url": "https://www.facebook.com/kozpontiszovetseg/?locale=hu_HU",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/kozpontiszovetseg/?locale=hu_HU"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkozpontiszovetseg%2F%3Flocale%3Dhu_HU"
     },
     {
       "url": "https://www.facebook.com/kultpult",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/kultpult"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkultpult"
     },
     {
       "url": "https://www.facebook.com/leaninfemspace/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/leaninfemspace/"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fleaninfemspace%2F"
     },
     {
       "url": "https://www.facebook.com/magyarszo.at",
@@ -5744,7 +5780,7 @@
       "url": "https://www.facebook.com/napraforgok.becs",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/napraforgok.becs"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnapraforgok.becs"
     },
     {
       "url": "https://www.facebook.com/profile.php?id=100057286665201",
@@ -5762,13 +5798,13 @@
       "url": "https://www.facebook.com/profile.php?id=100076361554158",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/amaped.becs/"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F"
     },
     {
       "url": "https://www.facebook.com/profile.php?id=100076361554158&locale=hu_HU",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/amaped.becs/"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F"
     },
     {
       "url": "https://www.facebook.com/profile.php?id=100078158924441",
@@ -5822,61 +5858,61 @@
       "url": "https://www.facebook.com/refistentiszteletzwolleban/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/refistentiszteletzwolleban/"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Frefistentiszteletzwolleban%2F"
     },
     {
       "url": "https://www.facebook.com/salzung",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/salzung"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsalzung"
     },
     {
       "url": "https://www.facebook.com/salzung/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/salzung/"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsalzung%2F"
     },
     {
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/welovemusicandwords?mibextid=wwXIfr&rdid=I85kcRTM3rmKrXV1&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1YXeCFjNnK%2F%3Fmibextid%3DwwXIfr"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DZDsDVAF1BSjpPo4o%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=ZDsDVAF1BSjpPo4o"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/amaped.becs/?rdid=9Ydbl9ZuRxdSg45m"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DXwRWi0twIy38sVXO&rdid=XwRWi0twIy38sVXO"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/ungarischer.schulverein"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fungarischer.schulverein"
     },
     {
       "url": "https://www.facebook.com/vilagfa",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/vilagfa"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvilagfa"
     },
     {
       "url": "https://www.facebook.com/violadanceensemble",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/violadanceensemble"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvioladanceensemble"
     },
     {
       "url": "https://www.facebook.com/wukvdelibab",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/wukvdelibab"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwukvdelibab"
     },
     {
       "url": "https://www.facebook.com/www.radiohu.hu",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/www.radiohu.hu"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwww.radiohu.hu"
     },
     {
       "url": "https://www.federatio.org/hmoi.html",
@@ -6870,9 +6906,9 @@
     },
     {
       "url": "https://www.magyarhazbrusszel.be/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/&q=EgSHEvNrGKKz0dgGIi0w31EHVxrlqyeMlpUbqPkvfGpg67D9oaRCAXFFuZNU_C0QZAoWUPO_yS9H_uAyAnJSWgFDYMXRh-PzheDYDw"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.magyarhazbrusszel.be/"
     },
     {
       "url": "https://www.magyarhazbrusszel.be/2026/",
@@ -7044,44 +7080,44 @@
     },
     {
       "url": "https://www.martinus.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/geschichte",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/geschichte"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/kalender",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/kalender"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html"
     },
     {
       "url": "https://www.martinus.at/pfarre/1127/kalender",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1127/kalender"
     },
     {
       "url": "https://www.martinus.at/unterwart",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/unterwart"
     },
     {
@@ -7613,6 +7649,12 @@
       "resolvedUrl": "https://www.smosz.org/index.php/hazak/magyar-haz"
     },
     {
+      "url": "https://www.smosz.org/index.php/tagszervezeteink",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.smosz.org/index.php/tagszervezeteink"
+    },
+    {
       "url": "https://www.smov.info/",
       "status": "ok",
       "httpStatus": 200,
@@ -7644,8 +7686,8 @@
     },
     {
       "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
     },
     {
@@ -7920,8 +7962,8 @@
     },
     {
       "url": "https://www.volkshochschule.at/kurse/sprachen/ungarisch",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.volkshochschule.at/kurse/sprachen/ungarisch"
     },
     {
@@ -8046,62 +8088,62 @@
     },
     {
       "url": "https://www.wukv.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/"
     },
     {
       "url": "https://www.wukv.at/a-citeratol-a-hegeduig-ismeretterjeszto-eloadassorozat/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/a-citeratol-a-hegeduig-ismeretterjeszto-eloadassorozat/"
     },
     {
       "url": "https://www.wukv.at/category/gyermektanc/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/category/gyermektanc/"
     },
     {
       "url": "https://www.wukv.at/category/zenekar/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/category/zenekar/"
     },
     {
       "url": "https://www.wukv.at/impresszum/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/impresszum/"
     },
     {
       "url": "https://www.wukv.at/rolunk-citerazenekar/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/rolunk-citerazenekar/"
     },
     {
       "url": "https://www.wukv.at/rolunk-delibab-neptanccsoport/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/rolunk-delibab-neptanccsoport/"
     },
     {
       "url": "https://www.wukv.at/rolunk-szivarvany/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/rolunk-szivarvany/"
     },
     {
       "url": "https://www.wukv.at/sample-page/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/sample-page/"
     },
     {
       "url": "https://www.wukv.at/tarka-barka-dalkor/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.wukv.at/tarka-barka-dalkor/"
     },
     {
