@@ -59,23 +59,22 @@
 .discovery-disclosure-icon::after { content:"+" }
 .discovery-disclosure[open] .discovery-disclosure-icon::after { content:"−" }
 .discovery-disclosure > summary:hover span:first-child { text-decoration:underline; text-underline-offset:.18em }
-.discovery-disclosure :where(.world-gateway,.global-organizations-section,.global-calendar-section) { background:transparent; padding:12px 0 22px }
-/* Full-width paint only: the contents keep the homepage reading gutter. */
-#directoryBrowse > .global-organizations-section {
-  --directory-surface:#f7f3eb;
+/* The home browse panels paint to the viewport edges without widening their contents. */
+.discovery-disclosure > :is(.world-gateway,.global-organizations-section,.global-calendar-section) {
+  --browse-surface:#f7f3eb;
   position:relative;
   isolation:isolate;
-  background:var(--directory-surface);
+  background:var(--browse-surface);
   border-color:#dcd3c4;
   padding-block:clamp(18px,3vw,30px);
 }
-#directoryBrowse > .global-organizations-section::before {
+.discovery-disclosure > :is(.world-gateway,.global-organizations-section,.global-calendar-section)::before {
   content:"";
   position:absolute;
   inset:0;
   z-index:-1;
   pointer-events:none;
-  box-shadow:0 0 0 100vmax var(--directory-surface);
+  box-shadow:0 0 0 100vmax var(--browse-surface);
   clip-path:inset(0 -100vmax);
 }
 #directoryBrowse .global-organization-row:hover { background:#eee7db }
