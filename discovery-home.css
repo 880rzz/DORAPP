@@ -1,12 +1,28 @@
 /* Search-first home. Typography, surfaces and controls use the shared DÖR system. */
 .world-home .discovery-shell { width:min(calc(100% - var(--gutter) * 2), 1000px) }
 .discovery-hero { background:linear-gradient(115deg,var(--mist),var(--cloud) 68%,var(--sage)); border-bottom:1px solid var(--line); padding:var(--hero-space) 0 }
-.discovery-intro { max-width:76ch; margin-bottom:clamp(20px,3vw,32px) }
+.discovery-masthead {
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,4vw,48px);
+  margin-bottom:clamp(16px,2.4vw,28px);
+}
+.discovery-intro { min-width:0; max-width:76ch }
+.discovery-art {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:30/17;
+  object-fit:cover;
+  border:1px solid var(--line);
+  border-radius:var(--panel-radius);
+}
 .discovery-intro .eyebrow { margin:0 0 12px }
 .discovery-intro h1,.discovery-results-title,.discovery-result-head h3 { margin:0; color:var(--atlas-ink); font-family:var(--atlas-font); font-weight:650 }
 .discovery-intro h1 { font-size:var(--type-title); letter-spacing:-.026em; line-height:1.12; text-wrap:balance }
 .discovery-intro p:last-child { color:var(--atlas-muted); font-size:clamp(1rem,.95rem + .26vw,1.125rem); line-height:1.55; margin:15px 0 0; max-width:58ch }
-.discovery-form { max-width:850px; padding:clamp(12px,2.4vw,25px); min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:var(--panel-radius); box-shadow:var(--panel-shadow) }
+.discovery-form { max-width:none; padding:clamp(12px,2.4vw,25px); min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:var(--panel-radius); box-shadow:var(--panel-shadow) }
 .discovery-query-label,.discovery-filters label { color:var(--atlas-ink); display:grid; gap:6px; min-width:0; font-size:.875rem; font-weight:700 }
 .discovery-main-field { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:7px }
 .discovery-main-field input,.discovery-filters input,.discovery-filters select { background:#fff; min-width:0; width:100%; min-height:46px; border:1px solid var(--input-line); padding:9px 11px; border-radius:var(--radius); color:var(--text); font:inherit; font-size:1rem; font-weight:500 }
@@ -48,10 +64,16 @@
 .discovery-other { display:flex; flex-wrap:wrap; gap:4px 24px; color:var(--atlas-link); margin:5px 0 0; font-size:.9rem }
 .discovery-other a { color:inherit; display:inline-flex; min-height:44px; align-items:center }
 @media(max-width:640px) {
+  .discovery-masthead { grid-template-columns:minmax(0,1fr); gap:12px }
+  .discovery-art { aspect-ratio:3/1; object-position:50% 49% }
+
   .discovery-results-grid { grid-template-columns:minmax(0,1fr) }
   .discovery-filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
   .discovery-category { grid-column:1/-1 }
   .discovery-form { padding:12px }
   .discovery-submit { min-width:0; padding-inline:10px }
   .discovery-main-field input { padding-inline:8px }
+}
+@media(max-width:360px) {
+  .discovery-art { aspect-ratio:3.3/1 }
 }
