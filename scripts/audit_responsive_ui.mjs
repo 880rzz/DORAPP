@@ -391,6 +391,22 @@ await legalPage.goto(base+"/impresszum.html", {waitUntil:"domcontentloaded"});
 report.interactions.legalAttribution=await legalPage.locator("#keszito").getByText("Be Smart Kids Club",{exact:true}).isVisible()
   && await legalPage.locator("#fenntarto").getByText("Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",{exact:true}).isVisible();
 report.interactions.legalPrivacyContact=(await legalPage.locator("#adatvedelem a[href='mailto:iroda@kozpontiszovetseg.at']").count())===1;
+report.interactions.legalDisclosure=await legalPage.locator("#kozzetetel").isVisible()
+  && (await legalPage.locator("#impresszum").innerText()).includes("079797621");
+let legalFooters=true;
+for(const route of ["/", "/countries/at/", "/countries/at/organizations/becsi-magyar-iskola.html", "/wikipedia/", "/forrasok.html"]){
+  for(const width of [320,1440]){
+    await legalPage.setViewportSize({width,height:900});
+    await legalPage.goto(base+route,{waitUntil:"domcontentloaded"});
+    const imprint=legalPage.locator("footer [data-footer-imprint]");
+    legalFooters &&= (await imprint.count())===1
+      && (await imprint.innerText()).includes("079797621")
+      && (await imprint.locator('a[href="tel:+4315326048"],a[href="tel:+436503312090"]').count())===2
+      && (await legalPage.locator("footer").getByRole("link",{name:"Impresszum",exact:true}).count())===1
+      && await legalPage.locator("footer").evaluate(node=>node.scrollWidth<=node.clientWidth+1);
+  }
+}
+report.interactions.legalFooterContactsAcrossTemplates=legalFooters;
 await legalContext.close();
 
 const wiki = await context.newPage();
