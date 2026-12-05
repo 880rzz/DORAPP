@@ -70,12 +70,30 @@ for(const width of widths){
         clipped,
         hasHeader:!!document.querySelector(".topbar"),
         hasFooter:!!document.querySelector("footer"),
-        hasMain:!!document.querySelector("main")
+        hasMain:!!document.querySelector("main"),
+        hero: (() => {
+          if (!document.body.classList.contains("world-home")) return null;
+          const image=document.querySelector(".discovery-art");
+          const title=document.querySelector("#discoveryTitle");
+          const search=document.querySelector("#discoveryQuery");
+          if (!image || !title || !search) return {pass:false};
+          const img=image.getBoundingClientRect();
+          const heading=title.getBoundingClientRect();
+          const field=search.getBoundingClientRect();
+          const mobile=matchMedia("(max-width:640px)").matches;
+          return {
+            width:Math.round(img.width), height:Math.round(img.height),
+            pass:image.complete&&image.naturalWidth===600&&image.getAttribute("alt")===""&&
+              img.width>0&&img.height>0&&img.left>=0&&img.right<=innerWidth+1&&
+              img.bottom<=field.top&&field.bottom<innerHeight*0.7&&
+              (mobile ? heading.bottom<img.top && img.height<img.width/2 : heading.right<=img.left)
+          };
+        })()
       };
     });
     const row={width,route,status:response?.status()||0,...audit};
     report.pages.push(row);
-    if(row.status>=400||!row.designLoaded||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain)report.failures.push(row);
+    if(row.status>=400||!row.designLoaded||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.hero?.pass))report.failures.push(row);
     if(screenshotWidths.has(width)&&screenshotRoutes.has(route)){
       const slug=route.replace(/^\/+|\/+$/g,"").replace(/[^a-z0-9]+/gi,"-")||"home";
       // Long documents at ultra-wide widths can exceed Chromium's bitmap limit.
