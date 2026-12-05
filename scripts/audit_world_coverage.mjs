@@ -54,6 +54,9 @@ const pageFor = async (width, mode) => {
       const response = await route.fetch();
       const json = await response.json();
       const replace = {
+        // Pin the untouched test case, since the research queue can mark Liberia as attempted.
+        // The separate normal run below still checks real country/list/map consistency.
+        lr:{researchStatus:"unresearched",counts:zeros,lastResearchAttemptAt:null,lastBroadVerifiedAt:null,discoveryCandidateCount:0},
         fr:{researchStatus:"verified-zero",counts:zeros},
         ma:{researchStatus:"verified-zero",counts:zeros},
         za:{researchStatus:"verified-zero",counts:{...zeros,education:1}},

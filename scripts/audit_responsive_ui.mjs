@@ -70,12 +70,30 @@ for(const width of widths){
         clipped,
         hasHeader:!!document.querySelector(".topbar"),
         hasFooter:!!document.querySelector("footer"),
-        hasMain:!!document.querySelector("main")
+        hasMain:!!document.querySelector("main"),
+        hero: (() => {
+          if (!document.body.classList.contains("world-home")) return null;
+          const image=document.querySelector(".discovery-art");
+          const title=document.querySelector("#discoveryTitle");
+          const search=document.querySelector("#discoveryQuery");
+          if (!image || !title || !search) return {pass:false};
+          const img=image.getBoundingClientRect();
+          const heading=title.getBoundingClientRect();
+          const field=search.getBoundingClientRect();
+          const mobile=matchMedia("(max-width:640px)").matches;
+          return {
+            width:Math.round(img.width), height:Math.round(img.height),
+            pass:image.complete&&image.naturalWidth===600&&image.getAttribute("alt")===""&&
+              img.width>0&&img.height>0&&img.left>=0&&img.right<=innerWidth+1&&
+              img.bottom<=field.top&&field.bottom<innerHeight*0.7&&
+              (mobile ? heading.bottom<img.top && img.height<img.width/2 : heading.right<=img.left)
+          };
+        })()
       };
     });
     const row={width,route,status:response?.status()||0,...audit};
     report.pages.push(row);
-    if(row.status>=400||!row.designLoaded||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain)report.failures.push(row);
+    if(row.status>=400||!row.designLoaded||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.hero?.pass))report.failures.push(row);
     if(screenshotWidths.has(width)&&screenshotRoutes.has(route)){
       const slug=route.replace(/^\/+|\/+$/g,"").replace(/[^a-z0-9]+/gi,"-")||"home";
       // Long documents at ultra-wide widths can exceed Chromium's bitmap limit.
@@ -89,11 +107,22 @@ for(const width of widths){
   }
 }
 
+const warmFullBleed=(page,id)=>page.locator("#"+id+" > section").evaluate(section=>{
+  const style=getComputedStyle(section);
+  const paint=getComputedStyle(section,"::before");
+  const rect=section.getBoundingClientRect();
+  return style.backgroundColor==="rgb(247, 243, 235)" &&
+    paint.boxShadow.includes("rgb(247, 243, 235)") && paint.pointerEvents==="none" &&
+    paint.clipPath.startsWith("inset(0px") && rect.left>0 && rect.right<innerWidth &&
+    document.documentElement.scrollWidth<=innerWidth+2;
+});
+
 const desktopAtlas=await context.newPage();
 await desktopAtlas.setViewportSize({width:1440,height:960});
 await desktopAtlas.goto(base+"/index.html",{waitUntil:"networkidle"});
 report.interactions.searchFirstDesktop=await searchFirstScreen(desktopAtlas);
 await revealHomeSection(desktopAtlas,"atlasBrowse");
+report.interactions.atlasWarmFullBleedDesktop=await warmFullBleed(desktopAtlas,"atlasBrowse");
 const atlasDesktop=await desktopAtlas.evaluate(()=>{
   const map=document.querySelector(".world-map-shell").getBoundingClientRect();
   const list=document.querySelector(".country-directory").getBoundingClientRect();
@@ -103,6 +132,10 @@ const atlasDesktop=await desktopAtlas.evaluate(()=>{
 });
 report.interactions.atlasDesktopWayfinding=atlasDesktop.listLeft>atlasDesktop.mapRight&&Math.abs(atlasDesktop.listTop-atlasDesktop.mapTop)<30&&atlasDesktop.mapWidth>600&&atlasDesktop.primaryBottom<atlasDesktop.searchBottom&&atlasDesktop.searchBottom<atlasDesktop.mapTop;
 console.log("Atlas desktop geometry",JSON.stringify(atlasDesktop));
+await revealHomeSection(desktopAtlas,"directoryBrowse");
+report.interactions.directoryWarmFullBleedDesktop=await warmFullBleed(desktopAtlas,"directoryBrowse");
+await revealHomeSection(desktopAtlas,"calendarBrowse");
+report.interactions.calendarWarmFullBleedDesktop=await warmFullBleed(desktopAtlas,"calendarBrowse");
 await desktopAtlas.close();
 
 
@@ -115,6 +148,7 @@ report.interactions.atlasDoesNotPrefetchDirectory=searchIndexRequests===0;
 report.interactions.closedCountryListIsNotRendered=await page.locator("#worldCountryList a").count()===0;
 report.interactions.searchFirstMobile=await searchFirstScreen(page);
 await revealHomeSection(page,"atlasBrowse");
+report.interactions.atlasWarmFullBleedMobile=await warmFullBleed(page,"atlasBrowse");
 const atlas=await page.evaluate(()=>{
   const rect=selector=>document.querySelector(selector).getBoundingClientRect();
   const map=rect(".world-map-viewport"), search=rect("#globalSearch");
@@ -143,6 +177,7 @@ await page.locator("#globalSearch").press("Escape");
 report.interactions.searchEscape=await page.locator("#globalSearchSuggestions").getAttribute("hidden")!==null
   && await page.locator("#globalSearch").getAttribute("aria-activedescendant")===null;
 await revealHomeSection(page,"directoryBrowse");
+report.interactions.directoryWarmFullBleedMobile=await warmFullBleed(page,"directoryBrowse");
 await page.locator("#organizationSearch").fill("___nincs_ilyen_szervezet___");
 await page.waitForTimeout(150);
 report.interactions.directoryEmpty=await page.locator("#organizationEmpty").isVisible();
@@ -159,6 +194,8 @@ if(await toggle.count()){
   await page.keyboard.press("Escape");
   report.interactions.mobileMenu=opened&&await toggle.getAttribute("aria-expanded")==="false";
 }
+await revealHomeSection(page,"calendarBrowse");
+report.interactions.calendarWarmFullBleedMobile=await warmFullBleed(page,"calendarBrowse");
 await page.close();
 
 const deepLink=await context.newPage();
