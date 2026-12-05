@@ -498,6 +498,8 @@ function bindWorldMap(){
       const presentation = COVERAGE[status];
       const label = countryLabel(country)+" · "+coverageText(country,status);
       paint(el,presentation.fill);
+      el.style.stroke = presentation.fill === "#D2D1C8" ? "#9B9B91" : "#F5F2EA";
+      el.style.strokeWidth = presentation.fill === "#D2D1C8" ? "1.1" : ".65";
       const title = doc.createElementNS(ns,"title");
       title.textContent = label;
       el.prepend(title);
