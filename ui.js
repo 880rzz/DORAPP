@@ -165,7 +165,7 @@
   }
 
 
-  function ensureFooterCredit(){
+  function ensureFooterImprint(){
     let footer=document.querySelector("footer");
     if(!footer){
       footer=document.createElement("footer");
@@ -178,13 +178,22 @@
       grid.className="wrap footer-grid";
       footer.appendChild(grid);
     }
-    let credit=[...grid.children].find(node=>/Be Smart Kids Club csapata|Bécsi Magyar Iskola.*Be Smart Kids Club/.test(node.textContent||""));
+    if(grid.querySelector("[data-footer-imprint]")) return;
+    let credit=[...grid.children].find(node=>node.classList.contains("site-credit") ||
+      /Be Smart Kids Club csapata|Bécsi Magyar Iskola.*Be Smart Kids Club/.test(node.textContent||""));
     if(!credit){
       credit=document.createElement("div");
       grid.appendChild(credit);
     }
-    credit.className="site-credit";
-    credit.innerHTML='A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:marketing@kozpontiszovetseg.at">marketing@kozpontiszovetseg.at</a>';
+    credit.classList.add("site-credit");
+    credit.dataset.footerImprint="";
+    const oldLinks=[...credit.querySelectorAll('a[href="/impresszum.html"],a[href="/impresszum.html#adatvedelem"]')];
+    const otherLinks=[...credit.querySelectorAll('a[href="https://business.vipach.at"]')];
+    credit.innerHTML='<strong>Készítő:</strong> <a href="https://www.magyariskola.at/">Bécsi Magyar Iskola</a> · Be Smart Kids Club<br><strong>Fenntartó és médiatulajdonos:</strong> <a href="https://www.kozpontiszovetseg.at/">Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége</a> · ZVR 079797621<br>Schwedenplatz 2, 1010 Wien · <a href="tel:+4315326048">+43 1 532 60 48</a> · <a href="mailto:iroda@kozpontiszovetseg.at">iroda@kozpontiszovetseg.at</a><br><strong>Iskolai ügyek:</strong> <a href="tel:+436503312090">+43 650 3312 090</a> · <a href="mailto:office@magyariskola.at">office@magyariskola.at</a>';
+    for(const link of [...oldLinks,...otherLinks]){
+      credit.appendChild(document.createElement("br"));
+      credit.appendChild(link);
+    }
   }
 
   function initWhatsApp(){
@@ -223,7 +232,7 @@
 
   document.addEventListener("DOMContentLoaded",()=>{
     initAtlasBrand();
-    ensureFooterCredit();
+    ensureFooterImprint();
     initMobileNav();
     initConsent();
     initWhatsApp();
