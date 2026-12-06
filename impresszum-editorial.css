@@ -1,0 +1,88 @@
+/* DÖR impresszum: a dekoráció nem része a jogi tartalomnak. */
+.imprint-page a:any-link {
+  color:var(--atlas-link);
+  overflow-wrap:anywhere;
+}
+.imprint-page a:visited { color:var(--bronze-ink) }
+.imprint-page a:hover,
+.imprint-page a:focus-visible { color:var(--accent-strong) }
+.imprint-page .brand:any-link,
+.imprint-page .topbar nav a:any-link { color:var(--atlas-ink) }
+.imprint-page main a:any-link,
+.imprint-page footer a:any-link {
+  text-decoration:underline;
+  text-decoration-thickness:.075em;
+  text-underline-offset:.2em;
+}
+.imprint-page a:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.imprint-page .imprint-hero { background:var(--cloud) }
+.imprint-hero-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,5vw,72px);
+}
+.imprint-art {
+  display:block;
+  width:100%;
+  max-width:440px;
+  height:auto;
+  justify-self:end;
+  pointer-events:none;
+}
+.imprint-art-grid { stroke:var(--bronze); stroke-width:1; opacity:.5 }
+.imprint-art-land { stroke:var(--accent); stroke-width:1.2; opacity:.5 }
+.imprint-art-trails { stroke:var(--bronze-ink); stroke-width:1.35; stroke-linecap:round }
+.imprint-art-stops { fill:var(--accent); stroke:var(--cloud); stroke-width:1.5 }
+.imprint-art-compass { color:var(--bronze-ink); stroke:currentColor; stroke-width:1 }
+.imprint-section-label { align-self:start }
+.imprint-mark {
+  display:block;
+  width:72px;
+  height:56px;
+  color:var(--atlas-ink);
+  overflow:visible;
+  pointer-events:none;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.imprint-mark-grid { stroke:var(--bronze); stroke-width:.8; opacity:.52; stroke-dasharray:2 4 }
+.imprint-mark-thread { stroke:currentColor; stroke-width:1.5 }
+.imprint-mark-detail { stroke:var(--bronze-ink); stroke-width:1.35 }
+.imprint-page .trust-grid > div:nth-child(2) { max-width:76ch }
+.imprint-page .trust-grid > div:nth-child(2) > :first-child { margin-top:0 }
+.imprint-page .trust-grid > div:nth-child(2) > :last-child { margin-bottom:0 }
+
+@media (max-width:900px) {
+  .imprint-section-label { display:flex; align-items:center; gap:14px }
+  .imprint-section-label > div { min-width:0 }
+  .imprint-section-label h2 { margin:0 }
+  .imprint-section-label p { margin:4px 0 0 }
+  .imprint-mark { flex:0 0 58px; width:58px; height:auto }
+}
+@media (max-width:700px) {
+  .imprint-hero-grid { grid-template-columns:minmax(0,1fr); gap:8px }
+  .imprint-art { max-width:250px; justify-self:start }
+  .imprint-hero-grid .lead { margin-bottom:6px }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  /* All decorative motion settles without a perpetual loop or a layout shift. */
+  .imprint-art-trails path {
+    stroke-dasharray:1;
+    animation:imprint-draw 1.65s cubic-bezier(.22,.6,.35,1) both;
+  }
+  .imprint-art-trails path:nth-child(2) { animation-delay:.16s }
+  .imprint-art-trails path:nth-child(3) { animation-delay:.32s }
+  .imprint-art-stops { animation:imprint-rise .8s .65s ease-out both }
+  .imprint-art-compass {
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:imprint-compass 1.2s .35s ease-out both;
+  }
+  .imprint-mark-detail { animation:imprint-rise 1s .45s ease-out both }
+  @keyframes imprint-draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+  @keyframes imprint-rise { from { opacity:.25; transform:translateY(3px) } to { opacity:1; transform:none } }
+  @keyframes imprint-compass { from { opacity:.35; transform:rotate(-18deg) } to { opacity:1; transform:none } }
+}
