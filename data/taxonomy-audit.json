@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-05T05:16:12.281486+00:00",
+  "updated": "2026-12-06T04:22:50.933462+00:00",
   "summary": {
     "organizations": 163,
     "organizationFlags": 1,
-    "organizationPagesChecked": 339,
+    "organizationPagesChecked": 336,
     "education": 112,
     "educationFlags": 0,
     "events": 41,
@@ -2251,6 +2251,7 @@
         "oktatas",
         "neptanc",
         "nepzene",
+        "enekkar",
         "szinhaz",
         "media",
         "irodalom",
@@ -2502,7 +2503,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -3009,9 +3010,9 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "neptanc",
         "szinhaz",
         "media",
+        "egyhaz",
         "sport"
       ],
       "pagesChecked": 3,
@@ -3300,22 +3301,24 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
-        "nepzene",
-        "enekkar",
-        "szinhaz",
-        "media",
-        "irodalom",
-        "sport",
-        "csalad"
+        "media"
       ],
-      "pagesChecked": 3,
-      "checkedUrls": [
-        "https://www.radio-mora.at/",
-        "https://www.radio-mora.at/kontakt/",
-        "https://www.radio-mora.at/sendungen/memo/"
+      "pagesChecked": 0,
+      "checkedUrls": [],
+      "errors": [
+        {
+          "url": "https://www.radio-mora.at/",
+          "error": "The read operation timed out"
+        },
+        {
+          "url": "https://www.radio-mora.at/kontakt/",
+          "error": "The read operation timed out"
+        },
+        {
+          "url": "https://www.radio-mora.at/sendungen/memo/",
+          "error": "The read operation timed out"
+        }
       ],
-      "errors": [],
       "flags": []
     },
     {
