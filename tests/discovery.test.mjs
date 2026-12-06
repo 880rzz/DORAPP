@@ -35,3 +35,23 @@ test("public addresses, explicit taxonomy and country scope; same-name profiles 
   assert.equal(match({q:"Tegnap"}).events.length,0);
   assert.equal(match({q:"Hibás"}).organizations.length,0);
 });
+
+test("every territory keeps its ISO ID and searches in both Hungarian and English", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const registry = JSON.parse(await readFile(new URL("../data/global.json", import.meta.url), "utf8"));
+  assert.equal(registry.countries.length, 249);
+  assert.equal(new Set(registry.countries.map(country => country.iso2)).size, 249);
+  for (const country of registry.countries) {
+    assert.match(country.iso2, /^[a-z]{2}$/);
+    assert.ok(country.name.hu, "missing HU area label for " + country.iso2);
+    assert.ok(country.name.en, "missing original EN area label for " + country.iso2);
+  }
+  const countries = new Map(registry.countries.map(country => [country.iso2, country]));
+  assert.equal(countries.get("nl").name.hu, "Hollandia");
+  assert.equal(countries.get("au").name.hu, "Ausztrália");
+  assert.equal(countries.get("hu").name.hu, "Magyarország");
+  const content = [{id:"example",name:"Forrásolt próbaszervezet",country:"au",countryLabel:"Ausztrália",href:"countries/au/organizations/example.html"}];
+  for (const language of ["Ausztrália", "Australia"]) {
+    assert.equal(discover(content, [], {q:language}, Date.now(), registry.countries).organizations[0]?.id, "example");
+  }
+});
