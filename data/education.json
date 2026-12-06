@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-30",
+  "updated": "2026-12-06",
   "methodology": "Az intézmények csak akkor kerülnek be, ha magyar nyelvű oktatásukat vagy magyar közösségi programjukat ORF, hivatalos intézményi oldal, Bildungsdirektion vagy más elsődleges/intézményi forrás igazolja. Az officialSiteMentionsHungarian mező azt jelzi, hogy a saját honlapon találtunk-e külön magyar tartalmat.",
   "institutions": [
     {
@@ -27,10 +27,19 @@
       ],
       "type": "kétnyelvű népiskolai program",
       "website": "https://schulgasse.schule.wien.at/",
-      "officialSiteMentionsHungarian": false,
+      "officialSiteMentionsHungarian": true,
       "summary": "Magyar–német kétnyelvű népiskolai osztály, több tantárgy részbeni magyar oktatásával.",
-      "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3296234/",
-      "recordClass": "institution"
+      "sourceUrl": "https://schulgasse.schule.wien.at/schwerpunkte",
+      "recordClass": "institution",
+      "verifiedFor": "2026/27",
+      "address": "Schulgasse 57, 1180 Wien",
+      "evidenceSources": [
+        {
+          "url": "https://www.bildung-wien.gv.at/dam/jcr%3A3fc5d570-6db6-46b0-826e-ee82a718067a/Fremdsprachenprojekte_SJ_2024_25-1.pdf#page=17",
+          "label": "Bildungsdirektion Wien: magyar CLIL-program, 2026/27 (17. oldal)",
+          "type": "government"
+        }
+      ]
     },
     {
       "id": "gtvs-neubau-hungarian",
@@ -44,8 +53,10 @@
       "website": "https://www.gtvs-neubau.at/",
       "officialSiteMentionsHungarian": false,
       "summary": "A bécsi Erstsprachenunterricht egyik népiskolai magyar helyszíne.",
-      "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3296234/",
-      "recordClass": "institution"
+      "sourceUrl": "https://www.sfz-wien.at/images/sfz_img/download/mu/mu_in_wiener_schulen/Schulen%20mit%20Erstsprachenunterricht_Ungarisch.pdf",
+      "recordClass": "institution",
+      "verifiedFor": "2026/27",
+      "address": "Zieglergasse 21, 1070 Wien"
     },
     {
       "id": "geps-reisnerstrasse-hungarian",
@@ -59,8 +70,34 @@
       "website": "https://www.gepsreisnerstrasse.com/",
       "officialSiteMentionsHungarian": false,
       "summary": "A bécsi Erstsprachenunterricht egyik népiskolai magyar helyszíne.",
-      "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3296234/",
-      "recordClass": "institution"
+      "sourceUrl": "https://www.sfz-wien.at/images/sfz_img/download/mu/mu_in_wiener_schulen/Schulen%20mit%20Erstsprachenunterricht_Ungarisch.pdf",
+      "recordClass": "institution",
+      "verifiedFor": "2026/27",
+      "address": "Reisnerstraße 43, 1030 Wien"
+    },
+    {
+      "id": "evs-goldschlagstrasse-hungarian",
+      "name": "Europäische Volksschule Goldschlagstraße – magyar elsőnyelvi oktatás",
+      "state": "wien",
+      "city": "Wien",
+      "level": [
+        "primary"
+      ],
+      "type": "állami elsőnyelvi oktatás",
+      "website": "https://evsgoldschlagstrasse.at/",
+      "officialSiteMentionsHungarian": true,
+      "summary": "A 15. kerületi Europäische Volksschule Goldschlagstraße (iskolai azonosító: 915041) a 2026/27-es tanévben szerepel a bécsi magyar elsőnyelvi oktatást nyújtó népiskolák listáján. Az iskola tájékoztatója szerint a magyar elsőnyelvi oktatás a tanításba integrált; nem külön magyar tannyelvű iskola. Jelentkezésről és férőhelyről az iskola tájékoztat.",
+      "sourceUrl": "https://www.sfz-wien.at/images/sfz_img/download/mu/mu_in_wiener_schulen/Schulen%20mit%20Erstsprachenunterricht_Ungarisch.pdf",
+      "verifiedFor": "2026/27",
+      "recordClass": "institution",
+      "address": "Goldschlagstraße 14–16, 1150 Wien",
+      "evidenceSources": [
+        {
+          "url": "https://evsgoldschlagstrasse.at/das-sind-wir/paedagogische-leitvorstellungen/",
+          "label": "Az iskola pedagógiai tájékoztatója és hivatalos azonosítója",
+          "type": "first-party"
+        }
+      ]
     },
     {
       "id": "bspa-wien-hungarian",
