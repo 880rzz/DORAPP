@@ -24,13 +24,10 @@ global_updated=max(x for x in (org_updated,edu_updated,event_updated) if x)
 
 urls=[
     (f"{BASE}/",global_updated),
-    (f"{BASE}/forrasok.html",global_updated),
-    (f"{BASE}/impresszum.html","2026-12-04"),
-    (f"{BASE}/llms.txt",global_updated),
-    (f"{BASE}/ai.txt",global_updated),
+    # Static legal and methodology pages do not change with the event feed.
+    (f"{BASE}/forrasok.html",""),
+    (f"{BASE}/impresszum.html",""),
     (f"{BASE}/adatminoseg.html",global_updated),
-    (f"{BASE}/ai-entry.json",global_updated),
-    (f"{BASE}/entity.jsonld",global_updated),
 ]
 # Advertise the actual preferred leaves once; keep legacy-only activities.
 urls += [(u, str(x.get("profileVerifiedAt") or org_updated)[:10])

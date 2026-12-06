@@ -1,0 +1,53 @@
+"""Public discovery, entity and consent leak guardrails."""
+import json
+import re
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://www.diaszporaterkep.hu"
+BMI = "https://programvalaszto.magyariskola.at/"
+SITEMAP = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+
+class SeoEntrySurfaces(unittest.TestCase):
+    def test_sitemap_only_indexable_visitor_pages(self):
+        rows = ET.parse(ROOT / "sitemap.xml").getroot().findall("s:url", SITEMAP)
+        seen = set()
+        for row in rows:
+            url = row.findtext("s:loc", namespaces=SITEMAP)
+            path = unquote(urlsplit(url).path)
+            with self.subTest(path=path):
+                self.assertNotIn(path, seen)
+                seen.add(path)
+                self.assertTrue(path.endswith(("/", ".html")))
+                file = ROOT / (path.lstrip("/") + ("index.html" if path.endswith("/") else ""))
+                page = file.read_text(encoding="utf-8")
+                self.assertNotRegex(page, r'<meta name="robots" content="[^"]*noindex')
+                canonical = re.search(r'<link rel="canonical" href="([^"]+)', page).group(1)
+                self.assertEqual(unquote(canonical), unquote(url))
+
+    def test_home_and_machine_graphs_use_the_same_dataset_and_site(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        raw = re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', home, re.S).group(1)
+        home_nodes = {x["@id"]: x for x in json.loads(raw)["@graph"]}
+        machine = json.loads((ROOT / "entity.jsonld").read_text(encoding="utf-8"))
+        machine_nodes = {x["@id"]: x for x in machine["@graph"]}
+        page = home_nodes[BASE + "/#page"]
+        self.assertNotIn("license", page)
+        self.assertEqual(page["mainEntity"]["@id"], BASE + "/#global-dataset")
+        for ident in (BASE + "/#website", BASE + "/#global-dataset", BASE + "/#publisher", BASE + "/#creator"):
+            self.assertEqual(home_nodes[ident]["name"], machine_nodes[ident]["name"])
+        for node in machine_nodes.values():
+            for asset in node.get("distribution", []):
+                self.assertEqual(asset["encodingFormat"], "application/json")
+                file = ROOT / urlsplit(asset["contentUrl"]).path.lstrip("/")
+                self.assertTrue(file.is_file())
+                json.loads(file.read_text(encoding="utf-8"))
+        self.assertIn('href="' + BMI + '"', home)
+        self.assertIn(BMI, page["significantLink"])
+        entry = json.loads((ROOT / "ai-entry.json").read_text(encoding="utf-8"))
+        self.assertEqual(entry["relatedResources"]["viennaFamilyPrograms"]["url"], BMI)
+        self.assertIn(BMI, (ROOT / "llms.txt").read_text(encoding="utf-8"))

@@ -4,11 +4,15 @@
     {
       "@type": "WebSite",
       "@id": "https://www.diaszporaterkep.hu/#website",
-      "name": "DORAPP | Magyar diaszpóra világtérkép és programnaptár",
+      "name": "DORAPP",
+      "alternateName": "Diaszpóra Térkép",
       "url": "https://www.diaszporaterkep.hu/",
       "inLanguage": "hu",
       "publisher": {
         "@id": "https://www.diaszporaterkep.hu/#publisher"
+      },
+      "creator": {
+        "@id": "https://www.diaszporaterkep.hu/#creator"
       }
     },
     {
@@ -38,6 +42,9 @@
       "creator": {
         "@id": "https://www.diaszporaterkep.hu/#creator"
       },
+      "publisher": {
+        "@id": "https://www.diaszporaterkep.hu/#publisher"
+      },
       "distribution": [
         {
           "@type": "DataDownload",
@@ -53,11 +60,6 @@
           "@type": "DataDownload",
           "encodingFormat": "application/json",
           "contentUrl": "https://www.diaszporaterkep.hu/data/global-events.json"
-        },
-        {
-          "@type": "DataDownload",
-          "encodingFormat": "application/json",
-          "contentUrl": "https://www.diaszporaterkep.hu/wikipedia/"
         },
         {
           "@type": "DataDownload",
