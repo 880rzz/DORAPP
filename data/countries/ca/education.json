@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-01",
+  "updated": "2026-12-06",
   "institutions": [
     {
       "id": "ottawa-hungarian-school-oskola",
@@ -8,18 +8,89 @@
       "region": "Ontario",
       "city": "Ottawa",
       "type": "Hungarian heritage/community school",
-      "operatorId": "ottawa-hungarian-community-centre",
-      "venue": "Ottawa Hungarian Community Centre, 43 Capital Drive, Ottawa, ON K2G 0E7, Canada",
-      "intro": "Az Ottawa Hungarian Community Centre-ben működő magyar iskola, amely a régió magyar gyermekei számára kínál nyelvi és kulturális oktatást.",
-      "verifiedAt": "2026-10-01",
+      "intro": "Az Oskola ottawai magyar közösségi oktatási kezdeményezés. Az Ottawai Magyar Ház közösségi jegyzéke külön iskola-bejegyzésként sorolja fel, a Kőrösi Csoma Sándor Program pedig a magyar nyelvű és kulturális oktatást mutatja be. A jelenlegi általános iskolás foglalkozások helyszíne és fenntartója nincs egyértelműen igazolva; az Ottawa Catholic School Board 2026/27-es középiskolai magyar kreditkurzusa külön, online képzés.",
+      "verifiedAt": "2026-12-06",
       "evidenceSources": [
         {
-          "label": "OHCC – Hungarian organizations in Ottawa",
+          "label": "Ottawai Magyar Ház – a közösségi szervezetek és az Oskola jegyzéke",
           "url": "https://omh-ohcc.ca/en/hungarian-living-in-the-ottawa-valley/hungarian-organizations-in-ottawa/",
+          "type": "official"
+        },
+        {
+          "label": "Kőrösi Csoma Sándor Program – Ottawai Magyar Oskola",
+          "url": "https://www.korosiprogram.hu/partnereink/ottawai-magyar-oskola",
+          "type": "government"
+        },
+        {
+          "label": "Ottawa Catholic School Board – a 2026/27-es nyelvoktatás tájékoztatója",
+          "url": "https://www.ocsb.ca/2026/08/07/growing-together-through-language-and-culture/",
+          "type": "official"
+        },
+        {
+          "label": "Ottawa Catholic School Board – középiskolai nyelvi kreditkurzus",
+          "url": "https://conted.ocsb.ca/secondary/international-languages-credit-program/",
           "type": "official"
         }
       ],
-      "calendarSources": []
+      "calendarSources": [],
+      "fieldEvidence": {
+        "name": [
+          {
+            "url": "https://omh-ohcc.ca/en/hungarian-living-in-the-ottawa-valley/hungarian-organizations-in-ottawa/",
+            "checkedAt": "2026-12-06"
+          },
+          {
+            "url": "https://www.korosiprogram.hu/partnereink/ottawai-magyar-oskola",
+            "checkedAt": "2026-12-06"
+          }
+        ],
+        "country": [
+          {
+            "url": "https://omh-ohcc.ca/en/hungarian-living-in-the-ottawa-valley/hungarian-organizations-in-ottawa/",
+            "checkedAt": "2026-12-06"
+          },
+          {
+            "url": "https://www.korosiprogram.hu/partnereink/ottawai-magyar-oskola",
+            "checkedAt": "2026-12-06"
+          }
+        ],
+        "region": {
+          "url": "https://www.korosiprogram.hu/partnereink/ottawai-magyar-oskola",
+          "checkedAt": "2026-12-06"
+        },
+        "city": [
+          {
+            "url": "https://omh-ohcc.ca/en/hungarian-living-in-the-ottawa-valley/hungarian-organizations-in-ottawa/",
+            "checkedAt": "2026-12-06"
+          },
+          {
+            "url": "https://www.korosiprogram.hu/partnereink/ottawai-magyar-oskola",
+            "checkedAt": "2026-12-06"
+          }
+        ],
+        "type": {
+          "url": "https://www.korosiprogram.hu/partnereink/ottawai-magyar-oskola",
+          "checkedAt": "2026-12-06"
+        },
+        "intro": [
+          {
+            "url": "https://omh-ohcc.ca/en/hungarian-living-in-the-ottawa-valley/hungarian-organizations-in-ottawa/",
+            "checkedAt": "2026-12-06"
+          },
+          {
+            "url": "https://www.korosiprogram.hu/partnereink/ottawai-magyar-oskola",
+            "checkedAt": "2026-12-06"
+          },
+          {
+            "url": "https://www.ocsb.ca/2026/08/07/growing-together-through-language-and-culture/",
+            "checkedAt": "2026-12-06"
+          },
+          {
+            "url": "https://conted.ocsb.ca/secondary/international-languages-credit-program/",
+            "checkedAt": "2026-12-06"
+          }
+        ]
+      }
     },
     {
       "id": "kossuth-hungarian-schools-guelph-kitchener",
