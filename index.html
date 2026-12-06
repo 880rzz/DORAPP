@@ -7,6 +7,7 @@
 <title>DORAPP | Magyar diaszpóra világtérkép és programnaptár</title>
 <meta name="description" content="Magyar közösségek, szervezetek és programok világszerte. Keress országra, városra, szervezetre, tevékenységre vagy programra, vagy válassz országot a térképen.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="referrer" content="strict-origin">
 <meta name="theme-color" content="#F5F2EA">
 <link rel="canonical" href="https://www.diaszporaterkep.hu/">
 <meta property="og:type" content="website">
@@ -22,7 +23,7 @@
 <link rel="stylesheet" href="/design-editorial.css?v=atlas-20261205-1">
 <link rel="stylesheet" href="discovery-home.css?v=atlas-20261205-1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#publisher","name":"Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége","url":"https://www.kozpontiszovetseg.at/","identifier":{"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"},"knowsAbout":["magyar diaszpóra","magyar közösségek","magyar kulturális és oktatási szervezetek"]},{"@type":"WebSite","@id":"https://www.diaszporaterkep.hu/#website","name":"DORAPP","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.diaszporaterkep.hu/?q={search_term_string}"},"query-input":"required name=search_term_string"},"creator":{"@id":"https://www.diaszporaterkep.hu/#creator"}},{"@type":["CollectionPage","Dataset"],"@id":"https://www.diaszporaterkep.hu/#page","name":"DORAPP magyar diaszpóra szervezetjegyzék és programnaptár","description":"Forrásalapú, országonként és szervezettípusonként kereshető magyar diaszpóra-adatbázis és programnaptár.","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","isPartOf":{"@id":"https://www.diaszporaterkep.hu/#website"},"publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"about":{"@type":"Thing","name":"Magyar diaszpóra közösségek, intézmények és programok világszerte"},"license":"https://www.diaszporaterkep.hu/forrasok.html"},{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#creator","name":"Bécsi Magyar Iskola – Be Smart Kids Club","url":"https://www.diaszporaterkep.hu/impresszum.html#keszito"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#publisher","name":"Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége","url":"https://www.kozpontiszovetseg.at/","identifier":{"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"},"knowsAbout":["magyar diaszpóra","magyar közösségek","magyar kulturális és oktatási szervezetek"]},{"@type":"WebSite","@id":"https://www.diaszporaterkep.hu/#website","name":"DORAPP","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.diaszporaterkep.hu/?q={search_term_string}"},"query-input":"required name=search_term_string"},"creator":{"@id":"https://www.diaszporaterkep.hu/#creator"},"alternateName":"Diaszpóra Térkép"},{"@type":"CollectionPage","@id":"https://www.diaszporaterkep.hu/#page","name":"DORAPP magyar diaszpóra szervezetjegyzék és programnaptár","description":"Forrásalapú, országonként és szervezettípusonként kereshető magyar diaszpóra-adatbázis és programnaptár.","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","isPartOf":{"@id":"https://www.diaszporaterkep.hu/#website"},"publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"about":{"@type":"Thing","name":"Magyar diaszpóra közösségek, intézmények és programok világszerte"},"mainEntity":{"@id":"https://www.diaszporaterkep.hu/#global-dataset"},"significantLink":["https://www.diaszporaterkep.hu/forrasok.html","https://www.diaszporaterkep.hu/impresszum.html","https://programvalaszto.magyariskola.at/"]},{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#creator","name":"Bécsi Magyar Iskola – Be Smart Kids Club","url":"https://www.diaszporaterkep.hu/impresszum.html#keszito"},{"@type":"Dataset","@id":"https://www.diaszporaterkep.hu/#global-dataset","name":"DORAPP – globális magyar közösségi címtár","url":"https://www.diaszporaterkep.hu/","description":"Forrásalapú világtérkép, magyar közösségi címtár és programnaptár. A nyilvántartott területek és a kutatás tényleges lefedettsége külön érték.","inLanguage":"hu","creator":{"@id":"https://www.diaszporaterkep.hu/#creator"},"publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"}}]}
 </script>
 </head>
 <body class="world-home">
@@ -46,7 +47,7 @@
       <div class="discovery-intro">
         <p class="eyebrow">Közel egymáshoz. Bárhol a világban.</p>
         <h1 id="discoveryTitle"><span>Magyar közösségek</span> <span>a világban.</span></h1>
-        <p>Találj magyar szervezeteket és közelgő programokat ország, város vagy téma szerint.</p>
+        <p>A Diaszpóra Térkép forrásokkal alátámasztott címtár. Találj magyar közösségeket, oktatási helyeket és közelgő programokat ország, város vagy téma szerint.</p>
       </div>
       <img class="discovery-compass" src="assets/atlas-compass.svg" width="240" height="240" alt="" aria-hidden="true">
     </div>
@@ -70,7 +71,7 @@
       </div>
       <button class="btn primary discovery-submit" type="submit">Keresés <span aria-hidden="true">→</span></button>
       <button id="discoveryClear" class="text-btn discovery-clear" type="button" hidden>Szűrők törlése</button>
-      <noscript><p>A közös kereséshez JavaScript szükséges. Az országoldalakat a <a href="sitemap.xml">webhelytérképen</a> is megtalálod.</p></noscript>
+      <noscript><p>A közös kereséshez JavaScript szükséges. Közvetlenül is megnyithatod <a href="/countries/at/">Ausztria</a>, <a href="/countries/nl/">Hollandia</a> vagy <a href="/countries/us/">az Egyesült Államok</a> országoldalát.</p></noscript>
     </form>
     <div class="discovery-quicklinks" aria-label="Gyorskeresés témára">
       <span>Gyorskeresés:</span>
@@ -207,6 +208,7 @@
         <span><strong>Átlátható források</strong><small>Ismerd meg az adataink hátterét</small></span><span class="community-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
+    <p>Bécsben keresel magyar nyelvű gyerekprogramot vagy foglalkozást? A <a href="https://programvalaszto.magyariskola.at/">Bécsi Magyar Iskola Programválasztójában</a> magyar oktatási lehetőségek és bécsi városi programok között is válogathatsz.</p>
   </div>
 </section>
 <section class="wrap discovery-shell discovery-directories" aria-label="Részletes szervezetjegyzék és programnaptár">
@@ -218,7 +220,7 @@
           <div>
             <div class="eyebrow">Szervezetjegyzék</div>
             <h2>Ellenőrzött magyar közösségek</h2>
-            <p>Az elkészült országadatbázisok szervezetei és oktatási intézményei. Minden találat saját, forrásokkal ellátott bemutatkozó oldalra vezet.</p>
+            <p>A nyilvános, forrásolt adatlapok között kutatás alatt álló országok szervezetei is szerepelnek. Egy ország áttekintése nem jelenti azt, hogy minden közösséget megtaláltunk.</p>
           </div>
         </div>
         <div class="global-organization-filters" role="search" aria-label="Szervezetek szűrése">

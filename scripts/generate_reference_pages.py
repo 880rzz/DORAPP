@@ -211,12 +211,12 @@ for c in categories:
 entity={
  "@context":"https://schema.org",
  "@graph":[
-   {"@type":"WebSite","@id":BASE+"/#website","name":GLOBAL_NAME,"url":BASE+"/","inLanguage":"hu","publisher":{"@id":BASE+"/#publisher"}},
+   {"@type":"WebSite","@id":BASE+"/#website","name":"DORAPP","alternateName":"Diaszpóra Térkép","url":BASE+"/","inLanguage":"hu","publisher":{"@id":BASE+"/#publisher"},"creator":{"@id":BASE+"/#creator"}},
    PUBLISHER,
    CREATOR,
    {"@type":"Dataset","@id":BASE+"/#global-dataset","name":"DORAPP – globális magyar közösségi címtár","description":GLOBAL_DESC,
-    "url":BASE+"/","inLanguage":"hu","creator":{"@id":BASE+"/#creator"},
-    "distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":BASE+path} for path in GLOBAL_PATHS.values()]},
+    "url":BASE+"/","inLanguage":"hu","creator":{"@id":BASE+"/#creator"},"publisher":{"@id":BASE+"/#publisher"},
+    "distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":BASE+path} for path in GLOBAL_PATHS.values() if path.endswith(".json")]},
    {"@type":"Dataset","@id":BASE+"/#dataset","name":"Ausztriai magyar közösségek, oktatás, programok és magyar szolgáltatást nyújtó intézmények","description":"Forrásalapú országos adatbázis az Ausztriában működő magyar közösségekről, oktatási helyekről, nyilvános eseményekről és külön jelölt osztrák fogadóintézményekről, amelyek igazolt magyar szolgáltatást vagy gyűjteményt kínálnak.","url":BASE+"/","inLanguage":"hu-AT","creator":{"@id":BASE+"/#creator"},"dateModified":DATA_MODIFIED,"spatialCoverage":{"@type":"Country","name":"Austria"},"keywords":["ausztriai magyarok","magyar szervezetek Ausztriában","magyar programok Ausztriában","magyar oktatás Ausztriában","diaszpóra"],
     "distribution":[
       {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":BASE+"/data/organizations.json"},
@@ -234,6 +234,7 @@ ai_entry={
  "publisher":{"name":PUBLISHER["name"],"url":PUBLISHER["url"],"zvr":"079797621"},
  "creator":{"name":CREATOR["name"],"url":CREATOR["url"]},
  "legalNotice":BASE+"/impresszum.html","privacyNotice":BASE+"/impresszum.html#adatvedelem",
+ "relatedResources":{"viennaFamilyPrograms":{"url":"https://programvalaszto.magyariskola.at/","scope":"Bécsi magyar gyerekprogramok, foglalkozások és magyar nyelvi oktatás; külön helyi programválasztó, nem a globális DORAPP-adatbázis."}},
  "purpose":GLOBAL_DESC,
  "globalCoverage":HEALTH,
  "globalData":{key:BASE+path for key,path in GLOBAL_PATHS.items()},
