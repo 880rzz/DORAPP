@@ -60,6 +60,11 @@ def entity_items(payload, keys):
     return []
 
 registry = read_json(DATA / "global.json", {"countries": []})
+country_aliases = {
+    row["iso2"]: [row.get("iso3"), *(row.get("name") or {}).values()]
+    for row in registry.get("countries", []) if row.get("iso2")
+}
+
 organization_taxonomy = read_taxonomy(DATA / "organizations.json", "categoryDefinitions")
 program_taxonomy = read_taxonomy(DATA / "events.json", "programCategoryDefinitions")
 items = []
@@ -70,7 +75,8 @@ def add(item):
     if key in seen:
         return
     seen.add(key)
-    item["search"] = norm(" ".join(str(v) for v in item.get("searchParts", []) if v))
+    terms = [*item.get("searchParts", []), *country_aliases.get(item.get("country"), [])]
+    item["search"] = norm(" ".join(dict.fromkeys(str(term) for term in terms if term)))
     item.pop("searchParts", None)
     items.append(item)
 
