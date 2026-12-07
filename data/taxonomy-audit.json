@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-07T04:25:29.996467+00:00",
+  "updated": "2026-12-07T04:46:22.724345+00:00",
   "summary": {
     "organizations": 163,
     "organizationFlags": 1,
-    "organizationPagesChecked": 334,
+    "organizationPagesChecked": 333,
     "education": 113,
     "educationFlags": 0,
     "events": 41,
@@ -1064,13 +1064,17 @@
       "signals": [
         "diak"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
-        "https://club-pannonia.at/",
         "https://www.club-pannonia.at/uber-uns/",
         "https://www.club-pannonia.at/mitgliedschaft/"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://club-pannonia.at/",
+          "error": "The read operation timed out"
+        }
+      ],
       "flags": []
     },
     {
@@ -1872,6 +1876,7 @@
         "media",
         "egyhaz",
         "irodalom",
+        "muveszet",
         "csalad"
       ],
       "pagesChecked": 3,
@@ -2262,7 +2267,6 @@
         "oktatas",
         "neptanc",
         "nepzene",
-        "enekkar",
         "szinhaz",
         "media",
         "irodalom",
