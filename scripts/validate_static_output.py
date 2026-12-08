@@ -53,8 +53,7 @@ public_files=[
 ]
 public_files.extend(ROOT.rglob("*.html"))
 for path in dict.fromkeys(public_files):
-    version="atlas-links-20261208" if path==ROOT/"index.html" else "atlas-20261205-1"
-    if path.exists() and path.suffix==".html" and not path.name.startswith("google") and f"design-editorial.css?v={version}" not in path.read_text(encoding="utf-8"):
+    if path.exists() and path.suffix==".html" and not path.name.startswith("google") and "design-editorial.css?v=atlas-20261205-1" not in path.read_text(encoding="utf-8"):
         errors.append(f"editorial design layer missing: {path.relative_to(ROOT)}")
     if path.exists() and OLD_BASE in path.read_text(encoding="utf-8"):
         errors.append(f"retired production domain remains in public output: {path.relative_to(ROOT)}")

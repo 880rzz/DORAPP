@@ -113,10 +113,11 @@ for(const width of widths){
       range.selectNodeContents(heading);
       const lines=new Set([...range.getClientRects()].filter(r=>r.width>0).map(r=>Math.round(r.top))).size;
       const link=document.querySelector('.community-band p a[href*="programvalaszto"]');
-      const linkStyle=getComputedStyle(link), arrow=getComputedStyle(link,"::after");
-      return {lines, linkReadable: linkStyle.color===getComputedStyle(link.closest(".community-band")).color &&
-        linkStyle.fontStyle==="italic" && linkStyle.textDecorationLine.includes("underline") &&
-        arrow.maskImage!=="none" && parseFloat(arrow.width)>0};
+      const linkStyle=getComputedStyle(link), arrow=link.querySelector('svg[aria-hidden="true"]');
+      const color=linkStyle.color, fontStyle=linkStyle.fontStyle, decoration=linkStyle.textDecorationLine;
+      const arrowWidth=arrow?.getBoundingClientRect().width || 0;
+      return {lines,color,fontStyle,decoration,arrowWidth, linkReadable:color==="rgb(245, 242, 234)" &&
+        fontStyle==="italic" && decoration.includes("underline") && arrowWidth>0};
     }) : null;
     const row={width,route,status:response?.status()||0,...audit,homeTypography};
     if(homeTypography&&(!homeTypography.linkReadable||(width>=1024&&homeTypography.lines!==1)))
