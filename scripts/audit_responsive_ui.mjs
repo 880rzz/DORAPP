@@ -90,6 +90,12 @@ for(const width of widths){
         hasFooter:!!document.querySelector("footer"),
         hasMain:!!document.querySelector("main"),
         atlasTheme:getComputedStyle(root).getPropertyValue("--accent").trim().toLowerCase()==="#183f35",
+        editorialRulesIntact:[...document.styleSheets].some(sheet=>{
+          if(!(sheet.href||"").includes("design-editorial.css")) return false;
+          const rules=[...sheet.cssRules];
+          return [".whatsapp-fab", ".world-legend .legend-ready", ".atlas-panel"].every(selector=>
+            rules.some(rule=>rule.selectorText===selector));
+        }),
         homeLayout:(()=>{
           if(!document.body.classList.contains("world-home")) return null;
           const mobile=matchMedia("(max-width:760px)").matches;
@@ -123,7 +129,7 @@ for(const width of widths){
     if(homeTypography&&(!homeTypography.linkReadable||(width>=1024&&homeTypography.lines!==1)))
       report.failures.push({width,route,homeTypography});
     report.pages.push(row);
-    if(row.status>=400||!row.designLoaded||!row.atlasTheme||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.homeLayout))report.failures.push(row);
+    if(row.status>=400||!row.designLoaded||!row.atlasTheme||!row.editorialRulesIntact||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.homeLayout))report.failures.push(row);
     if(screenshotWidths.has(width)&&screenshotRoutes.has(route)){
       const slug=route.replace(/^\/+|\/+$/g,"").replace(/[^a-z0-9]+/gi,"-")||"home";
       // Long documents at ultra-wide widths can exceed Chromium's bitmap limit.

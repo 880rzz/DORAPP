@@ -32,13 +32,13 @@ h1,h2 { font-family:var(--atlas-serif); font-weight:400; background:linear-gradi
 /* Text links use the atlas palette, including when visited. Navigation and
    action buttons keep their own labels and existing interaction treatments. */
 :where(a:any-link) { color:var(--atlas-link) }
-:is(main,footer) :is(p,li) a:any-link:not(:where(.btn,.text-btn,.community-prose-link,[role="button])),
+:is(main,footer) :is(p,li) a:any-link:not(:where(.btn,.text-btn,.community-prose-link,[role=button])),
 .discovery-quicklinks a:any-link,
 .discovery-other a:any-link,
 .footer-grid a:any-link {
   font-style:italic; text-decoration:underline; text-underline-offset:.2em;
 }
-:is(main,footer) :is(p,li) a:any-link:not(:where(.btn,.text-btn,.community-prose-link,[role="button"]))::after,
+:is(main,footer) :is(p,li) a:any-link:not(:where(.btn,.text-btn,.community-prose-link,[role=button]))::after,
 .discovery-quicklinks a:any-link::after,
 .discovery-other a:any-link::after,
 .footer-grid a:any-link::after {
