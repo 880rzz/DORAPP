@@ -215,3 +215,9 @@
   .atlas-discovery[data-atlas-layout="map"] #atlasPanels > .world-map-shell { grid-column:1; grid-row:1 }
   .atlas-discovery[data-atlas-layout="map"] #atlasPanels > .atlas-aside { grid-column:2; grid-row:1 }
 }
+
+/* Keep the visible key in exact parity with world.js, never the legacy swatches. */
+.world-home .atlas-legend-details .legend-ready { background-color:var(--map-reviewed,#8CA994) }
+.world-home .atlas-legend-details .legend-building { background-color:var(--map-progress,#C9B58D) }
+.world-home .atlas-legend-details .legend-unresearched { background-color:var(--map-untouched,#DDDCD5) }
+.world-home .atlas-legend-details .legend-zero { background-color:var(--map-zero,#B97A6B) }
