@@ -178,6 +178,21 @@
       grid.className="wrap footer-grid";
       footer.appendChild(grid);
     }
+    if(!grid.querySelector("[data-footer-project]")){
+      const existing=[...grid.querySelectorAll(":scope > div > :is(b,strong)")]
+        .find(node=>node.textContent.trim()==="DORAPP");
+      if(existing){
+        existing.parentElement.dataset.footerProject="";
+        existing.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
+      }else{
+        const project=document.createElement("div");
+        project.dataset.footerProject="";
+        const name=document.createElement("b");
+        name.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
+        project.appendChild(name);
+        grid.prepend(project);
+      }
+    }
     if(grid.querySelector("[data-footer-imprint]")) return;
     let credit=[...grid.children].find(node=>node.classList.contains("site-credit") ||
       /Be Smart Kids Club csapata|Bécsi Magyar Iskola.*Be Smart Kids Club/.test(node.textContent||""));
