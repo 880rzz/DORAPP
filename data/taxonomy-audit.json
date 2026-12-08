@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-07T05:19:44.422415+00:00",
+  "updated": "2026-12-08T04:24:12.903315+00:00",
   "summary": {
     "organizations": 163,
     "organizationFlags": 1,
-    "organizationPagesChecked": 333,
+    "organizationPagesChecked": 339,
     "education": 113,
     "educationFlags": 0,
     "events": 41,
@@ -1093,20 +1093,13 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "checkedUrls": [
-        "https://volksgruppen.orf.at/magyarok/stories/3358308/"
+        "https://culture.hu/hu/wien/elerhetoseg",
+        "https://volksgruppen.orf.at/magyarok/stories/3358308/",
+        "https://culture.hu/hu/wien"
       ],
-      "errors": [
-        {
-          "url": "https://culture.hu/hu/wien/elerhetoseg",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
-        },
-        {
-          "url": "https://culture.hu/hu/wien",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -1119,24 +1112,20 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas"
+        "oktatas",
+        "szinhaz",
+        "media",
+        "irodalom",
+        "muveszet",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://culture.hu/hu/wien",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
-        },
-        {
-          "url": "https://culture.hu/hu/wien/esemenyek",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
-        },
-        {
-          "url": "https://culture.hu/de/wien/jubilaum",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
-        }
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://culture.hu/hu/wien",
+        "https://culture.hu/hu/wien/esemenyek",
+        "https://culture.hu/de/wien/jubilaum"
       ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2478,7 +2467,6 @@
         "media",
         "egyhaz",
         "irodalom",
-        "sport",
         "csalad"
       ],
       "pagesChecked": 1,
@@ -3340,8 +3328,7 @@
       "activityCategories": [],
       "signals": [
         "media",
-        "irodalom",
-        "csalad"
+        "irodalom"
       ],
       "pagesChecked": 2,
       "checkedUrls": [
@@ -4004,17 +3991,13 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://svung.at/",
         "https://www.svung.at/show/aktualis-eloadasok/",
         "https://www.svung.at/"
       ],
-      "errors": [
-        {
-          "url": "https://svung.at/",
-          "error": "The read operation timed out"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
