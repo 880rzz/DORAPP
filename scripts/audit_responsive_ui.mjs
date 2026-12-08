@@ -107,7 +107,21 @@ for(const width of widths){
         })()
       };
     });
-    const row={width,route,status:response?.status()||0,...audit};
+    const homeTypography=route==="/index.html" ? await page.evaluate(()=>{
+      const heading=document.getElementById("discoveryTitle");
+      const range=document.createRange();
+      range.selectNodeContents(heading);
+      const lines=new Set([...range.getClientRects()].filter(r=>r.width>0).map(r=>Math.round(r.top))).size;
+      const link=document.querySelector('.community-band p a[href*="programvalaszto"]');
+      const linkStyle=getComputedStyle(link), arrow=link.querySelector('svg[aria-hidden="true"]');
+      const color=linkStyle.color, fontStyle=linkStyle.fontStyle, decoration=linkStyle.textDecorationLine;
+      const arrowWidth=arrow?.getBoundingClientRect().width || 0;
+      return {lines,color,fontStyle,decoration,arrowWidth, linkReadable:color==="rgb(245, 242, 234)" &&
+        fontStyle==="italic" && decoration.includes("underline") && arrowWidth>0};
+    }) : null;
+    const row={width,route,status:response?.status()||0,...audit,homeTypography};
+    if(homeTypography&&(!homeTypography.linkReadable||(width>=1024&&homeTypography.lines!==1)))
+      report.failures.push({width,route,homeTypography});
     report.pages.push(row);
     if(row.status>=400||!row.designLoaded||!row.atlasTheme||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.homeLayout))report.failures.push(row);
     if(screenshotWidths.has(width)&&screenshotRoutes.has(route)){
