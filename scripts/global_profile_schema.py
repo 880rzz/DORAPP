@@ -97,6 +97,9 @@ def iso_date_or_datetime(value):
 
 def verified_event_schema(record, url, name, country):
     """Only mark up documented events with a dated primary source and an actual venue."""
+    if record.get("multipleVenues") is True:
+        # The source describes an itinerary, not an event at one postal address.
+        return None
     start = iso_date_or_datetime(record.get("startDate") or record.get("date"))
     if not (
         start and iso_date_or_datetime(record.get("verifiedAt"))
@@ -125,7 +128,9 @@ def verified_event_schema(record, url, name, country):
         if venue:
             location["name"] = venue
         if address:
-            location["address"] = address
+            # Google supports a complete formatted address as PostalAddress.name.
+            # Keep source formatting instead of guessing its components.
+            location["address"] = {"@type": "PostalAddress", "name": address}
         elif city:
             location["containedInPlace"] = {
                 "@type": "City", "name": city, "containedInPlace": {"@type": "Country", "name": country},

@@ -2,6 +2,7 @@
 import json, html
 from pathlib import Path
 from event_time import archived
+from update_events import apply_editorial_event_details
 from event_aliases import write_event_alias_pages
 from global_profile_schema import EVENT_STATUS_LABELS, PUBLISHER, PUBLISHER_ID, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT, iso_date_or_datetime, public_http_url, verified_event_schema
 
@@ -29,7 +30,8 @@ def main():
         country_name=c.get("name",{}).get("hu") or c.get("name",{}).get("en") or iso.upper()
         doc=read(DATA/"countries"/iso/"events.json",{"events":[]})
         ids=set()
-        for e in [*doc.get("events",doc.get("items",[])), *doc.get("archive",[])]:
+        rows = [*doc.get("events",doc.get("items",[])), *doc.get("archive",[])]
+        for e in apply_editorial_event_details(rows):
             eid=e.get("id")
             name=e.get("name") or e.get("title")
             if not eid or not name: continue
@@ -58,15 +60,15 @@ def main():
             detail_rows=[]
             if archived(start, e.get("endDate")):
                 detail_rows.append('<strong>Archív program:</strong> ez az esemény már elmúlt.')
-            if public_http_url(e.get("editorialSourceUrl")):
-                detail_rows.append(f'<a href="{esc(e["editorialSourceUrl"])}" target="_blank" rel="noopener external">Az előadás kiegészítő forrása ↗</a>')
+            if e.get("editorialSourceUrl") != source and public_http_url(e.get("editorialSourceUrl")):
+                detail_rows.append(f'<a href="{esc(e["editorialSourceUrl"])}" target="_blank" rel="noopener external">Kiegészítő eseményforrás ↗</a>')
             location=event["location"] if event else {}
             if location.get("@type")=="VirtualLocation":
                 detail_rows.append(f'<strong>Helyszín:</strong> <a href="{esc(location["url"])}" target="_blank" rel="noopener external">Online esemény ↗</a>')
             else:
                 if e.get("city"): detail_rows.append(f'<strong>Város:</strong> {esc(e["city"])}')
                 if e.get("venue") and not public_http_url(e["venue"]): detail_rows.append(f'<strong>Helyszín:</strong> {esc(e["venue"])}')
-                if location.get("address"): detail_rows.append(f'<strong>Cím:</strong> {esc(location["address"])}')
+                if e.get("address"): detail_rows.append(f'<strong>Cím:</strong> {esc(e["address"])}')
             if event and event.get("endDate"): detail_rows.append(f'<strong>Befejezés:</strong> <time datetime="{esc(event["endDate"])}">{esc(event["endDate"])}</time>')
             if event and event.get("eventStatus"): detail_rows.append(f'<strong>Programállapot:</strong> {esc(EVENT_STATUS_LABELS[event["eventStatus"]])}')
             if e.get("organizer"): detail_rows.append(f'<strong>Szervező:</strong> {esc(e["organizer"])}')

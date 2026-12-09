@@ -109,11 +109,13 @@ def refresh_country(country: str) -> tuple[int, int]:
     health.sort(key=lambda row: (row["entityType"], row["entityId"], row["source"]))
     previous = [internal_event(e) for e in old_doc.get("events", old_doc.get("items", []))]
     events = sorted(core.keep_published_archive(core.dedupe_events(merged.values()), previous), key=lambda event: str(event.get("startDate", "")))
+    core.apply_editorial_event_details(events)
+    existing_archive = core.apply_editorial_event_details([internal_event(e) for e in old_doc.get("archive", [])])
     for event in events:
         event["programCategories"] = list(
             dict.fromkeys(list(event.get("programCategories") or []) + core.classify_program_categories(event))
         )
-    events, archive = core.partition_events(events, [internal_event(e) for e in old_doc.get("archive", [])])
+    events, archive = core.partition_events(events, existing_archive)
     now = datetime.now(timezone.utc).isoformat()
     events_path.write_text(
         json.dumps(
