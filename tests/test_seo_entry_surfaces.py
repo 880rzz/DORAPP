@@ -51,3 +51,23 @@ class SeoEntrySurfaces(unittest.TestCase):
         entry = json.loads((ROOT / "ai-entry.json").read_text(encoding="utf-8"))
         self.assertEqual(entry["relatedResources"]["viennaFamilyPrograms"]["url"], BMI)
         self.assertIn(BMI, (ROOT / "llms.txt").read_text(encoding="utf-8"))
+
+    def test_project_identity_is_visible_and_consistent(self):
+        full = "Diaszpóra Ökoszisztéma Rendszer"
+        aliases = ["DÖR", "DORAPP", "Diaszpóra Térkép"]
+        for file in ("index.html", "impresszum.html", "forrasok.html", "adatminoseg.html"):
+            with self.subTest(file=file):
+                html = (ROOT / file).read_text(encoding="utf-8")
+                footer = html.split("<footer>", 1)[1].split("</footer>", 1)[0]
+                self.assertIn("DÖR – " + full, footer)
+        for file in ("llms.txt", "ai.txt"):
+            self.assertIn(full, (ROOT / file).read_text(encoding="utf-8"))
+        entry = json.loads((ROOT / "ai-entry.json").read_text(encoding="utf-8"))
+        self.assertEqual(entry["projectName"], full)
+        self.assertEqual(entry["alternateNames"], aliases)
+        self.assertEqual(entry["privacyNotice"], BASE + "/impresszum.html#adatvedelem")
+        graph = json.loads((ROOT / "entity.jsonld").read_text(encoding="utf-8"))
+        site = next(n for n in graph["@graph"] if n["@id"] == BASE + "/#website")
+        self.assertEqual(site["name"], full)
+        self.assertEqual(site["alternateName"], aliases)
+        self.assertEqual(site["publisher"]["@id"], BASE + "/#publisher")

@@ -6,10 +6,9 @@
 .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
 .discovery-hero { padding:clamp(26px,3.8vw,48px) 0 0; background:var(--bg) }
 .discovery-masthead { display:grid; grid-template-columns:minmax(0,1fr) clamp(260px,38vw,560px); align-items:center; gap:clamp(24px,5vw,70px); margin-bottom:28px; min-height:clamp(250px,28vw,360px); background:linear-gradient(90deg,rgb(245 242 234 / .98) 0%,rgb(245 242 234 / .88) 45%,rgb(245 242 234 / .56) 100%),url("assets/diaspora-hero-atlas.webp") right center / cover no-repeat; border-radius:6px; overflow:hidden }
-.discovery-intro { min-width:0 }
+.discovery-intro { min-width:0; grid-column:1 / -1 }
 .discovery-intro .eyebrow { margin:0 0 13px; font-size:.72rem; letter-spacing:.16em }
-.discovery-intro h1 { margin:0; color:var(--atlas-ink); background:linear-gradient(115deg,var(--accent) 10%,var(--bronze-ink) 92%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; font-family:var(--atlas-serif); font-size:clamp(2.15rem,1.25rem + 2.45vw,3.8rem); font-weight:400; letter-spacing:-.04em; line-height:1.06; word-break:normal; overflow-wrap:normal; text-wrap:balance }
-.discovery-intro h1 span { display:block }
+.discovery-intro h1 { margin:0; color:var(--atlas-ink); background:linear-gradient(115deg,var(--accent) 10%,var(--bronze-ink) 92%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; font-family:var(--atlas-serif); font-size:clamp(2.15rem,1.25rem + 2.45vw,3.8rem); font-weight:400; letter-spacing:-.04em; line-height:1.06; word-break:normal; overflow-wrap:normal; text-wrap:wrap }
 .discovery-intro p:last-child { color:var(--atlas-muted); font-size:clamp(1rem,.95rem + .25vw,1.125rem); line-height:1.6; margin:17px 0 0; max-width:67ch }
 .discovery-compass { display:none }
 .discovery-form { display:grid; grid-template-columns:minmax(220px,2fr) minmax(0,1.15fr) minmax(0,.8fr) minmax(0,1.25fr) auto; align-items:center; gap:12px; padding:10px 12px; min-width:0; background:var(--panel); border:1px solid var(--input-line); border-radius:8px; box-shadow:none }
@@ -203,3 +202,22 @@
   .atlas-discovery .atlas-aside { padding-inline:14px }
   .atlas-discovery[data-atlas-layout="list"] .atlas-aside { padding:0 }
 }
+
+/* The program finder is a text link, independent of the illustrated nav cards. */
+.community-band .community-prose-link:any-link { color:#F5F2EA; font-style:italic; text-decoration:underline; text-decoration-color:#D9C49C; text-underline-offset:.2em }
+.community-band .community-prose-link:hover { color:#F1DEB6 }
+.community-band .community-prose-link:focus-visible { outline-color:#F5F2EA }
+.community-prose-link > svg { display:inline-block; margin-inline-start:.34em; vertical-align:-.05em; inline-size:.78em; block-size:.78em }
+
+/* Map mode keeps its own desktop grid, independently of hero geometry. */
+@media (min-width:1101px) {
+  .atlas-discovery[data-atlas-layout="map"] #atlasPanels { display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,.34fr); gap:clamp(22px,3vw,40px); align-items:start }
+  .atlas-discovery[data-atlas-layout="map"] #atlasPanels > .world-map-shell { grid-column:1; grid-row:1 }
+  .atlas-discovery[data-atlas-layout="map"] #atlasPanels > .atlas-aside { grid-column:2; grid-row:1 }
+}
+
+/* Keep the visible key in exact parity with world.js, never the legacy swatches. */
+.world-home .atlas-legend-details .legend-ready { background-color:var(--map-reviewed,#8CA994) }
+.world-home .atlas-legend-details .legend-building { background-color:var(--map-progress,#C9B58D) }
+.world-home .atlas-legend-details .legend-unresearched { background-color:var(--map-untouched,#DDDCD5) }
+.world-home .atlas-legend-details .legend-zero { background-color:var(--map-zero,#B97A6B) }

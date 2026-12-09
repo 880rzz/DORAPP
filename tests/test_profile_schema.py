@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from global_profile_schema import PUBLISHER, PUBLISHER_ID, profile_geo, same_entity_urls, verified_event_schema
+from update_events import apply_editorial_event_details
 
 
 class ProfileSchemaTests(unittest.TestCase):
@@ -45,7 +46,7 @@ class ProfileSchemaTests(unittest.TestCase):
         record = {"address": address, "city": "Wien"}
         self.assertNotIn("address", profile_geo(record, "Ausztria", "Bécs"))
         self.assertEqual(profile_geo(record, "Ausztria", "Bécs", address_visible=True)["address"], address)
-        self.assertEqual(self.schema(address=address)["location"]["address"], address)
+        self.assertEqual(self.schema(address=address)["location"]["address"], {"@type": "PostalAddress", "name": address})
 
     def test_only_same_entity_links_qualify(self):
         linked = same_entity_urls({
@@ -80,6 +81,33 @@ class ProfileSchemaTests(unittest.TestCase):
         self.assertNotIn("eventStatus", event)
         self.assertNotIn("address", event["location"])
         self.assertEqual(self.schema(startDate="2026-12-05")["startDate"], "2026-12-05")
+
+    def test_reviewed_event_details_apply_only_to_the_exact_occurrence_and_source(self):
+        record = {"id": "zwolle-istentisztelet-2026-12-13",
+                  "sourceUrl": "https://zwolleireformatus.nl/",
+                  "startDate": "2026-12-13T14:30:00+01:00",
+                  "venue": "Lutherse Kerk, Koestraat 2-4, 8011 NK Zwolle"}
+        fixed, different_day, different_source = apply_editorial_event_details([
+            dict(record), {**record, "startDate": "2026-12-14"}, {**record, "sourceUrl": "https://example.test/other"},
+        ])
+        self.assertEqual(fixed["venue"], "Lutherse Kerk")
+        self.assertEqual(fixed["address"], "Koestraat 2-4, 8011 NK Zwolle, Nederland")
+        self.assertEqual(fixed["organizer"], "Zwollei Magyar Evangéliumi Református Egyházközség")
+        self.assertNotIn("address", different_day)
+        self.assertNotIn("address", different_source)
+
+    def test_calendar_publisher_not_mislabeled_as_reviewed_event_organizer(self):
+        fixed, = apply_editorial_event_details([{
+            "id": "united-hungarian-societies-cleveland-cleveland-hungarian-museum-christmas-children-s-program-2026-12-12t14-00-00",
+            "startDate": "2026-12-12T14:00:00",
+            "sourceUrl": "https://hungariancleveland.org/event/cleveland-hungarian-museum-christmas-childrens-program/",
+            "organizer": "United Hungarian Societies",
+        }])
+        self.assertEqual(fixed["organizer"], "Cleveland Hungarian Museum")
+        self.assertEqual(fixed["venue"], "Cleveland Hungarian Museum")
+
+    def test_itinerary_is_not_marked_as_single_place_event(self):
+        self.assertIsNone(self.schema(address="20 Park Street, Wien", multipleVenues=True))
 
     def test_preserves_explicit_non_default_event_status(self):
         actual = self.schema(eventStatus="https://schema.org/EventCancelled")

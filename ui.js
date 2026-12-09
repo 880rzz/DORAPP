@@ -178,6 +178,21 @@
       grid.className="wrap footer-grid";
       footer.appendChild(grid);
     }
+    if(!grid.querySelector("[data-footer-project]")){
+      const existing=[...grid.querySelectorAll(":scope > div > :is(b,strong)")]
+        .find(node=>node.textContent.trim()==="DORAPP");
+      if(existing){
+        existing.parentElement.dataset.footerProject="";
+        existing.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
+      }else{
+        const project=document.createElement("div");
+        project.dataset.footerProject="";
+        const name=document.createElement("b");
+        name.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
+        project.appendChild(name);
+        grid.prepend(project);
+      }
+    }
     if(grid.querySelector("[data-footer-imprint]")) return;
     let credit=[...grid.children].find(node=>node.classList.contains("site-credit") ||
       /Be Smart Kids Club csapata|Bécsi Magyar Iskola.*Be Smart Kids Club/.test(node.textContent||""));
@@ -206,7 +221,7 @@
     link.rel="noopener external";
     link.setAttribute("aria-label","Írj nekünk WhatsAppon");
     link.title="Írj nekünk WhatsAppon";
-    link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.1-3.7-8.4Zm-8.1 18.2h-.1c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.9 1 1-3.8-.2-.4a9.8 9.8 0 1 1 8.6 4.8Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.9-2.8-1.5-3.9-3.4-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-.9-2.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4Z"/></svg>';
+    link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M5 17.4 3.6 21l3.9-1.1A9 9 0 1 0 5 17.4Z"/><path fill="currentColor" d="M9.3 7.4c-.5-.2-1 .1-1.3.5-.6.7-.7 1.7-.3 2.7.7 2 2.7 4 4.7 5 .9.4 2 .6 2.8-.1.4-.3.7-.8.6-1.3-.1-.2-.3-.3-.5-.4l-1.7-.8c-.2-.1-.4 0-.6.2l-.6.7c-1.3-.6-2.2-1.6-2.8-2.8l.6-.7c.2-.2.2-.4.1-.6L9.7 8c-.1-.3-.2-.5-.4-.6Z"/></svg>';
     document.body.appendChild(link);
   }
 

@@ -28,8 +28,10 @@ HEALTH={"territories":len(COUNTRIES),
     "calendarCountryCount":len({e["country"] for e in GLOBAL_EVENTS["events"]}),
     "calendarGeneratedAt":GLOBAL_EVENTS["generatedAt"]}
 GLOBAL_PATHS={"countryRegistry":"/data/global.json","searchIndex":"/data/global-search-index.json","calendar":"/data/global-events.json","wikipediaDirectory":"/wikipedia/","wikipediaRegistry":"/data/encyclopedia.json"}
-GLOBAL_NAME="DORAPP | Magyar diaszpóra világtérkép és programnaptár"
-GLOBAL_DESC="Forrásalapú világtérkép, magyar közösségi címtár és programnaptár. A nyilvántartott területek és a kutatás tényleges lefedettsége külön érték."
+PROJECT_NAME="Diaszpóra Ökoszisztéma Rendszer"
+PROJECT_ALIASES=["DÖR","DORAPP","Diaszpóra Térkép"]
+GLOBAL_NAME="DÖR – Diaszpóra Ökoszisztéma Rendszer | Magyar diaszpóra világtérkép és programnaptár"
+GLOBAL_DESC="A Diaszpóra Ökoszisztéma Rendszer (DÖR) forrásalapú világtérkép, magyar közösségi címtár és programnaptár. A nyilvántartott területek és a kutatás tényleges lefedettsége külön érték."
 ORG_DIR=ROOT/"szervezetek"
 EVENT_DIR=ROOT/"esemenyek"
 STATE_DIR=ROOT/"tartomanyok"
@@ -74,10 +76,10 @@ CREATOR={
 def esc(v): return html.escape(str(v or ""),quote=True)
 def jsonld(data): return json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
 def footer(prefix="../", worldwide=False):
-    name="DORAPP" if worldwide else "Magyar Programok Ausztriában"
+    name=f"DÖR – {PROJECT_NAME}" if worldwide else "Magyar Programok Ausztriában"
     summary="Forrásalapú világtérkép, szervezetjegyzék és programnaptár." if worldwide else "Forrásalapú címtár, oktatási adatbázis és programnaptár egész Ausztriából."
     return f'''<footer><div class="wrap footer-grid">
-    <div><b>{esc(name)}</b><p>{esc(summary)}</p></div>
+    <div{' data-footer-project' if worldwide else ''}><b>{esc(name)}</b><p>{esc(summary)}</p></div>
     <div><a href="{prefix}forrasok.html">Módszertan és források</a><br><a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a></div>
     <div>A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:marketing@kozpontiszovetseg.at">marketing@kozpontiszovetseg.at</a></div>
     </div></footer>'''
@@ -211,7 +213,7 @@ for c in categories:
 entity={
  "@context":"https://schema.org",
  "@graph":[
-   {"@type":"WebSite","@id":BASE+"/#website","name":"DORAPP","alternateName":"Diaszpóra Térkép","url":BASE+"/","inLanguage":"hu","publisher":{"@id":BASE+"/#publisher"},"creator":{"@id":BASE+"/#creator"}},
+   {"@type":"WebSite","@id":BASE+"/#website","name":PROJECT_NAME,"alternateName":PROJECT_ALIASES,"url":BASE+"/","inLanguage":"hu","publisher":{"@id":BASE+"/#publisher"},"creator":{"@id":BASE+"/#creator"}},
    PUBLISHER,
    CREATOR,
    {"@type":"Dataset","@id":BASE+"/#global-dataset","name":"DORAPP – globális magyar közösségi címtár","description":GLOBAL_DESC,
@@ -229,6 +231,8 @@ entity={
 
 ai_entry={
  "name":GLOBAL_NAME,
+ "projectName":PROJECT_NAME,
+ "alternateNames":PROJECT_ALIASES,
  "canonical":BASE+"/",
  "language":"hu",
  "publisher":{"name":PUBLISHER["name"],"url":PUBLISHER["url"],"zvr":"079797621"},

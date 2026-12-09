@@ -29,6 +29,36 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:var(--atla
 h1,h2,h3,h4 { font-family:inherit; letter-spacing:-.014em; color:var(--atlas-ink); word-break:normal; overflow-wrap:break-word; hyphens:none }
 h1,h2 { font-family:var(--atlas-serif); font-weight:400; background:linear-gradient(115deg,var(--accent) 10%,var(--bronze-ink) 92%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent }
 :where(a,button,summary,input,select,textarea):focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+/* Text links use the atlas palette, including when visited. Navigation and
+   action buttons keep their own labels and existing interaction treatments. */
+:where(a:any-link) { color:var(--atlas-link) }
+:is(main,footer) :is(p,li) a:any-link:not(:where(.btn,.text-btn,.community-prose-link,[role=button])),
+.discovery-quicklinks a:any-link,
+.discovery-other a:any-link,
+.footer-grid a:any-link {
+  font-style:italic; text-decoration:underline; text-underline-offset:.2em;
+}
+:is(main,footer) :is(p,li) a:any-link:not(:where(.btn,.text-btn,.community-prose-link,[role=button]))::after,
+.discovery-quicklinks a:any-link::after,
+.discovery-other a:any-link::after,
+.footer-grid a:any-link::after {
+  content:""; display:inline-block; inline-size:.78em; block-size:.78em; flex:none;
+  margin-inline-start:.34em; vertical-align:-.05em; background:currentColor;
+  -webkit-mask:var(--atlas-link-arrow) center / contain no-repeat;
+  mask:var(--atlas-link-arrow) center / contain no-repeat;
+}
+:root {
+  --atlas-link-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10m-4-4 4 4-4 4'/%3E%3C/svg%3E");
+}
+.community-band p a:any-link { color:var(--bg); text-decoration-color:#D9C49C }
+.community-band p a:hover { color:#F1DEB6 }
+.community-band p a:focus-visible { outline-color:var(--bg) }
+@media (forced-colors:active) {
+  :is(main,footer) :is(p,li) a:any-link::after,
+  :is(.discovery-quicklinks,.discovery-other,.footer-grid) a:any-link::after {
+    background:LinkText; forced-color-adjust:none;
+  }
+}
 main a:not(.btn) { text-underline-offset:.18em }
 .topbar { background:var(--bg); border-bottom:1px solid var(--line); backdrop-filter:none }
 .navrow { height:var(--header-height); gap:16px }
