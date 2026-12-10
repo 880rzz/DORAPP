@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-09T16:50:53+00:00",
-  "pages": 1260,
-  "internalLinksChecked": 14422,
+  "updated": "2026-12-10T02:53:58+00:00",
+  "pages": 1261,
+  "internalLinksChecked": 14427,
   "internalErrors": [],
-  "externalLinksDiscovered": 1434,
-  "externalLinksChecked": 1434,
+  "externalLinksDiscovered": 1435,
+  "externalLinksChecked": 1435,
   "externalStatusCounts": {
-    "ok": 1309,
-    "not-found": 38,
+    "ok": 1310,
+    "not-found": 39,
     "network-error": 7,
-    "http-error": 12,
+    "http-error": 13,
     "tls-error": 20,
-    "rate-limited": 25,
-    "site-blocked": 20,
-    "timeout": 3
+    "site-blocked": 21,
+    "rate-limited": 20,
+    "timeout": 5
   },
   "externalResults": [
     {
@@ -330,9 +330,9 @@
     },
     {
       "url": "https://barcelonaesgrima.blogspot.com/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://barcelonaesgrima.blogspot.com/&q=EgQDKp2nGJyN5tgGIi132n9ySQ8GiqJy2xm32LkaosbtQLzGle69MLiXmoiUHTpdtE0f8Ft_K2C86rQyAnJSWgFDYJ3lsoy9ivOrxwE"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://barcelonaesgrima.blogspot.com/"
     },
     {
       "url": "https://beinvolved.indiana.edu/organization/hcaiu",
@@ -1309,7 +1309,7 @@
     {
       "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
     },
     {
@@ -1962,8 +1962,8 @@
     },
     {
       "url": "https://hungarianheritageincanada.ca/en",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 500,
       "resolvedUrl": "https://hungarianheritageincanada.ca/en"
     },
     {
@@ -2112,8 +2112,8 @@
     },
     {
       "url": "https://kalaka-club.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 503,
       "resolvedUrl": "https://kalaka-club.at/"
     },
     {
@@ -2250,9 +2250,9 @@
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html&q=EgQDKp2nGLGN5tgGIi0elKC6OlljK9DUKz0VY39vXFwB6tyvJkMESWO-w6YBAX9BCotdTFdR_uBS9MMyAnJSWgFDYPDRtPf2zI7awQE"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html"
     },
     {
       "url": "https://kormany.hu/hirek/gyorssegely-a-magyar-kormanytol-a-foldrenges-sujtotta-venezuelanak",
@@ -2978,7 +2978,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=89bbcdd267d48ea8a475ecdfe0768b46"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=f42f6a14b960a4935ae377cf6c4851c1"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -3062,7 +3062,7 @@
       "url": "https://refmont.blogspot.com/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://refmont.blogspot.com/&q=EgQDKp2nGLmN5tgGIi3QED0Yk16wzHbVxDsVi36DGiih-EOy5h_VXkKySziKc1rR-rAdTrE9izf0h1oyAnJSWgFDYNOc69bYh-CnhwE"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://refmont.blogspot.com/&q=EgQzOVf8GIeo6NgGIi2zPklVdqH2mzKcUxkaq5LrJnOCybOt_y9DXII7bM4b8V9cq9NuQ7wp_LKNirQyAnJSWgFDYNPGu97L2t_phwE"
     },
     {
       "url": "https://reformatus.at/",
@@ -3786,8 +3786,8 @@
     },
     {
       "url": "https://sprachenzentrum.univie.ac.at/de/kursbuchung?begonneneKurse=0&kathaupt=26&kfs_kursbereich=429&orderby=kurzbez&suchesetzen=false",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://sprachenzentrum.univie.ac.at/de/kursbuchung?begonneneKurse=0&kathaupt=26&kfs_kursbereich=429&orderby=kurzbez&suchesetzen=false"
     },
     {
@@ -5658,8 +5658,8 @@
     },
     {
       "url": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html"
     },
     {
@@ -5700,8 +5700,8 @@
     },
     {
       "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien"
     },
     {
@@ -6128,13 +6128,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DBu0UTBEeyy3Q3KlH%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=Bu0UTBEeyy3Q3KlH"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DJLyCdXRW86RY01lq%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=JLyCdXRW86RY01lq"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DBhMiju2KgBMiGye1&rdid=BhMiju2KgBMiGye1"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DTIG7j29IdV3k6NTc&rdid=TIG7j29IdV3k6NTc"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -6420,8 +6420,8 @@
     },
     {
       "url": "https://www.hongaarsefederatie.nl/hollandiai-magyar-csaladi-nap-2026/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.hongaarsefederatie.nl/hollandiai-magyar-csaladi-nap-2026/"
     },
     {
@@ -7116,15 +7116,15 @@
     },
     {
       "url": "https://www.kossuthclub.ca/",
-      "status": "http-error",
-      "httpStatus": 503,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://kossuthclub.ca/"
     },
     {
       "url": "https://www.kossuthclub.ca/index.php/en/about-us/about-the-club",
-      "status": "http-error",
-      "httpStatus": 503,
-      "resolvedUrl": "https://www.kossuthclub.ca/index.php/en/about-us/about-the-club"
+      "status": "not-found",
+      "httpStatus": 404,
+      "resolvedUrl": "https://kossuthclub.ca/en/about-us/about-the-club"
     },
     {
       "url": "https://www.kozpontiszovetseg.at/",
@@ -7589,6 +7589,12 @@
       "resolvedUrl": "https://www.minnesotahungarians.com/event-details-registration/misi-hungarian-school-2026-12-05-14-30"
     },
     {
+      "url": "https://www.minnesotahungarians.com/event-details-registration/mn-hungarian-christmas-party-invitation-sat-dec-12-4-00-pm",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.minnesotahungarians.com/event-details-registration/mn-hungarian-christmas-party-invitation-sat-dec-12-4-00-pm"
+    },
+    {
       "url": "https://www.minnesotahungarians.com/event-details-registration/mn-hungarians-is-at-the-international-festival-2027-04-09-09-00",
       "status": "ok",
       "httpStatus": 200,
@@ -7704,8 +7710,8 @@
     },
     {
       "url": "https://www.nyeomszsz.org/tagszervezeteink/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 500,
       "resolvedUrl": "https://www.nyeomszsz.org/tagszervezeteink/"
     },
     {
@@ -8112,8 +8118,8 @@
     },
     {
       "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
     },
     {
@@ -8592,8 +8598,8 @@
     },
     {
       "url": "https://x.com/NATOHungary",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "site-blocked",
+      "httpStatus": 403,
       "resolvedUrl": "https://x.com/NATOHungary"
     },
     {
