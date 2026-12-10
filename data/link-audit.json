@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-10T08:19:54+00:00",
-  "pages": 1276,
-  "internalLinksChecked": 14559,
+  "updated": "2026-12-10T09:33:57+00:00",
+  "pages": 1277,
+  "internalLinksChecked": 14572,
   "internalErrors": [],
-  "externalLinksDiscovered": 1438,
-  "externalLinksChecked": 1438,
+  "externalLinksDiscovered": 1444,
+  "externalLinksChecked": 1444,
   "externalStatusCounts": {
-    "ok": 1227,
-    "network-error": 8,
-    "not-found": 34,
-    "http-error": 6,
-    "tls-error": 21,
-    "timeout": 111,
+    "ok": 1317,
+    "not-found": 40,
+    "network-error": 7,
+    "http-error": 10,
+    "tls-error": 20,
     "site-blocked": 21,
-    "rate-limited": 10
+    "rate-limited": 11,
+    "timeout": 18
   },
   "externalResults": [
     {
@@ -36,9 +36,9 @@
     },
     {
       "url": "http://www.hhrf.org/emae/",
-      "status": "ok",
-      "httpStatus": 202,
-      "resolvedUrl": "http://www.hhrf.org/emae/"
+      "status": "not-found",
+      "httpStatus": 404,
+      "resolvedUrl": "https://hhrf.org/emae/"
     },
     {
       "url": "http://www.hungariandetroit.com/",
@@ -306,26 +306,26 @@
     },
     {
       "url": "https://barcelona.mfa.gov.hu/es/contact",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://barcelona.mfa.gov.hu/es/contact"
     },
     {
       "url": "https://barcelona.mfa.gov.hu/hu/articles",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://barcelona.mfa.gov.hu/hu/articles"
     },
     {
       "url": "https://barcelona.mfa.gov.hu/hu/articles/barcelonai-magyar-iskola",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://barcelona.mfa.gov.hu/hu/articles/barcelonai-magyar-iskola"
     },
     {
       "url": "https://barcelona.mfa.gov.hu/hu/articles/magyar-nyelvorak-a-barcelonai-egyetemen-2026",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://barcelona.mfa.gov.hu/hu/articles/magyar-nyelvorak-a-barcelonai-egyetemen-2026"
     },
     {
@@ -402,8 +402,8 @@
     },
     {
       "url": "https://bogota.mfa.gov.hu/es/articles/villegas-vitezy-zsofia-nagykoevet-marcius-15-i-beszede",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://bogota.mfa.gov.hu/es/articles/villegas-vitezy-zsofia-nagykoevet-marcius-15-i-beszede"
     },
     {
@@ -462,14 +462,14 @@
     },
     {
       "url": "https://brusszel.mfa.gov.hu/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "http-error",
+      "httpStatus": 503,
       "resolvedUrl": "https://brusszel.mfa.gov.hu/"
     },
     {
       "url": "https://brusszel.mfa.gov.hu/hu/articles",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "http-error",
+      "httpStatus": 503,
       "resolvedUrl": "https://brusszel.mfa.gov.hu/hu/articles"
     },
     {
@@ -522,8 +522,8 @@
     },
     {
       "url": "https://buenosaires.mfa.gov.hu/es/articles/conmemoracion-del-90o-aniversario-del-hogar-hungaro-de-uruguay",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://buenosaires.mfa.gov.hu/es/articles/conmemoracion-del-90o-aniversario-del-hogar-hungaro-de-uruguay"
     },
     {
@@ -701,9 +701,27 @@
       "resolvedUrl": "https://cba.media/579318"
     },
     {
+      "url": "https://cciu.org.uy/comunidad-israelita-hungara-del-uruguay-descubrimiento-de-placa-homenaje/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cciu.org.uy/comunidad-israelita-hungara-del-uruguay-descubrimiento-de-placa-homenaje/"
+    },
+    {
+      "url": "https://cciu.org.uy/el-dr-claudio-elkan-asumio-la-presidencia-del-cciu/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cciu.org.uy/el-dr-claudio-elkan-asumio-la-presidencia-del-cciu/"
+    },
+    {
+      "url": "https://cciu.org.uy/rosh-hashana-5786-mensaje-de-los-presidentes-de-las-comunidades/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cciu.org.uy/rosh-hashana-5786-mensaje-de-los-presidentes-de-las-comunidades/"
+    },
+    {
       "url": "https://chicago.mfa.gov.hu/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://chicago.mfa.gov.hu/"
     },
     {
@@ -780,14 +798,14 @@
     },
     {
       "url": "https://copenhagen.mfa.gov.hu/hu/articles/kituentetes-atadas-es-palasti-mate-gitarkoncertje-aalborgban",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://copenhagen.mfa.gov.hu/hu/articles/kituentetes-atadas-es-palasti-mate-gitarkoncertje-aalborgban"
     },
     {
       "url": "https://copenhagen.mfa.gov.hu/hu/articles/marcius-15-ei-megemlekezes-es-nemzeti-uennepi-fogadas-koppenhagaban-es-aalborgban",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://copenhagen.mfa.gov.hu/hu/articles/marcius-15-ei-megemlekezes-es-nemzeti-uennepi-fogadas-koppenhagaban-es-aalborgban"
     },
     {
@@ -864,122 +882,122 @@
     },
     {
       "url": "https://culture.hu/de/wien/blog",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/de/wien/blog"
     },
     {
       "url": "https://culture.hu/de/wien/blog/70-jahre-ungarnaufstand-1956-2",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/de/wien/blog/70-jahre-ungarnaufstand-1956-2"
     },
     {
       "url": "https://culture.hu/de/wien/jubilaum",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/de/wien/jubilaum"
     },
     {
       "url": "https://culture.hu/de/wien/ourcommunity-de",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/de/wien/ourcommunity-de"
     },
     {
       "url": "https://culture.hu/de/wien/ueber-das-institut",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/de/wien/ueber-das-institut"
     },
     {
       "url": "https://culture.hu/en/brussels",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/en/brussels"
     },
     {
       "url": "https://culture.hu/en/brussels/aboutus-en",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/en/brussels/aboutus-en"
     },
     {
       "url": "https://culture.hu/en/brussels/events/heritage-days-2024",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/en/brussels/events/heritage-days-2024"
     },
     {
       "url": "https://culture.hu/hu/brussels",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/hu/brussels"
     },
     {
       "url": "https://culture.hu/hu/brussels/konyvtar-2",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/hu/brussels/konyvtar-2"
     },
     {
       "url": "https://culture.hu/hu/wien",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/hu/wien"
     },
     {
       "url": "https://culture.hu/hu/wien/aboutus-hu",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/hu/wien/aboutus-hu"
     },
     {
       "url": "https://culture.hu/hu/wien/elerhetoseg",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/hu/wien/elerhetoseg"
     },
     {
       "url": "https://culture.hu/hu/wien/esemenyek",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/hu/wien/esemenyek"
     },
     {
       "url": "https://culture.hu/hu/wien/hirek/programok-szeptemberben",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/hu/wien/hirek/programok-szeptemberben"
     },
     {
       "url": "https://culture.hu/uk/london",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/uk/london"
     },
     {
       "url": "https://culture.hu/uk/london/contacts",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/uk/london/contacts"
     },
     {
       "url": "https://culture.hu/uk/london/events",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/uk/london/events"
     },
     {
       "url": "https://culture.hu/uk/london/lisztinstitute-uk",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/uk/london/lisztinstitute-uk"
     },
     {
       "url": "https://culture.hu/us/new-york",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/us/new-york"
     },
     {
@@ -1122,8 +1140,8 @@
     },
     {
       "url": "https://dusseldorf.mfa.gov.hu/assets/22/77/53/a4b64cde457c0f99566d5a099df3de6723266399.pdf",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://dusseldorf.mfa.gov.hu/assets/22/77/53/a4b64cde457c0f99566d5a099df3de6723266399.pdf"
     },
     {
@@ -1290,20 +1308,20 @@
     },
     {
       "url": "https://eu-brusszel.mfa.gov.hu/en",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "http-error",
+      "httpStatus": 503,
       "resolvedUrl": "https://eu-brusszel.mfa.gov.hu/en"
     },
     {
       "url": "https://eu-brusszel.mfa.gov.hu/en/articles",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "http-error",
+      "httpStatus": 503,
       "resolvedUrl": "https://eu-brusszel.mfa.gov.hu/en/articles"
     },
     {
       "url": "https://eu-brusszel.mfa.gov.hu/en/contact",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "http-error",
+      "httpStatus": 503,
       "resolvedUrl": "https://eu-brusszel.mfa.gov.hu/en/contact"
     },
     {
@@ -1315,19 +1333,19 @@
     {
       "url": "https://europaclub.at/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://europaclub.at/"
     },
     {
       "url": "https://europaclub.at/de/kontakt/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://europaclub.at/de/kontakt/"
     },
     {
       "url": "https://europaclub.at/rolunk/europa-club-tortenete/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://europaclub.at/rolunk/europa-club-tortenete/"
     },
     {
@@ -1572,26 +1590,26 @@
     },
     {
       "url": "https://haga.mfa.gov.hu/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://haga.mfa.gov.hu/"
     },
     {
       "url": "https://haga.mfa.gov.hu/asset/view/146780/HYA%20NL%20Guide.pdf",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://haga.mfa.gov.hu/asset/view/146780/HYA%20NL%20Guide.pdf"
     },
     {
       "url": "https://haga.mfa.gov.hu/hu/articles/toebb-mint-ezren-uennepeltek-a-magyar-csaladi-napon-wassenaarban",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://haga.mfa.gov.hu/hu/articles/toebb-mint-ezren-uennepeltek-a-magyar-csaladi-napon-wassenaarban"
     },
     {
       "url": "https://haga.mfa.gov.hu/hu/elerhetosegek",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://haga.mfa.gov.hu/hu/elerhetosegek"
     },
     {
@@ -1663,19 +1681,19 @@
     {
       "url": "https://hhrf.org/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://hhrf.org/"
     },
     {
       "url": "https://hhrf.org/about/mission-statement/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://hhrf.org/about/mission-statement/"
     },
     {
       "url": "https://hhrf.org/contact/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://hhrf.org/contact/"
     },
     {
@@ -1729,7 +1747,7 @@
     {
       "url": "https://hollandiaimagyarok.nl/rendezveny/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://hollandiaimagyarok.nl/rendezveny/"
     },
     {
@@ -2238,15 +2256,15 @@
     },
     {
       "url": "https://koppenhaga.mfa.gov.hu/hun/news/nepzenei-koncert-es-tanchaz-koppenhagaban",
-      "status": "timeout",
-      "httpStatus": null,
-      "resolvedUrl": "https://koppenhaga.mfa.gov.hu/hun/news/nepzenei-koncert-es-tanchaz-koppenhagaban"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://koppenhaga.mfa.gov.hu/hu/articles/nepzenei-koncert-es-tanchaz-koppenhagaban"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgSCg9dHGL_j6dgGIi2jUGTdxjimsTXKaDPNb9OnM8_iH2YQljB68X0za16_I9Pw6nbIVhf7FNKHjTMyAnJSWgFDYL_ipeKk5uTxeg"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
@@ -2256,8 +2274,8 @@
     },
     {
       "url": "https://kormany.hu/hirek/gyorssegely-a-magyar-kormanytol-a-foldrenges-sujtotta-venezuelanak",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://kormany.hu/hirek/gyorssegely-a-magyar-kormanytol-a-foldrenges-sujtotta-venezuelanak"
     },
     {
@@ -2454,8 +2472,8 @@
     },
     {
       "url": "https://lima.mfa.gov.hu/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://lima.mfa.gov.hu/"
     },
     {
@@ -2472,8 +2490,8 @@
     },
     {
       "url": "https://losangeles.mfa.gov.hu/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://losangeles.mfa.gov.hu/"
     },
     {
@@ -2484,56 +2502,56 @@
     },
     {
       "url": "https://madrid.mfa.gov.hu/asset/view/86194/190312M%C3%A1rc15besz%C3%A9dGyE.pdf",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://madrid.mfa.gov.hu/asset/view/86194/190312M%C3%A1rc15besz%C3%A9dGyE.pdf"
     },
     {
       "url": "https://madrid.mfa.gov.hu/es",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://madrid.mfa.gov.hu/es"
     },
     {
       "url": "https://madrid.mfa.gov.hu/es/Consules-Honorarios-de-Hungria-en-Espana",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://madrid.mfa.gov.hu/es/Consules-Honorarios-de-Hungria-en-Espana"
     },
     {
       "url": "https://madrid.mfa.gov.hu/es/Oficina-de-la-Embajada-de-Hungria-en-Madrid-Malaga",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://madrid.mfa.gov.hu/es/Oficina-de-la-Embajada-de-Hungria-en-Madrid-Malaga"
     },
     {
       "url": "https://madrid.mfa.gov.hu/es/articles",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://madrid.mfa.gov.hu/es/articles"
     },
     {
       "url": "https://madrid.mfa.gov.hu/es/consulado-de-hungria-en-madrid",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://madrid.mfa.gov.hu/es/consulado-de-hungria-en-madrid"
     },
     {
       "url": "https://madrid.mfa.gov.hu/es/personal-de-la-embajada-y-del-consulado-en-madrid",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://madrid.mfa.gov.hu/es/personal-de-la-embajada-y-del-consulado-en-madrid"
     },
     {
       "url": "https://madrid.mfa.gov.hu/es/relaciones-culturales-y-cientificas",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://madrid.mfa.gov.hu/es/relaciones-culturales-y-cientificas"
     },
     {
       "url": "https://madrid.mfa.gov.hu/hu/magyarok-szervezodesei-spanyolorszagban-jelentkezes-az-adatbazisba",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://madrid.mfa.gov.hu/hu/magyarok-szervezodesei-spanyolorszagban-jelentkezes-az-adatbazisba"
     },
     {
@@ -2646,8 +2664,8 @@
     },
     {
       "url": "https://manchester.mfa.gov.hu/hu/articles/zsigmond-kiraly-magyar-kulturalis-klub-es-iskola",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://manchester.mfa.gov.hu/hu/articles/zsigmond-kiraly-magyar-kulturalis-klub-es-iskola"
     },
     {
@@ -2736,20 +2754,20 @@
     },
     {
       "url": "https://montreal.mfa.gov.hu/en/hungarian-organizations-in-quebec-province",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://montreal.mfa.gov.hu/en/hungarian-organizations-in-quebec-province"
     },
     {
       "url": "https://montreal.mfa.gov.hu/hu/quebeci-magyar-szervezetek",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://montreal.mfa.gov.hu/hu/quebeci-magyar-szervezetek"
     },
     {
       "url": "https://ms-herrenried.edupage.org/",
-      "status": "network-error",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://ms-herrenried.edupage.org/"
     },
     {
@@ -2778,8 +2796,8 @@
     },
     {
       "url": "https://munchen.mfa.gov.hu/hu/magyar_anyanyelvi_oktatas",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://munchen.mfa.gov.hu/hu/magyar_anyanyelvi_oktatas"
     },
     {
@@ -2796,20 +2814,20 @@
     },
     {
       "url": "https://nato-brusszel.mfa.gov.hu/en",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://nato-brusszel.mfa.gov.hu/en"
     },
     {
       "url": "https://nato-brusszel.mfa.gov.hu/en/articles",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://nato-brusszel.mfa.gov.hu/en/articles"
     },
     {
       "url": "https://nato-brusszel.mfa.gov.hu/hu/contact",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://nato-brusszel.mfa.gov.hu/hu/contact"
     },
     {
@@ -2844,14 +2862,14 @@
     },
     {
       "url": "https://newyork.mfa.gov.hu/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://newyork.mfa.gov.hu/"
     },
     {
       "url": "https://newyork.mfa.gov.hu/en/consular-districts",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://newyork.mfa.gov.hu/en/consular-districts"
     },
     {
@@ -2904,20 +2922,20 @@
     },
     {
       "url": "https://ottawa.mfa.gov.hu/en",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://ottawa.mfa.gov.hu/en"
     },
     {
       "url": "https://ottawa.mfa.gov.hu/en/articles",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://ottawa.mfa.gov.hu/en/articles"
     },
     {
       "url": "https://ottawa.mfa.gov.hu/en/az-ottawai-nagykoevetseg-konzuli-hivatala",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://ottawa.mfa.gov.hu/en/az-ottawai-nagykoevetseg-konzuli-hivatala"
     },
     {
@@ -2952,8 +2970,8 @@
     },
     {
       "url": "https://pccweb.ca/westminster-presbytery/congregations/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://pccweb.ca/westminster-presbytery/congregations/"
     },
     {
@@ -2971,14 +2989,14 @@
     {
       "url": "https://phanza.org.nz/commemorating-the-70th-anniversary-of-the-1956-hungarian-revolution-at-penthouse-cinema-wellington-22-october/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://phanza.org.nz/commemorating-the-70th-anniversary-of-the-1956-hungarian-revolution-at-penthouse-cinema-wellington-22-october/"
     },
     {
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=43c8ba4c34ea5d53dfcac5277f905303"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=f12f901393c36b07daefd2154aa23aa6"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -3024,8 +3042,8 @@
     },
     {
       "url": "https://quito.mfa.gov.hu/hu/articles/marcius-15-i-nemzeti-unnepi-megemlekezes-quitoban",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://quito.mfa.gov.hu/hu/articles/marcius-15-i-nemzeti-unnepi-megemlekezes-quitoban"
     },
     {
@@ -3750,8 +3768,8 @@
     },
     {
       "url": "https://skopje.mfa.gov.hu/hu/articles/talalkozo-a-telehaz-tagjaival",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://skopje.mfa.gov.hu/hu/articles/talalkozo-a-telehaz-tagjaival"
     },
     {
@@ -3858,14 +3876,14 @@
     },
     {
       "url": "https://stockholm.mfa.gov.hu/hu/articles/1956-os-forradalom-es-szabadsagharc-70-evforduloja",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://stockholm.mfa.gov.hu/hu/articles/1956-os-forradalom-es-szabadsagharc-70-evforduloja"
     },
     {
       "url": "https://stockholm.mfa.gov.hu/hu/magyarok-svedorszagban",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://stockholm.mfa.gov.hu/hu/magyarok-svedorszagban"
     },
     {
@@ -3882,20 +3900,20 @@
     },
     {
       "url": "https://stuttgart.mfa.gov.hu/de/egyesueletek",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://stuttgart.mfa.gov.hu/de/egyesueletek"
     },
     {
       "url": "https://stuttgart.mfa.gov.hu/hu/baden-wuerttembergi-konzuli-magyar-iskola",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://stuttgart.mfa.gov.hu/hu/baden-wuerttembergi-konzuli-magyar-iskola"
     },
     {
       "url": "https://stuttgart.mfa.gov.hu/hu/egyhazi-szervezetek",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://stuttgart.mfa.gov.hu/hu/egyhazi-szervezetek"
     },
     {
@@ -3942,38 +3960,38 @@
     },
     {
       "url": "https://toronto.mfa.gov.hu/en/articles/extramural-consular-days-to-be-held-in-windsor",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://toronto.mfa.gov.hu/en/articles/extramural-consular-days-to-be-held-in-windsor"
     },
     {
       "url": "https://toronto.mfa.gov.hu/hu/calgary_hmsz",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://toronto.mfa.gov.hu/hu/calgary_hmsz"
     },
     {
       "url": "https://toronto.mfa.gov.hu/hu/edmonton_hmsz",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://toronto.mfa.gov.hu/hu/edmonton_hmsz"
     },
     {
       "url": "https://toronto.mfa.gov.hu/hu/tor_egyh%C3%A1zak_hmsz",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://toronto.mfa.gov.hu/hu/tor_egyh%C3%A1zak_hmsz"
     },
     {
       "url": "https://toronto.mfa.gov.hu/hu/tor_hmsz",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://toronto.mfa.gov.hu/hu/tor_hmsz"
     },
     {
       "url": "https://toronto.mfa.gov.hu/hu/windsor_hmsz",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://toronto.mfa.gov.hu/hu/windsor_hmsz"
     },
     {
@@ -4831,7 +4849,7 @@
     {
       "url": "https://vspurkersdorf.ac.at/",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://vspurkersdorf.ac.at/"
     },
     {
@@ -4842,75 +4860,75 @@
     },
     {
       "url": "https://washington.mfa.gov.hu/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/"
     },
     {
       "url": "https://washington.mfa.gov.hu/en",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/en"
     },
     {
       "url": "https://washington.mfa.gov.hu/en/consulates",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/en/consulates"
     },
     {
       "url": "https://washington.mfa.gov.hu/en/midwest",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/en/midwest"
     },
     {
       "url": "https://washington.mfa.gov.hu/en/northeast",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/en/northeast"
     },
     {
       "url": "https://washington.mfa.gov.hu/en/southeast",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/en/southeast"
     },
     {
       "url": "https://washington.mfa.gov.hu/en/southwest",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/en/southwest"
     },
     {
       "url": "https://washington.mfa.gov.hu/en/washington-dc",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/en/washington-dc"
     },
     {
       "url": "https://washington.mfa.gov.hu/en/westcoast-northwest-hawaii",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/en/westcoast-northwest-hawaii"
     },
     {
       "url": "https://washington.mfa.gov.hu/hu/a-diaszpora-koezoessegek-napjainkban",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/hu/a-diaszpora-koezoessegek-napjainkban"
     },
     {
       "url": "https://washington.mfa.gov.hu/hu/a-nagykoevetseg-konzuli-kerueleteben-mukoedo-diaszpora-szervezetek",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://washington.mfa.gov.hu/hu/a-nagykoevetseg-konzuli-kerueleteben-mukoedo-diaszpora-szervezetek"
     },
     {
       "url": "https://washington.mfa.gov.hu/page/fobb-orszagos-diaszpora-szervezetek-es-egyesueletek",
-      "status": "timeout",
-      "httpStatus": null,
-      "resolvedUrl": "https://washington.mfa.gov.hu/page/fobb-orszagos-diaszpora-szervezetek-es-egyesueletek"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://washington.mfa.gov.hu/hu/fobb-orszagos-diaszpora-szervezetek-es-egyesueletek"
     },
     {
       "url": "https://washingtonhungariancatholic.com/",
@@ -4944,14 +4962,14 @@
     },
     {
       "url": "https://wellington.mfa.gov.hu/hu/articles/_koszor%C3%BA",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://wellington.mfa.gov.hu/hu/articles/_koszor%C3%BA"
     },
     {
       "url": "https://wellington.mfa.gov.hu/hu/articles/kihelyezett-konzuli-fogadonap-christchurch-ben",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://wellington.mfa.gov.hu/hu/articles/kihelyezett-konzuli-fogadonap-christchurch-ben"
     },
     {
@@ -6122,13 +6140,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DbDn6phddEr95wYcr%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=bDn6phddEr95wYcr"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DyVVHNrwxzvb5tLLp%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=yVVHNrwxzvb5tLLp"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3D0kEqdViBhBBGXTfr&rdid=0kEqdViBhBBGXTfr"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DC6uf9EO65ZGKc6mn&rdid=C6uf9EO65ZGKc6mn"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -6311,6 +6329,12 @@
       "resolvedUrl": "https://www.gtvs-neubau.at/"
     },
     {
+      "url": "https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/documentos/publicaciones/regionalizacion_cultural_del_uruguay.pdf",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/documentos/publicaciones/regionalizacion_cultural_del_uruguay.pdf"
+    },
+    {
       "url": "https://www.hatartalantortenelem.com/",
       "status": "ok",
       "httpStatus": 200,
@@ -6385,14 +6409,14 @@
     {
       "url": "https://www.hollandiaimagyarok.nl/",
       "status": "ok",
-      "httpStatus": 202,
-      "resolvedUrl": "https://www.hollandiaimagyarok.nl/"
+      "httpStatus": 200,
+      "resolvedUrl": "https://hollandiaimagyarok.nl/"
     },
     {
       "url": "https://www.hollandiaimagyarok.nl/a-kikotozes-3-resz-hollandiai-magyarok-podcast/",
-      "status": "ok",
-      "httpStatus": 202,
-      "resolvedUrl": "https://www.hollandiaimagyarok.nl/a-kikotozes-3-resz-hollandiai-magyarok-podcast/"
+      "status": "not-found",
+      "httpStatus": 410,
+      "resolvedUrl": "https://hollandiaimagyarok.nl/a-kikotozes-3-resz-hollandiai-magyarok-podcast/"
     },
     {
       "url": "https://www.hongaarsefederatie.nl/",
@@ -7109,6 +7133,12 @@
       "resolvedUrl": "https://www.korosiprogram.hu/partnereink/tuzmadar-tanoda"
     },
     {
+      "url": "https://www.korosiprogram.hu/partnereink/uruguayi-magyar-otthon",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.korosiprogram.hu/partnereink/uruguayi-magyar-otthon"
+    },
+    {
       "url": "https://www.korosiprogram.hu/tudastar/bobita-gyermekcsoport-bemutatjuk-tirolban-elo-kisgyermekes-magyar-csaladok-egyesuletet",
       "status": "ok",
       "httpStatus": 200,
@@ -7481,6 +7511,12 @@
       "resolvedUrl": "https://www.maosz.org.uk/"
     },
     {
+      "url": "https://www.mapeosociedadcivil.uy/organizaciones/comunidad-israelita-hungara-del-uruguay/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.mapeosociedadcivil.uy/organizaciones/comunidad-israelita-hungara-del-uruguay/"
+    },
+    {
       "url": "https://www.martinus.at/",
       "status": "timeout",
       "httpStatus": null,
@@ -7722,8 +7758,8 @@
     },
     {
       "url": "https://www.nyeomszsz.org/tagszervezeteink/",
-      "status": "tls-error",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.nyeomszsz.org/tagszervezeteink/"
     },
     {
@@ -7830,8 +7866,8 @@
     },
     {
       "url": "https://www.parlament.hu/documents/static/biz39/bizjkv39/NOB/1211281.pdf",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.parlament.hu/documents/static/biz39/bizjkv39/NOB/1211281.pdf"
     },
     {
@@ -7872,8 +7908,8 @@
     },
     {
       "url": "https://www.pforzheim.de/buerger/rathaus/europa-und-die-partnerstaedte/partnerstaedte.html",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.pforzheim.de/buerger/rathaus/europa-und-die-partnerstaedte/partnerstaedte.html"
     },
     {
@@ -7896,8 +7932,8 @@
     },
     {
       "url": "https://www.postage.dk/virksomhed/1205415-alba-hungarica/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.postage.dk/virksomhed/1205415-alba-hungarica/"
     },
     {
@@ -7938,8 +7974,8 @@
     },
     {
       "url": "https://www.psychology.su.se/english/about-the-university/prizes-and-academic-ceremonies/nobel-prize/nobel-laureates-from-stockholm-university",
-      "status": "http-error",
-      "httpStatus": 307,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.psychology.su.se/english/about-the-university/prizes-and-academic-ceremonies/nobel-prize/nobel-laureates-from-stockholm-university"
     },
     {
