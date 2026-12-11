@@ -60,3 +60,8 @@ A [meglévő gyűjtési szabályrendszer](GLOBAL-DIASPORA-RESEARCH-HANDOFF-2026-
 
 - MK +1, Szkopje: a Macedóniai Magyarok Teleház Szervezete. A nevet és a szkopjei működést a magyar külképviselet, a Kőrösi Csoma Sándor Program és a 2026-os Bethlen Gábor Alap döntése külön is alátámasztja; a magyar nyelvórákhoz és a közösségi tevékenységhez a KCSP beszámolói adnak bizonyítékot. Csak városszintű elhelyezés; nincs új esemény vagy automatikus forrás, magánelérhetőség, nem igazolt honlap, illetve országstátusz-változás.
 - A december 10-i éles eseményforrás-lefedettségi pillanatképben 420 szervezetből 258-hoz volt nyilvántartott eseményforrás, 162-höz még nincs; a 288 egyedi próbált URL-ből 257 válaszolt. Ez forráselérhetőség, nem teljes szervezeti vagy eseménytartalmi ellenőrzés. Az új profil nyilvános keresőjét, sitemapját és országlapját a kiadás után külön kell ellenőrizni.
+
+## 2026-12-11 — Bosznia-Hercegovina: Szarajevó és Banja Luka
+
+- BA +2: a szarajevói HUM és a Banja Luka-i Magyar Szó különálló szervezetek, az Új Dobos kiadása közös tevékenység. A neveket, a működési városokat és az aktivitást saját honlapok, 2026-os intézményi programok és a Kőrösi Csoma Sándor Program partneroldalai támasztják alá. Városszintű elhelyezés; nincs magánelérhetőség, eseményimport vagy lezárt országstátusz.
+- A december 11-i 02:51 UTC-s forráspróba 422 szervezetből 258-hoz talált rögzített eseményforrást. A 288 próbált URL-ből 255 válaszolt. Ez forráselérhetőség, nem teljes körű esemény- vagy adatlap-ellenőrzés.
