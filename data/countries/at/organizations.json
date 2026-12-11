@@ -14495,9 +14495,9 @@
       "id": "burgenlaendische-landesbibliothek-hungarian",
       "name": "Burgenländische Landesbibliothek – magyar nyelvű állomány",
       "state": "burgenland",
-      "city": "Mattersburg / Kismarton",
+      "city": "Mattersburg",
       "type": "tartományi tudományos könyvtár jelentős magyar állománnyal",
-      "intro": "A Burgenlandi Tartományi Könyvtár tudományos és regionális gyűjteményében több ezer magyar nyelvű tétel található. A könyvtár 2026-os katalógusadata szerint magyar nyelvre szűrve 9 671 találat jelent meg, ebből mintegy 8 000 könyv és kötet.",
+      "intro": "A Burgenlandi Tartományi Könyvtár tudományos és regionális gyűjteményében több ezer magyar nyelvű tétel található. A könyvtár 2026-os katalógusadata szerint magyar nyelvre szűrve 9 671 találat jelent meg, ebből mintegy 8 000 könyv és kötet. Az olvasóterem és a fő kölcsönzési pont a nagymartoni (Mattersburg) kultúrközpontban található. A kismartoni (Eisenstadt) Landhaus alt a postacím; az ORF 2026. júliusi beszámolója szerint ott külön könyvátvételi és leadási pont működik.",
       "website": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
       "facebook": null,
       "instagram": null,
@@ -14547,15 +14547,55 @@
       "entityClass": "host-institution",
       "classificationNote": "Nem magyar szervezet; osztrák tartományi könyvtár kiemelkedő magyar nyelvű állománnyal.",
       "contactUrl": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
-      "calendarSources": [
+      "calendarSources": [],
+      "address": "KUZ Mattersburg, Wulkalände 2, 7210 Mattersburg",
+      "serviceLocations": [
         {
-          "label": "Burgenländische Landesbibliothek – hivatalos programok",
-          "url": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
-          "kind": "host-calendar",
-          "scope": "host",
-          "ingestEvents": false
+          "city": "Mattersburg",
+          "label": "Olvasóterem és fő kölcsönzési helyszín",
+          "address": "KUZ Mattersburg, Wulkalände 2, 7210 Mattersburg",
+          "sourceUrl": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/"
+        },
+        {
+          "city": "Eisenstadt",
+          "label": "Könyvátvétel és leadás a Landhaus alt előterében (2026. júliusi ORF-információ)",
+          "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3361229/"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "city": [
+          {
+            "url": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "address": [
+          {
+            "url": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "intro": [
+          {
+            "url": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
+            "checkedAt": "2026-12-11"
+          },
+          {
+            "url": "https://volksgruppen.orf.at/magyarok/stories/3361229/",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "serviceLocations": [
+          {
+            "url": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
+            "checkedAt": "2026-12-11"
+          },
+          {
+            "url": "https://volksgruppen.orf.at/magyarok/stories/3361229/",
+            "checkedAt": "2026-12-11"
+          }
+        ]
+      }
     },
     {
       "id": "stadtbibliothek-linz-hungarian",
