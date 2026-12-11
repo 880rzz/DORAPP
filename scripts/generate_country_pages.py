@@ -241,14 +241,14 @@ def event_cards(events, names):
 
 def search_html(name):
     return f'''<section id="kereso" class="section directory-search"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">Országos kereső</div><h2>Közösségek és programok</h2><p>Keress {esc(name)} magyar szervezetei, városai, tevékenységei, programjai és helyszínei között.</p></div></div>
+      <div class="section-head"><div><div class="eyebrow">Országos kereső</div><h2>Közösségek és programok</h2><p>Keress magyar szervezeteket, oktatási lehetőségeket és közelgő programokat. Ha kiválasztasz egy programot, a kereső azt és a kapcsolt szervezőt mutatja.</p></div></div>
       <div class="directory-search-grid country-directory-search-grid">
         <label>Tartomány / régió<select id="countryRegion"><option value="">Minden tartomány / régió</option></select></label>
         <label>Város<select id="countryCity"><option value="">Minden város</option></select></label>
         <label>Szervezet<select id="countryOrganization"><option value="">Minden szervezet</option></select></label>
         <label>Tevékenység<select id="countryActivity"><option value="">Minden tevékenység</option></select></label>
         <label>Program<select id="countryProgram"><option value="">Minden program</option></select></label>
-        <label>Kapcsolat<input id="countryContact" type="search" autocomplete="off" placeholder="Név, e-mail vagy telefon"></label>
+        <label>Nyilvános elérhetőség<input id="countryContact" type="search" autocomplete="off" placeholder="Kapcsolattartó, e-mail vagy telefon"></label>
         <label>Cím / helyszín<input id="countryAddress" type="search" autocomplete="off" placeholder="Utca, helyszín vagy cím"></label>
         <label class="directory-query">Szabad keresés<input id="countryQuery" type="search" autocomplete="off" placeholder="Szervezet, közösség, tevékenység, program…"></label>
         <button id="countryReset" class="directory-reset" type="button">Szűrők törlése</button>
@@ -302,7 +302,7 @@ for country in registry.get("countries",[]):
     item_urls=[f"{canonical}organizations/{o.get('id')}.html" for o in orgs if o.get("id") and o.get("entityClass")!="activity"]
     schema={"@context":"https://schema.org","@type":"CollectionPage","@id":canonical+"#page","name":title,"description":description,"url":canonical,"inLanguage":"hu","dateModified":modified,"isPartOf":{"@id":BASE+"/#website"},"publisher":PUBLISHER,"about":{"@type":"Country","name":names.get("en") or name},"mainEntity":{"@type":"ItemList","numberOfItems":len(item_urls),"itemListElement":[{"@type":"ListItem","position":i+1,"url":u} for i,u in enumerate(item_urls)]}}
     country_css_version=COUNTRY_ASSET_VERSION
-    country_js_version = "20261211-at-directory" if iso == "at" else country_css_version
+    country_js_version = "20261211-global-directory-1"
     directory_label = "nyilvántartott közösségi és intézményi adatlap" if iso == "at" else "ellenőrzött szervezet"
     education_label = "oktatási lehetőség" if iso == "at" else "oktatási rekord"
     research_label = "Országos áttekintés készült; a címtár folyamatosan bővül" if iso == "at" and status == "reviewed" else esc(status)
