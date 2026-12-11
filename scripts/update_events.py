@@ -413,6 +413,20 @@ def links(html,base):
     return out
 
 
+def event_detail_priority(url):
+    """Use the bounded detail budget for feeds and event pages before listings."""
+    parts = urlsplit(url)
+    segments = [part.casefold() for part in parts.path.strip("/").split("/") if part]
+    if parts.path.casefold().endswith(".ics"):
+        return 0
+    if "category" in segments or "tag" in segments or "page" in segments:
+        return 3
+    event_routes = {"event", "events", "event-details", "veranstaltung", "veranstaltungen", "esemeny", "esemenyek"}
+    if any(segment in event_routes for segment in segments[:-1]):
+        return 1
+    return 2
+
+
 def unfold_ics(text):
     lines=text.replace("\r\n","\n").replace("\r","\n").split("\n"); out=[]
     for line in lines:
@@ -570,7 +584,7 @@ def audit_calendar_source(org, source_cfg, country=None):
             return row, []
         candidates = list(dict.fromkeys(candidates))
         row["detailCandidatesFound"] = len(candidates)
-        selected = candidates[:MAX_EVENT_DETAIL_PAGES]
+        selected = sorted(candidates, key=event_detail_priority)[:MAX_EVENT_DETAIL_PAGES]
         issues = row["detailIssues"]
         if len(candidates) > len(selected):
             issues["detail-budget"] = len(candidates) - len(selected)

@@ -16,6 +16,7 @@
 
   const regionOf = (x) => String(x?.region || x?.state || (x?.scope==="national" ? "Országos" : "") || "Régió nélkül");
   const regionLabel = (x) => regionNames[x] || x;
+  const regionalRecordLabel = iso === "at" ? "nyilvántartott közösségi vagy intézményi adatlap" : "ellenőrzött magyar szervezet";
 
   function activitiesOf(o){
     return [...(o.activities||[]), ...(o.categories||[]), ...(o.activityCategories||[])].filter(Boolean);
@@ -54,6 +55,7 @@
 
   function buildOptions(){
     const regionSel=$("#countryRegion"), citySel=$("#countryCity"), orgSel=$("#countryOrganization"), actSel=$("#countryActivity"), progSel=$("#countryProgram");
+    const priorSelections = [citySel, orgSel, actSel, progSel].map(el => [el, el?.value || ""]);
     const currentRegion=regionSel?.value||"";
     const regions=uniq([...Object.keys(regionNames),...orgs.map(regionOf),...education.map(regionOf),...events.map(regionOf)].filter(x=>x&&x!=="Régió nélkül"));
     if(regionSel) regionSel.innerHTML='<option value="">Minden tartomány / régió</option>'+regions.map(x=>`<option value="${esc(x)}">${esc(regionLabel(x))}</option>`).join("");
@@ -67,6 +69,9 @@
     const acts=uniq(orgs.filter(scope).flatMap(activitiesOf));
     if(actSel) actSel.innerHTML='<option value="">Minden tevékenység</option>'+acts.map(x=>`<option>${esc(x)}</option>`).join("");
     if(progSel) progSel.innerHTML='<option value="">Minden program</option>'+events.filter(e=>scope(e)&&eventTime.upcomingEvent(e)).sort(eventTime.compareEvents).map(x=>`<option value="${esc(x.id)}">${esc(x.name||x.title)}</option>`).join("");
+    for(const [select, value] of priorSelections){
+      if(select && [...select.options].some(option=>option.value===value)) select.value=value;
+    }
   }
 
   function filters(){
@@ -112,6 +117,7 @@
   }
 
   function matchingEducation(x,f){
+    if(f.org && x.parentOrganizationId!==f.org) return false;
     if(f.region && regionOf(x)!==f.region) return false;
     if(f.city && x.city!==f.city) return false;
     if(f.address && !norm([x.venue,x.address,x.city,x.region,x.state].filter(Boolean).join(" ")).includes(f.address)) return false;
@@ -215,11 +221,11 @@
       b.classList.toggle("active",r===activeRegion);
       b.classList.toggle("muted-by-filter",filtered && filteredN===0);
       const c=b.querySelector(".map-count"); if(c)c.textContent=n;
-      b.title=`${regionLabel(r)} – ${n} ellenőrzött magyar szervezet`;
+      b.title=`${regionLabel(r)} – ${n} ${regionalRecordLabel}`;
       b.setAttribute("aria-label",b.title);
     });
     const s=$("#countryMapSummary");
-    if(s) s.textContent=activeRegion ? `${regionLabel(activeRegion)}: ${counts[activeRegion]||0} ellenőrzött magyar szervezet` : `${Object.values(counts).reduce((a,b)=>a+b,0)} ellenőrzött szervezet a területi bontásban`;
+    if(s) s.textContent=activeRegion ? `${regionLabel(activeRegion)}: ${counts[activeRegion]||0} ${regionalRecordLabel}` : `${Object.values(counts).reduce((a,b)=>a+b,0)} ${regionalRecordLabel} a területi bontásban`;
   }
 
   function bindCountryMapController(obj, doc){
@@ -347,7 +353,7 @@
         path.style.cursor="pointer";
         path.setAttribute("tabindex","0");
         path.setAttribute("role","button");
-        path.setAttribute("aria-label",(button.querySelector("span")?.textContent||mapName)+": "+count+" ellenőrzött magyar szervezet");
+        path.setAttribute("aria-label",(button.querySelector("span")?.textContent||mapName)+": "+count+" "+regionalRecordLabel);
         const activate=()=>button.click();
         path.addEventListener("click",activate);
         path.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate();}});

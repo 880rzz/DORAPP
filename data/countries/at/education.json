@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-11",
   "methodology": "Az intézmények csak akkor kerülnek be, ha magyar nyelvű oktatásukat vagy magyar közösségi programjukat ORF, hivatalos intézményi oldal, Bildungsdirektion vagy más elsődleges/intézményi forrás igazolja. Az officialSiteMentionsHungarian mező azt jelzi, hogy a saját honlapon találtunk-e külön magyar tartalmat.",
   "institutions": [
     {
@@ -1945,11 +1945,19 @@
       "type": "hétvégi magyar óvoda és iskola",
       "website": "https://vukk.at/",
       "officialSiteMentionsHungarian": true,
-      "summary": "A VUKK – Verein für die Ungarische Kultur in Kärnten keretében működő klagenfurti magyar oktatási egység. Óvodás és kisiskolás korosztály számára kéthetente biztosít magyar nyelvi, kulturális és közösségi foglalkozásokat; a kezdeményezés a karintiai magyar közösség egyik alapintézménye.",
+      "summary": "Az ORF 2025-ben a VUKK klagenfurti anyanyelvi foglalkozásairól számolt be: óvodás és kisiskolás gyerekek tanultak magyarul az egyesületben. A 2026/27-es időpontok ellenőrzésre várnak; ez nem állami iskolai magyaróra.",
       "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
-      "verifiedFor": "2025/26",
+      "verifiedFor": "2025-ben dokumentált; a 2026/27-es órarend még nem igazolt",
       "recordClass": "education-unit",
-      "parentOrganizationId": "vukk-kaernten"
+      "parentOrganizationId": "vukk-kaernten",
+      "fieldEvidence": {
+        "summary": [
+          {
+            "url": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
+            "checkedAt": "2026-12-11"
+          }
+        ]
+      }
     },
     {
       "id": "bmie-media-workshop",
@@ -2061,6 +2069,122 @@
       ],
       "parentOrganizationId": "amaped",
       "verifiedFor": "2026/27"
+    },
+    {
+      "id": "ak-akademie-kaernten-magyar-a1",
+      "name": "AK-Akademie Kärnten – online magyar nyelvtanulás A1 szintig",
+      "state": "kaernten",
+      "city": "Klagenfurt / online",
+      "level": [
+        "adult"
+      ],
+      "type": "online magyar nyelvtanfolyam felnőtteknek",
+      "website": "https://www.ak-akademie.at/kurs/online-sprachentraining",
+      "officialSiteMentionsHungarian": true,
+      "summary": "Az AK-Akademie Kärnten magyar nyelvi tréningje kezdőknek A1 szintig érhető el. A képzést a bfi-Kärnten biztosítja; a tanulás online, saját időbeosztásban történik. A hozzáférés bármikor elindítható. Ez nem helyszíni klagenfurti tanfolyam.",
+      "sourceUrl": "https://www.ak-akademie.at/kurs/online-sprachentraining",
+      "verifiedFor": "2026. december 11-én elérhető kínálat",
+      "recordClass": "course",
+      "parentOrganizationId": "ak-akademie-kaernten-hungarian",
+      "activityCategories": [
+        "magyar-nyelv",
+        "felnott"
+      ],
+      "fieldEvidence": {
+        "name": {
+          "url": "https://www.ak-akademie.at/kurs/online-sprachentraining",
+          "checkedAt": "2026-12-11"
+        },
+        "level": {
+          "url": "https://www.ak-akademie.at/kurs/online-sprachentraining",
+          "checkedAt": "2026-12-11"
+        },
+        "type": {
+          "url": "https://www.ak-akademie.at/kurs/online-sprachentraining",
+          "checkedAt": "2026-12-11"
+        },
+        "website": {
+          "url": "https://www.ak-akademie.at/kurs/online-sprachentraining",
+          "checkedAt": "2026-12-11"
+        },
+        "summary": {
+          "url": "https://www.ak-akademie.at/kurs/online-sprachentraining",
+          "checkedAt": "2026-12-11"
+        },
+        "state": {
+          "url": "https://www.ak-akademie.at/impressum",
+          "checkedAt": "2026-12-11"
+        },
+        "city": {
+          "url": "https://www.ak-akademie.at/impressum",
+          "checkedAt": "2026-12-11"
+        }
+      }
+    },
+    {
+      "id": "vhs-spittal-egyeni-magyar-nyelvora",
+      "name": "VHS Spittal – egyéni magyar nyelvóra",
+      "state": "kaernten",
+      "city": "Spittal an der Drau",
+      "level": [
+        "adult"
+      ],
+      "type": "egyéni, személyes magyar nyelvoktatás",
+      "website": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+      "officialSiteMentionsHungarian": true,
+      "summary": "A Kärntner Volkshochschulen spittali egyéni képzésén a magyar választható nyelv. A tényleges helyszínt és időpontot a szervező egyénileg egyezteti; a kurzusoldal februári dátuma nem órarend.",
+      "sourceUrl": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+      "verifiedFor": "2027. évi közzétett kínálat; egyeztetett időpont és helyszín",
+      "recordClass": "course",
+      "parentOrganizationId": "vhs-kaernten-spittal",
+      "activityCategories": [
+        "magyar-nyelv",
+        "felnott"
+      ],
+      "fieldEvidence": {
+        "name": [
+          {
+            "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "state": [
+          {
+            "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "city": [
+          {
+            "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "level": [
+          {
+            "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "type": [
+          {
+            "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "website": [
+          {
+            "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "summary": [
+          {
+            "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+            "checkedAt": "2026-12-11"
+          }
+        ]
+      }
     }
   ],
   "recordClassDefinitions": [

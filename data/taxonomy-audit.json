@@ -1,10 +1,10 @@
 {
   "updated": "2026-12-11T05:20:55.038122+00:00",
   "summary": {
-    "organizations": 163,
+    "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 341,
-    "education": 113,
+    "organizationPagesChecked": 342,
+    "education": 115,
     "educationFlags": 0,
     "events": 49,
     "eventFlags": 0
@@ -4192,6 +4192,25 @@
       "flags": []
     },
     {
+      "id": "vhs-kaernten-spittal",
+      "name": "Kärntner Volkshochschulen – VHS Spittal",
+      "entityClass": "host-institution",
+      "categories": [
+        "oktatas"
+      ],
+      "activityCategories": [],
+      "signals": [
+        "oktatas",
+        "sport"
+      ],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal"
+      ],
+      "errors": [],
+      "flags": []
+    },
+    {
       "id": "vipach",
       "name": "VIPACH – Vienna Photo Art & Creative Hub",
       "entityClass": "organization",
@@ -4355,7 +4374,7 @@
       "errors": [
         {
           "url": "https://vukk.at/",
-          "error": "<urlopen error [Errno -5] No address associated with hostname>"
+          "error": "HTTP Error 503: Service Unavailable"
         }
       ],
       "flags": []
@@ -4417,5 +4436,14 @@
     }
   ],
   "educationFlags": [],
-  "eventFlags": []
+  "eventFlags": [],
+  "reviewScope": {
+    "type": "incremental",
+    "checkedAt": "2026-12-11T15:20:44.832390+00:00",
+    "organizationIds": [
+      "vhs-kaernten-spittal",
+      "vukk-kaernten"
+    ],
+    "note": "Unchanged organization rows retain earlier source observations."
+  }
 }
