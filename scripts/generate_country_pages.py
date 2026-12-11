@@ -4,6 +4,7 @@ from datetime import datetime
 from pathlib import Path
 import pycountry
 from global_profile_schema import PUBLISHER
+from umbrella_profiles import austria_scout_roster
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -283,6 +284,7 @@ for country in registry.get("countries",[]):
             f'<section id="kozossegek" class="section muted"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Közösségek</div><h2>Szervezetek és közösségek</h2><p>Ellenőrzött bemutatkozások, közvetlen szervezeti adatlapok és hivatalos elérhetőségek.</p></div></div><div id="countryOrgCount" class="result-count"></div>{org_cards(orgs,division_names)}</div></section>'+ 
             f'<section id="oktatas" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Magyar oktatás</div><h2>Oktatási lehetőségek</h2><p>Magyar iskolák, óvodák, hétvégi és online oktatási lehetőségek ellenőrzött forrásokból.</p></div></div><div id="countryEducationCount" class="result-count"></div>{edu_cards(edus,division_names)}</div></section>'+ 
             f'<section id="programok" class="section muted"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Programnaptár</div><h2>Közelgő programok</h2><p>Csak ellenőrzött dátummal, magyar vonatkozással és forráshivatkozással rendelkező program jelenik meg.</p></div></div><div id="countryEventCount" class="result-count"></div>{event_cards(events,division_names)}</div></section>'+
+            (austria_scout_roster(org_doc) if iso == "at" else "")+
             country_research_html(org_doc)
         )
     else:

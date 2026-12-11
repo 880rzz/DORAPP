@@ -5,13 +5,14 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from umbrella_profiles import schema_member_of, umbrella_sections
+from umbrella_profiles import austria_scout_roster, schema_member_of, umbrella_sections
 
 
 class AustriaUmbrellaProfilesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         data = json.loads((ROOT / "data/organizations.json").read_text())
+        cls.data = data
         cls.rows = {x["id"]: x for x in data["organizations"] if x.get("entityClass") != "activity"}
         cls.umbrellas = {x["id"]: x for x in data["umbrellaOrganizations"]}
 
@@ -42,3 +43,15 @@ class AustriaUmbrellaProfilesTest(unittest.TestCase):
         self.assertIn('id="egyhazi-kapcsolat"', church)
         self.assertEqual(schema_member_of(self.rows["katolikus-wien"], self.umbrellas), [])
         self.assertNotIn('id="ernyoszervezet"', self.render("oriszigeti-evangelikus"))
+
+    def test_scout_links_distinguish_umbrella_levels_without_counting_a_new_group(self):
+        roster = austria_scout_roster(self.data)
+        self.assertIn('id="cserkeszhalozat"', roster)
+        district, federation = roster.split("Szövetségi tagság igazolt")
+        for identifier in ("cserkesz-72", "cserkesz-79", "cserkesz-80"):
+            self.assertIn(f"organizations/{identifier}.html", district)
+        self.assertNotIn("burgenlandi-magyar-cserkeszet.html", district)
+        self.assertIn("burgenlandi-magyar-cserkeszet.html", federation)
+        entities = schema_member_of(self.rows["burgenlandi-magyar-cserkeszet"], self.umbrellas)
+        self.assertEqual(entities[0]["name"], "Külföldi Magyar Cserkészszövetség")
+        self.assertNotIn("kmcssz", self.rows)

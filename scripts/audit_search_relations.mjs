@@ -42,8 +42,8 @@ const orgs = [
  {id:"amaped-baden",name:"Diófa Műhely Baden",city:"Baden",region:"niederoesterreich",activities:["Kézműves"],contactName:"Gamma Próba",address:"Kőris tér"}
 ];
 const education = [
- {id: "abis-linz-hungarian", name: "Diófa Műhely iskola", city: "Wien", region: "wien", address: "Kőris tér"},
- {id: "amaped-klosterneuburg-education", name: "Boróka iskola", city: "Baden", region: "niederoesterreich", address: "Másik tér"}
+ {id: "abis-linz-hungarian", name: "Diófa Műhely iskola", parentOrganizationId: orgs[0].id, city: "Wien", region: "wien", address: "Kőris tér"},
+ {id: "amaped-klosterneuburg-education", name: "Boróka iskola", parentOrganizationId: orgs[1].id, city: "Baden", region: "niederoesterreich", address: "Másik tér"}
 ];
 const event = (id,name,startDate,org,address) => ({
  id, name, startDate, organizerId: org.id, organizer: org.name, city: org.city,
@@ -343,6 +343,7 @@ const valid = (row, opt, ctx) => {
  const [reg,city,org,activity,program,contact,address,q] = opt;
  if (reg && row.region!==reg || city && row.city!==city) return false;
  if (ctx==="org" && (org && row.id!==org || activity && !row.activities.includes(activity) || program && row.id!==orgs[0].id || contact && row.contactName!==contact)) return false;
+ if (ctx==="edu" && org && row.parentOrganizationId!==org) return false;
  if (ctx==="event" && (org && row.organizerId!==org || program && row.id!==program)) return false;
  if (address && row.address!==address) return false;
  if (q && !row.name.includes(q)) return false;
@@ -385,7 +386,7 @@ async function country(context,suite) {
  }
  suite.matrix={total:sample.length,pass:sample.length-matrixFailures,failed:matrixFailures,failuresDetailCapped:16,semantics:{
    shared:["region","city","address","query"], organization:["organization","activity","program","contact"],
-   event:["organization","program"], education:["no additional entity filter"]
+   event:["organization","program"], education:["organization via parentOrganizationId"]
  }};
  record(suite,"country-matrix-failures",matrixFailures,0);
  await page.locator("#countryReset").click();
