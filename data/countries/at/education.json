@@ -174,9 +174,28 @@
       "type": "gimnáziumi elsőnyelvi oktatás",
       "website": "https://www.bspa.at/wien/",
       "officialSiteMentionsHungarian": false,
-      "summary": "A bécsi gimnáziumi elsőnyelvi magyaroktatás ORF által dokumentált helyszíne.",
-      "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3296234/",
-      "recordClass": "institution"
+      "summary": "A 2026/27-es bécsi hivatalos órarend szerint itt tartják az AHS-tanulóknak meghirdetett magyar elsőnyelvi foglalkozást (választható gyakorlat): kedden 15:00–16:40. Ez nem kétnyelvű gimnázium; az órarend változhat.",
+      "sourceUrl": "https://www.sfz-wien.at/images/sfz_img/download/ahs/U%C3%9C_ESU_Kurszeiten2627_22.9.26.pdf#page=5",
+      "recordClass": "institution",
+      "verifiedFor": "2026/27",
+      "address": "Auf der Schmelz 6, 1150 Wien",
+      "fieldEvidence": {
+        "summary": {
+          "url": "https://www.sfz-wien.at/images/sfz_img/download/ahs/U%C3%9C_ESU_Kurszeiten2627_22.9.26.pdf#page=5",
+          "checkedAt": "2026-12-11"
+        },
+        "address": {
+          "url": "https://www.sfz-wien.at/images/sfz_img/download/ahs/U%C3%9C_ESU_Kurszeiten2627_22.9.26.pdf#page=5",
+          "checkedAt": "2026-12-11"
+        }
+      },
+      "evidenceSources": [
+        {
+          "label": "Bildungsdirektion Wien: AHS elsőnyelvi órarend, 2026/27",
+          "url": "https://www.sfz-wien.at/images/sfz_img/download/ahs/U%C3%9C_ESU_Kurszeiten2627_22.9.26.pdf#page=5",
+          "type": "government"
+        }
+      ]
     },
     {
       "id": "abis-linz-hungarian",
@@ -2181,6 +2200,81 @@
         "summary": [
           {
             "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+            "checkedAt": "2026-12-11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vhs-ungarn-oberwart-magyar-nyelv",
+      "name": "Burgenlandi Magyarok Népfőiskolája – magyar nyelvkurzusok",
+      "state": "burgenland",
+      "city": "Oberwart / Felsőőr",
+      "level": [
+        "primary",
+        "secondary",
+        "adult"
+      ],
+      "type": "közösségi magyar nyelvoktatás; ECL-felkészítés",
+      "website": "https://vhs-ungarn.at/hu/aktualis/magyar-nyelvtanfolyamok/",
+      "officialSiteMentionsHungarian": true,
+      "summary": "A Burgenlandi Magyarok Népfőiskolája gyerekeknek, fiataloknak és felnőtteknek dokumentál magyar nyelvi képzést, egyéni és csoportos, valamint online lehetőségekkel. A 2026 őszi nyelvi kínálat meghirdetett volt; a következő kezdést, konkrét helyszínt és díjat a szervezőnél kell ellenőrizni.",
+      "sourceUrl": "https://vhs-ungarn.at/hu/aktualis/magyar-nyelvtanfolyamok/",
+      "verifiedFor": "2026-os kínálat dokumentált; következő kezdés egyeztetendő",
+      "recordClass": "course",
+      "parentOrganizationId": "vhs-burgenland",
+      "activityCategories": [
+        "magyar-nyelv"
+      ],
+      "evidenceSources": [
+        {
+          "label": "A Népfőiskola nyelvtanfolyamai",
+          "url": "https://vhs-ungarn.at/hu/aktualis/magyar-nyelvtanfolyamok/",
+          "type": "official"
+        },
+        {
+          "label": "A szolgáltató részletes korosztályi és formátumkínálata (2026 tavasz)",
+          "url": "https://vhs-ungarn.at/de/aktuelles/programm-program-fs-2026/",
+          "type": "official"
+        },
+        {
+          "label": "ORF: 2026 őszi kurzusok és felsőőri helyszín",
+          "url": "https://volksgruppen.orf.at/magyarok/stories/3372036/",
+          "type": "media"
+        }
+      ],
+      "fieldEvidence": {
+        "name": {
+          "url": "https://vhs-ungarn.at/hu/aktualis/magyar-nyelvtanfolyamok/",
+          "checkedAt": "2026-12-11"
+        },
+        "state": {
+          "url": "https://volksgruppen.orf.at/magyarok/stories/3372036/",
+          "checkedAt": "2026-12-11"
+        },
+        "city": {
+          "url": "https://volksgruppen.orf.at/magyarok/stories/3372036/",
+          "checkedAt": "2026-12-11"
+        },
+        "level": {
+          "url": "https://vhs-ungarn.at/de/aktuelles/programm-program-fs-2026/",
+          "checkedAt": "2026-12-11"
+        },
+        "type": {
+          "url": "https://vhs-ungarn.at/de/aktuelles/programm-program-fs-2026/",
+          "checkedAt": "2026-12-11"
+        },
+        "website": {
+          "url": "https://vhs-ungarn.at/hu/aktualis/magyar-nyelvtanfolyamok/",
+          "checkedAt": "2026-12-11"
+        },
+        "summary": [
+          {
+            "url": "https://vhs-ungarn.at/de/aktuelles/programm-program-fs-2026/",
+            "checkedAt": "2026-12-11"
+          },
+          {
+            "url": "https://volksgruppen.orf.at/magyarok/stories/3372036/",
             "checkedAt": "2026-12-11"
           }
         ]
