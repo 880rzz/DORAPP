@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-11T18:54:01+00:00",
+  "updated": "2026-12-11T20:44:43+00:00",
   "pages": 1291,
-  "internalLinksChecked": 14944,
+  "internalLinksChecked": 14945,
   "internalErrors": [],
-  "externalLinksDiscovered": 1467,
-  "externalLinksChecked": 1467,
+  "externalLinksDiscovered": 1478,
+  "externalLinksChecked": 1478,
   "externalStatusCounts": {
-    "ok": 1352,
-    "network-error": 8,
-    "not-found": 38,
-    "http-error": 16,
+    "ok": 1349,
+    "network-error": 7,
+    "http-error": 12,
+    "not-found": 39,
     "tls-error": 19,
-    "site-blocked": 21,
-    "timeout": 5,
-    "rate-limited": 8
+    "rate-limited": 23,
+    "site-blocked": 20,
+    "timeout": 9
   },
   "externalResults": [
     {
@@ -120,8 +120,8 @@
     },
     {
       "url": "https://ahea.net/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 500,
       "resolvedUrl": "https://ahea.net/"
     },
     {
@@ -330,9 +330,9 @@
     },
     {
       "url": "https://barcelonaesgrima.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://barcelonaesgrima.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://barcelonaesgrima.blogspot.com/&q=EgQDKp1eGOfA8dgGIi0VlD4hXlkQtyTlUTnXz_Wsi689fOaRw_-9GmFpic7QqbGlznKg85AJCyCJxD0yAnJSWgFDYOCa29yJ3uDAzgE"
     },
     {
       "url": "https://beinvolved.indiana.edu/organization/hcaiu",
@@ -954,8 +954,8 @@
     },
     {
       "url": "https://culture.hu/hu/wien/aboutus-hu",
-      "status": "http-error",
-      "httpStatus": 502,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/hu/wien/aboutus-hu"
     },
     {
@@ -984,26 +984,26 @@
     },
     {
       "url": "https://culture.hu/uk/london/contacts",
-      "status": "http-error",
-      "httpStatus": 502,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/uk/london/contacts"
     },
     {
       "url": "https://culture.hu/uk/london/events",
-      "status": "http-error",
-      "httpStatus": 502,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/uk/london/events"
     },
     {
       "url": "https://culture.hu/uk/london/lisztinstitute-uk",
-      "status": "http-error",
-      "httpStatus": 502,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/uk/london/lisztinstitute-uk"
     },
     {
       "url": "https://culture.hu/us/new-york",
-      "status": "http-error",
-      "httpStatus": 502,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/us/new-york"
     },
     {
@@ -1530,8 +1530,8 @@
     },
     {
       "url": "https://gyanta.com/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://gyanta.com/"
     },
     {
@@ -2097,6 +2097,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://hungarianschoolnyc.com/janos-arany-hungarian-school-new-york/"
+    },
+    {
+      "url": "https://hungarikum.at/hu/fooldal/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://hungarikum.at/hu/fooldal/"
     },
     {
       "url": "https://hungarikum.at/hu/hagyomanyok/",
@@ -2790,8 +2796,8 @@
     },
     {
       "url": "https://ms-herrenried.edupage.org/",
-      "status": "network-error",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://ms-herrenried.edupage.org/"
     },
     {
@@ -2826,7 +2832,7 @@
     },
     {
       "url": "https://museo.bn.gov.ar/noticias/ladislao-biro-un-heroe-nacionalizado",
-      "status": "tls-error",
+      "status": "timeout",
       "httpStatus": null,
       "resolvedUrl": "https://museo.bn.gov.ar/noticias/ladislao-biro-un-heroe-nacionalizado"
     },
@@ -3026,7 +3032,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=537db575a2b2ff7c85cec768536a2b6e"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=712123a5c075d2fea64cf9861f04b84d"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -3165,6 +3171,18 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=LrBgld&Anlage=&Artikel=&FassungVom=2026-05-02&Gesetzesnummer=20000713&Paragraf=7&ShowPrintPreview=True&Uebergangsrecht="
+    },
+    {
+      "url": "https://ris.bka.gv.at/eli/bgbl/1976/396/ANL2/NOR40130398",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://ris.bka.gv.at/eli/bgbl/1976/396/ANL2/NOR40130398"
+    },
+    {
+      "url": "https://ris.bka.gv.at/eli/bgbl/1976/396/ANL2/NOR40279995",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://ris.bka.gv.at/eli/bgbl/1976/396/ANL2/NOR40279995"
     },
     {
       "url": "https://rolunk.at/",
@@ -4206,8 +4224,8 @@
     },
     {
       "url": "https://veranstaltungen.niederoesterreich.at/235447/ungarische-fhrungen-durch-das-sdbahnhotel-semmering",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "not-found",
+      "httpStatus": 410,
       "resolvedUrl": "https://veranstaltungen.niederoesterreich.at/235447/ungarische-fhrungen-durch-das-sdbahnhotel-semmering"
     },
     {
@@ -5004,14 +5022,14 @@
     },
     {
       "url": "https://washingtonhungariancatholic.com/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://washingtonhungariancatholic.com/"
     },
     {
       "url": "https://washingtonhungariancatholic.com/events/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://washingtonhungariancatholic.com/events/"
     },
     {
@@ -5429,6 +5447,12 @@
       "resolvedUrl": "https://www.bocskairadio.org/en/about-us/"
     },
     {
+      "url": "https://www.borderhistories.eu/schulkooperationen/unterrichtsvorschlaege",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.borderhistories.eu/schulkooperationen/unterrichtsvorschlaege"
+    },
+    {
       "url": "https://www.brandart.studio/",
       "status": "ok",
       "httpStatus": 200,
@@ -5748,8 +5772,8 @@
     },
     {
       "url": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html"
     },
     {
@@ -5760,8 +5784,8 @@
     },
     {
       "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-      "status": "http-error",
-      "httpStatus": 400,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf"
     },
     {
@@ -5784,8 +5808,8 @@
     },
     {
       "url": "https://www.erzdioezese-wien.at/pages/inst/14425215",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.erzdioezese-wien.at/pages/inst/14425215"
     },
     {
@@ -6218,13 +6242,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DzVLdYWeTukfO9Xdg%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=zVLdYWeTukfO9Xdg"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DDqtmYUsqz9JnCjAb%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=DqtmYUsqz9JnCjAb"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DwQPMc3ynrllUn9o4&rdid=wQPMc3ynrllUn9o4"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DFDTC43KhCBb2eUcQ&rdid=FDTC43KhCBb2eUcQ"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -6321,6 +6345,12 @@
       "status": "network-error",
       "httpStatus": null,
       "resolvedUrl": "https://www.gahungarians.com/"
+    },
+    {
+      "url": "https://www.gemeinde-rotenturm.at/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.gemeinde-rotenturm.at/"
     },
     {
       "url": "https://www.gemeinde-rotenturm.at/einrichtungen/kindergarten",
@@ -6852,62 +6882,62 @@
     },
     {
       "url": "https://www.instagram.com/hungaromedia",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fhungaromedia&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/imike_ujkv/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fimike_ujkv%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/mdevus/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmdevus%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/napraforgok.becs",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fnapraforgok.becs&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/radiohu.hu/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fradiohu.hu%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/salzburgi.neptanc/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fsalzburgi.neptanc%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/schulverein",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fschulverein&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/stadtbibliothek.innsbruck/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fstadtbibliothek.innsbruck%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/violadancebrussels",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fvioladancebrussels&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/vorarlbergerlandesbibliothek",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fvorarlbergerlandesbibliothek&is_from_rle"
     },
     {
@@ -7379,6 +7409,24 @@
       "resolvedUrl": "https://www.kulhonimagyarok.hu/tag/spanyolorszagi-magyarok/"
     },
     {
+      "url": "https://www.lebenswart.at/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.lebenswart.at/"
+    },
+    {
+      "url": "https://www.lebenswart.at/_files/ugd/88d577_8cb3137105a04b329f351e20138d823f.pdf",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.lebenswart.at/_files/ugd/88d577_8cb3137105a04b329f351e20138d823f.pdf"
+    },
+    {
+      "url": "https://www.lebenswart.at/sprachen",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.lebenswart.at/sprachen"
+    },
+    {
       "url": "https://www.legis.la.gov/legis/NGO/NgoDoc.aspx?NgoId=2119&search=ALL",
       "status": "ok",
       "httpStatus": 200,
@@ -7386,8 +7434,8 @@
     },
     {
       "url": "https://www.linkedin.com/in/mariann-bencze",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 999,
       "resolvedUrl": "https://www.linkedin.com/in/mariann-bencze"
     },
     {
@@ -7608,7 +7656,7 @@
     },
     {
       "url": "https://www.magyarszo.at/",
-      "status": "timeout",
+      "status": "tls-error",
       "httpStatus": null,
       "resolvedUrl": "https://www.magyarszo.at/"
     },
@@ -7632,8 +7680,8 @@
     },
     {
       "url": "https://www.martinus.at/pfarre/1122",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122"
     },
     {
@@ -7901,10 +7949,22 @@
       "resolvedUrl": "https://www.oberpullendorf.gv.at/hu/kultura-elet-es-oktatas/oktatas/"
     },
     {
+      "url": "https://www.oberpullendorf.gv.at/hu/polgari-szolgalat/uegyintezes/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.oberpullendorf.gv.at/hu/polgari-szolgalat/uegyintezes/"
+    },
+    {
       "url": "https://www.oberwart.gv.at/",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://www.oberwart.gv.at/"
+    },
+    {
+      "url": "https://www.oberwart.gv.at/kontakt",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.oberwart.gv.at/kontakt"
     },
     {
       "url": "https://www.oberwart.gv.at/leben/kinderbetreuung-bildung/kindergaerten/horte/krippe",
@@ -8190,14 +8250,14 @@
     },
     {
       "url": "https://www.reginamosaic.ca/pavilions/balaton-hungarian",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.reginamosaic.ca/pavilions/balaton-hungarian"
     },
     {
       "url": "https://www.reginamulticulturalcouncil.ca/about/member-groups",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.reginamulticulturalcouncil.ca/about/member-groups"
     },
     {
@@ -8469,6 +8529,12 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://www.unterwart.at/"
+    },
+    {
+      "url": "https://www.unterwart.at/gemeindeinfo/gemeindeamt/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.unterwart.at/gemeindeinfo/gemeindeamt/"
     },
     {
       "url": "https://www.unterwart.at/heimathaus-unterwart/",
@@ -8790,8 +8856,8 @@
     },
     {
       "url": "https://x.com/NATOHungary",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://x.com/NATOHungary"
     },
     {
