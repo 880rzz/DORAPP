@@ -2174,13 +2174,6 @@
           "ingestEvents": false
         },
         {
-          "label": "AMAPED – korábbi rendezvényoldal; jelenleg 404",
-          "url": "https://amaped.at/rendezvenyek-2/",
-          "kind": "retired-calendar",
-          "scope": "self",
-          "ingestEvents": false
-        },
-        {
           "label": "AMAPED – hivatalos Facebook eseményforrás",
           "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
           "kind": "social-event-source",
@@ -2802,6 +2795,13 @@
           "kind": "official-event-source",
           "scope": "self",
           "ingestEvents": true
+        },
+        {
+          "label": "Délibáb néptánccsoport – saját programlista és beharangozók",
+          "url": "https://www.delibab-becs.com/",
+          "kind": "official-calendar",
+          "scope": "self",
+          "ingestEvents": false
         }
       ],
       "fieldEvidence": {
@@ -3145,7 +3145,15 @@
       "entityClass": "group",
       "email": "wukv.delibab@gmail.com",
       "contactUrl": "https://www.wukv.at/",
-      "calendarSources": [],
+      "calendarSources": [
+        {
+          "label": "Délibáb – hivatalos programok (anyaszervezet; külön Röppenj-naptár nem igazolt)",
+          "url": "https://www.delibab-becs.com/",
+          "kind": "parent-calendar",
+          "scope": "parent",
+          "ingestEvents": false
+        }
+      ],
       "affiliations": [
         {
           "organizationId": "delibab",
@@ -15641,7 +15649,16 @@
             "checkedAt": "2026-12-11"
           }
         ]
-      }
+      },
+      "calendarSources": [
+        {
+          "label": "VHS Spittal – egyéni nyelvóra, magyar választható; egyeztetett időpont",
+          "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+          "kind": "official-course-page",
+          "scope": "self",
+          "ingestEvents": false
+        }
+      ]
     }
   ],
   "umbrellaOrganizations": [
