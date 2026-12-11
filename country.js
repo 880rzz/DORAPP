@@ -12,7 +12,7 @@
 
   let eventTime;
   let orgs=[], education=[], events=[], activeRegion="";
-  let regionNames={};
+  let regionNames={}, orgById=new Map(), eventById=new Map();
 
   const regionOf = (x) => String(x?.region || x?.state || (x?.scope==="national" ? "Országos" : "") || "Régió nélkül");
   const regionLabel = (x) => regionNames[x] || x;
@@ -20,6 +20,33 @@
 
   function activitiesOf(o){
     return [...(o.activities||[]), ...(o.categories||[]), ...(o.activityCategories||[])].filter(Boolean);
+  }
+  // Aliases are country-scoped; don't infer a place from a description.
+  const cityAliases = iso === "at" ? { "bécs":"Wien", "becs":"Wien", "vienna":"Wien", "wien":"Wien" } : {};
+  const cityLabel = value => Object.hasOwn(cityAliases,norm(value)) ? cityAliases[norm(value)] : value;
+  const nonCities = new Set(["online", "orszagos", "national", ...(iso==="at" ? ["burgenland","also-ausztria"] : [])]);
+  function cityNames(x){
+    return uniq([x?.city,...(x?.serviceLocations||[]).map(l=>l?.city)].flatMap(value =>
+      String(value||"").split(/\s+\/\s+/).map(part=>part.split(/\s+[–—]\s+/)[0].trim())
+    ).filter(part=>!nonCities.has(norm(part))).map(cityLabel));
+  }
+  const inCity = (row,city) => !city || cityNames(row).some(x=>norm(x)===norm(cityLabel(city)));
+  const eventOrgIds = e => [e?.organizerId,e?.organizationId].filter(Boolean);
+  function providerRows(ids){
+    return ids.map(id=>orgById.get(id)).filter(Boolean);
+  }
+  const contactFields = o => [o?.contactName,o?.email,o?.phone,o?.contactUrl,o?.contact?.email,o?.contact?.phone,o?.contact?.url];
+  function matchesContact(query,rows){
+    if(!query) return true;
+    const digits=value=>String(value||"").replace(/\D/g,"");
+    const isPhone=/^[+()0-9. /-]+$/.test(query) && digits(query).length>=4;
+    return rows.some(row=>contactFields(row).some(value=>value && (isPhone ? digits(value).includes(digits(query)) : norm(value).includes(query))));
+  }
+  function matchesActivity(value,rows){
+    return !value || rows.some(row=>activitiesOf(row).some(a=>norm(a)===norm(value)));
+  }
+  function queryToken(token){
+    return Object.hasOwn(cityAliases,token) ? norm(cityAliases[token]) : token;
   }
   function socialLinks(o){
     const rows = [];
@@ -63,10 +90,10 @@
 
     const chosenRegion=regionSel?.value||activeRegion||"";
     const scope = x => !chosenRegion || regionOf(x)===chosenRegion;
-    const cities=uniq([...orgs.filter(scope).map(x=>x.city),...education.filter(scope).map(x=>x.city),...events.filter(scope).map(x=>x.city)]);
+    const cities=uniq([...orgs.filter(x=>x.entityClass!=="activity"),...education,...events].filter(scope).flatMap(cityNames));
     if(citySel) citySel.innerHTML='<option value="">Minden város</option>'+cities.map(x=>`<option>${esc(x)}</option>`).join("");
     if(orgSel) orgSel.innerHTML='<option value="">Minden szervezet</option>'+orgs.filter(scope).filter(x=>x.entityClass!=="activity").sort((a,b)=>collator.compare(a.name||"",b.name||"")).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
-    const acts=uniq(orgs.filter(scope).flatMap(activitiesOf));
+    const acts=uniq([...orgs.filter(x=>x.entityClass!=="activity"),...education,...events].filter(scope).flatMap(activitiesOf));
     if(actSel) actSel.innerHTML='<option value="">Minden tevékenység</option>'+acts.map(x=>`<option>${esc(x)}</option>`).join("");
     if(progSel) progSel.innerHTML='<option value="">Minden program</option>'+events.filter(e=>scope(e)&&eventTime.upcomingEvent(e)).sort(eventTime.compareEvents).map(x=>`<option value="${esc(x.id)}">${esc(x.name||x.title)}</option>`).join("");
     for(const [select, value] of priorSelections){
@@ -89,19 +116,19 @@
 
   function matchesQuery(query, fields){
     if(!query) return true;
-    const hay=norm(fields.filter(Boolean).join(" "));
-    return query.split(/\s+/).every(token=>hay.includes(token));
+    const hay=norm(fields.filter(Boolean).join(" ")).replace(/[\p{L}]+/gu,queryToken);
+    return query.replace(/[\p{L}]+/gu,queryToken).split(/\s+/).every(token=>hay.includes(token));
   }
 
   function matchingOrg(o,f){
     if(o.entityClass==="activity") return false;
     if(f.region && regionOf(o)!==f.region) return false;
-    if(f.city && o.city!==f.city) return false;
+    if(!inCity(o,f.city)) return false;
     if(f.org && o.id!==f.org) return false;
-    if(f.activity && !activitiesOf(o).some(x=>x===f.activity)) return false;
-    if(f.contact && !norm([o.contactName,o.email,o.phone].filter(Boolean).join(" ")).includes(f.contact)) return false;
+    if(!matchesActivity(f.activity,[o])) return false;
+    if(!matchesContact(f.contact,[o])) return false;
     if(f.address && !norm([o.address,o.city,o.region,o.state,...(o.serviceLocations||[]).flatMap(x=>[x.address,x.city,x.label])].filter(Boolean).join(" ")).includes(f.address)) return false;
-    if(f.program && !events.some(e=>(e.organizerId===o.id||e.organizationId===o.id)&&e.id===f.program)) return false;
+    if(f.program && !eventOrgIds(eventById.get(f.program)).includes(o.id)) return false;
     if(!matchesQuery(f.query,[o.name,o.city,o.region,o.state,o.type,o.intro,o.summary,o.email,o.phone,o.address,...activitiesOf(o),...(o.targetGroups||[])])) return false;
     return true;
   }
@@ -119,7 +146,12 @@
   function matchingEducation(x,f){
     if(f.org && x.parentOrganizationId!==f.org) return false;
     if(f.region && regionOf(x)!==f.region) return false;
-    if(f.city && x.city!==f.city) return false;
+    if(!inCity(x,f.city)) return false;
+    // A selected event does not imply a relation to a course at the same provider.
+    if(f.program) return false;
+    const providers=providerRows([x.parentOrganizationId]);
+    if(!matchesActivity(f.activity,[x])) return false;
+    if(!matchesContact(f.contact,[x,...providers])) return false;
     if(f.address && !norm([x.venue,x.address,x.city,x.region,x.state].filter(Boolean).join(" ")).includes(f.address)) return false;
     if(!matchesQuery(f.query,[x.name,x.city,x.region,x.type,x.intro,x.summary,x.venue])) return false;
     return true;
@@ -130,12 +162,18 @@
     const grid=$("#countryEducationGrid"), count=$("#countryEducationCount"), empty=$("#countryEducationEmpty");
     if(count) count.textContent=`${list.length} találat`;
     if(grid) grid.innerHTML=list.map(x=>`<article class="card"><div class="meta">${esc(regionLabel(regionOf(x)))} · ${esc(x.city||"")}</div><h3>${esc(x.name)}</h3><p>${esc(x.summary||x.intro||x.type||"Magyar oktatási lehetőség")}</p><div class="links"><a href="education/${encodeURIComponent(x.id)}.html">Teljes adatlap →</a>${x.website?`<a href="${esc(x.website)}" target="_blank" rel="noopener external">Weboldal ↗</a>`:""}</div></article>`).join("");
-    if(empty) empty.hidden=!!list.length;
+    if(empty){
+      empty.textContent=f.program ? "A kiválasztott program nem oktatási szűrő. Más oktatási lehetőségekhez töröld a programszűrőt." : "Nincs a szűrésnek megfelelő oktatási lehetőség.";
+      empty.hidden=!!list.length;
+    }
   }
   function matchingEvent(e,f,now){
     if(!eventTime.upcomingEvent(e, now)) return false;
     if(f.region && regionOf(e)!==f.region) return false;
-    if(f.city && e.city!==f.city) return false;
+    if(!inCity(e,f.city)) return false;
+    const providers=providerRows(eventOrgIds(e));
+    if(!matchesActivity(f.activity,[e])) return false;
+    if(!matchesContact(f.contact,[e,...providers])) return false;
     if(f.program && e.id!==f.program) return false;
     if(f.org && !(e.organizerId===f.org||e.organizationId===f.org)) return false;
     if(f.address && !norm([e.address,e.venue,e.city,e.region].filter(Boolean).join(" ")).includes(f.address)) return false;
@@ -387,12 +425,19 @@
     if(obj.contentDocument?.querySelector("svg")) decorate();
   }
 
+  function syncCityUrl(){
+    const url=new URL(location.href);
+    const city=$("#countryCity")?.value;
+    if(city) url.searchParams.set("city",city); else url.searchParams.delete("city");
+    if(url.href!==location.href) history.replaceState(history.state,"",url);
+  }
+
   function bindRegionMap(){
     $$(".country-region-button").forEach(b=>b.addEventListener("click",()=>{
       const r=b.dataset.region;
       activeRegion=activeRegion===r?"":r;
       const sel=$("#countryRegion"); if(sel)sel.value=activeRegion;
-      buildOptions(); apply();
+      buildOptions(); syncCityUrl(); apply();
       $("#countryOrgGrid")?.scrollIntoView({behavior:"smooth",block:"start"});
     }));
     $("#countryAllRegions")?.addEventListener("click",()=>{activeRegion="";if($("#countryRegion"))$("#countryRegion").value="";buildOptions();apply();});
@@ -403,6 +448,7 @@
     ids.forEach(id=>$(id)?.addEventListener(id.includes("Region")||id.includes("City")||id.includes("Organization")||id.includes("Activity")||id.includes("Program")?"change":"input",()=>{
       if(id==="#countryRegion") activeRegion=$("#countryRegion").value;
       if(id==="#countryRegion"){ buildOptions(); }
+      if(id==="#countryCity"||id==="#countryRegion") syncCityUrl();
       apply();
     }));
     $("#countryReset")?.addEventListener("click",()=>{
@@ -421,7 +467,7 @@
     const city = norm(parameters.get("city") || "");
     const cityField = $("#countryCity");
     if(city && cityField){
-      const option = [...cityField.options].find(item => norm(item.value) === city);
+      const option = [...cityField.options].find(item => norm(item.value) === norm(cityLabel(city)));
       if(option) cityField.value = option.value;
     }
     const queryField = $("#countryQuery");
@@ -486,6 +532,8 @@
     orgs=o.organizations||o.items||[];
     education=e.institutions||e.education||e.items||[];
     events=v.events||v.items||[];
+    orgById=new Map(orgs.filter(o=>o.entityClass!=="activity").map(o=>[o.id,o]));
+    eventById=new Map(events.map(e=>[e.id,e]));
     regionNames=Object.fromEntries((o.states||o.regions||[]).filter(x=>x?.id).map(x=>[x.id,x.name||x.label||x.id]));
     buildOptions();
     restoreSearchFilters();

@@ -343,8 +343,8 @@ const valid = (row, opt, ctx) => {
  const [reg,city,org,activity,program,contact,address,q] = opt;
  if (reg && row.region!==reg || city && row.city!==city) return false;
  if (ctx==="org" && (org && row.id!==org || activity && !row.activities.includes(activity) || program && row.id!==orgs[0].id || contact && row.contactName!==contact)) return false;
- if (ctx==="edu" && org && row.parentOrganizationId!==org) return false;
- if (ctx==="event" && (org && row.organizerId!==org || program && row.id!==program)) return false;
+ if (ctx==="edu" && (org && row.parentOrganizationId!==org || program || activity || contact && orgs.find(o=>o.id===row.parentOrganizationId)?.contactName!==contact)) return false;
+ if (ctx==="event" && (org && row.organizerId!==org || program && row.id!==program || activity || contact && orgs.find(o=>o.id===row.organizerId)?.contactName!==contact)) return false;
  if (address && row.address!==address) return false;
  if (q && !row.name.includes(q)) return false;
  return true;
@@ -385,8 +385,8 @@ async function country(context,suite) {
    }
  }
  suite.matrix={total:sample.length,pass:sample.length-matrixFailures,failed:matrixFailures,failuresDetailCapped:16,semantics:{
-   shared:["region","city","address","query"], organization:["organization","activity","program","contact"],
-   event:["organization","program"], education:["organization via parentOrganizationId"]
+   shared:["region","city","address","query","activity","contact"], organization:["organization","program"],
+   event:["organization","program"], education:["organization via parentOrganizationId","exclude when a program is selected"]
  }};
  record(suite,"country-matrix-failures",matrixFailures,0);
  await page.locator("#countryReset").click();
@@ -397,11 +397,11 @@ async function country(context,suite) {
  await page.locator("#countryReset").click();
  await page.locator("#countryContact").fill("Atlas Próba");
  const independent=[await page.locator("#countryEducationGrid article").count(),await page.locator("#countryEventGrid article").count()];
- finding(suite,"contact-scope-not-shown",[0,0],independent,"Country contact filter limits organizations only; education and event results remain visible without an explicit explanation of that scope.");
+ record(suite,"contact-follows-linked-organizers",independent,[1,1]);
  await page.locator("#countryReset").click();
  await page.locator("#countryActivity").selectOption("Kézműves");
  const activityRelated=await visiblePaths(page,"#countryEventGrid article a[href^='events/']");
- finding(suite,"activity-does-not-follow-organizer",sorted([route.eventA,route.eventC]),sorted(activityRelated),"The activity filter limits organizations only, and the calendar retains events of nonmatching organizers. If deliberate, clarify the scope in the interface.");
+ record(suite,"activity-does-not-inherit-all-organizer-activities",activityRelated,[]);
  await page.locator("#countryReset").click();
  const expectedPaths=[route.primary,route.alternate,route.cityB,route.educationA,route.educationB,route.eventA,route.eventB,route.eventC];
  const rendered=await visiblePaths(page,"#countryDirectoryResults a[href]");

@@ -55,3 +55,6 @@ test("every territory keeps its ISO ID and searches in both Hungarian and Englis
     assert.equal(discover(content, [], {q:language}, Date.now(), registry.countries).organizations[0]?.id, "example");
   }
 });
+
+// Country-directory regression tests run in the existing validation job.
+import "./country-directory.test.mjs";

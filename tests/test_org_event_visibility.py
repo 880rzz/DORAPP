@@ -48,7 +48,7 @@ class OrganizationEventVisibilityTests(unittest.TestCase):
             page = (root / "countries" / "at" / "organizations" / "org.html").read_text(encoding="utf-8")
         self.assertIn("<strong>1 forráshivatkozás</strong>", page)
         self.assertIn("a forráslista önmagában nem igazolja külön az adatlap minden állítását", page)
-        self.assertIn("Utolsó nyilvántartott profil-ellenőrzés", page)
+        self.assertIn("Utoljára ellenőrizve", page)
         self.assertNotIn("nyilvános, elsődleges források alapján", page)
         for allowed in ("today", "range", "legacy", "bad-end"):
             self.assertIn(f'href="../events/{allowed}.html"', page)

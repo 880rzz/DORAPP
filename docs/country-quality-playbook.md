@@ -1,0 +1,9 @@
+DÖR – javító prompt az összes országoldalhoz
+
+Dolgozz az 880rzz/DORAPP repóban. Ausztrián reprodukáld a hibákat, a közös javításokat a generátorba és a megosztott kódba tedd. Ne másolj osztrák adatot más országba, és ne változtasd meg a meglévő URL-eket ebben a körben.
+
+1. Ellenőrizd a szervezetek, oktatási lehetőségek és események szűrését. A közös szűrők minden érintett listán legyenek következetesek. A csak egy listára vonatkozó szűrő hatóköre legyen látható. Kapcsolt találat csak igazolt szolgáltatói kapcsolat alapján jelenjen meg, ne puszta névegyezésből. Ellenőrizd az üres találatokat, a számlálókat, a térképet, az alaphelyzetet és a megosztott URL-eket.
+2. Válaszd szét a települést, városrészt, több helyszínt és az online részvételt. Forrással igazolt helyi névalakokat használj (pl. Bécs és Wien ugyanaz a város); a térképre csak igazolt helyszín kerüljön. A postacím ne váljon automatikusan eseményhelyszínné.
+3. Ellenőrizd az adatlap leírását, a nyilvános szervezeti elérhetőséget, a szolgáltatásokat, az oktatást, a programforrást és az érdemi sajtócikkeket. Különítsd el az aktuális, korábbi és nem megerősített ajánlatokat. Ernyőszervezetet csak igazolt tagságnál tüntess fel; máskor hagyd üresen. A hiányos országadat nem jelenti azt, hogy ott nincs magyar szervezet.
+4. A felület legyen rövid, barátságosan tegező, az adatlap tényszerű, harmadik személyű. Töröld a szó szerinti ismétléseket, javítsd a látható elírásokat, és csak ott jeleníts meg feliratot, ahol van mögötte tartalom. A hivatalos neveket és az eredeti forráscímeket őrizd meg.
+5. Futtasd a generálást, az adat- és linkellenőrzést minden országoldalra, majd böngészőben próbáld ki mobilon és asztali nézetben a szűrőket, billentyűzetet és térképet. Ausztria mellett kell példa bő adattal, kevés adattal és üres országgal. Külön jelentsd, mi él minden országoldalon, és mely országok helyi adatai várnak még kézi ellenőrzésre. Csak zöld ellenőrzés után élesíts.

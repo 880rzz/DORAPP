@@ -177,7 +177,10 @@ for country in globaldb.get("countries",[]):
             errors.append(f"missing global organization profile: {iso}/{item['id']}")
             continue
         profile_text=profile.read_text(encoding="utf-8")
-        tokens=("Programforrások","Közösségi oldalak és nyilvános csatornák","Adatgazda és ellenőrzés",'name="author"','rel="alternate"')
+        tokens=("Adatgazda és ellenőrzés",'name="author"','rel="alternate"')
+        for label, field in (("Programforrások", "calendarSources"), ("További programforrások", "eventSources"), ("Közösségi oldalak és nyilvános csatornák", "publicChannels")):
+            if (f"<h2>{label}</h2>" in profile_text) != bool(item.get(field)):
+                errors.append(f"organization source section does not match data ({label}): {iso}/{item['id']}")
         if iso != "at" or bool(item.get("parentOrganizationId") or item.get("regionalNetworks") or any(a.get("organization") or a.get("organizationId") for a in (item.get("affiliations") or []))):
             tokens+=("Kapcsolati háló",)
         if iso == "at":
