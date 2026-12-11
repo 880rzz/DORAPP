@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 ORG_FILE=ROOT/"data/organizations.json"
 OUT_FILE=ROOT/"data/articles.json"
 OLD_FILE=OUT_FILE
+REVIEWED_FILE=ROOT/"data/reviewed-at-press.json"
 UA="Mozilla/5.0 (compatible; DORAPP-ArticleCurator/1.1; +https://github.com/880rzz/DORAPP)"
 
 def clean(s):
@@ -61,10 +62,53 @@ def rolunk_search(name):
         if len(found)>=4: break
     return found
 
+def press_key(url):
+    try:
+        parts=urllib.parse.urlsplit(url)
+        if parts.scheme not in ("http","https") or not parts.hostname or parts.username or parts.password:
+            return None
+        host=parts.netloc.casefold().removeprefix("www.")
+        query=urllib.parse.urlencode(sorted((k,v) for k,v in urllib.parse.parse_qsl(parts.query,keep_blank_values=True)
+            if not k.casefold().startswith("utm_") and k.casefold() not in {"fbclid","gclid"}))
+        return host,parts.path.rstrip("/") or "/",query
+    except (TypeError, ValueError):
+        return None
+
+def merge_reviewed(reviewed, discovered, discovery_limit=None):
+    seen=set()
+    merged=[]
+    for group,limit in ((reviewed,None),(discovered,discovery_limit)):
+        added=0
+        for article in group:
+            if limit is not None and added>=limit:
+                break
+            key=press_key(article.get("url"))
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            merged.append(article)
+            added+=1
+    return merged
+
+def read_reviewed(organization_ids):
+    doc=json.loads(REVIEWED_FILE.read_text(encoding="utf-8"))
+    datetime.strptime(doc["checkedAt"],"%Y-%m-%d")
+    rows=doc["articles"]
+    unknown=set(rows)-set(organization_ids)
+    if unknown:
+        raise ValueError(f"Unknown reviewed Austria identifiers: {sorted(unknown)}")
+    for org,articles in rows.items():
+        if not articles or any(not item.get("title") or not item.get("source") or not press_key(item.get("url")) for item in articles):
+            raise ValueError(f"Invalid reviewed press rows for {org}")
+        if len(merge_reviewed(articles,[]))!=len(articles):
+            raise ValueError(f"Duplicate reviewed press URL for {org}")
+    return rows
+
 def main():
     db=json.loads(ORG_FILE.read_text(encoding="utf-8"))
     previous=json.loads(OLD_FILE.read_text(encoding="utf-8")) if OLD_FILE.exists() else {"articles":{}}
     previous_rows=previous.get("articles") or {}
+    reviewed=read_reviewed(o["id"] for o in db["organizations"])
     rows={}
     shard=datetime.now(timezone.utc).timetuple().tm_yday % 7
     def due_for_search(org_id):
@@ -93,7 +137,7 @@ def main():
                         articles.append(a)
             except Exception:
                 pass
-        return o["id"],articles[:6]
+        return o["id"],merge_reviewed(reviewed.get(o["id"],[]),articles,discovery_limit=6)
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         futures=[pool.submit(build_articles,o) for o in db["organizations"]]
