@@ -257,6 +257,26 @@ def search_html(name):
       <div id="countryDirectoryResults" class="directory-results"></div>
     </div></section>'''
 
+def burgenland_service_guide(iso):
+    if iso != "at":
+        return ""
+    doc = read(DATA/"at-burgenland-service-guide.json", {})
+    if not doc.get("cards"):
+        return ""
+    def link(row):
+        return f'<li><a href="{esc(row["url"])}">{esc(row["label"])}</a></li>'
+    cards = "".join(
+        f'<article class="card" id="{esc(card["id"])}"><p class="meta">{esc(card["kind"])}</p>'
+        f'<h3>{esc(card["title"])}</h3><p>{esc(card["description"])}</p>'
+        f'<ul class="source-list">{"".join(map(link,card["links"]))}</ul></article>'
+        for card in doc["cards"]
+    )
+    return (f'<section id="burgenland-szolgaltatasok" class="section" aria-labelledby="burgenland-guide-title"><div class="wrap">'
+        f'<div class="section-head"><div><div class="eyebrow">Burgenland</div><h2 id="burgenland-guide-title">Magyar nyelvű szolgáltatások és segédanyagok</h2>'
+        f'<p>Hol intézhetsz ügyet magyarul, merre indulhatsz el, és milyen helyi anyagokat olvashatsz. Ezek nem szervezeti adatlapok vagy közelgő események.</p>'
+        f'<p><small>Ellenőrizve: <time datetime="{esc(doc["checkedAt"])}">{esc(doc["checkedAt"])}</time></small></p></div></div>'
+        f'<div class="event-grid">{cards}</div></div></section>')
+
 registry=read(DATA/"global.json",{"countries":[]})
 for country in registry.get("countries",[]):
     iso=country["iso2"]
@@ -284,6 +304,7 @@ for country in registry.get("countries",[]):
             f'<section id="kozossegek" class="section muted"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Közösségek</div><h2>Szervezetek és közösségek</h2><p>Ellenőrzött bemutatkozások, közvetlen szervezeti adatlapok és hivatalos elérhetőségek.</p></div></div><div id="countryOrgCount" class="result-count"></div>{org_cards(orgs,division_names)}</div></section>'+ 
             f'<section id="oktatas" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Magyar oktatás</div><h2>Oktatási lehetőségek</h2><p>Magyar iskolák, óvodák, hétvégi és online oktatási lehetőségek ellenőrzött forrásokból.</p></div></div><div id="countryEducationCount" class="result-count"></div>{edu_cards(edus,division_names)}</div></section>'+ 
             f'<section id="programok" class="section muted"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Programnaptár</div><h2>Közelgő programok</h2><p>Csak ellenőrzött dátummal, magyar vonatkozással és forráshivatkozással rendelkező program jelenik meg.</p></div></div><div id="countryEventCount" class="result-count"></div>{event_cards(events,division_names)}</div></section>'+
+            burgenland_service_guide(iso)+
             (austria_scout_roster(org_doc) if iso == "at" else "")+
             country_research_html(org_doc)
         )
@@ -299,6 +320,8 @@ for country in registry.get("countries",[]):
     description=f"{title_name} magyar szervezeteinek, közösségeinek, oktatásának és programjainak forrásalapú DORAPP országoldala."
     modified=country.get("lastBroadVerifiedAt") or country.get("lastResearchAttemptAt")
     nav_links='<a href="../../">Világ</a><a href="#terkep">Térkép</a><a href="#kereso">Kereső</a><a href="#kozossegek">Szervezetek</a><a href="#programok">Programok</a>'
+    if iso == "at":
+        nav_links += '<a href="#burgenland-szolgaltatasok">Burgenlandi szolgáltatások</a>'
     item_urls=[f"{canonical}organizations/{o.get('id')}.html" for o in orgs if o.get("id") and o.get("entityClass")!="activity"]
     schema={"@context":"https://schema.org","@type":"CollectionPage","@id":canonical+"#page","name":title,"description":description,"url":canonical,"inLanguage":"hu","dateModified":modified,"isPartOf":{"@id":BASE+"/#website"},"publisher":PUBLISHER,"about":{"@type":"Country","name":names.get("en") or name},"mainEntity":{"@type":"ItemList","numberOfItems":len(item_urls),"itemListElement":[{"@type":"ListItem","position":i+1,"url":u} for i,u in enumerate(item_urls)]}}
     country_css_version=COUNTRY_ASSET_VERSION
