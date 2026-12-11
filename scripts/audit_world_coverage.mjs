@@ -45,6 +45,7 @@ const showMap = async (page) => {
   const control=page.locator('[data-atlas-view="map"]');
   if(await control.getAttribute("aria-pressed")!=="true") await control.click();
   await page.waitForFunction(()=>document.querySelector("#atlasBrowse")?.dataset.atlasLayout==="map");
+  if(await page.locator("#worldMapViewport").isVisible()) await page.locator("#worldMapViewport").scrollIntoViewIfNeeded();
 };
 const pageFor = async (width, mode) => {
   const page = await b.newPage({viewport:{width,height:960},deviceScaleFactor:1});
@@ -88,17 +89,12 @@ const pageFor = async (width, mode) => {
     }
     return route.continue();
   });
-  let mapRequests=0;
-  page.on("request",request=>{if(new URL(request.url()).pathname==="/assets/world-map.svg") mapRequests++;});
   await page.goto(base.href,{waitUntil:"networkidle"});
-  const initialMode=width<=760?"list":"map";
+  const initialMode="map";
   assert.equal(await page.locator("#atlasBrowse").getAttribute("data-atlas-layout"),initialMode);
   assert.equal(await page.locator('[data-atlas-view="'+initialMode+'"]').getAttribute("aria-pressed"),"true");
   assert.equal(await page.locator(".atlas-country-picks").isVisible(),true);
-  if(width<=760){
-    assert.equal(await page.locator("#worldMapViewport").isVisible(),false,"Mobile starts with the usable country list");
-    assert.equal(mapRequests,0,"Mobile list does not download the unselected map");
-  }
+  if(mode!=="registry-unavailable") assert.equal(await page.locator("#worldMapViewport").isVisible(),true,"The default map is visible on mobile and desktop");
   await showMap(page);
   if(mode!=="svg-unavailable"&&mode!=="registry-unavailable"){
     await page.waitForFunction(()=>document.querySelector("#worldMap")?.contentDocument?.querySelector("[data-coverage-status]"));

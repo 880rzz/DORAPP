@@ -49,8 +49,7 @@ const openCountryDirectory=async(page)=>{
 const searchFirstScreen=page=>page.evaluate(()=>{
   const q=document.querySelector("#discoveryQuery")?.getBoundingClientRect();
   const ids=["directoryBrowse","calendarBrowse"];
-  const mobile=matchMedia("(max-width:760px)").matches;
-  const mode=mobile?"list":"map";
+  const mode="map";
   return Boolean(q && q.top>=0 && q.bottom<innerHeight*0.7 &&
     document.querySelector("#discoveryResults")?.hidden &&
     ids.every(id=>!document.getElementById(id)?.open) &&
@@ -99,7 +98,7 @@ for(const width of widths){
         homeLayout:(()=>{
           if(!document.body.classList.contains("world-home")) return null;
           const mobile=matchMedia("(max-width:760px)").matches;
-          const mode=mobile?"list":"map";
+          const mode="map";
           const map=document.querySelector("#worldMapViewport");
           const visibleMap=!!map&&visible(map);
           // The desktop filter wrapper uses display:contents, so measure its usable controls.
@@ -107,8 +106,8 @@ for(const width of widths){
             .every(selector=>{const field=document.querySelector(selector);return !!field&&visible(field);});
           return document.querySelector("#atlasBrowse")?.dataset.atlasLayout===mode &&
             document.querySelector('[data-atlas-view="'+mode+'"]')?.getAttribute("aria-pressed")==="true" &&
-            document.querySelector('[data-atlas-view="'+(mobile?"map":"list")+'"]')?.getAttribute("aria-pressed")==="false" &&
-            visibleMap===!mobile && visibleFilters===!mobile &&
+            document.querySelector('[data-atlas-view="list"]')?.getAttribute("aria-pressed")==="false" &&
+            visibleMap && visibleFilters===!mobile &&
             document.querySelectorAll(".atlas-country-picks a").length===5;
         })()
       };
@@ -173,7 +172,7 @@ page.on("request",request=>{if(request.url().endsWith("/data/global-search-index
 page.on("request",request=>{if(new URL(request.url()).pathname==="/assets/world-map.svg") mapRequests++;});
 await page.goto(base+"/index.html",{waitUntil:"networkidle"});
 report.interactions.atlasDoesNotPrefetchDirectory=searchIndexRequests===0;
-report.interactions.mobileListDoesNotLoadMap=mapRequests===0 && !(await page.locator("#worldMapViewport").isVisible());
+report.interactions.mobileMapDefault=await page.locator("#worldMapViewport").isVisible() && await page.locator('[data-atlas-view="map"]').getAttribute("aria-pressed")==="true";
 report.interactions.closedCountryListIsNotRendered=await page.locator("#worldCountryList a").count()===0;
 report.interactions.searchFirstMobile=await searchFirstScreen(page);
 await page.locator("#discoveryFiltersToggle").click();
@@ -183,6 +182,7 @@ await page.locator("#discoveryFiltersToggle").click();
 report.interactions.mobileFiltersClose=!(await page.locator("#discoveryFilters").isVisible()) &&
   await page.locator("#discoveryFiltersToggle").getAttribute("aria-expanded")==="false";
 await revealHomeSection(page,"atlasBrowse");
+await page.locator("#worldMapViewport").scrollIntoViewIfNeeded();
 await page.waitForFunction(()=>document.querySelector("#worldMap")?.contentDocument?.querySelector("[data-coverage-status]"));
 report.interactions.mobileMapLoadedOnDemand=mapRequests===1;
 const atlas=await page.evaluate(()=>{
