@@ -752,11 +752,24 @@ function setupAtlasViews(){
   const atlas=$("#atlasBrowse");
   const buttons=[...document.querySelectorAll("[data-atlas-view]")];
   const mobile=matchMedia("(max-width:760px)");
-  let chosen=false, ready=false, activated=false;
-  const activate=()=>{
+  let ready=false, activated=false, observed=false;
+  const activate=(immediate=false)=>{
     if(!ready || activated || (atlas?.tagName==="DETAILS" && !atlas.open) || atlas?.dataset.atlasLayout==="list")return;
     const map=$("#worldMap");
     if(!map)return;
+    if(mobile.matches && !immediate && "IntersectionObserver" in window){
+      if(!observed){
+        observed=true;
+        const observer=new IntersectionObserver(entries=>{
+          if(!entries.some(entry=>entry.isIntersecting)) return;
+          observer.disconnect();
+          observed=false;
+          activate(true);
+        },{rootMargin:"80px 0px"});
+        observer.observe(map);
+      }
+      return;
+    }
     activated=true;
     // Bind before assigning the URL so a cached SVG cannot outrun its load listener.
     bindWorldMap();
@@ -764,7 +777,6 @@ function setupAtlasViews(){
   };
   const select=(view,manual=false)=>{
     if(!atlas || !buttons.length)return;
-    if(manual)chosen=true;
     // The full country list must not retain a filter whose control is hidden with the map.
     const filter=$("#worldCoverageFilter");
     if(view==="list" && filter?.value){
@@ -776,15 +788,14 @@ function setupAtlasViews(){
     }
     atlas.dataset.atlasLayout=view;
     buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.atlasView===view)));
-    activate();
+    activate(manual===true);
   };
   if(buttons.length){
     $(".atlas-view-switch").hidden=false;
     buttons.forEach(button=>button.addEventListener("click",()=>select(button.dataset.atlasView,true)));
-    mobile.addEventListener("change",()=>{if(!chosen)select(mobile.matches ? "list" : "map");});
-    select(mobile.matches ? "list" : "map");
+    select("map");
   }
-  atlas?.addEventListener("toggle",activate);
+  atlas?.addEventListener("toggle",()=>activate());
   return ()=>{ready=true;activate();};
 }
 
@@ -878,7 +889,6 @@ async function init(){
   loadWhenNear(".global-calendar-filters",()=>{void ensureCalendar();});
 }
 
-// Set the mobile list state before deferred data loading; the SVG is requested
-// once, only after the registry is ready and the user can actually see the map.
+// Keep the map selected at every width; on mobile load the SVG near the viewport.
 const activateAtlas=setupAtlasViews();
 requestAnimationFrame(()=>requestAnimationFrame(init));
