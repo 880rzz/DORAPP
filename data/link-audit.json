@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-11T16:53:39+00:00",
-  "pages": 1289,
-  "internalLinksChecked": 14921,
+  "updated": "2026-12-11T18:16:49+00:00",
+  "pages": 1291,
+  "internalLinksChecked": 14944,
   "internalErrors": [],
-  "externalLinksDiscovered": 1457,
-  "externalLinksChecked": 1457,
+  "externalLinksDiscovered": 1459,
+  "externalLinksChecked": 1459,
   "externalStatusCounts": {
-    "ok": 1313,
-    "not-found": 42,
+    "ok": 1309,
+    "not-found": 41,
     "network-error": 23,
-    "http-error": 8,
+    "http-error": 11,
     "tls-error": 19,
     "site-blocked": 20,
-    "rate-limited": 12,
-    "timeout": 20
+    "timeout": 25,
+    "rate-limited": 11
   },
   "externalResults": [
     {
@@ -120,14 +120,14 @@
     },
     {
       "url": "https://ahea.net/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 500,
       "resolvedUrl": "https://ahea.net/"
     },
     {
       "url": "https://ahea.net/join/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 500,
       "resolvedUrl": "https://ahea.net/join/"
     },
     {
@@ -1008,8 +1008,8 @@
     },
     {
       "url": "https://d-nb.info/1189235617/34",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://d-nb.info/1189235617/34"
     },
     {
@@ -1530,8 +1530,8 @@
     },
     {
       "url": "https://gyanta.com/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://gyanta.com/"
     },
     {
@@ -1980,8 +1980,8 @@
     },
     {
       "url": "https://hungarianheritageincanada.ca/en",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 500,
       "resolvedUrl": "https://hungarianheritageincanada.ca/en"
     },
     {
@@ -2262,15 +2262,15 @@
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgQ0sH7GGLvU8NgGIi1YopxbpG5_8a5-SjaWuUZpv4gWQl9foH3BosyFZPzmTDVKdBDgzzhDav_HLggyAnJSWgFDYPm9oOuyl4K6cQ"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html&q=EgQ0sH7GGLvU8NgGIi1sIt_k6GI5ly6up5rBr3WLFQmcEeKQ6Bi2064J_sFWBYCiP6yCIujRSiqVF6wyAnJSWgFDYOKHlJGfmprpZQ"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html"
     },
     {
       "url": "https://kormany.hu/hirek/gyorssegely-a-magyar-kormanytol-a-foldrenges-sujtotta-venezuelanak",
@@ -2406,8 +2406,8 @@
     },
     {
       "url": "https://kultpult.eu/kultpult-tamogatoi-klubtagsag-2026-27-es-evad/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://kultpult.eu/kultpult-tamogatoi-klubtagsag-2026-27-es-evad/"
     },
     {
@@ -3026,7 +3026,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=dcf1fe0dc1ca45b35bcfb15aa2dd820c"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=9623dc1f7f7b3681f4632addd8eb5c24"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -4205,10 +4205,22 @@
       "resolvedUrl": "https://vhs-ungarn.at/hu/"
     },
     {
+      "url": "https://vhs-ungarn.at/de/aktuelles/programm-program-fs-2026/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://vhs-ungarn.at/de/aktuelles/programm-program-fs-2026/"
+    },
+    {
       "url": "https://vhs-ungarn.at/de/uber-uns/der-verein-volkshochschule-der-burgenlandischen-ungarn/",
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://vhs-ungarn.at/de/uber-uns/der-verein-volkshochschule-der-burgenlandischen-ungarn/"
+    },
+    {
+      "url": "https://vhs-ungarn.at/hu/aktualis/magyar-nyelvtanfolyamok/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://vhs-ungarn.at/hu/aktualis/magyar-nyelvtanfolyamok/"
     },
     {
       "url": "https://vhs-ungarn.at/hu/hagyomanyorzes/ori-banda/",
@@ -4407,12 +4419,6 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://volksgruppen.orf.at/magyarok/stories/3293048/"
-    },
-    {
-      "url": "https://volksgruppen.orf.at/magyarok/stories/3296234/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://volksgruppen.orf.at/magyarok/stories/3296234/"
     },
     {
       "url": "https://volksgruppen.orf.at/magyarok/stories/3298895/",
@@ -4956,14 +4962,14 @@
     },
     {
       "url": "https://washingtonhungariancatholic.com/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://washingtonhungariancatholic.com/"
     },
     {
       "url": "https://washingtonhungariancatholic.com/events/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://washingtonhungariancatholic.com/events/"
     },
     {
@@ -6044,19 +6050,19 @@
       "url": "https://www.facebook.com/kozpontiszovetseg/?locale=hu_HU",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkozpontiszovetseg%2F%3Flocale%3Dhu_HU"
+      "resolvedUrl": "https://www.facebook.com/kozpontiszovetseg/?locale=hu_HU"
     },
     {
       "url": "https://www.facebook.com/kultpult",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkultpult"
+      "resolvedUrl": "https://www.facebook.com/kultpult"
     },
     {
       "url": "https://www.facebook.com/leaninfemspace/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fleaninfemspace%2F"
+      "resolvedUrl": "https://www.facebook.com/leaninfemspace/"
     },
     {
       "url": "https://www.facebook.com/magyarszo.at",
@@ -6068,7 +6074,7 @@
       "url": "https://www.facebook.com/napraforgok.becs",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnapraforgok.becs"
+      "resolvedUrl": "https://www.facebook.com/napraforgok.becs"
     },
     {
       "url": "https://www.facebook.com/profile.php?id=100057286665201",
@@ -6086,13 +6092,13 @@
       "url": "https://www.facebook.com/profile.php?id=100076361554158",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F"
+      "resolvedUrl": "https://www.facebook.com/amaped.becs/"
     },
     {
       "url": "https://www.facebook.com/profile.php?id=100076361554158&locale=hu_HU",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F"
+      "resolvedUrl": "https://www.facebook.com/amaped.becs/"
     },
     {
       "url": "https://www.facebook.com/profile.php?id=100078158924441",
@@ -6146,43 +6152,43 @@
       "url": "https://www.facebook.com/refistentiszteletzwolleban/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Frefistentiszteletzwolleban%2F"
+      "resolvedUrl": "https://www.facebook.com/refistentiszteletzwolleban/"
     },
     {
       "url": "https://www.facebook.com/salzung",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsalzung"
+      "resolvedUrl": "https://www.facebook.com/salzung"
     },
     {
       "url": "https://www.facebook.com/salzung/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsalzung%2F"
+      "resolvedUrl": "https://www.facebook.com/salzung/"
     },
     {
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DPYIn7bRl1s7v4sUf%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=PYIn7bRl1s7v4sUf"
+      "resolvedUrl": "https://www.facebook.com/welovemusicandwords?mibextid=wwXIfr&rdid=rGn8iFBLoY94L7ET&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1YXeCFjNnK%2F%3Fmibextid%3DwwXIfr"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DPEo9u04IOhiGLkmo&rdid=PEo9u04IOhiGLkmo"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DIUzE5ZnKqGnwLlA2&rdid=IUzE5ZnKqGnwLlA2"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fungarischer.schulverein"
+      "resolvedUrl": "https://www.facebook.com/ungarischer.schulverein"
     },
     {
       "url": "https://www.facebook.com/vilagfa",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvilagfa"
+      "resolvedUrl": "https://www.facebook.com/vilagfa"
     },
     {
       "url": "https://www.facebook.com/violadanceensemble",
@@ -7392,9 +7398,9 @@
     },
     {
       "url": "https://www.magyarhazbrusszel.be/2026/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://www.magyarhazbrusszel.be/2026/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/2026/&q=EgQ0sEMFGPX78NgGIi0qnpNbSlrxenNajgNWMd9C930Bgt2uon6KWJ5fXwkJmu-9wZ94hfVQux0angoyAnJSWgFDYIjirePghqHi6wE"
     },
     {
       "url": "https://www.magyariskola.at/",
@@ -8181,6 +8187,12 @@
       "status": "tls-error",
       "httpStatus": null,
       "resolvedUrl": "https://www.seebacher.ac.at/"
+    },
+    {
+      "url": "https://www.sfz-wien.at/images/sfz_img/download/ahs/U%C3%9C_ESU_Kurszeiten2627_22.9.26.pdf",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.sfz-wien.at/images/sfz_img/download/ahs/U%C3%9C_ESU_Kurszeiten2627_22.9.26.pdf"
     },
     {
       "url": "https://www.sfz-wien.at/images/sfz_img/download/mu/mu_in_wiener_schulen/Schulen%20mit%20Erstsprachenunterricht_Ungarisch.pdf",
