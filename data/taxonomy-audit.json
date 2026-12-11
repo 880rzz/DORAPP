@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-11T18:08:50.077792+00:00",
+  "updated": "2026-12-11T18:30:26.257441+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 339,
+    "organizationPagesChecked": 336,
     "education": 116,
     "educationFlags": 0,
     "events": 49,
@@ -133,15 +133,15 @@
       "errors": [
         {
           "url": "https://www.martinus.at/",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/unterwart",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -1441,22 +1441,9 @@
         "kultura"
       ],
       "activityCategories": [],
-      "signals": [
-        "oktatas",
-        "neptanc",
-        "szinhaz",
-        "media",
-        "egyhaz",
-        "diak",
-        "irodalom",
-        "muveszet"
-      ],
-      "pagesChecked": 3,
-      "checkedUrls": [
-        "https://europaclub.at/",
-        "https://europaclub.at/rolunk/europa-club-tortenete/",
-        "https://europaclub.at/de/kontakt/"
-      ],
+      "signals": [],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [],
       "flags": []
     },
@@ -1557,15 +1544,15 @@
       "errors": [
         {
           "url": "https://www.martinus.at/pfarre/1122",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -2003,7 +1990,7 @@
       "errors": [
         {
           "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -2085,11 +2072,11 @@
       "errors": [
         {
           "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -2462,7 +2449,7 @@
       "errors": [
         {
           "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -2487,7 +2474,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error timed out>"
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
         }
       ],
       "flags": []
