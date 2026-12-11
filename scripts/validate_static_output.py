@@ -177,7 +177,19 @@ for country in globaldb.get("countries",[]):
             errors.append(f"missing global organization profile: {iso}/{item['id']}")
             continue
         profile_text=profile.read_text(encoding="utf-8")
-        for token in ("Kapcsolati háló","Programforrások","Közösségi oldalak és nyilvános csatornák","Adatgazda és ellenőrzés",'name="author"','rel="alternate"'):
+        tokens=("Programforrások","Közösségi oldalak és nyilvános csatornák","Adatgazda és ellenőrzés",'name="author"','rel="alternate"')
+        if iso != "at" or bool(item.get("parentOrganizationId") or item.get("regionalNetworks") or any(a.get("organization") or a.get("organizationId") for a in (item.get("affiliations") or []))):
+            tokens+=("Kapcsolati háló",)
+        if iso == "at":
+            has_civil = any(m.get("kind") != "jurisdiction" for m in (item.get("memberships") or []))
+            has_church = any(m.get("kind") == "jurisdiction" for m in (item.get("memberships") or []))
+            legacy=ROOT/"szervezetek"/f"{item['id']}.html"
+            for output, body in ((str(profile), profile_text), (str(legacy), legacy.read_text(encoding="utf-8") if legacy.exists() else "")):
+                if ('id="ernyoszervezet"' in body) != has_civil or ('id="egyhazi-kapcsolat"' in body) != has_church:
+                    errors.append(f"incorrect displayed umbrella or church relationships: {output}")
+                if 'Jelenleg nincs igazolt ernyőszervezeti tagság' in body:
+                    errors.append(f"umbrella placeholder shown: {output}")
+        for token in tokens:
             if token not in profile_text:
                 errors.append(f"rich organization profile layer missing ({token}): {iso}/{item['id']}")
         blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',profile_text,re.S)

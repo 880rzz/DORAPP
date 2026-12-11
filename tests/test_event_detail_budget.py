@@ -35,6 +35,23 @@ class EventDetailBudgetTests(unittest.TestCase):
         self.assertEqual(row["detailIssues"], {"detail-budget": 3})
         self.assertEqual(row["status"], "partial")
 
+    def test_listing_navigation_does_not_displace_an_event_detail(self):
+        candidates = [self.root + f"/page/{i}/" for i in range(1, 13)]
+        detail = "https://example.test/de/event/future-program/"
+        def collect(url, *_):
+            if url == self.root:
+                return [], candidates + [detail], "text/html"
+            if url == detail:
+                return [{"id": "future-detail", "name": "A program", "startDate": "2099-01-01"}], [], "text/html"
+            return [], [], "text/html"
+        with patch.object(calendar, "collect_page", side_effect=collect) as mocked:
+            row, events = calendar.audit_calendar_source(self.org, {"url": self.root})
+        self.assertEqual(mocked.call_args_list[1].args[0], detail)
+        self.assertEqual([x["id"] for x in events], ["future-detail"])
+        self.assertEqual(row["detailPagesAttempted"], 12)
+        self.assertEqual(row["detailIssues"], {"detail-budget": 1})
+        self.assertEqual(row["status"], "partial")
+
     def test_rate_limit_defers_rest_instead_of_hammering_same_site(self):
         def collect(url, *_):
             if url == self.root:
