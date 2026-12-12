@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-12T19:48:27.126766+00:00",
+  "updated": "2026-12-12T20:11:09.146730+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 347,
+    "organizationPagesChecked": 360,
     "education": 148,
     "educationFlags": 0,
     "events": 60,
@@ -128,18 +128,20 @@
       "signals": [
         "egyhaz"
       ],
-      "pagesChecked": 1,
-      "checkedUrls": [
-        "https://www.martinus.at/unterwart"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
           "url": "https://www.martinus.at/",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         },
         {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://www.martinus.at/unterwart",
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -268,24 +270,23 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
+        "neptanc",
+        "szinhaz",
+        "media",
+        "egyhaz",
+        "diak",
+        "irodalom",
+        "muveszet",
+        "sport",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://amaped.at/",
-          "error": "HTTP Error 403: Forbidden"
-        },
-        {
-          "url": "https://amaped.at/rendezvenyek/",
-          "error": "HTTP Error 403: Forbidden"
-        },
-        {
-          "url": "https://amaped.at/rolunk/",
-          "error": "HTTP Error 403: Forbidden"
-        }
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/rendezvenyek/",
+        "https://amaped.at/rolunk/"
       ],
+      "errors": [],
       "flags": []
     },
     {
@@ -298,22 +299,20 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
+        "neptanc",
+        "szinhaz",
+        "irodalom",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 2,
+      "checkedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/"
+      ],
       "errors": [
         {
-          "url": "https://amaped.at/",
-          "error": "HTTP Error 403: Forbidden"
-        },
-        {
-          "url": "https://amaped.at/tanfolyamok/",
-          "error": "HTTP Error 403: Forbidden"
-        },
-        {
           "url": "https://amaped.at/2026/02/11/szeretettel-varunk-mindenkit-foglalkozasainkon-a-tavaszi-felevben-is/",
-          "error": "HTTP Error 403: Forbidden"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -328,22 +327,20 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
+        "neptanc",
+        "szinhaz",
+        "irodalom",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 2,
+      "checkedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/"
+      ],
       "errors": [
         {
-          "url": "https://amaped.at/",
-          "error": "HTTP Error 403: Forbidden"
-        },
-        {
-          "url": "https://amaped.at/tanfolyamok/",
-          "error": "HTTP Error 403: Forbidden"
-        },
-        {
           "url": "https://amaped.at/2023/09/15/indul-a-tanev/",
-          "error": "HTTP Error 403: Forbidden"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -358,22 +355,20 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
+        "neptanc",
+        "szinhaz",
+        "irodalom",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 2,
+      "checkedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/"
+      ],
       "errors": [
         {
-          "url": "https://amaped.at/",
-          "error": "HTTP Error 403: Forbidden"
-        },
-        {
-          "url": "https://amaped.at/tanfolyamok/",
-          "error": "HTTP Error 403: Forbidden"
-        },
-        {
           "url": "https://amaped.at/2023/09/15/indul-a-tanev/",
-          "error": "HTTP Error 403: Forbidden"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -388,18 +383,18 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
+        "szinhaz",
+        "irodalom",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://amaped.at/"
+      ],
       "errors": [
         {
-          "url": "https://amaped.at/",
-          "error": "HTTP Error 403: Forbidden"
-        },
-        {
           "url": "https://amaped.at/2026/02/11/szeretettel-varunk-mindenkit-foglalkozasainkon-a-tavaszi-felevben-is/",
-          "error": "HTTP Error 403: Forbidden"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -963,7 +958,7 @@
       "errors": [
         {
           "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien",
-          "error": "HTTP Error 403: Forbidden"
+          "error": "The read operation timed out"
         },
         {
           "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien/Standorte-%C3%96ffnungszeiten/Zweigstellen/Kinderb%C3%BCcherei-der-Weltsprachen",
@@ -1279,11 +1274,16 @@
         "enekkar",
         "szinhaz",
         "media",
+        "egyhaz",
+        "irodalom",
+        "sport",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "checkedUrls": [
-        "https://bukv.at/gruppen/volksmusikgruppe-csoerge/"
+        "https://bukv.at/gruppen/volksmusikgruppe-csoerge/",
+        "https://volksgruppen.orf.at/magyarok/stories/3261293/",
+        "https://volksgruppen.orf.at/magyarok/stories/3344221/"
       ],
       "errors": [],
       "flags": []
@@ -1459,9 +1459,22 @@
         "kultura"
       ],
       "activityCategories": [],
-      "signals": [],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "signals": [
+        "oktatas",
+        "neptanc",
+        "szinhaz",
+        "media",
+        "egyhaz",
+        "diak",
+        "irodalom",
+        "muveszet"
+      ],
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://europaclub.at/",
+        "https://europaclub.at/rolunk/europa-club-tortenete/",
+        "https://europaclub.at/de/kontakt/"
+      ],
       "errors": [],
       "flags": []
     },
@@ -1562,15 +1575,15 @@
       "errors": [
         {
           "url": "https://www.martinus.at/pfarre/1122",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -2009,13 +2022,17 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
         "https://www.grazimagyaregyesuelet.at/magyar-katolikus-k%C3%B6z%C3%B6ss%C3%A9g-magyar-evang%C3%A9likus-gy%C3%BClekezet/",
-        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar",
-        "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
+        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
+          "error": "<urlopen error timed out>"
+        }
+      ],
       "flags": []
     },
     {
@@ -2090,14 +2107,16 @@
       "signals": [
         "egyhaz"
       ],
-      "pagesChecked": 1,
-      "checkedUrls": [
-        "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
+          "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
+          "error": "<urlopen error timed out>"
+        },
+        {
           "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -2468,13 +2487,17 @@
         "irodalom",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
         "https://www.xn--magyar-grg-katolikus-bbcb.at/",
-        "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
         "https://hd.gorogkatolikus.hu/Magyar-gorogkatolikus-lelkeszseg-alakult-Becsben-2023-junius-06"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
+          "error": "<urlopen error timed out>"
+        }
+      ],
       "flags": []
     },
     {
@@ -4019,11 +4042,16 @@
         "enekkar",
         "szinhaz",
         "media",
+        "egyhaz",
+        "irodalom",
+        "sport",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "checkedUrls": [
-        "https://bukv.at/gruppen/volksmusikgruppe-szelforgok/"
+        "https://bukv.at/gruppen/volksmusikgruppe-szelforgok/",
+        "https://volksgruppen.orf.at/magyarok/stories/3261293/",
+        "https://volksgruppen.orf.at/magyarok/stories/3344221/"
       ],
       "errors": [],
       "flags": []
