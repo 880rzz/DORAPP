@@ -4,7 +4,8 @@ on:
     branches: ["main"]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Taxonomy audit"]
+    workflows: ["Taxonomy audit", "Education website audit"]
+    branches: ["main"]
     types: [completed]
 permissions:
   contents: write
