@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-12T00:10:10.830841+00:00",
+  "updated": "2026-12-12T00:14:14.745312+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 344,
+    "organizationPagesChecked": 342,
     "education": 116,
     "educationFlags": 0,
     "events": 49,
@@ -126,15 +126,15 @@
       ],
       "activityCategories": [],
       "signals": [
-        "media",
-        "egyhaz",
-        "csalad"
+        "egyhaz"
       ],
-      "pagesChecked": 1,
-      "checkedUrls": [
-        "https://www.martinus.at/"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
+        {
+          "url": "https://www.martinus.at/",
+          "error": "HTTP Error 429: Too Many Requests"
+        },
         {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
           "error": "HTTP Error 429: Too Many Requests"
@@ -1996,13 +1996,17 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
         "https://www.grazimagyaregyesuelet.at/magyar-katolikus-k%C3%B6z%C3%B6ss%C3%A9g-magyar-evang%C3%A9likus-gy%C3%BClekezet/",
-        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar",
-        "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
+        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
       "flags": []
     },
     {
