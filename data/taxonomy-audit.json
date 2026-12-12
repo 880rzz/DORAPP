@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-12T14:07:18.803781+00:00",
+  "updated": "2026-12-12T14:09:59.859328+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 343,
+    "organizationPagesChecked": 340,
     "education": 127,
     "educationFlags": 0,
     "events": 49,
@@ -126,15 +126,15 @@
       ],
       "activityCategories": [],
       "signals": [
-        "media",
-        "egyhaz",
-        "csalad"
+        "egyhaz"
       ],
-      "pagesChecked": 1,
-      "checkedUrls": [
-        "https://www.martinus.at/"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
+        {
+          "url": "https://www.martinus.at/",
+          "error": "HTTP Error 429: Too Many Requests"
+        },
         {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
           "error": "HTTP Error 429: Too Many Requests"
@@ -1442,22 +1442,9 @@
         "kultura"
       ],
       "activityCategories": [],
-      "signals": [
-        "oktatas",
-        "neptanc",
-        "szinhaz",
-        "media",
-        "egyhaz",
-        "diak",
-        "irodalom",
-        "muveszet"
-      ],
-      "pagesChecked": 3,
-      "checkedUrls": [
-        "https://europaclub.at/",
-        "https://europaclub.at/rolunk/europa-club-tortenete/",
-        "https://europaclub.at/de/kontakt/"
-      ],
+      "signals": [],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [],
       "flags": []
     },
@@ -1930,15 +1917,14 @@
       ],
       "activityCategories": [],
       "signals": [
-        "sport"
+        "sport",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "http://www.geschriebensteinlauf.at"
+      ],
       "errors": [
-        {
-          "url": "http://www.geschriebensteinlauf.at",
-          "error": "<urlopen error timed out>"
-        },
         {
           "url": "https://www.askoe.at/de/verband-vereine/askoe-vereine/clubshow-10438",
           "error": "HTTP Error 404: Not Found"
