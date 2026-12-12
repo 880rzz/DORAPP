@@ -23,6 +23,24 @@ class MemberProgramSourceTests(unittest.TestCase):
         self.assertFalse(candidate_ids.intersection(e["id"] for e in imported))
         self.assertTrue(all(p["status"] == "date-unverified" for p in self.payload["programCandidates"]))
 
+    def test_linz_federation_events_use_verified_wels_venue_city(self):
+        org = {"name": "Linzi Magyar Katolikus Közösség", "state": "oberoesterreich",
+               "city": "Linz", "memberships": [{"umbrellaId": "kozponti-szovetseg"}]}
+        verified = [
+            entry for entry in self.payload["verifiedEvents"]
+            if entry["organizerId"] == "katolikus-linz"
+        ]
+        rows = sync.event_records(
+            {**self.payload, "verifiedEvents": verified}, {"katolikus-linz": org}
+        )
+        wels = [row for row in rows if row["venue"] == "St. Stephan/Lichtenegg"]
+        linz = [row for row in rows if row["venue"] == "Guter Hirte – Neue Heimat"]
+        self.assertTrue(wels)
+        self.assertTrue(linz)
+        self.assertTrue(all(row["city"] == "Wels" for row in wels))
+        self.assertTrue(all(row["city"] == "Linz" for row in linz))
+        self.assertTrue(all(row["organizationId"] == "katolikus-linz" for row in wels + linz))
+
     def test_candidate_with_invented_date_is_rejected(self):
         invalid = copy.deepcopy(self.payload)
         invalid["programCandidates"][0]["startDate"] = "2026-12-06"

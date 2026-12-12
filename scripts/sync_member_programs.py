@@ -71,6 +71,25 @@ def validate_registry(payload):
     return payload
 
 
+# The authority's v1 feed has venue/address, but no structured venue city.
+# The same organizer and source cover both Linz and Wels. Match the exact
+# published Wels address rather than inferring a city from the organizer.
+WELS_HUNGARIAN_SERVICE_SOURCE = (
+    "https://www.dioezese-linz.at/institution/8038/ueberuns/"
+    "gottesdiensteveranstaltun/article/21612.html"
+)
+
+
+def verified_event_city(entry, org):
+    if (
+        entry.get("organizerId") == "katolikus-linz"
+        and entry.get("sourceUrl") == WELS_HUNGARIAN_SERVICE_SOURCE
+        and entry.get("address") == "Königsederstraße 20, 4600 Wels, Ausztria"
+    ):
+        return "Wels"
+    return org["city"]
+
+
 def event_records(payload, organizations):
     output = []
     for entry in payload["verifiedEvents"]:
@@ -85,7 +104,7 @@ def event_records(payload, organizations):
             "name": entry["name"],
             "organizer": org["name"],
             "state": org["state"],
-            "city": org["city"],
+            "city": verified_event_city(entry, org),
             "venue": entry.get("venue") or "",
             "address": entry.get("address") or "",
             "startDate": entry["startDate"],
