@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import hashlib,http.client,ipaddress,json,re,socket,time,urllib.error,urllib.parse,urllib.request
+import contextlib,hashlib,http.client,ipaddress,json,re,socket,ssl,threading,time,urllib.parse,urllib.request
 from pathlib import Path
 from datetime import datetime,timezone
 from html import unescape
@@ -141,31 +141,101 @@ def evidence_url(source):
         return None
 
 
-class EvidenceNoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None  # A redirect is a review signal; never follow an unaudited target.
+def is_public_address(address):
+    # Reject non-unicast and IPv6 transition addresses, including mapped IPv4.
+    if not address.is_global or address.is_multicast or address.is_reserved:
+        return False
+    if isinstance(address, ipaddress.IPv6Address):
+        return address.ipv4_mapped is None and address.sixtofour is None and address.teredo is None
+    return True
 
 
-def evidence_observation(url, resolve=socket.getaddrinfo, open_url=None):
-    if evidence_url(url) != url or url is None:
-        return {"status": "unsafe-url"}
+class EvidenceHTTPSConnection(http.client.HTTPSConnection):
+    """Connect to a vetted address while TLS still authenticates the URL hostname."""
+
+    def __init__(self, host, address, timeout, context=None):
+        if not is_public_address(address):
+            raise ValueError("evidence destination is not public unicast")
+        super().__init__(host, port=443, timeout=timeout, context=context or ssl.create_default_context())
+        self.address = address
+        self.evidence_socket = None
+        self.expired = False
+
+    def abort(self):
+        self.expired = True
+        if self.evidence_socket is not None:
+            try:
+                self.evidence_socket.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+
+    def connect(self):
+        family = socket.AF_INET if self.address.version == 4 else socket.AF_INET6
+        raw = socket.socket(family, socket.SOCK_STREAM)
+        self.evidence_socket = raw
+        try:
+            if self.expired:
+                raise TimeoutError("evidence deadline elapsed")
+            raw.settimeout(self.timeout)
+            # A canonical numeric address connects directly without a second DNS lookup.
+            raw.connect((str(self.address), 443))
+            tls = self._context.wrap_socket(raw, server_hostname=self.host, do_handshake_on_connect=False)
+            self.evidence_socket = self.sock = tls
+            if self.expired:
+                raise TimeoutError("evidence deadline elapsed")
+            tls.do_handshake()
+        except BaseException:
+            self.evidence_socket.close()
+            self.sock = None
+            raise
+
+
+@contextlib.contextmanager
+def open_public_evidence(url, address, timeout):
+    target = urllib.parse.urlsplit(url)
+    connection = EvidenceHTTPSConnection(target.hostname, address, timeout)
+    deadline = threading.Timer(timeout, connection.abort)
+    deadline.daemon = True
+    deadline.start()
     try:
-        host = urllib.parse.urlsplit(url).hostname
-        addresses = {address[4][0] for address in resolve(host, 443, type=socket.SOCK_STREAM)}
-        if not addresses or any(not ipaddress.ip_address(address).is_global for address in addresses):
-            return {"status": "non-public-destination"}
-        opener = open_url or urllib.request.build_opener(EvidenceNoRedirect()).open
-        request = urllib.request.Request(url, headers={
+        # http.client does not follow redirects or use authentication/cookie handlers.
+        path = urllib.parse.urlunsplit(("", "", target.path, target.query, ""))
+        connection.request("GET", path, headers={
             "User-Agent": UA,
             "Accept": "text/html,application/xhtml+xml,application/pdf",
             "Accept-Encoding": "identity",
         })
-        with opener(request, timeout=8) as response:
+        with connection.getresponse() as response:
+            yield response
+    finally:
+        deadline.cancel()
+        connection.close()
+
+
+def evidence_observation(url, resolve=socket.getaddrinfo, open_url=open_public_evidence, proxy_settings=None):
+    if evidence_url(url) != url or url is None:
+        return {"status": "unsafe-url"}
+    proxies = urllib.request.getproxies() if proxy_settings is None else proxy_settings
+    if proxies.get("https") or proxies.get("all"):
+        # Never route around a configured proxy, and the proxy cannot guarantee a pinned destination.
+        return {"status": "proxy-pinning-unavailable"}
+    try:
+        host = urllib.parse.urlsplit(url).hostname
+        addresses = {ipaddress.ip_address(address[4][0]) for address in resolve(host, 443, type=socket.SOCK_STREAM)}
+        if not addresses or any(not is_public_address(address) for address in addresses):
+            return {"status": "non-public-destination"}
+        # Prefer IPv4 where available and make exactly one bounded HTTPS attempt.
+        address = min(addresses, key=lambda a: (a.version, int(a)))
+        with open_url(url, address, timeout=8) as response:
             media = response.headers.get_content_type()
-            http_status = response.getcode()
+            http_status = response.status
             result = {"httpStatus": http_status, "mediaType": media}
             if http_status != 200:
-                return {**result, "status": "error"}
+                status = "redirect" if 300 <= http_status < 400 else {
+                    401: "site-blocked", 403: "site-blocked", 404: "not-found", 410: "not-found",
+                    429: "rate-limited",
+                }.get(http_status, "error")
+                return {**result, "status": status}
             if media not in EVIDENCE_MEDIA_TYPES:
                 return {**result, "status": "unsupported-media-type"}
             if response.headers.get("Content-Encoding", "identity").lower() != "identity":
@@ -178,15 +248,6 @@ def evidence_observation(url, resolve=socket.getaddrinfo, open_url=None):
             if not body or (length.isdecimal() and len(body) != int(length)):
                 return {**result, "status": "incomplete-response"}
             return {**result, "status": "reachable", "sha256": hashlib.sha256(body).hexdigest()}
-    except urllib.error.HTTPError as ex:
-        # HTTPError may own an open response; do not read it, and do not retry rate limits.
-        ex.close()
-        if 300 <= ex.code < 400:
-            status = "redirect"
-        else:
-            status = {401: "site-blocked", 403: "site-blocked", 404: "not-found",
-                      410: "not-found", 429: "rate-limited"}.get(ex.code, "error")
-        return {"status": status, "httpStatus": ex.code}
     except (OSError, ValueError, http.client.HTTPException):
         return {"status": "network-error"}
 
@@ -224,10 +285,20 @@ def audit_evidence(insts, previous_rows, now, observe=evidence_observation):
 
     def observe_host(host_urls):
         rows = {}
+        limited = False
         for i, url in enumerate(host_urls):
-            if i:
-                time.sleep(0.25)
-            rows[url] = evidence_record(url, observe(url), previous.get(url), now)
+            if limited:
+                # A deferred URL was not fetched; do not mark its fetch time as current.
+                row = evidence_record(url, {"status": "rate-limited-deferred"}, previous.get(url), now)
+                row["checkedAt"] = (previous.get(url) or {}).get("checkedAt")
+                row["deferredAt"] = now
+            else:
+                if i:
+                    time.sleep(0.25)
+                observation = observe(url)
+                row = evidence_record(url, observation, previous.get(url), now)
+                limited = observation["status"] == "rate-limited"
+            rows[url] = row
         return rows
 
     checked = {}
