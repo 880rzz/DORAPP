@@ -121,11 +121,17 @@ for(const width of widths){
       const linkStyle=getComputedStyle(link), arrow=link.querySelector('svg[aria-hidden="true"]');
       const color=linkStyle.color, fontStyle=linkStyle.fontStyle, decoration=linkStyle.textDecorationLine;
       const arrowWidth=arrow?.getBoundingClientRect().width || 0;
-      return {lines,color,fontStyle,decoration,arrowWidth, linkReadable:color==="rgb(245, 242, 234)" &&
+      const compact=matchMedia("(max-width:760px)").matches;
+      const heroAsset=compact?"diaspora-hero-atlas-mobile.webp":"diaspora-hero-atlas.webp";
+      const masthead=document.querySelector(".discovery-masthead");
+      const heroPreloads=[...document.querySelectorAll('link[rel="preload"][as="image"]')].filter(link=>!link.media||matchMedia(link.media).matches);
+      const heroReady=Boolean(masthead&&getComputedStyle(masthead).backgroundImage.includes("/"+heroAsset)&&
+        heroPreloads.length===1&&new URL(heroPreloads[0].href).pathname.endsWith("/"+heroAsset));
+      return {lines,color,fontStyle,decoration,arrowWidth,heroReady, linkReadable:color==="rgb(245, 242, 234)" &&
         fontStyle==="italic" && decoration.includes("underline") && arrowWidth>0};
     }) : null;
     const row={width,route,status:response?.status()||0,...audit,homeTypography};
-    if(homeTypography&&(!homeTypography.linkReadable||(width>=1024&&homeTypography.lines!==1)))
+    if(homeTypography&&(!homeTypography.linkReadable||!homeTypography.heroReady||(width>=1024&&homeTypography.lines!==1)))
       report.failures.push({width,route,homeTypography});
     report.pages.push(row);
     if(row.status>=400||!row.designLoaded||!row.atlasTheme||!row.editorialRulesIntact||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.homeLayout))report.failures.push(row);
