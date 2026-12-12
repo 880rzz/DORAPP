@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-12T00:35:25.008470+00:00",
+  "updated": "2026-12-12T04:26:46.802194+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 343,
+    "organizationPagesChecked": 335,
     "education": 119,
     "educationFlags": 0,
     "events": 49,
@@ -1442,22 +1442,9 @@
         "kultura"
       ],
       "activityCategories": [],
-      "signals": [
-        "oktatas",
-        "neptanc",
-        "szinhaz",
-        "media",
-        "egyhaz",
-        "diak",
-        "irodalom",
-        "muveszet"
-      ],
-      "pagesChecked": 3,
-      "checkedUrls": [
-        "https://europaclub.at/",
-        "https://europaclub.at/rolunk/europa-club-tortenete/",
-        "https://europaclub.at/de/kontakt/"
-      ],
+      "signals": [],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [],
       "flags": []
     },
@@ -1996,13 +1983,17 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
         "https://www.grazimagyaregyesuelet.at/magyar-katolikus-k%C3%B6z%C3%B6ss%C3%A9g-magyar-evang%C3%A9likus-gy%C3%BClekezet/",
-        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar",
-        "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
+        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
       "flags": []
     },
     {
@@ -2450,12 +2441,16 @@
         "irodalom",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 1,
       "checkedUrls": [
-        "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
         "https://hd.gorogkatolikus.hu/Magyar-gorogkatolikus-lelkeszseg-alakult-Becsben-2023-junius-06"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
       "flags": []
     },
     {
@@ -3563,7 +3558,7 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/?start=8",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         }
       ],
       "flags": []
@@ -3586,15 +3581,15 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/rolunk/az-egyesulet-bemutatasa",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         },
         {
           "url": "https://salzung.com/hu/rolunk/",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         },
         {
           "url": "https://salzung.com/hu",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         }
       ],
       "flags": []
@@ -3615,15 +3610,15 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/hirek/indul-a-brumi-ovi",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         },
         {
           "url": "https://salzung.com/hu",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         },
         {
           "url": "https://salzung.com/hu/rolunk/eves-beszamolo-2021",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         }
       ],
       "flags": []
@@ -3645,7 +3640,7 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/projektek/hatartalanul",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         }
       ],
       "flags": []
@@ -3669,7 +3664,7 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/projektek/igylettunkmagyarok",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         }
       ],
       "flags": [
@@ -3700,11 +3695,11 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/projektek/minikonyvtar/minikoenyvtar",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         },
         {
           "url": "https://salzung.com/hu/hirek/tervezett-programjaink-a-2021-es-evben",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         }
       ],
       "flags": []
@@ -3725,11 +3720,11 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/?start=8",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         },
         {
           "url": "https://salzung.com/hu/projektek/oktatas",
-          "error": "HTTP Error 404: Not Found"
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
         }
       ],
       "flags": []
@@ -4013,22 +4008,23 @@
         "neptanc"
       ],
       "signals": [
-        "oktatas",
         "nepzene",
         "media",
-        "egyhaz",
         "diak",
         "muveszet",
-        "sport",
-        "csalad"
+        "sport"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
-        "https://ungarball.at/",
         "https://volksgruppen.orf.at/v2/magyarok/stories/2694653/",
         "https://www.flickr.com/photos/vipach/55099423490"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://ungarball.at/",
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
+        }
+      ],
       "flags": []
     },
     {
@@ -4054,13 +4050,20 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 1,
       "checkedUrls": [
-        "https://ungarball.at/",
-        "https://ungarball.at/impressum",
         "https://www.kozpontiszovetseg.at/tagszervezetek"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://ungarball.at/",
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
+        },
+        {
+          "url": "https://ungarball.at/impressum",
+          "error": "<urlopen error [Errno 101] Network is unreachable>"
+        }
+      ],
       "flags": []
     },
     {
