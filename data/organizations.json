@@ -2174,13 +2174,6 @@
           "ingestEvents": false
         },
         {
-          "label": "AMAPED – korábbi rendezvényoldal; jelenleg 404",
-          "url": "https://amaped.at/rendezvenyek-2/",
-          "kind": "retired-calendar",
-          "scope": "self",
-          "ingestEvents": false
-        },
-        {
           "label": "AMAPED – hivatalos Facebook eseményforrás",
           "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
           "kind": "social-event-source",
@@ -2214,6 +2207,12 @@
         "memberships": [
           {
             "url": "https://kerekasztal.at/tagok/",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "calendarSources": [
+          {
+            "url": "https://amaped.at/rendezvenyek/",
             "checkedAt": "2026-12-11"
           }
         ]
@@ -2783,6 +2782,11 @@
           "label": "Délibáb – 2026-os aktuális programok",
           "url": "https://www.wukv.at/",
           "type": "official"
+        },
+        {
+          "label": "A módosított adat forrása",
+          "url": "https://www.delibab-becs.com/",
+          "type": "official"
         }
       ],
       "entityClass": "organization",
@@ -2802,12 +2806,29 @@
           "kind": "official-event-source",
           "scope": "self",
           "ingestEvents": true
+        },
+        {
+          "label": "Délibáb néptánccsoport – programok és beharangozók",
+          "url": "https://www.delibab-becs.com/",
+          "kind": "official-calendar",
+          "scope": "self",
+          "ingestEvents": false
         }
       ],
       "fieldEvidence": {
         "memberships": [
           {
             "url": "https://kerekasztal.at/tagok/",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "calendarSources": [
+          {
+            "url": "https://www.delibab-becs.com/",
+            "checkedAt": "2026-12-11"
+          },
+          {
+            "url": "https://www.wukv.at/",
             "checkedAt": "2026-12-11"
           }
         ]
@@ -3107,6 +3128,11 @@
           "label": "Rólunk.at – március 15-i ünnepség",
           "url": "https://rolunk.at/aktualis/a-haza-mi-magunk-vagyunk-marcius-15-i-unnepseg-magyarorszag-becsi-nagykovetsegen/",
           "type": "community-media"
+        },
+        {
+          "label": "A módosított adat forrása",
+          "url": "https://www.wukv.at/",
+          "type": "official"
         }
       ],
       "activities": [
@@ -3145,7 +3171,15 @@
       "entityClass": "group",
       "email": "wukv.delibab@gmail.com",
       "contactUrl": "https://www.wukv.at/",
-      "calendarSources": [],
+      "calendarSources": [
+        {
+          "label": "Délibáb – az anyaszervezet programoldala; külön Röppenj-naptár nem igazolt",
+          "url": "https://www.wukv.at/",
+          "kind": "parent-calendar",
+          "scope": "parent",
+          "ingestEvents": false
+        }
+      ],
       "affiliations": [
         {
           "organizationId": "delibab",
@@ -3161,7 +3195,15 @@
           "kind": "parent-profile",
           "ownership": "parent"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "calendarSources": [
+          {
+            "url": "https://www.wukv.at/",
+            "checkedAt": "2026-12-11"
+          }
+        ]
+      }
     },
     {
       "id": "kerekasztal",
@@ -4474,6 +4516,16 @@
           "label": "ORF Magyarok – a Népcsoportok Háza megnyitása és a BMKE költözése",
           "url": "https://volksgruppen.orf.at/magyarok/stories/3372794/",
           "type": "public-broadcaster"
+        },
+        {
+          "label": "A módosított adat forrása",
+          "url": "https://bukv.at/publikationen/orvideki-hirek/",
+          "type": "official"
+        },
+        {
+          "label": "A módosított adat forrása",
+          "url": "https://bukv.at/publikationen/orseg/",
+          "type": "official"
         }
       ],
       "categories": [
@@ -4555,8 +4607,32 @@
             "url": "https://kerekasztal.at/tagok/",
             "checkedAt": "2026-12-11"
           }
+        ],
+        "publicChannels": [
+          {
+            "url": "https://bukv.at/publikationen/orvideki-hirek/",
+            "checkedAt": "2026-12-11"
+          },
+          {
+            "url": "https://bukv.at/publikationen/orseg/",
+            "checkedAt": "2026-12-11"
+          }
         ]
-      }
+      },
+      "publicChannels": [
+        {
+          "label": "Őrvidéki Hírek – lapszámok",
+          "url": "https://bukv.at/publikationen/orvideki-hirek/",
+          "kind": "publication-archive",
+          "ownership": "self"
+        },
+        {
+          "label": "Őrség – kiadványarchívum",
+          "url": "https://bukv.at/publikationen/orseg/",
+          "kind": "publication-archive",
+          "ownership": "self"
+        }
+      ]
     },
     {
       "id": "vhs-burgenland",
@@ -4878,7 +4954,8 @@
         "levéltári és kutatási gyűjtemények gondozása",
         "magyar emigrációs és 1956-os dokumentumanyag megőrzése",
         "kulturális és tudományos programok",
-        "média- és információs szolgáltatások"
+        "média- és információs szolgáltatások",
+        "UMIZ4Kids: ingyenes felolvasó és együttolvasó mesék magyarul, németül és burgenlandi horvátul, külön szókincsgyakorlóval. Regisztráció nélkül használható."
       ],
       "targetGroups": [
         "burgenlandi és ausztriai magyar közösség",
@@ -4910,6 +4987,21 @@
           "label": "UMIZ – hivatalos Facebook",
           "url": "https://facebook.com/130421850314055",
           "type": "official-social"
+        },
+        {
+          "label": "A módosított adat forrása",
+          "url": "https://umiz.at/2026/11/16/16-umiz4kids-kinderbuchpraesentation-in-unterwart-2026/",
+          "type": "official"
+        },
+        {
+          "label": "A módosított adat forrása",
+          "url": "https://volksgruppen.orf.at/magyarok/stories/3380615/",
+          "type": "public-broadcaster"
+        },
+        {
+          "label": "A módosított adat forrása",
+          "url": "https://www.umiz4kids.at/",
+          "type": "official"
         }
       ],
       "email": "office@umiz.at",
@@ -4946,12 +5038,38 @@
           "url": "https://facebook.com/130421850314055",
           "kind": "facebook",
           "ownership": "self"
+        },
+        {
+          "label": "UMIZ4Kids – online mesék és szókincsgyakorló",
+          "url": "https://www.umiz4kids.at/",
+          "kind": "online-resource",
+          "ownership": "self"
         }
       ],
       "fieldEvidence": {
         "memberships": [
           {
             "url": "https://kerekasztal.at/tagok/",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "activities": [
+          {
+            "url": "https://umiz.at/2026/11/16/16-umiz4kids-kinderbuchpraesentation-in-unterwart-2026/",
+            "checkedAt": "2026-12-11"
+          },
+          {
+            "url": "https://volksgruppen.orf.at/magyarok/stories/3380615/",
+            "checkedAt": "2026-12-11"
+          }
+        ],
+        "publicChannels": [
+          {
+            "url": "https://www.umiz4kids.at/",
+            "checkedAt": "2026-12-11"
+          },
+          {
+            "url": "https://umiz.at/2026/11/16/16-umiz4kids-kinderbuchpraesentation-in-unterwart-2026/",
             "checkedAt": "2026-12-11"
           }
         ]
@@ -15541,6 +15659,16 @@
           "label": "Land Burgenland – a Népcsoportok Házában működő szervezetek",
           "url": "https://www.burgenland.at/news-detail/lh-doskozil-laedt-bevoelkerung-zur-eroeffnung-des-jahrhundertprojekts-haus-der-volksgruppen/",
           "type": "government"
+        },
+        {
+          "label": "A módosított adat forrása",
+          "url": "https://www.radio-mora.at/blog/haus-der-volksgruppen-in-oberwart-feierlich-eroeffnet-ein-jahrhundertprojekt-fuer-das-burgenland/",
+          "type": "official"
+        },
+        {
+          "label": "A módosított adat forrása",
+          "url": "https://www.oberwart.gv.at/stadt/termine/detail/termin/radio-mora-fest-der-vielfalt",
+          "type": "institutional"
         }
       ],
       "calendarSources": [
@@ -15551,7 +15679,26 @@
           "scope": "self",
           "ingestEvents": false
         }
-      ]
+      ],
+      "serviceLocations": [
+        {
+          "city": "Oberwart / Felsőőr",
+          "label": "Felsőőri stúdió a Népcsoportok Házában",
+          "address": "Schulgasse 33, 7400 Oberwart, Ausztria"
+        }
+      ],
+      "fieldEvidence": {
+        "serviceLocations": [
+          {
+            "url": "https://www.radio-mora.at/blog/haus-der-volksgruppen-in-oberwart-feierlich-eroeffnet-ein-jahrhundertprojekt-fuer-das-burgenland/",
+            "checkedAt": "2026-12-11"
+          },
+          {
+            "url": "https://www.oberwart.gv.at/stadt/termine/detail/termin/radio-mora-fest-der-vielfalt",
+            "checkedAt": "2026-12-11"
+          }
+        ]
+      }
     },
     {
       "id": "magyar-gorogkatolikus-lelkeszseg-becs",
@@ -15680,8 +15827,23 @@
             "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
             "checkedAt": "2026-12-11"
           }
+        ],
+        "calendarSources": [
+          {
+            "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+            "checkedAt": "2026-12-11"
+          }
         ]
-      }
+      },
+      "calendarSources": [
+        {
+          "label": "VHS Spittal – egyéni nyelvóra, magyar választható; egyeztetett időpont",
+          "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
+          "kind": "official-course-page",
+          "scope": "self",
+          "ingestEvents": false
+        }
+      ]
     }
   ],
   "umbrellaOrganizations": [
