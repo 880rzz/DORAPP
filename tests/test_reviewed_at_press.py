@@ -27,7 +27,8 @@ class ReviewedAustriaPressTests(unittest.TestCase):
         main=json.loads((data/"articles.json").read_text())["articles"]
         mirror=json.loads((data/"countries/at/articles.json").read_text())["articles"]
         self.assertEqual(set(reviewed),{"svung","amaped","umiz","radio-mora","haus-der-volksgruppen-oberwart","meok-graz",
-            "barka-nepdalkor","szivarvany-gyermektanc","collegium-hungaricum-konyvtar"})
+            "barka-nepdalkor","szivarvany-gyermektanc","collegium-hungaricum-konyvtar",
+            "becsi-magyar-munkasegylet","kicsi-svung","gimi-svung"})
         for entity,rows in reviewed.items():
             self.assertEqual(main[entity][:len(rows)],rows)
             self.assertEqual(mirror[entity][:len(rows)],rows)
