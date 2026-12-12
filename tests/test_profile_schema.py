@@ -57,6 +57,7 @@ class ProfileSchemaTests(unittest.TestCase):
                 {"url": "https://facebook.com/parent", "ownership": "parent"},
                 {"url": "https://example.test/news", "ownership": "independent"},
                 {"url": "https://example.test/tickets", "ownership": "self", "kind": "ticketing-profile"},
+                {"url": "https://example.test/archive", "ownership": "self", "kind": "official-program-archive"},
                 {"url": "https://facebook.com/my-org/posts/1", "ownership": "self"},
                 {"url": "https://instagram.com/my-org", "ownership": "self"},
                 {"url": "https://example.test"},
