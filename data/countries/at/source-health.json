@@ -1,22 +1,26 @@
 {
-  "updated": "2026-12-12T14:09:04.552867+00:00",
+  "updated": "2026-12-12T14:18:10.542598+00:00",
   "sources": [
     {
       "organizationId": "alsoori-katolikus",
       "source": "https://www.martinus.at/pfarre/1127/kalender",
-      "checkedAt": "2026-12-12T14:08:27.064047+00:00",
-      "status": "rate-limited",
+      "checkedAt": "2026-12-12T14:17:30.391599+00:00",
+      "status": "partial",
       "eventsFound": 0,
-      "pagesChecked": 0,
-      "detailPagesAttempted": 0,
-      "detailCandidatesFound": 0,
-      "detailIssues": {},
-      "error": "HTTP Error 429: Too Many Requests"
+      "pagesChecked": 1,
+      "detailPagesAttempted": 3,
+      "detailCandidatesFound": 40,
+      "detailIssues": {
+        "detail-budget": 28,
+        "site-blocked": 2,
+        "rate-limited": 1,
+        "rate-limited-deferred": 9
+      }
     },
     {
       "organizationId": "amaped",
       "source": "https://amaped.at/rendezvenyek/",
-      "checkedAt": "2026-12-12T14:08:17.626272+00:00",
+      "checkedAt": "2026-12-12T14:17:20.827245+00:00",
       "status": "partial",
       "eventsFound": 0,
       "pagesChecked": 13,
@@ -29,7 +33,7 @@
     {
       "organizationId": "becsi-magyar-iskola",
       "source": "https://www.magyariskola.at/esemenyek",
-      "checkedAt": "2026-12-12T14:08:17.618815+00:00",
+      "checkedAt": "2026-12-12T14:17:20.822191+00:00",
       "status": "ok-events",
       "eventsFound": 3,
       "pagesChecked": 7,
@@ -40,7 +44,7 @@
     {
       "organizationId": "bukv",
       "source": "https://bukv.at/hu/veranstaltungen-hu/",
-      "checkedAt": "2026-12-12T14:08:22.809768+00:00",
+      "checkedAt": "2026-12-12T14:17:25.351422+00:00",
       "status": "partial",
       "eventsFound": 0,
       "pagesChecked": 3,
@@ -53,7 +57,7 @@
     {
       "organizationId": "collegium-hungaricum-wien",
       "source": "https://culture.hu/hu/wien/esemenyek",
-      "checkedAt": "2026-12-12T14:08:29.742885+00:00",
+      "checkedAt": "2026-12-12T14:17:36.457234+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 2,
@@ -64,7 +68,7 @@
     {
       "organizationId": "cserkesz-72",
       "source": "https://cserkesz.at/programok/",
-      "checkedAt": "2026-12-12T14:08:17.617836+00:00",
+      "checkedAt": "2026-12-12T14:17:20.821290+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 5,
@@ -75,7 +79,7 @@
     {
       "organizationId": "cserkesz-80",
       "source": "https://wels.cserkesz.eu/programok/",
-      "checkedAt": "2026-12-12T14:08:25.595438+00:00",
+      "checkedAt": "2026-12-12T14:17:28.401378+00:00",
       "status": "partial",
       "eventsFound": 13,
       "pagesChecked": 13,
@@ -88,7 +92,7 @@
     {
       "organizationId": "delibab",
       "source": "https://www.wukv.at/",
-      "checkedAt": "2026-12-12T14:08:19.309032+00:00",
+      "checkedAt": "2026-12-12T14:17:22.461922+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 2,
@@ -99,18 +103,19 @@
     {
       "organizationId": "europa-club",
       "source": "https://europaclub.at/",
-      "checkedAt": "2026-12-12T14:08:19.272245+00:00",
-      "status": "ok-no-structured-event",
+      "checkedAt": "2026-12-12T14:17:22.104737+00:00",
+      "status": "error",
       "eventsFound": 0,
-      "pagesChecked": 1,
+      "pagesChecked": 0,
       "detailPagesAttempted": 0,
       "detailCandidatesFound": 0,
-      "detailIssues": {}
+      "detailIssues": {},
+      "error": "Remote end closed connection without response"
     },
     {
       "organizationId": "evangelikus-gyulekezet",
       "source": "https://www.evangelikus-at.com/",
-      "checkedAt": "2026-12-12T14:08:20.248416+00:00",
+      "checkedAt": "2026-12-12T14:17:23.359579+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -121,7 +126,7 @@
     {
       "organizationId": "evangelikus-gyulekezet",
       "source": "https://www.evangelikus-at.com/istentiszteleteink",
-      "checkedAt": "2026-12-12T14:08:19.882081+00:00",
+      "checkedAt": "2026-12-12T14:17:23.155198+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -132,7 +137,7 @@
     {
       "organizationId": "fecske-klub",
       "source": "https://fecskeklub.at/",
-      "checkedAt": "2026-12-12T14:08:17.622260+00:00",
+      "checkedAt": "2026-12-12T14:17:20.826238+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 2,
@@ -143,19 +148,23 @@
     {
       "organizationId": "felsoori-katolikus",
       "source": "https://www.martinus.at/pfarre/1122/kalender",
-      "checkedAt": "2026-12-12T14:08:27.542265+00:00",
-      "status": "rate-limited",
+      "checkedAt": "2026-12-12T14:17:32.111744+00:00",
+      "status": "partial",
       "eventsFound": 0,
-      "pagesChecked": 0,
-      "detailPagesAttempted": 0,
-      "detailCandidatesFound": 0,
-      "detailIssues": {},
-      "error": "HTTP Error 429: Too Many Requests"
+      "pagesChecked": 1,
+      "detailPagesAttempted": 2,
+      "detailCandidatesFound": 61,
+      "detailIssues": {
+        "detail-budget": 49,
+        "site-blocked": 1,
+        "rate-limited": 1,
+        "rate-limited-deferred": 10
+      }
     },
     {
       "organizationId": "femconnect-graz",
       "source": "https://femconnectgraz.at/events/",
-      "checkedAt": "2026-12-12T14:08:26.074719+00:00",
+      "checkedAt": "2026-12-12T14:17:28.705822+00:00",
       "status": "ok-events",
       "eventsFound": 2,
       "pagesChecked": 11,
@@ -166,7 +175,7 @@
     {
       "organizationId": "katolikus-salzburg",
       "source": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
-      "checkedAt": "2026-12-12T14:08:30.454896+00:00",
+      "checkedAt": "2026-12-12T14:17:39.838694+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -177,7 +186,7 @@
     {
       "organizationId": "katolikus-wien",
       "source": "https://katolikus.at/",
-      "checkedAt": "2026-12-12T14:08:22.122290+00:00",
+      "checkedAt": "2026-12-12T14:17:25.060987+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -188,7 +197,7 @@
     {
       "organizationId": "kozponti-szovetseg",
       "source": "https://www.kozpontiszovetseg.at/event-list",
-      "checkedAt": "2026-12-12T14:08:17.615596+00:00",
+      "checkedAt": "2026-12-12T14:17:20.819314+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 2,
@@ -199,7 +208,7 @@
     {
       "organizationId": "kultpult",
       "source": "https://kultpult.eu/",
-      "checkedAt": "2026-12-12T14:08:17.630230+00:00",
+      "checkedAt": "2026-12-12T14:17:20.827966+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 2,
@@ -210,7 +219,7 @@
     {
       "organizationId": "linzi-magyar-gyermekkonyvtar",
       "source": "https://vhskurs.linz.at/index.php?kathaupt=11&knr=26.8M730&kursname=Mehrsprachige+Kinderbuchlesungen",
-      "checkedAt": "2026-12-12T14:08:24.434052+00:00",
+      "checkedAt": "2026-12-12T14:17:27.731192+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -221,7 +230,7 @@
     {
       "organizationId": "mamut-musical",
       "source": "https://www.musicaltarsulat.at/",
-      "checkedAt": "2026-12-12T14:08:30.088968+00:00",
+      "checkedAt": "2026-12-12T14:17:39.396936+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -232,7 +241,7 @@
     {
       "organizationId": "oeius",
       "source": "https://www.oeius.at/hu/veranstaltungen",
-      "checkedAt": "2026-12-12T14:08:17.616556+00:00",
+      "checkedAt": "2026-12-12T14:17:20.820191+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 2,
@@ -243,7 +252,7 @@
     {
       "organizationId": "osztrak-magyar-tarsasag",
       "source": "https://goeu.at/",
-      "checkedAt": "2026-12-12T14:08:19.400164+00:00",
+      "checkedAt": "2026-12-12T14:17:22.495447+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -254,7 +263,7 @@
     {
       "organizationId": "reformatus-szolgalat",
       "source": "https://linz-hb.at/termine/",
-      "checkedAt": "2026-12-12T14:08:22.034400+00:00",
+      "checkedAt": "2026-12-12T14:17:24.776770+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -265,7 +274,7 @@
     {
       "organizationId": "reformatus-szolgalat",
       "source": "https://www.reformatus.at/events/2026/",
-      "checkedAt": "2026-12-12T14:08:20.331102+00:00",
+      "checkedAt": "2026-12-12T14:17:24.543540+00:00",
       "status": "ok-events",
       "eventsFound": 7,
       "pagesChecked": 13,
@@ -276,7 +285,7 @@
     {
       "organizationId": "svung",
       "source": "https://www.svung.at/show/aktualis-eloadasok/",
-      "checkedAt": "2026-12-12T14:08:17.617092+00:00",
+      "checkedAt": "2026-12-12T14:17:20.820736+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -287,7 +296,7 @@
     {
       "organizationId": "szent-istvan-bal",
       "source": "https://ungarball.at/",
-      "checkedAt": "2026-12-12T14:08:30.317312+00:00",
+      "checkedAt": "2026-12-12T14:17:39.478202+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -298,7 +307,7 @@
     {
       "organizationId": "vhs-burgenland",
       "source": "https://vhs-ungarn.at/hu/program/",
-      "checkedAt": "2026-12-12T14:08:23.467084+00:00",
+      "checkedAt": "2026-12-12T14:17:26.153256+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 7,
