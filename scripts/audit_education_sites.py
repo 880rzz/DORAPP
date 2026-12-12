@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import json,re,time,urllib.parse,urllib.request
+import hashlib,http.client,ipaddress,json,re,socket,time,urllib.error,urllib.parse,urllib.request
 from pathlib import Path
 from datetime import datetime,timezone
 from html import unescape
@@ -108,15 +108,157 @@ def audit(inst):
         row["error"]=msg[:220]
     return row
 
+
+# This is a separate reachability / change signal, never proof that course dates,
+# registration or availability have changed. The provider-site crawl is untouched.
+MAX_EVIDENCE_BYTES = 2_000_000
+EVIDENCE_MEDIA_TYPES = {"text/html", "application/xhtml+xml", "application/pdf"}
+
+
+def evidence_url(source):
+    if not isinstance(source, str):
+        return None
+    try:
+        if any(c.isspace() or ord(c) < 32 for c in source):
+            return None
+        parsed = urllib.parse.urlsplit(source)
+        host = parsed.hostname or ""
+        if (parsed.scheme != "https" or parsed.username is not None
+                or parsed.password is not None or parsed.port not in (443, None)
+                or "." not in host
+                or not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+", host)
+                or host.endswith((".localhost", ".local", ".lan", ".internal", ".invalid", ".test"))):
+            return None
+        try:
+            ipaddress.ip_address(host.rstrip("."))
+            return None  # Only public DNS hostnames, not IP-literal destinations.
+        except ValueError:
+            pass
+        if host.endswith("."):
+            return None
+        return urllib.parse.urlunsplit(("https", host, parsed.path or "/", parsed.query, ""))
+    except ValueError:
+        return None
+
+
+class EvidenceNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None  # A redirect is a review signal; never follow an unaudited target.
+
+
+def evidence_observation(url, resolve=socket.getaddrinfo, open_url=None):
+    if evidence_url(url) != url or url is None:
+        return {"status": "unsafe-url"}
+    try:
+        host = urllib.parse.urlsplit(url).hostname
+        addresses = {address[4][0] for address in resolve(host, 443, type=socket.SOCK_STREAM)}
+        if not addresses or any(not ipaddress.ip_address(address).is_global for address in addresses):
+            return {"status": "non-public-destination"}
+        opener = open_url or urllib.request.build_opener(EvidenceNoRedirect()).open
+        request = urllib.request.Request(url, headers={
+            "User-Agent": UA,
+            "Accept": "text/html,application/xhtml+xml,application/pdf",
+            "Accept-Encoding": "identity",
+        })
+        with opener(request, timeout=8) as response:
+            media = response.headers.get_content_type()
+            http_status = response.getcode()
+            result = {"httpStatus": http_status, "mediaType": media}
+            if http_status != 200:
+                return {**result, "status": "error"}
+            if media not in EVIDENCE_MEDIA_TYPES:
+                return {**result, "status": "unsupported-media-type"}
+            if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                return {**result, "status": "unsupported-content-encoding"}
+            # Read at most one byte beyond our ceiling to find oversized documents.
+            body = response.read(MAX_EVIDENCE_BYTES + 1)
+            if len(body) > MAX_EVIDENCE_BYTES:
+                return {**result, "status": "too-large"}
+            length = response.headers.get("Content-Length", "")
+            if not body or (length.isdecimal() and len(body) != int(length)):
+                return {**result, "status": "incomplete-response"}
+            return {**result, "status": "reachable", "sha256": hashlib.sha256(body).hexdigest()}
+    except urllib.error.HTTPError as ex:
+        # HTTPError may own an open response; do not read it, and do not retry rate limits.
+        ex.close()
+        if 300 <= ex.code < 400:
+            status = "redirect"
+        else:
+            status = {401: "site-blocked", 403: "site-blocked", 404: "not-found",
+                      410: "not-found", 429: "rate-limited"}.get(ex.code, "error")
+        return {"status": status, "httpStatus": ex.code}
+    except (OSError, ValueError, http.client.HTTPException):
+        return {"status": "network-error"}
+
+
+def evidence_record(url, observation, previous, now):
+    previous = previous if isinstance(previous, dict) and previous.get("url") == url else {}
+    row = {"url": url, "checkedAt": now, **observation}
+    last_digest = previous.get("lastSuccessfulSha256")
+    digest = observation.get("sha256")
+    if digest:
+        row["lastSuccessfulSha256"] = digest
+        row["lastSuccessfulFetchAt"] = now
+        row["lastChangedAt"] = now if last_digest and digest != last_digest else previous.get("lastChangedAt")
+        row["change"] = "first-observation" if not last_digest else "changed" if digest != last_digest else "unchanged"
+    else:
+        row["lastSuccessfulSha256"] = last_digest
+        row["lastSuccessfulFetchAt"] = previous.get("lastSuccessfulFetchAt")
+        row["lastChangedAt"] = previous.get("lastChangedAt")
+        row["change"] = "unknown"
+    return row
+
+
+def audit_evidence(insts, previous_rows, now, observe=evidence_observation):
+    """Deduplicate document URLs (PDF page anchors are not distinct requests)."""
+    groups = {}
+    urls = {evidence_url(x.get("sourceUrl")) for x in insts}
+    for url in sorted(urls - {None}):
+        groups.setdefault(urllib.parse.urlsplit(url).hostname, []).append(url)
+    previous = {}
+    for row in previous_rows:
+        prior = row.get("sourceEvidence") or {}
+        u = prior.get("url")
+        if u:
+            previous[u] = prior
+
+    def observe_host(host_urls):
+        rows = {}
+        for i, url in enumerate(host_urls):
+            if i:
+                time.sleep(0.25)
+            rows[url] = evidence_record(url, observe(url), previous.get(url), now)
+        return rows
+
+    checked = {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for host_result in pool.map(observe_host, groups.values()):
+            checked.update(host_result)
+    return {
+        inst["id"]: checked[url] if (url := evidence_url(inst.get("sourceUrl"))) else
+        {"url": None, "checkedAt": now, "status": "unsafe-url" if inst.get("sourceUrl") else "no-source",
+         "change": "unknown", "lastSuccessfulSha256": None, "lastSuccessfulFetchAt": None, "lastChangedAt": None}
+        for inst in insts
+    }
+
+
 def main():
     db=json.loads(EDU.read_text(encoding="utf-8"))
+    institutions=db.get("institutions", [])
+    previous=json.loads(OUT.read_text(encoding="utf-8")).get("sites", []) if OUT.exists() else []
     rows=[]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futures=[pool.submit(audit,x) for x in db.get("institutions",[])]
+        futures=[pool.submit(audit,x) for x in institutions]
         for f in as_completed(futures): rows.append(f.result())
     rows.sort(key=lambda x:x["id"])
+    checks=audit_evidence(institutions, previous, datetime.now(timezone.utc).isoformat())
+    for row in rows:
+        row["sourceEvidence"]=checks[row["id"]]
     now=datetime.now(timezone.utc).isoformat()
-    OUT.write_text(json.dumps({"updated":now,"sites":rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    methodology="Canonical source reachability and bounded HTML/PDF byte comparison only; not verification of course dates, enrolment or availability."
+    OUT.write_text(json.dumps({"updated":now,"sourceEvidenceMethod":methodology,"sites":rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("evidence_reachable=",sum(x["sourceEvidence"]["status"]=="reachable" for x in rows),
+          "evidence_bytes_changed=",sum(x["sourceEvidence"]["change"]=="changed" for x in rows))
     print("institutions=",len(rows),
           "relevant=",sum(x["status"]=="relevant-content-found" for x in rows),
           "no_relevant=",sum(x["status"]=="reachable-no-relevant-keywords" for x in rows),
