@@ -138,7 +138,13 @@ jobs:
           PY
 
           grep -Fq 'design-editorial.css?v=atlas-20261205-1' "${work}/index.html"
-          grep -Fq 'discovery-home.css?v=atlas-20261205-1' "${work}/index.html"
+          # Bind the homepage stylesheet version to the release, not to an old cache key.
+          git show "$RELEASE_SHA:index.html" > "$work/expected-index.html"
+          homepage_css_re='href="discovery-home\.css\?v=atlas-[a-zA-Z0-9-]+"'
+          grep -Eo "$homepage_css_re" "$work/expected-index.html" > "$work/expected-homepage-css-link"
+          grep -Eo "$homepage_css_re" "$work/index.html" > "$work/live-homepage-css-link"
+          test "$(wc -l < "$work/expected-homepage-css-link")" -eq 1
+          cmp "$work/expected-homepage-css-link" "$work/live-homepage-css-link"
           grep -Fq 'data-atlas-view="map"' "${work}/index.html"
           grep -Fq 'data-atlas-view="list"' "${work}/index.html"
           grep -Fq 'id="discoveryFiltersToggle"' "${work}/index.html"
