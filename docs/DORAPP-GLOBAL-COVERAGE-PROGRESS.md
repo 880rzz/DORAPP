@@ -65,3 +65,9 @@ A [meglévő gyűjtési szabályrendszer](GLOBAL-DIASPORA-RESEARCH-HANDOFF-2026-
 
 - BA +2: a szarajevói HUM és a Banja Luka-i Magyar Szó különálló szervezetek, az Új Dobos kiadása közös tevékenység. A neveket, a működési városokat és az aktivitást saját honlapok, 2026-os intézményi programok és a Kőrösi Csoma Sándor Program partneroldalai támasztják alá. Városszintű elhelyezés; nincs magánelérhetőség, eseményimport vagy lezárt országstátusz.
 - A december 11-i 02:51 UTC-s forráspróba 422 szervezetből 258-hoz talált rögzített eseményforrást. A 288 próbált URL-ből 255 válaszolt. Ez forráselérhetőség, nem teljes körű esemény- vagy adatlap-ellenőrzés.
+
+## 2026-12-12 — Bajorországi magyar oktatás
+
+- A Müncheni Magyar Intézet Egyesület 2026/27-es tájékoztatója öt működő oktatási egységet ír le: München, Nürnberg, Burghausen, Regensburg és Passau. A konzuli modellhez a Müncheni Főkonzulátus tájékoztatója ad hátteret. A telephelyek nem külön fenntartók; Burghausenben három foglalkozási helyszín, Passauban a baba-mama és az iskolai helyszín külön szerepel. A két nyelvű forrás eltérő órarendi részleteit nem vettük át az eseménynaptárba.
+- Németország továbbra is kutatás alatt; az öt adatlap a német országoldali oktatási listához tartozik, az országos kereső és a sitemap meglévő beválasztási szabályai változatlanok. Publikálást az éles országoldalon és az öt adatlapon kell visszaellenőrizni.
+- A december 12-i 02:51 UTC-s éles forráspróba: 425 szervezetből 259-hez rendelhető nyilvántartott eseményforrás, 166-hoz még nem; a 288 egyedi próbált URL-ből 253 válaszolt. Ez forráselérhetőség, nem teljes körű adatlap- vagy eseménytartalmi ellenőrzés. A két boszniai adatlap, az országoldal, a kereső és a sitemap ezen a napon élesben visszaellenőrizve.
