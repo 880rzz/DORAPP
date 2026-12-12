@@ -70,7 +70,7 @@ def same_entity_urls(item, wiki):
     own_channels = [
         ch.get("url") for ch in channels
         if ch.get("ownership") == "self"
-        and ch.get("kind") not in {"ticketing-profile", "historical-email", "media-profile"}
+        and ch.get("kind") not in {"ticketing-profile", "historical-email", "media-profile", "official-program-archive"}
     ]
     linked = [*wiki, *(item.get(k) for k in ("facebook", "instagram", "youtube", "linkedin")), *own_channels]
     return [
