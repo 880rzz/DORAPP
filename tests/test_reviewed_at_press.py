@@ -26,7 +26,8 @@ class ReviewedAustriaPressTests(unittest.TestCase):
         reviewed=read_reviewed(x["id"] for x in orgs)
         main=json.loads((data/"articles.json").read_text())["articles"]
         mirror=json.loads((data/"countries/at/articles.json").read_text())["articles"]
-        self.assertEqual(set(reviewed),{"svung","amaped","umiz","radio-mora","haus-der-volksgruppen-oberwart","meok-graz"})
+        self.assertEqual(set(reviewed),{"svung","amaped","umiz","radio-mora","haus-der-volksgruppen-oberwart","meok-graz",
+            "barka-nepdalkor","szivarvany-gyermektanc","collegium-hungaricum-konyvtar"})
         for entity,rows in reviewed.items():
             self.assertEqual(main[entity][:len(rows)],rows)
             self.assertEqual(mirror[entity][:len(rows)],rows)
