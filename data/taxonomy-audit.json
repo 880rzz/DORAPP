@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-13T05:19:04.239848+00:00",
+  "updated": "2026-12-13T09:06:29.744258+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 359,
+    "organizationPagesChecked": 368,
     "education": 148,
     "educationFlags": 0,
     "events": 60,
@@ -126,22 +126,22 @@
       ],
       "activityCategories": [],
       "signals": [
-        "egyhaz"
+        "media",
+        "egyhaz",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.martinus.at/"
+      ],
       "errors": [
         {
-          "url": "https://www.martinus.at/",
-          "error": "<urlopen error timed out>"
-        },
-        {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/unterwart",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -1575,15 +1575,15 @@
       "errors": [
         {
           "url": "https://www.martinus.at/pfarre/1122",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -2022,17 +2022,13 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
         "https://www.grazimagyaregyesuelet.at/magyar-katolikus-k%C3%B6z%C3%B6ss%C3%A9g-magyar-evang%C3%A9likus-gy%C3%BClekezet/",
-        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar"
+        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar",
+        "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
       ],
-      "errors": [
-        {
-          "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-          "error": "<urlopen error timed out>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2107,16 +2103,14 @@
       "signals": [
         "egyhaz"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
+      ],
       "errors": [
         {
-          "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
-          "error": "<urlopen error timed out>"
-        },
-        {
           "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -2495,7 +2489,7 @@
       "errors": [
         {
           "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
-          "error": "<urlopen error timed out>"
+          "error": "HTTP Error 429: Too Many Requests"
         }
       ],
       "flags": []
@@ -3112,18 +3106,15 @@
         "oktatas",
         "enekkar",
         "egyhaz",
+        "diak",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 2,
       "checkedUrls": [
+        "https://evang.at/adressen/siget-in-der-wart/",
         "https://evang-bgld.at/ort/siget-in-der-wart/"
       ],
-      "errors": [
-        {
-          "url": "https://evang.at/adressen/siget-in-der-wart/",
-          "error": "The read operation timed out"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -3143,12 +3134,13 @@
         "media",
         "diak",
         "irodalom",
+        "sport",
         "csalad"
       ],
       "pagesChecked": 2,
       "checkedUrls": [
-        "https://bukv.at/volkstanzgruppe-siget-in-der-wart/",
-        "https://bukv.at/hu/oriszigeti-magyar-neptancegyuettes/"
+        "https://bukv.at/hu/oriszigeti-magyar-neptancegyuettes/",
+        "https://volksgruppen.orf.at/magyarok/stories/3021056/"
       ],
       "errors": [],
       "flags": []
@@ -4316,11 +4308,16 @@
         "enekkar",
         "szinhaz",
         "media",
+        "irodalom",
+        "muveszet",
+        "sport",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "checkedUrls": [
-        "https://bukv.at/kindervolkstanzgruppe-virgonc/"
+        "https://bukv.at/kindervolkstanzgruppe-virgonc/",
+        "https://volksgruppen.orf.at/magyarok/stories/3262351/",
+        "https://rolunk.at/fiatalok/gyere-be-rozsam-komm-herein-2/"
       ],
       "errors": [],
       "flags": []
@@ -4340,14 +4337,18 @@
         "enekkar",
         "szinhaz",
         "media",
+        "egyhaz",
         "diak",
         "irodalom",
+        "muveszet",
+        "sport",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
-        "https://bukv.at/volkstanzgruppe-virgonc/",
-        "https://bukv.at/hu/virgonc-neptanccsoport/"
+        "https://bukv.at/hu/virgonc-neptanccsoport/",
+        "https://hungarikum.at/hu/alsoor/",
+        "https://rolunk.at/fiatalok/hagyomanyos-tojasiras-alsoorott/"
       ],
       "errors": [],
       "flags": []
@@ -4458,11 +4459,16 @@
         "enekkar",
         "szinhaz",
         "media",
+        "egyhaz",
+        "muveszet",
+        "sport",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "checkedUrls": [
-        "https://bukv.at/musikensemble-warter-fantasie/"
+        "https://bukv.at/gruppen/musikensemble-warter-fantasie/",
+        "https://www.meinbezirk.at/oberwart/c-lokales/burgenland-ungarn-erobern-budapest_a3474396",
+        "https://www.meinbezirk.at/oberwart/c-regionauten-community/20-jahre-singkreis-des-burgenlaendisch-ungarischen-kulturvereins_a5655775"
       ],
       "errors": [],
       "flags": []
