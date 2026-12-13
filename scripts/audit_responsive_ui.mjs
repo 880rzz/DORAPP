@@ -280,6 +280,22 @@ await country.waitForFunction(()=>{
   const map=document.querySelector("#countrySubdivisionMap");
   return map?.contentDocument?.documentElement?.dataset?.dorappCountryMapBound==="true";
 },{timeout:15000});
+const mapShortcut=country.locator('.country-hero a[href="#terkep"]');
+const listShortcut=country.locator('.country-hero a[href="#kozossegek"]');
+report.interactions.austriaMapAndDirectoryShortcuts=await mapShortcut.isVisible() && await listShortcut.isVisible() &&
+  (await mapShortcut.textContent()).includes("Ausztria térképe") &&
+  (await listShortcut.textContent()).includes("A–Z");
+const organizationNames=await country.locator("#countryOrgGrid article h3").allTextContents();
+const huDirectoryOrder=new Intl.Collator("hu",{sensitivity:"base"});
+report.interactions.austriaDirectoryHungarianOrder=organizationNames.length>0 &&
+  organizationNames.every((name,i)=>i===0||huDirectoryOrder.compare(organizationNames[i-1],name)<=0);
+const noScriptCountry=await browser.newContext({javaScriptEnabled:false});
+const noScriptPage=await noScriptCountry.newPage();
+await noScriptPage.goto(base+"/countries/at/",{waitUntil:"domcontentloaded"});
+const staticOrganizationNames=await noScriptPage.locator("#countryOrgGrid article h3").allTextContents();
+report.interactions.austriaStaticDirectoryHungarianOrder=staticOrganizationNames.length===organizationNames.length &&
+  staticOrganizationNames.every((name,i)=>i===0||huDirectoryOrder.compare(staticOrganizationNames[i-1],name)<=0);
+await noScriptCountry.close();
 await country.locator("[data-country-map-zoom-in]").click();
 await country.waitForFunction(()=>document.querySelector(".country-map-viewport")?.classList.contains("is-zoomed"));
 report.interactions.countryMapZoom=await country.locator(".country-map-viewport").evaluate(element=>element.classList.contains("is-zoomed"));

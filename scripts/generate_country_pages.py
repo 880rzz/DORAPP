@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, html, unicodedata
+import json, html, subprocess, unicodedata
 from datetime import datetime
 from pathlib import Path
 import pycountry
@@ -126,7 +126,8 @@ def map_html(iso, regions, counts):
         for key,label,map_name,map_regions,map_label in regions
     )
     svg=ROOT/"assets"/"maps"/f"{iso}.svg"
-    actual=(f'<div class="country-map-interactive"><div class="country-map-toolbar" aria-label="Térkép nagyítása"><button type="button" data-country-map-zoom-out aria-label="Kicsinyítés">−</button><button type="button" data-country-map-zoom-in aria-label="Nagyítás">+</button><button type="button" data-country-map-reset aria-label="Térkép alaphelyzet">↺</button><span data-country-map-status aria-live="polite">100%</span></div><div class="country-map-viewport"><object id="countrySubdivisionMap" class="country-subdivision-map" data="../../assets/maps/{esc(iso)}.svg" type="image/svg+xml" aria-label="{esc(iso.upper())} tartományi térképe"></object></div></div>' if svg.exists() else '')
+    map_label = "Ausztria tartományi térképe" if iso == "at" else f"{iso.upper()} tartományi térképe"
+    actual=(f'<div class="country-map-interactive"><div class="country-map-toolbar" aria-label="Térkép nagyítása"><button type="button" data-country-map-zoom-out aria-label="Kicsinyítés">−</button><button type="button" data-country-map-zoom-in aria-label="Nagyítás">+</button><button type="button" data-country-map-reset aria-label="Térkép alaphelyzet">↺</button><span data-country-map-status aria-live="polite">100%</span></div><div class="country-map-viewport"><object id="countrySubdivisionMap" class="country-subdivision-map" data="../../assets/maps/{esc(iso)}.svg" type="image/svg+xml" aria-label="{esc(map_label)}"></object></div></div>' if svg.exists() else '')
     legend = ("A szám a nyilvántartott közösségek, programszervezők és magyar szolgáltatást nyújtó osztrák intézmények adatlapjait együtt mutatja. A rendszeres foglalkozások nem számítanak külön."
               if iso == "at" else "A szám az ellenőrzött civil és hivatalos magyar szervezetek együttes darabszáma.")
     return (
@@ -165,7 +166,7 @@ def country_research_html(org_data):
         +'</div></section>'
     )
 
-def org_cards(orgs, names):
+def org_cards(orgs, names, iso=""):
     rows=[o for o in orgs if o.get("entityClass")!="activity" and o.get("id") and o.get("name")]
     if not rows:
         return '<div id="countryOrgGrid" class="cards"></div><div id="countryOrgEmpty" class="empty">Jelenleg nincs publikálható, ellenőrzött szervezeti rekord.</div>'
@@ -189,7 +190,22 @@ def org_cards(orgs, names):
             f'{calendar_note}<div class="links"><a href="organizations/{esc(o.get("id"))}.html">Teljes adatlap →</a>{"".join(socials[:3])}</div>'
             '</article>'
         )
-    return '<div id="countryOrgGrid" class="cards">'+"".join(one(o) for o in sorted(rows,key=lambda x:str(x.get("name","")).casefold()))+'</div><div id="countryOrgEmpty" class="empty" hidden>Nincs a szűrésnek megfelelő szervezet.</div>'
+    if iso == "at":
+        # Match country.js before hydration, including Hungarian accents and digraphs.
+        order = subprocess.run(
+            ["node", "-e", """
+const names = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+const collator = new Intl.Collator("hu", {sensitivity: "base"});
+process.stdout.write(JSON.stringify(names.map((_, i) => i)
+    .sort((a, b) => collator.compare(names[a], names[b]))));
+"""],
+            input=json.dumps([str(o["name"]) for o in rows]),
+            capture_output=True, text=True, encoding="utf-8", check=True,
+        )
+        rows = [rows[i] for i in json.loads(order.stdout)]
+    else:
+        rows = sorted(rows, key=lambda x: str(x.get("name", "")).casefold())
+    return '<div id="countryOrgGrid" class="cards">'+ "".join(one(o) for o in rows) +'</div><div id="countryOrgEmpty" class="empty" hidden>Nincs a szűrésnek megfelelő szervezet.</div>'
 
 def edu_cards(edus, names):
     rows=[e for e in edus if e.get("id") and e.get("name")]
@@ -295,13 +311,17 @@ for country in registry.get("countries",[]):
 
     map_description = ("Válassz tartományt. A szám a nyilvántartott közösségi és intézményi adatlapokat mutatja, nem a teljes helyi magyar közösségi életet."
                        if iso == "at" else "Válassz tartományt / első szintű régiót. A szám mutatja, hány ellenőrzött magyar szervezetet tartunk nyilván ott.")
+    map_heading = "Ausztria tartományai" if iso == "at" else "Hol keresel?"
+    directory_order = " Név szerint, A–Z sorrendben." if iso == "at" else ""
+    hero_links = ('<div class="hero-actions"><a class="btn primary" href="#terkep">Ausztria térképe</a>'
+                  '<a class="btn" href="#kozossegek">Szervezetek A–Z</a></div>') if iso == "at" else ""
     if True:  # All registry countries receive a consistent country directory.
         status_banner="" if indexable else '<div class="country-status-banner"><strong>Az ország adatbázisa még épül.</strong> Az itt látható rekordok ellenőrzöttek, de a területi lefedettség még nem teljes.</div>'
         body_sections=(
             status_banner+
             search_html(name)+
-            f'<section id="terkep" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Területi térkép</div><h2>Hol keresel?</h2><p>{map_description}</p></div><button id="countryAllRegions" class="text-btn" type="button">Egész ország</button></div>{map_html(iso,regions,region_counts)}<div id="countryMapSummary" class="state-summary" aria-live="polite"></div></div></section>'+
-            f'<section id="kozossegek" class="section muted"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Közösségek</div><h2>Szervezetek és közösségek</h2><p>Ellenőrzött bemutatkozások, közvetlen szervezeti adatlapok és hivatalos elérhetőségek.</p></div></div><div id="countryOrgCount" class="result-count"></div>{org_cards(orgs,division_names)}</div></section>'+ 
+            f'<section id="terkep" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Területi térkép</div><h2>{map_heading}</h2><p>{map_description}</p></div><button id="countryAllRegions" class="text-btn" type="button">Egész ország</button></div>{map_html(iso,regions,region_counts)}<div id="countryMapSummary" class="state-summary" aria-live="polite"></div></div></section>'+
+            f'<section id="kozossegek" class="section muted"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Közösségek</div><h2>Szervezetek és közösségek</h2><p>Ellenőrzött bemutatkozások, közvetlen szervezeti adatlapok és hivatalos elérhetőségek.{directory_order}</p></div></div><div id="countryOrgCount" class="result-count"></div>{org_cards(orgs,division_names,iso)}</div></section>'+
             f'<section id="oktatas" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Magyar oktatás</div><h2>Oktatási lehetőségek</h2><p>Magyar iskolák, óvodák, hétvégi és online oktatási lehetőségek ellenőrzött forrásokból.</p></div></div><div id="countryEducationCount" class="result-count"></div>{edu_cards(edus,division_names)}</div></section>'+ 
             f'<section id="programok" class="section muted"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Programnaptár</div><h2>Közelgő programok</h2><p>Csak ellenőrzött dátummal, magyar vonatkozással és forráshivatkozással rendelkező program jelenik meg.</p></div></div><div id="countryEventCount" class="result-count"></div>{event_cards(events,division_names)}</div></section>'+
             burgenland_service_guide(iso)+
@@ -329,7 +349,7 @@ for country in registry.get("countries",[]):
     directory_label = "nyilvántartott közösségi és intézményi adatlap" if iso == "at" else "ellenőrzött szervezet"
     education_label = "oktatási lehetőség" if iso == "at" else "oktatási rekord"
     research_label = "Országos áttekintés készült; a címtár folyamatosan bővül" if iso == "at" and status == "reviewed" else esc(status)
-    doc=f'''<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="author" content="Központi Szövetség"><meta name="robots" content="{robots}"><link rel="canonical" href="{canonical}"><link rel="alternate" type="text/plain" href="../../llms.txt" title="LLM információ"><meta property="og:type" content="website"><meta property="og:site_name" content="DORAPP"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="../../styles.css?v={country_css_version}"><link rel="stylesheet" href="/design-editorial.css?v=atlas-20261205-1"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body data-country="{esc(iso)}"><a class="skip" href="#content">Ugrás a tartalomhoz</a><header class="topbar"><div class="wrap navrow"><a class="brand" href="../../"><span class="mark">HU</span><span>DORAPP</span></a><nav>{nav_links}</nav></div></header><main id="content"><section class="hero country-hero"><div class="wrap"><div class="eyebrow">DORAPP · {iso.upper()}</div><h1>{esc(name)} <span>magyar közösségei</span></h1><p class="lead">{counts.get("organizations",0)} {directory_label} · {counts.get("education",0)} {education_label} · {counts.get("events",0)} program a jelenlegi adatállapot szerint.</p><p class="hero-proof"><strong>Forrásalapú rendszer.</strong> Kutatási állapot: {research_label}.</p></div></section>{body_sections}</main><footer><div class="wrap footer-grid"><div><b>DORAPP</b><p>Forrásalapú magyar diaszpóra-címtár és programnaptár.</p></div><div><a href="../../forrasok.html">Források és módszertan</a><br><a href="../../adatminoseg.html">Adatminőség</a></div><div><a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a></div><div class="site-credit">A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:marketing@kozpontiszovetseg.at">marketing@kozpontiszovetseg.at</a></div></div></footer><script src="../../country.js?v={country_js_version}" defer></script><script src="../../ui.js?v=atlas-20261205-1" defer></script></body></html>'''
+    doc=f'''<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="author" content="Központi Szövetség"><meta name="robots" content="{robots}"><link rel="canonical" href="{canonical}"><link rel="alternate" type="text/plain" href="../../llms.txt" title="LLM információ"><meta property="og:type" content="website"><meta property="og:site_name" content="DORAPP"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="../../styles.css?v={country_css_version}"><link rel="stylesheet" href="/design-editorial.css?v=atlas-20261205-1"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body data-country="{esc(iso)}"><a class="skip" href="#content">Ugrás a tartalomhoz</a><header class="topbar"><div class="wrap navrow"><a class="brand" href="../../"><span class="mark">HU</span><span>DORAPP</span></a><nav>{nav_links}</nav></div></header><main id="content"><section class="hero country-hero"><div class="wrap"><div class="eyebrow">DORAPP · {iso.upper()}</div><h1>{esc(name)} <span>magyar közösségei</span></h1><p class="lead">{counts.get("organizations",0)} {directory_label} · {counts.get("education",0)} {education_label} · {counts.get("events",0)} program a jelenlegi adatállapot szerint.</p><p class="hero-proof"><strong>Forrásalapú rendszer.</strong> Kutatási állapot: {research_label}.</p>{hero_links}</div></section>{body_sections}</main><footer><div class="wrap footer-grid"><div><b>DORAPP</b><p>Forrásalapú magyar diaszpóra-címtár és programnaptár.</p></div><div><a href="../../forrasok.html">Források és módszertan</a><br><a href="../../adatminoseg.html">Adatminőség</a></div><div><a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a></div><div class="site-credit">A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:marketing@kozpontiszovetseg.at">marketing@kozpontiszovetseg.at</a></div></div></footer><script src="../../country.js?v={country_js_version}" defer></script><script src="../../ui.js?v=atlas-20261205-1" defer></script></body></html>'''
     (out/"index.html").write_text(doc,encoding="utf-8")
 
 print(f"Generated {len(registry.get('countries',[]))} country routes")
