@@ -14,12 +14,9 @@
 .expandable[open] summary span:after{content:"Kevesebb";font-size:.92rem}
 .expandable p{margin:0!important}
 .text-btn[hidden]{display:none!important}
-#terkep{background:#fff}
-#szervezetek{background:var(--soft)}
-#oktatas{background:#fff}
-#naptar{background:var(--soft)}
-#tudasoldalak{background:#fff}
-#nagy-szervezetek{background:var(--soft)}
+/* Legacy surface fallbacks; the editorial theme owns chapter backgrounds. */
+:where(#terkep,#oktatas,#tudasoldalak){background:#fff}
+:where(#szervezetek,#naptar,#nagy-szervezetek){background:var(--soft)}
 #szervezetek .card,#naptar .event,#nagy-szervezetek .umbrella-card{background:#fff}
 #oktatas .card,#tudasoldalak .membership{background:var(--soft)}
 .membership{transition:background .18s ease,border-color .18s ease}

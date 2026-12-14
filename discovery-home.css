@@ -128,7 +128,13 @@
 .discovery-disclosure-icon::after { content:"+" }
 .discovery-disclosure[open] > summary .discovery-disclosure-icon::after { content:"−" }
 .discovery-disclosure > summary:hover span:first-child { text-decoration:underline; text-underline-offset:.18em }
-.discovery-disclosure :where(.global-organizations-section,.global-calendar-section) { background:transparent; padding:20px 0 26px }
+/* Quiet when closed; only the expanded directory receives a tinted surface. */
+.discovery-disclosure > :is(#szervezetek,#programnaptar) {
+  border:0; border-top:1px solid var(--surface-seam);
+  padding:clamp(16px,2.4vw,30px) clamp(8px,2.4vw,30px);
+}
+.discovery-disclosure > #szervezetek { background:var(--surface-directory) }
+.discovery-disclosure > #programnaptar { background:var(--surface-context) }
 .discovery-other { display:flex; flex-wrap:wrap; gap:4px 24px; color:var(--atlas-link); margin:8px 0 0; font-size:.85rem }
 .discovery-other a { color:inherit; display:inline-flex; min-height:44px; align-items:center }
 
