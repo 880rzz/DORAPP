@@ -241,9 +241,6 @@ footer:has(.footer-compact) { padding-block:14px 18px }
 .footer-nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 16px; max-inline-size:100% }
 .footer-nav a:any-link,.footer-nav .consent-settings { font-size:.875rem; font-style:normal; text-underline-offset:.2em }
 .footer-nav a:any-link::after { content:none }
-@media (max-width:760px) {
-  body:has(.whatsapp-fab) .footer-compact { padding-inline-end:54px }
-}
 
 .site-credit a { display:inline; min-height:0 }
 .consent-banner { border-color:var(--input-line); border-radius:var(--radius); background:var(--panel); box-shadow:0 6px 20px rgb(24 63 53 / .1); backdrop-filter:none }

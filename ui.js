@@ -208,7 +208,9 @@
     link.setAttribute("aria-label","Írj nekünk WhatsAppon");
     link.title="Írj nekünk WhatsAppon";
     link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M5 17.4 3.6 21l3.9-1.1A9 9 0 1 0 5 17.4Z"/><path fill="currentColor" d="M9.3 7.4c-.5-.2-1 .1-1.3.5-.6.7-.7 1.7-.3 2.7.7 2 2.7 4 4.7 5 .9.4 2 .6 2.8-.1.4-.3.7-.8.6-1.3-.1-.2-.3-.3-.5-.4l-1.7-.8c-.2-.1-.4 0-.6.2l-.6.7c-1.3-.6-2.2-1.6-2.8-2.8l.6-.7c.2-.2.2-.4.1-.6L9.7 8c-.1-.3-.2-.5-.4-.6Z"/></svg>';
-    document.body.appendChild(link);
+    // Place the shortcut immediately before the footer so its sticky position
+    // returns to the document flow before it can cover any footer control.
+    document.querySelector("footer").before(link);
   }
 
   const FIT_TEXT_SELECTOR=".card h3,.global-organization-row h3,.global-event-card h3,.article-card strong,.directory-result strong,.country-region-button span";
