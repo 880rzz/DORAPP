@@ -9,6 +9,8 @@
   --paper:#EEE9DF; --soft:#EBE6DC; --line:#CCC5B7; --input-line:#858878;
   --mist:#F0EDE6; --sage:#E7ECE3; --lilac:#F0EDE6; --cloud:#F7F4ED;
   --panel:#FAF8F2; --panel-radius:8px; --panel-shadow:none;
+  --surface-reading:#FBF9F4; --surface-context:#EEF1EB; --surface-directory:#F0EBE1;
+  --surface-seam:#DED9CC;
   --atlas-ink:var(--accent); --atlas-link:var(--accent); --atlas-muted:#525E55;
   --map-reviewed:#8CA994; --map-progress:#C9B58D; --map-untouched:#DDDCD5; --map-zero:#B97A6B;
   /* Local typefaces keep the interface independent of third-party font services. */
@@ -95,9 +97,23 @@ body[data-country] .hero { contain:layout paint style }
 .organization-more,.directory-reset { background:var(--panel); border-color:var(--input-line); color:var(--text) }
 .text-btn { color:var(--atlas-link); text-underline-offset:.18em }
 .section,.global-organizations-section,.global-calendar-section { padding:var(--section-space) 0 }
-.section.muted,.muted,.global-organizations-section { background:var(--cloud) }
-body[data-country] :is(#kozossegek,#oktatas) { background:var(--cloud) }
-body[data-country] #programok { background:var(--lilac) }
+.muted { background:var(--cloud) }
+/* Readable chapter surfaces on generated profiles, guides and directories.
+   Count only visible chapter sections; filter cards and nested components
+   keep their own surfaces. Countries use stable colours by section purpose. */
+main > section.section:not(.directory-search) { background:var(--surface-reading) }
+main > section.section:nth-child(even of section.section:not(.directory-search,[hidden])) {
+  background:var(--surface-context);
+}
+main > section.section:not(.directory-search) ~ section.section:not(.directory-search) {
+  border-block-start:1px solid var(--surface-seam);
+}
+body[data-country] main > #terkep { background:var(--surface-reading) }
+body[data-country] main > #kozossegek { background:var(--surface-directory) }
+body[data-country] main > #oktatas { background:var(--surface-reading) }
+body[data-country] main > #programok { background:var(--surface-context) }
+.global-organizations-section { background:var(--surface-directory) }
+.global-calendar-section { background:var(--surface-context) }
 .section h2,.global-organization-head h2,.global-calendar-head h2 { font-size:var(--type-section); line-height:1.2; margin-block:6px 12px }
 .section h3 { font-size:var(--type-card); line-height:1.35; letter-spacing:-.012em; font-weight:650 }
 .section p,.section li { line-height:1.66 }
