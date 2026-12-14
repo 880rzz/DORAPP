@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-14T00:14:50.604185+00:00",
+  "updated": "2026-12-14T01:20:59.220041+00:00",
   "summary": {
     "organizations": 164,
-    "organizationFlags": 1,
-    "organizationPagesChecked": 371,
+    "organizationFlags": 2,
+    "organizationPagesChecked": 370,
     "education": 148,
     "educationFlags": 0,
     "events": 61,
@@ -1106,20 +1106,23 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "szinhaz",
         "media",
-        "irodalom",
-        "muveszet",
-        "csalad"
+        "irodalom"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
         "https://culture.hu/hu/wien",
-        "https://culture.hu/hu/wien/esemenyek",
         "https://culture.hu/de/wien/jubilaum"
       ],
-      "errors": [],
-      "flags": []
+      "errors": [
+        {
+          "url": "https://culture.hu/hu/wien/esemenyek",
+          "error": "The read operation timed out"
+        }
+      ],
+      "flags": [
+        "weak-source-signal:muveszet"
+      ]
     },
     {
       "id": "collegium-pazmanianum",
