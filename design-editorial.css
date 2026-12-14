@@ -179,6 +179,12 @@ body[data-country] main > #programok { background:var(--surface-context) }
 
 .directory-search,.country-map-board,.country-status-banner,.state-summary,.empty { border:1px solid var(--line); border-radius:var(--radius); background:var(--bg); box-shadow:none }
 .directory-search { padding:clamp(14px,2vw,22px); border-radius:var(--panel-radius); box-shadow:var(--panel-shadow) }
+/* Legend and live regional summary sit in bordered cells, not on their edges. */
+.country-map-legend,.state-summary { min-inline-size:0; overflow-wrap:anywhere; padding:clamp(12px,1.8vw,20px) }
+.country-map-legend { display:grid; gap:5px; line-height:1.55 }
+.country-map-legend span { align-items:flex-start }
+.country-map-legend i { flex:0 0 12px; margin-block-start:.26em }
+
 .directory-search-grid,.global-organization-filters,.global-calendar-filters { gap:12px }
 .directory-search-grid label,.global-organization-filters label,.global-calendar-filters label { color:var(--atlas-muted); font-size:.82rem }
 .directory-search input,.directory-search select,.global-organization-filters input,.global-organization-filters select,.global-calendar-filters input,.global-calendar-filters select,.searchbox input,.education-filters input,.education-filters select,.calendar-filters input,.calendar-filters select,.activity-filters input,.activity-filters select,.org-filters select {
@@ -229,6 +235,16 @@ footer a:hover { color:var(--atlas-link) }
 .footer-grid { gap:20px; color:var(--atlas-muted) }
 .footer-grid > * { min-width:0; overflow-wrap:anywhere }
 .footer-grid a { max-width:100%; overflow-wrap:anywhere }
+footer:has(.footer-compact) { padding-block:14px 18px }
+.footer-grid.footer-compact { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 24px }
+.footer-name { color:var(--atlas-ink); letter-spacing:.045em }
+.footer-nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 16px; max-inline-size:100% }
+.footer-nav a:any-link,.footer-nav .consent-settings { font-size:.875rem; font-style:normal; text-underline-offset:.2em }
+.footer-nav a:any-link::after { content:none }
+@media (max-width:760px) {
+  body:has(.whatsapp-fab) .footer-compact { padding-inline-end:54px }
+}
+
 .site-credit a { display:inline; min-height:0 }
 .consent-banner { border-color:var(--input-line); border-radius:var(--radius); background:var(--panel); box-shadow:0 6px 20px rgb(24 63 53 / .1); backdrop-filter:none }
 .consent-settings { width:fit-content; min-height:44px; max-width:100%; text-align:start; overflow-wrap:anywhere }

@@ -20,6 +20,16 @@ const page = await context.newPage();
 async function visit(route) {
   const response = await page.goto(base + route, { waitUntil: "domcontentloaded" });
   assert.equal(response.status(), 200, route);
+  const footer = page.locator("footer");
+  const links = footer.locator(".footer-nav a");
+  const paths = await links.evaluateAll(nodes => nodes.map(node => new URL(node.href).pathname + new URL(node.href).hash));
+  assert.equal(paths.filter(path => path === "/impresszum.html").length, 1, route + ": imprint");
+  assert.equal(paths.filter(path => path === "/impresszum.html#adatvedelem").length, 1, route + ": privacy");
+  assert.ok(!(await footer.innerText()).includes("079797621"), route + ": no repeated legal details");
+  if (route !== "/wikipedia/") {
+    assert.equal(await footer.getByRole("button", { name: "Adatvédelmi beállítások" }).count(), 1,
+      route + ": consent preferences remain available");
+  }
 }
 const background = locator => locator.evaluate(node => getComputedStyle(node).backgroundColor);
 
@@ -55,6 +65,14 @@ try {
       ]) {
         assert.equal(await background(page.locator("main > #" + id)), color, route + id);
       }
+      for (const selector of [".country-map-legend", "#countryMapSummary"]) {
+        const cell = page.locator(selector);
+        const metrics = await cell.evaluate(node => {
+          const css = getComputedStyle(node);
+          return [css.paddingInlineStart, css.paddingInlineEnd, css.paddingBlockStart, css.paddingBlockEnd].map(parseFloat);
+        });
+        assert.ok(metrics.every(value => value >= 12), route + selector + ": readable cell inset");
+      }
     }
 
     for (const route of [
@@ -64,6 +82,21 @@ try {
       ...(event ? ["/esemenyek/" + encodeURIComponent(event)] : []),
     ]) {
       await visit(route);
+      if (route === "/countries/at/organizations/becsi-magyar-iskola.html") {
+        assert.equal(await page.locator('footer a[href="/countries/at/"]').count(), 1,
+          "parent country route stays available");
+      }
+      if (route === "/impresszum.html") {
+        for (const marker of ["079797621", "+43 1 532 60 48", "office@magyariskola.at", "Be Smart Kids Club"]) {
+          assert.ok((await page.locator("main").innerText()).includes(marker), "imprint retains " + marker);
+        }
+        const settings = page.locator("footer").getByRole("button", { name: "Adatvédelmi beállítások" });
+        await settings.focus();
+        await page.keyboard.press("Enter");
+        const dialog = page.getByRole("dialog", { name: "Analitikai sütik beállítása" });
+        assert.equal(await dialog.isVisible(), true, "footer privacy control operates with keyboard");
+        await dialog.getByRole("button", {name: "Csak szükséges"}).click();
+      }
       const panels = page.locator("main > section.section:not(.directory-search,[hidden])");
       assert.ok(await panels.count(), route + ": chapters found");
       const colors = await panels.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
