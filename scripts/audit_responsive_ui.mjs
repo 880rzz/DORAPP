@@ -453,20 +453,43 @@ report.interactions.legalAttribution=await legalPage.locator("#keszito").getByTe
 report.interactions.legalPrivacyContact=(await legalPage.locator("#adatvedelem a[href='mailto:iroda@kozpontiszovetseg.at']").count())===1;
 report.interactions.legalDisclosure=await legalPage.locator("#kozzetetel").isVisible()
   && (await legalPage.locator("#impresszum").innerText()).includes("079797621");
-let legalFooters=true;
+const legalFooterChecks=[];
 for(const route of ["/", "/countries/at/", "/countries/at/organizations/becsi-magyar-iskola.html", "/wikipedia/", "/forrasok.html"]){
   for(const width of [320,1440]){
     await legalPage.setViewportSize({width,height:900});
     await legalPage.goto(base+route,{waitUntil:"domcontentloaded"});
-    const imprint=legalPage.locator("footer [data-footer-imprint]");
-    legalFooters &&= (await imprint.count())===1
-      && (await imprint.innerText()).includes("079797621")
-      && (await imprint.locator('a[href="tel:+4315326048"],a[href="tel:+436503312090"]').count())===2
-      && (await legalPage.locator("footer").getByRole("link",{name:"Impresszum",exact:true}).count())===1
-      && await legalPage.locator("footer").evaluate(node=>node.scrollWidth<=node.clientWidth+1);
+    const footer=legalPage.locator("footer");
+    const link=footer.getByRole("link",{name:"Impresszum",exact:true});
+    const privacy=footer.getByRole("link",{name:"Adatvédelem",exact:true});
+    const entry=(await link.count())===1 && await link.isVisible()
+      && (await link.getAttribute("href"))==="/impresszum.html";
+    const privacyEntry=(await privacy.count())===1 && await privacy.isVisible()
+      && (await privacy.getAttribute("href"))==="/impresszum.html#adatvedelem";
+    const fits=await footer.evaluate(node=>node.scrollWidth<=node.clientWidth+1);
+    let disclosures=false;
+    let contacts=false;
+    if(entry){
+      await link.click();
+      await legalPage.waitForURL(new URL("/impresszum.html",base).href);
+      const imprint=legalPage.locator("main #impresszum");
+      const copy=await imprint.innerText();
+      disclosures=copy.includes("079797621") && copy.includes("Schwedenplatz 2, 1010 Wien")
+        && await imprint.locator("#fenntarto").isVisible()
+        && await imprint.locator("#keszito").isVisible()
+        && await imprint.locator("#kozzetetel").isVisible();
+      contacts=true;
+      for(const path of ["tel:+4315326048","tel:+436503312090",
+        "mailto:iroda@kozpontiszovetseg.at","mailto:office@magyariskola.at","mailto:marketing@kozpontiszovetseg.at"]){
+        const contact=imprint.locator('a[href="'+path+'"]');
+        contacts &&= (await contact.count())===1 && await contact.isVisible();
+      }
+    }
+    legalFooterChecks.push({route,width,entry,privacyEntry,fits,disclosures,contacts});
   }
 }
-report.interactions.legalFooterContactsAcrossTemplates=legalFooters;
+report.legalFooterChecks=legalFooterChecks;
+report.interactions.legalFooterContactsAcrossTemplates=legalFooterChecks.every(check=>
+  check.entry && check.privacyEntry && check.fits && check.disclosures && check.contacts);
 await legalContext.close();
 
 const wiki = await context.newPage();

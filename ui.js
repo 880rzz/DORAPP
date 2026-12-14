@@ -92,19 +92,13 @@
     }else if(saved!=="denied") showConsent();
 
     const footer=document.querySelector("footer .footer-grid");
-    if(footer && !footer.querySelector('a[href="/impresszum.html"]')){
-      const links=document.createElement("div");
-      links.className="legal-links";
-      links.innerHTML='<a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a>';
-      footer.appendChild(links);
-    }
     if(footer && !document.querySelector(".consent-settings")){
       const b=document.createElement("button");
       b.type="button";
       b.className="consent-settings";
       b.textContent="Adatvédelmi beállítások";
       b.addEventListener("click",()=>showConsent(b));
-      footer.appendChild(b);
+      (footer.querySelector(".footer-nav") || footer).appendChild(b);
     }
   }
 
@@ -165,50 +159,42 @@
   }
 
 
-  function ensureFooterImprint(){
+  function initCompactFooter(){
     let footer=document.querySelector("footer");
     if(!footer){
       footer=document.createElement("footer");
-      footer.innerHTML='<div class="wrap footer-grid"></div>';
       document.body.appendChild(footer);
     }
-    let grid=footer.querySelector(".footer-grid");
-    if(!grid){
-      grid=document.createElement("div");
-      grid.className="wrap footer-grid";
-      footer.appendChild(grid);
+    const nav=document.createElement("nav");
+    nav.className="footer-nav";
+    nav.setAttribute("aria-label","Lábléc");
+    const seen=new Set();
+    function add(label,path){
+      const url=new URL(path,location.href);
+      if(seen.has(url.href)) return;
+      seen.add(url.href);
+      const link=document.createElement("a");
+      link.href=url.pathname+url.search+url.hash;
+      link.textContent=label;
+      nav.appendChild(link);
     }
-    if(!grid.querySelector("[data-footer-project]")){
-      const existing=[...grid.querySelectorAll(":scope > div > :is(b,strong)")]
-        .find(node=>node.textContent.trim()==="DORAPP");
-      if(existing){
-        existing.parentElement.dataset.footerProject="";
-        existing.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
-      }else{
-        const project=document.createElement("div");
-        project.dataset.footerProject="";
-        const name=document.createElement("b");
-        name.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
-        project.appendChild(name);
-        grid.prepend(project);
+    // Keep contextual navigation (such as the parent country) and methodology.
+    // The imprint is the single source for the team and its contact details.
+    footer.querySelectorAll("a[href]").forEach(link=>{
+      const url=new URL(link.href,location.href);
+      if(url.origin===location.origin && url.pathname!=="/impresszum.html"){
+        add(link.textContent.trim(),url.href);
       }
-    }
-    if(grid.querySelector("[data-footer-imprint]")) return;
-    let credit=[...grid.children].find(node=>node.classList.contains("site-credit") ||
-      /Be Smart Kids Club csapata|Bécsi Magyar Iskola.*Be Smart Kids Club/.test(node.textContent||""));
-    if(!credit){
-      credit=document.createElement("div");
-      grid.appendChild(credit);
-    }
-    credit.classList.add("site-credit");
-    credit.dataset.footerImprint="";
-    const oldLinks=[...credit.querySelectorAll('a[href="/impresszum.html"],a[href="/impresszum.html#adatvedelem"]')];
-    const otherLinks=[...credit.querySelectorAll('a[href="https://business.vipach.at"]')];
-    credit.innerHTML='<strong>Készítő:</strong> <a href="https://www.magyariskola.at/">Bécsi Magyar Iskola</a> · Be Smart Kids Club<br><strong>Fenntartó és médiatulajdonos:</strong> <a href="https://www.kozpontiszovetseg.at/">Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége</a> · ZVR 079797621<br>Schwedenplatz 2, 1010 Wien · <a href="tel:+4315326048">+43 1 532 60 48</a> · <a href="mailto:iroda@kozpontiszovetseg.at">iroda@kozpontiszovetseg.at</a><br><strong>Iskolai ügyek:</strong> <a href="tel:+436503312090">+43 650 3312 090</a> · <a href="mailto:office@magyariskola.at">office@magyariskola.at</a>';
-    for(const link of [...oldLinks,...otherLinks]){
-      credit.appendChild(document.createElement("br"));
-      credit.appendChild(link);
-    }
+    });
+    add("Impresszum","/impresszum.html");
+    add("Adatvédelem","/impresszum.html#adatvedelem");
+    const grid=document.createElement("div");
+    grid.className="wrap footer-grid footer-compact";
+    const name=document.createElement("strong");
+    name.className="footer-name";
+    name.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
+    grid.append(name,nav);
+    footer.replaceChildren(grid);
   }
 
   function initWhatsApp(){
@@ -247,7 +233,7 @@
 
   document.addEventListener("DOMContentLoaded",()=>{
     initAtlasBrand();
-    ensureFooterImprint();
+    initCompactFooter();
     initMobileNav();
     initConsent();
     initWhatsApp();
