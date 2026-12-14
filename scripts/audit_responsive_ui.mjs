@@ -280,6 +280,15 @@ await country.waitForFunction(()=>{
   const map=document.querySelector("#countrySubdivisionMap");
   return map?.contentDocument?.documentElement?.dataset?.dorappCountryMapBound==="true";
 },{timeout:15000});
+report.interactions.austriaMapFirst = await country.locator("main > .country-hero + #terkep").count()===1
+  && await country.locator("#terkep + #kereso").count()===1;
+report.interactions.austriaMapSageAndNineRegions=await country.locator("#terkep .country-region-button").count()===9
+  && await country.locator("#countrySubdivisionMap").evaluate(map=>{
+    const doc=map.contentDocument;
+    const wien=doc.querySelector('[data-region="Wien"][role="button"]');
+    return doc.querySelectorAll('[data-region][role="button"]').length===9
+      && doc.defaultView.getComputedStyle(wien).fill==="rgb(168, 192, 170)";
+  });
 const mapShortcut=country.locator('.country-hero a[href="#terkep"]');
 const listShortcut=country.locator('.country-hero a[href="#kozossegek"]');
 report.interactions.austriaMapAndDirectoryShortcuts=await mapShortcut.isVisible() && await listShortcut.isVisible() &&
@@ -296,6 +305,15 @@ const staticOrganizationNames=await noScriptPage.locator("#countryOrgGrid articl
 report.interactions.austriaStaticDirectoryHungarianOrder=staticOrganizationNames.length===organizationNames.length &&
   staticOrganizationNames.every((name,i)=>i===0||huDirectoryOrder.compare(staticOrganizationNames[i-1],name)<=0);
 await noScriptCountry.close();
+await country.locator("#countrySubdivisionMap").evaluate(map=>{
+  const doc=map.contentDocument;
+  const wien=doc.querySelector('[data-region="Wien"][role="button"]');
+  wien.focus();
+  wien.dispatchEvent(new doc.defaultView.KeyboardEvent("keydown",{key:"Enter",bubbles:true,cancelable:true}));
+});
+report.interactions.austriaMapRegionKeyboard=await country.locator("#countryRegion").inputValue()==="wien"
+  && (await country.locator("#countryMapSummary").textContent()).includes("Bécs");
+await country.locator("#countryAllRegions").click();
 await country.locator("[data-country-map-zoom-in]").click();
 await country.waitForFunction(()=>document.querySelector(".country-map-viewport")?.classList.contains("is-zoomed"));
 report.interactions.countryMapZoom=await country.locator(".country-map-viewport").evaluate(element=>element.classList.contains("is-zoomed"));
