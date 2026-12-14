@@ -15,6 +15,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from event_aliases import normalize_event_alias
 from event_time import archived, upcoming
+from sync_member_programs import verified_event_timing
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = "ecosystem-member-programs"
@@ -61,6 +62,8 @@ def report():
         event=normalize_event_alias({**event,"organizationId":event["organizerId"],"city":organizations[event["organizerId"]]["city"]},"at")
         if event["id"] in canonical_events:
             raise ValueError("Duplicate canonical member event ID")
+        start, end, _ = verified_event_timing(event)
+        event = {**event, "startDate": start, "endDate": end}
         canonical_events[event["id"]] = event
         total[member["memberId"]] += 1
         if upcoming(event.get("startDate"),event.get("endDate"),now=now) and event.get("eventStatus") != "https://schema.org/EventCancelled":

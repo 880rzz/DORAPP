@@ -41,6 +41,27 @@ class MemberProgramSourceTests(unittest.TestCase):
         self.assertTrue(all(row["city"] == "Linz" for row in linz))
         self.assertTrue(all(row["organizationId"] == "katolikus-linz" for row in wels + linz))
 
+    def test_wels_scout_conflicting_midnight_publishes_only_date(self):
+        entry = next(e for e in self.payload["verifiedEvents"]
+                     if e["id"] == sync.WELS_SCOUT_TIME_CONFLICT_ID)
+        self.assertIn("T00:00", entry["startDate"])
+        org = {"name": "Wels", "state": "oberoesterreich", "city": "Wels",
+               "memberships": [{"umbrellaId": "kozponti-szovetseg"}]}
+        rows = sync.event_records({**self.payload, "verifiedEvents": [entry]},
+                                  {entry["organizerId"]: org})
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["id"], entry["id"])
+        self.assertEqual(rows[0]["startDate"], "2027-01-09")
+        self.assertEqual(rows[0]["endDate"], "")
+        self.assertIn("még nincs megerősítve", rows[0]["description"])
+        confirmed = {**entry, "startDate": "2027-01-09T14:00+01:00",
+                     "endDate": "2027-01-09T16:00+01:00"}
+        self.assertEqual(sync.verified_event_timing(confirmed)[:2],
+                         (confirmed["startDate"], confirmed["endDate"]))
+        other = {**entry, "id": "other-event"}
+        self.assertEqual(sync.verified_event_timing(other)[:2],
+                         (entry["startDate"], entry["endDate"]))
+
     def test_candidate_with_invented_date_is_rejected(self):
         invalid = copy.deepcopy(self.payload)
         invalid["programCandidates"][0]["startDate"] = "2026-12-06"
