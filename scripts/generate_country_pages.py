@@ -315,9 +315,11 @@ for country in registry.get("countries",[]):
     directory_order = " Név szerint, A–Z sorrendben." if iso == "at" else ""
     hero_links = ('<div class="hero-actions"><a class="btn primary" href="#terkep">Ausztria térképe</a>'
                   '<a class="btn" href="#kozossegek">Szervezetek A–Z</a></div>') if iso == "at" else ""
+    province_guide_link = ('<p><a href="#burgenland-szolgaltatasok">Magyar ügyintézés és helyi útmutatók Burgenlandban</a></p>'
+                           if iso == "at" else "")
     if True:  # All registry countries receive a consistent country directory.
         status_banner="" if indexable else '<div class="country-status-banner"><strong>Az ország adatbázisa még épül.</strong> Az itt látható rekordok ellenőrzöttek, de a területi lefedettség még nem teljes.</div>'
-        map_section=(f'<section id="terkep" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Területi térkép</div><h2>{map_heading}</h2><p>{map_description}</p></div><button id="countryAllRegions" class="text-btn" type="button">Egész ország</button></div>{map_html(iso,regions,region_counts)}<div id="countryMapSummary" class="state-summary" aria-live="polite"></div></div></section>')
+        map_section=(f'<section id="terkep" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Területi térkép</div><h2>{map_heading}</h2><p>{map_description}</p></div><button id="countryAllRegions" class="text-btn" type="button">Egész ország</button></div>{map_html(iso,regions,region_counts)}<div id="countryMapSummary" class="state-summary" aria-live="polite"></div>{province_guide_link}</div></section>')
         search_section=search_html(name)
         body_sections=(
             status_banner+
@@ -341,8 +343,6 @@ for country in registry.get("countries",[]):
     description=f"{title_name} magyar szervezeteinek, közösségeinek, oktatásának és programjainak forrásalapú DORAPP országoldala."
     modified=country.get("lastBroadVerifiedAt") or country.get("lastResearchAttemptAt")
     nav_links='<a href="../../">Világ</a><a href="#terkep">Térkép</a><a href="#kereso">Kereső</a><a href="#kozossegek">Szervezetek</a><a href="#programok">Programok</a>'
-    if iso == "at":
-        nav_links += '<a href="#burgenland-szolgaltatasok">Burgenlandi szolgáltatások</a>'
     item_urls=[f"{canonical}organizations/{o.get('id')}.html" for o in orgs if o.get("id") and o.get("entityClass")!="activity"]
     schema={"@context":"https://schema.org","@type":"CollectionPage","@id":canonical+"#page","name":title,"description":description,"url":canonical,"inLanguage":"hu","dateModified":modified,"isPartOf":{"@id":BASE+"/#website"},"publisher":PUBLISHER,"about":{"@type":"Country","name":names.get("en") or name},"mainEntity":{"@type":"ItemList","numberOfItems":len(item_urls),"itemListElement":[{"@type":"ListItem","position":i+1,"url":u} for i,u in enumerate(item_urls)]}}
     country_css_version="20261214-at-map-1" if iso == "at" else COUNTRY_ASSET_VERSION

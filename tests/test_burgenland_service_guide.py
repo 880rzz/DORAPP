@@ -27,7 +27,11 @@ class BurgenlandGuideTests(unittest.TestCase):
     def test_rendered_guide_is_austrias_only_and_outside_directory_grids(self):
         at=(ROOT/"countries/at/index.html").read_text()
         de=(ROOT/"countries/de/index.html").read_text()
-        self.assertIn('href="#burgenland-szolgaltatasok"',at)
+        nav = at.split('<header class="topbar">', 1)[1].split('</header>', 1)[0]
+        self.assertNotIn('burgenland-szolgaltatasok', nav)
+        map_section = at.split('<section id="terkep"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="#burgenland-szolgaltatasok"', map_section)
+        self.assertEqual(at.count('href="#burgenland-szolgaltatasok"'),1)
         self.assertIn('aria-labelledby="burgenland-guide-title"',at)
         self.assertIn("nem külön önkormányzat",at)
         self.assertNotIn("burgenland-szolgaltatasok",de)
