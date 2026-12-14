@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/design-editorial.css?v=atlas-20261205-1">
 <link rel="preload" as="image" href="assets/diaspora-hero-atlas-mobile.webp" media="(max-width:760px)">
 <link rel="preload" as="image" href="assets/diaspora-hero-atlas.webp" media="(min-width:761px)">
-<link rel="stylesheet" href="discovery-home.css?v=atlas-20261212-hero-1">
+<link rel="stylesheet" href="discovery-home.css?v=atlas-20261215-motion-1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#publisher","name":"Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége","url":"https://www.kozpontiszovetseg.at/","identifier":{"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"},"knowsAbout":["magyar diaszpóra","magyar közösségek","magyar kulturális és oktatási szervezetek"]},{"@type":"WebSite","@id":"https://www.diaszporaterkep.hu/#website","name":"Diaszpóra Ökoszisztéma Rendszer","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.diaszporaterkep.hu/?q={search_term_string}"},"query-input":"required name=search_term_string"},"creator":{"@id":"https://www.diaszporaterkep.hu/#creator"},"alternateName":["DÖR","DORAPP","Diaszpóra Térkép"]},{"@type":"CollectionPage","@id":"https://www.diaszporaterkep.hu/#page","name":"DORAPP magyar diaszpóra szervezetjegyzék és programnaptár","description":"Forrásalapú, országonként és szervezettípusonként kereshető magyar diaszpóra-adatbázis és programnaptár.","url":"https://www.diaszporaterkep.hu/","inLanguage":"hu","isPartOf":{"@id":"https://www.diaszporaterkep.hu/#website"},"publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"about":{"@type":"Thing","name":"Magyar diaszpóra közösségek, intézmények és programok világszerte"},"mainEntity":{"@id":"https://www.diaszporaterkep.hu/#global-dataset"},"significantLink":["https://www.diaszporaterkep.hu/forrasok.html","https://www.diaszporaterkep.hu/impresszum.html","https://programvalaszto.magyariskola.at/"]},{"@type":"Organization","@id":"https://www.diaszporaterkep.hu/#creator","name":"Bécsi Magyar Iskola – Be Smart Kids Club","url":"https://www.diaszporaterkep.hu/impresszum.html#keszito"},{"@type":"Dataset","@id":"https://www.diaszporaterkep.hu/#global-dataset","name":"DORAPP – globális magyar közösségi címtár","url":"https://www.diaszporaterkep.hu/","description":"Forrásalapú világtérkép, magyar közösségi címtár és programnaptár. A nyilvántartott területek és a kutatás tényleges lefedettsége külön érték.","inLanguage":"hu","creator":{"@id":"https://www.diaszporaterkep.hu/#creator"},"publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"}}]}
 </script>
@@ -131,6 +131,10 @@
               <object id="worldMap" class="world-map" data-map-src="assets/world-map.svg" type="image/svg+xml" aria-label="Interaktív, nagyítható világtérkép országválasztó">
                 <p>A térkép helyett használd az országlistát.</p>
               </object>
+              <svg class="atlas-opening-trace" aria-hidden="true" focusable="false" viewBox="0 0 760 340">
+                <path pathLength="1" d="M56 228C158 89 345 38 686 158"/>
+                <path pathLength="1" d="M136 254C304 306 490 283 666 169"/>
+              </svg>
             </div>
             <div id="worldMapStatus" class="world-map-status" aria-live="polite">Válassz országot a térképen vagy a listából. Nagyítani a + gombbal vagy két ujjal tudsz.</div>
             <p id="worldMapCoverage" role="status"></p>
@@ -277,7 +281,7 @@
 
 <footer><div class="wrap footer-grid footer-compact"><strong class="footer-name">DÖR – Diaszpóra Ökoszisztéma Rendszer</strong><nav class="footer-nav" aria-label="Lábléc"><a href="/forrasok.html">Források és módszertan</a><a href="/adatminoseg.html">Adatminőség</a><a href="/impresszum.html">Impresszum</a><a href="/impresszum.html#adatvedelem">Adatvédelem</a></nav></div></footer>
 
-<script src="world.js?v=atlas-20261211-map-1" defer></script>
+<script src="world.js?v=atlas-20261215-motion-1" defer></script>
 <script type="module" src="discovery.mjs?v=atlas-20261205-1"></script>
 <script src="ui.js?v=impresszum-20261205" defer></script>
 </body>
