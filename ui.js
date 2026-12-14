@@ -192,7 +192,7 @@
     grid.className="wrap footer-grid footer-compact";
     const name=document.createElement("strong");
     name.className="footer-name";
-    name.textContent="DORAPP";
+    name.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
     grid.append(name,nav);
     footer.replaceChildren(grid);
   }
