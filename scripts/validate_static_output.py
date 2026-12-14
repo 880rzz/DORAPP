@@ -342,7 +342,15 @@ for token in ('VERSION="5.1.2"', "longitude_wrap_start", "wrap_longitude", "offs
 for iso in ("at", "nl", "be", "us"):
     page = (ROOT / "countries" / iso / "index.html").read_text(encoding="utf-8")
     if 'country-map-viewport' not in page or 'data-country-map-zoom-in' not in page: errors.append(f"{iso}: shared country map controller markup missing")
-    if 'id="kereso"' in page and page.index('id="kereso"') > page.index('id="terkep"'): errors.append(f"{iso}: search must remain above map")
+    # Austria is the map-first country layout; the other pilot countries keep search first.
+    if iso == "at":
+        hero_pos=page.find('class="hero country-hero"')
+        map_pos=page.find('id="terkep"')
+        search_pos=page.find('id="kereso"')
+        if not (0 <= hero_pos < map_pos < search_pos):
+            errors.append("at: country introduction must be followed by the map before search")
+    elif 'id="kereso"' in page and page.index('id="kereso"') > page.index('id="terkep"'):
+        errors.append(f"{iso}: search must remain above map")
 
 profile_report=audit_profile_surfaces(ROOT)
 errors.extend(profile_report["errors"])
