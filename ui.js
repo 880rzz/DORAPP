@@ -224,11 +224,30 @@
       node.classList.toggle("fit-text-very-long",length>72);
     });
   }
+  function styleExternalTextLinks(root=document){
+    const selector=':is(main,footer) a[href^="http"]:not(.whatsapp-fab):not(.brand)';
+    const links=[...(root.matches?.(selector) ? [root] : []), ...(root.querySelectorAll?.(selector) || [])];
+    for(const a of links){
+      if(a.querySelector("img,svg") || !a.textContent.trim()) continue;
+      if(a.hostname === location.hostname || a.hostname === "www.diaszporaterkep.hu" || a.hostname === "diaszporaterkep.hu")continue;
+      a.classList.add("atlas-external-text");
+      if(!/↗\s*$/.test(a.textContent))continue;
+      const walker=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);
+      let text,last;
+      while((text=walker.nextNode())) if(text.nodeValue.trim()) last=text;
+      if(last)last.nodeValue=last.nodeValue.replace(/\s*↗\s*$/,"");
+    }
+  }
+
   function initLongTextFitting(){
     fitLongCellText(document);
+    styleExternalTextLinks(document);
     new MutationObserver(mutations=>{
       mutations.forEach(mutation=>mutation.addedNodes.forEach(node=>{
-        if(node.nodeType===1) fitLongCellText(node);
+        if(node.nodeType===1){
+          fitLongCellText(node);
+          styleExternalTextLinks(node);
+        }
       }));
     }).observe(document.body,{childList:true,subtree:true});
   }
