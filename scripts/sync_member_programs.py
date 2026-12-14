@@ -90,6 +90,30 @@ def verified_event_city(entry, org):
     return org["city"]
 
 
+WELS_SCOUT_TIME_CONFLICT_ID = "cserkesz-80-cserkésztalálkozó-2027-01-09t00-00-02-00"
+WELS_SCOUT_TIME_CONFLICT_SOURCE = (
+    "https://wels.cserkesz.eu/events/cserkesztalalkozo-2-2-9-2-9-4-2-2-3/"
+)
+
+
+def verified_event_timing(entry):
+    start, end = entry["startDate"], entry.get("endDate") or ""
+    description = entry.get("description") or ""
+    # Organizer's event widget gives midnight to midnight, while its agenda
+    # gives an afternoon window. Publish the date, not either disputed time.
+    # This applies only to the documented source, event, and placeholder pair.
+    if (
+        entry.get("id") == WELS_SCOUT_TIME_CONFLICT_ID
+        and entry.get("sourceUrl") == WELS_SCOUT_TIME_CONFLICT_SOURCE
+        and start.startswith("2027-01-09T00:00")
+        and end.startswith("2027-01-09T00:00")
+    ):
+        note = "A program dátuma január 9. A kezdési és befejezési idő még nincs megerősítve. "
+        agenda = "A szervező oldalán szereplő tájékoztató napirend: " + description if description else ""
+        return "2027-01-09", "", (note + agenda).strip()
+    return start, end, description
+
+
 def event_records(payload, organizations):
     output = []
     for entry in payload["verifiedEvents"]:
@@ -98,6 +122,7 @@ def event_records(payload, organizations):
             raise ValueError("Verified event organizer is not a federation member: " + entry["organizerId"])
         if entry.get("eventStatus") == "https://schema.org/EventCancelled":
             continue
+        start, end, description = verified_event_timing(entry)
         output.append({
             "id": entry["id"],
             "organizationId": entry["organizerId"],
@@ -107,9 +132,9 @@ def event_records(payload, organizations):
             "city": verified_event_city(entry, org),
             "venue": entry.get("venue") or "",
             "address": entry.get("address") or "",
-            "startDate": entry["startDate"],
-            "endDate": entry.get("endDate") or "",
-            "description": entry.get("description") or "",
+            "startDate": start,
+            "endDate": end,
+            "description": description,
             "sourceUrl": entry["sourceUrl"],
             "verifiedAt": entry["verifiedAt"],
             "eventStatus": entry.get("eventStatus") or "https://schema.org/EventScheduled",
