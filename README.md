@@ -133,3 +133,7 @@ A `scripts/audit_taxonomy.py` forrásoldalak alapján naponta ellenőrzi a besor
 ## Current system audit
 
 The current first-principles frontend/backend and SEO/GEO/Schema/GDPR/E-E-A-T/LLM/AI Trust review is documented in [docs/AUDIT-2026-10-15-MUSK-LENS.md](docs/AUDIT-2026-10-15-MUSK-LENS.md). The canonical global architecture is documented in [docs/REFERENCE_ARCHITECTURE.md](docs/REFERENCE_ARCHITECTURE.md).
+
+## Nyíltadat-pilot
+
+Az ausztriai pilot a [nyílt adatok oldalán](https://www.diaszporaterkep.hu/open-data/) érhető el. Az export saját jogú adataira a külön [adatlicenc](open-data/LICENSE-DATA.md), az új `open-data/build.py` exportálóra külön [MIT-licenc](open-data/LICENSE-CODE.txt) vonatkozik. Ezek nem terjednek ki automatikusan a repó többi fájljára. A csomag helyi újraépítése: `python3 open-data/build.py`, ellenőrzése: `python3 open-data/build.py --check`.

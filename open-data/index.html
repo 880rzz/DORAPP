@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyílt adatok: ausztriai pilot | DÖR</title>
+<meta name="description" content="Négy ausztriai magyar szervezet alapadatai letölthető JSON- és CSV-formátumban. Felhasználási feltételek és rövid fejlesztői példa.">
+<link rel="canonical" href="https://www.diaszporaterkep.hu/open-data/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/design-editorial.css?v=atlas-20261205-1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","@id":"https://www.diaszporaterkep.hu/open-data/#austria-pilot","name":"DÖR – Ausztria nyíltadat-pilot","description":"Négy ausztriai magyar szervezet alapadatait tartalmazó nyíltadat-pilot.","url":"https://www.diaszporaterkep.hu/open-data/","license":"https://creativecommons.org/licenses/by/4.0/","inLanguage":"hu","isAccessibleForFree":true,"spatialCoverage":{"@type":"Country","name":"Ausztria"},"publisher":{"@id":"https://www.diaszporaterkep.hu/#publisher"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://www.diaszporaterkep.hu/open-data/v1/austria-organizations.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://www.diaszporaterkep.hu/open-data/v1/austria-organizations.csv"}]}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap navrow"><a class="brand" href="/">DORAPP</a><nav aria-label="Fő navigáció"><a href="/countries/at/">Ausztria</a><a href="/forrasok.html">Források és módszertan</a></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="eyebrow">DÖR · Nyílt adatok</div>
+<h1>Ausztria: nyíltadat-pilot</h1>
+<p class="lead">Négy ausztriai magyar szervezet alapadataival mutatjuk meg, hogyan építhetsz saját címtárat vagy térképet a DÖR adataiból. A pilot nem a teljes országos adatbázis.</p>
+<div class="hero-actions"><a class="btn primary" href="v1/austria-organizations.json" download>JSON letöltése</a><a class="btn" href="v1/austria-organizations.csv" download>CSV letöltése</a></div>
+</div></section>
+<section class="section muted"><div class="wrap trust-grid"><div><h2>Mit kapsz?</h2></div><div>
+<p>A szervezet nevét, települését, tartományát, azonosítóját és forráslinkjét, valamint a DÖR-adatlap linkjét. A fájl tartalmazza a kiadás dátumát és a licencet. Az azonosítóval a saját alkalmazásodban is megkülönböztetheted a szervezeteket. A <code>v1</code> a fájl szerkezetének főverzióját jelöli.</p>
+<p>A pilot szerkesztett pillanatfelvétel, nem élő API vagy eseménynaptár. Csak az itt közzétett adatcsomag része a licencelt exportnak.</p>
+</div></div></section>
+<section class="section"><div class="wrap trust-grid"><div><h2>Hogyan használható?</h2></div><div>
+<p>A CSV táblázatkezelőben megnyitható. Ha saját oldalt fejlesztesz, töltsd le a JSON-t az oldaladhoz, és a <code>organizations</code> tömbből olvasd ki a rekordokat. Például a <code>region</code> mezővel tartomány szerint szűrhetsz, a <code>profileUrl</code> pedig a részletes bemutatkozásra mutat.</p>
+<p>Az adatcsomag a <a href="https://creativecommons.org/licenses/by/4.0/deed.hu">CC BY 4.0</a> feltételei szerint használható fel. Forrásmegjelölés: „DÖR – Diaszpóra Térkép, Ausztria nyíltadat-pilot”. Tüntesd fel a licencet, a forráslinket és az esetleges módosításaidat. A külső oldalak tartalma nem része a licencnek.</p>
+<p><a href="LICENSE-DATA.md">Adatlicenc és hatóköre</a> · <a href="https://github.com/880rzz/DORAPP/tree/main/open-data">Forrásfájlok a GitHubon</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap footer-grid"><div><b>DÖR – Diaszpóra Térkép</b></div><div><a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a></div></div></footer>
+</body></html>
