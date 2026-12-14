@@ -33,9 +33,47 @@ async function visit(route) {
 }
 const background = locator => locator.evaluate(node => getComputedStyle(node).backgroundColor);
 
+async function verifyWhatsAppDock(route, width) {
+  await visit(route);
+  const dock = page.getByRole("link", { name: "Írj nekünk WhatsAppon" });
+  assert.equal(await dock.count(), 1, route + ": single shortcut");
+  assert.match(await dock.getAttribute("href"), /^https:\/\/wa\.me\//, route + ": WhatsApp destination");
+  const snapshots = await dock.evaluate(async node => {
+    const footer = document.querySelector("footer");
+    const footerY = footer.getBoundingClientRect().top + scrollY;
+    const points = [0, Math.max(0, footerY - innerHeight + 64), document.scrollingElement.scrollHeight];
+    const results = [];
+    for (const top of points) {
+      window.scrollTo({ top, behavior: "instant" });
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const button = node.getBoundingClientRect();
+      const bounds = footer.getBoundingClientRect();
+      results.push({
+        gap: bounds.top - button.bottom, top: button.top, bottom: button.bottom,
+        left: button.left, right: button.right, height: button.height, width: button.width,
+        viewportHeight: innerHeight, viewportWidth: innerWidth, footerVisible: bounds.top < innerHeight,
+      });
+    }
+    return results;
+  });
+  assert.equal(snapshots.at(-1).footerVisible, true, route + ": tested with footer in view");
+  for (const point of snapshots) {
+    assert.ok(point.gap >= 8, route + " " + width + "px: shortcut clears footer");
+    assert.ok(point.width >= 44 && point.height >= 44, route + ": touch target");
+    assert.ok(point.top >= 0 && point.bottom <= point.viewportHeight
+      && point.left >= 0 && point.right <= point.viewportWidth, route + ": remains reachable");
+  }
+  await dock.focus();
+  assert.ok(await dock.evaluate(node => node.tabIndex === 0 && document.activeElement === node),
+    route + ": shortcut remains keyboard focusable");
+}
+
 try {
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    for (const route of ["/index.html", "/countries/at/", "/countries/at/organizations/becsi-magyar-iskola.html"]) {
+      await verifyWhatsAppDock(route, width);
+    }
     await visit("/index.html");
     for (const [id, section, color] of [
       ["directoryBrowse", "szervezetek", directory],
