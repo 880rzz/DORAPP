@@ -350,3 +350,10 @@ body[data-country] .event-card-source:focus-visible{outline:3px solid #225ec7;ou
 .wiki-meta,.wiki-source{font-size:.875rem}
 .wiki-links{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5rem}
 @media(max-width:650px){.wiki-filters,.wiki-results li{grid-template-columns:minmax(0,1fr)}.wiki-links{flex-direction:row;align-items:center;flex-wrap:wrap}}
+
+/* Austria: keep the map near the introduction, while preserving full-screen zoom. */
+body[data-country="at"] #terkep { padding-block-start:clamp(22px,3vw,42px) }
+body[data-country="at"] #terkep .country-map-interactive:not(:fullscreen):not(.map-fullscreen-fallback) .country-map-viewport {
+  height:clamp(235px,46vw,500px);
+}
+body[data-country="at"] #terkep .country-map-legend i { background:#A8C0AA; border:1px solid #456653 }
