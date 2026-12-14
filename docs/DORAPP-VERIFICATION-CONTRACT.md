@@ -48,3 +48,22 @@ Elsődleges bizonyíték: maga a szervezet, szervező vagy fenntartó; jogi áll
 - Javítási sorrend: publikációt/adatot veszélyeztető hiba → rossz identitás vagy forrás → hiányzó bizonyíték → felületi és szöveges finomhangolás. A javítási napló írja le a tünetet, forrást, hatókört, pontos okot, regressziós tesztet és az éles ellenőrzést.
 
 A dokumentum és a gépi jelentés nem adatvédelmi vagy szervezeti jogi megfelelőségi igazolás.
+
+## Szervezet által visszaigazolt adatlap
+
+A szervezeti adatlap címénél látható pipa nem következik az ország kutatási
+állapotából, a saját honlap meglétéből vagy egy korábbi forrásellenőrzésből.
+A szerkesztő csak a már nyilvános forrásokkal alátámasztott adatlap szervezeti
+visszaigazolása után rögzít bejegyzést, miután a szervezet hivatalos csatornáját
+és a nyilatkozat hatókörét ellenőrizte. A beérkező levél önmagában nem jóváhagyás.
+
+Az országkód és a stabil szervezeti azonosító alatt a
+`data/organization-confirmations.json` kizárólag négy közzétehető mezőt
+tartalmazhat: `status: "editor-approved"`, `channel: "verified-official-channel"`,
+`confirmedOn` (ISO dátum) és `profileSha256`. Az utóbbit az adott forrásrekordra
+a `scripts/organization_confirmation.py` `profile_digest` függvénye adja;
+Ausztriánál a kanonikus rekord a `data/organizations.json` fájlból származik.
+A szervezeti levél, feladó személyes adata és melléklete nem kerül a nyilvános
+tárolóba. A pipa a visszaigazolt szervezeti adatlap ilyen változatára vonatkozik,
+nem az utólag szinkronizált eseményekre vagy minden külső hivatkozásra. A
+forrásrekord változása, a bejegyzés visszavonása vagy hiánya esetén a jelzés eltűnik.
