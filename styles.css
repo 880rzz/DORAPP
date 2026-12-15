@@ -374,3 +374,17 @@ body[data-country] .event-card-source:focus-visible{outline:3px solid #225ec7;ou
 }
 .org-confirmation-badge svg { flex: 0 0 20px; }
 .org-confirmation-badge time { white-space: nowrap; }
+
+/* The Dutch SVG renders in the page, avoiding a separate mobile document. */
+@media(max-width:900px){
+  body[data-country="nl"]{touch-action:manipulation}
+  body[data-country="nl"] .country-map-toolbar{touch-action:manipulation}
+  body[data-country="nl"] .country-map-viewport{overscroll-behavior:contain}
+}
+body[data-country="nl"] .country-map-viewport svg.country-subdivision-map{
+  touch-action:pan-y;
+  will-change:auto;
+}
+@media(max-width:900px){
+  body[data-country="nl"] .country-directory-search-grid :is(input, select){font-size:max(16px,1rem)}
+}

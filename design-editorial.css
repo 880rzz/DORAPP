@@ -448,6 +448,9 @@ main :is(.discovery-results-title,#communityTitle)::after {
     margin-top:8px; border-inline-start:0; border-top:1px solid var(--line);
     padding:10px 16px; font-size:.96rem; background:var(--soft);
   }
+}
+/* The expanded fallback is for no-script browsers, not the pre-init frame. */
+@media (max-width:900px) and (scripting:none) {
   .topbar:has(:is(.country-nav,.home-nav)):not(:has(.menu-toggle)) { position:static; }
   .topbar .navrow:has(:is(.country-nav,.home-nav)):not(:has(.menu-toggle)) { height:auto; flex-wrap:wrap; }
   .topbar .navrow:not(:has(.menu-toggle)) :is(.country-nav,.home-nav) {

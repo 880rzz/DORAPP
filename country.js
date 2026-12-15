@@ -266,10 +266,10 @@
     if(s) s.textContent=activeRegion ? `${regionLabel(activeRegion)}: ${counts[activeRegion]||0} ${regionalRecordLabel}` : `${Object.values(counts).reduce((a,b)=>a+b,0)} ${regionalRecordLabel} a területi bontásban`;
   }
 
-  function bindCountryMapController(obj, doc){
+  function bindCountryMapController(obj, surface){
     const viewport=obj.closest(".country-map-viewport");
-    if(!viewport || !doc?.documentElement) return;
-    const surface=doc.documentElement;
+    if(!viewport || !surface) return;
+    const interaction=obj===surface?viewport:surface;
     const toolbar=viewport.parentElement?.querySelector(".country-map-toolbar");
     const zoomIn=toolbar?.querySelector("[data-country-map-zoom-in]");
     const zoomOut=toolbar?.querySelector("[data-country-map-zoom-out]");
@@ -336,13 +336,13 @@
     zoomOut?.addEventListener("click",()=>setScale(scale-STEP));
     resetBtn?.addEventListener("click",reset);
     const point=e=>({x:e.clientX,y:e.clientY});
-    surface.addEventListener("pointerdown",e=>{
+    interaction.addEventListener("pointerdown",e=>{
       pointers.set(e.pointerId,point(e)); moved=false;
-      try{surface.setPointerCapture(e.pointerId);}catch(_){}
+      if(obj!==surface){try{surface.setPointerCapture(e.pointerId);}catch(_){}}
       if(pointers.size===1 && scale>1){dragStart={px:e.clientX,py:e.clientY,x,y};viewport.classList.add("is-dragging");}
       else if(pointers.size===2){const p=[...pointers.values()];pinchStart={distance:Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y),scale};dragStart=null;viewport.classList.add("is-dragging");}
     });
-    surface.addEventListener("pointermove",e=>{
+    interaction.addEventListener("pointermove",e=>{
       if(!pointers.has(e.pointerId)) return;
       pointers.set(e.pointerId,point(e));
       if(pointers.size===2){
@@ -354,11 +354,11 @@
         x=dragStart.x+dx;y=dragStart.y+dy;render();e.preventDefault();
       }
     },{passive:false});
-    function endPointer(e){pointers.delete(e.pointerId);try{surface.releasePointerCapture(e.pointerId);}catch(_){}if(pointers.size<2)pinchStart=null;if(!pointers.size){dragStart=null;viewport.classList.remove("is-dragging");}}
-    surface.addEventListener("pointerup",endPointer);
-    surface.addEventListener("pointercancel",endPointer);
-    surface.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
-    surface.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey||scale>1))return;e.preventDefault();setScale(scale+(e.deltaY<0?STEP:-STEP),e.clientX,e.clientY);},{passive:false});
+    function endPointer(e){pointers.delete(e.pointerId);if(obj!==surface){try{surface.releasePointerCapture(e.pointerId);}catch(_){}}if(pointers.size<2)pinchStart=null;if(!pointers.size){dragStart=null;viewport.classList.remove("is-dragging");}}
+    interaction.addEventListener("pointerup",endPointer);
+    interaction.addEventListener("pointercancel",endPointer);
+    interaction.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    interaction.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey||scale>1))return;e.preventDefault();setScale(scale+(e.deltaY<0?STEP:-STEP),e.clientX,e.clientY);},{passive:false});
     window.addEventListener("resize",render,{passive:true});
     window.addEventListener("orientationchange",render,{passive:true});
     render();
@@ -368,10 +368,12 @@
     const obj=$("#countrySubdivisionMap");
     if(!obj) return;
     const decorate=()=>{
-      const doc=obj.contentDocument;
-      if(!doc || doc.documentElement?.dataset.dorappCountryMapBound) return;
-      doc.documentElement.dataset.dorappCountryMapBound="true";
-      bindCountryMapController(obj,doc);
+      const inline=obj.namespaceURI==="http://www.w3.org/2000/svg";
+      const doc=inline?obj.ownerDocument:obj.contentDocument;
+      const surface=inline?obj:doc?.documentElement;
+      if(!surface || surface.dataset.dorappCountryMapBound) return;
+      surface.dataset.dorappCountryMapBound="true";
+      bindCountryMapController(obj,surface);
       const buttons=$$(".country-region-button");
       const byMapName=new Map();
       for(const b of buttons){
@@ -383,7 +385,7 @@
       const populated=regionalAtlas?"#a8c0aa":"#7b1d24";
       const empty=regionalAtlas?"#e9e5db":"#e2e3e5";
       const hover=regionalAtlas?"#bfd4c0":"#111";
-      doc.querySelectorAll("[data-region]").forEach(path=>{
+      surface.querySelectorAll("[data-region]").forEach(path=>{
         const mapName=path.getAttribute("data-region")||"";
         const button=byMapName.get(norm(mapName));
         const count=Number(button?.querySelector(".map-count")?.textContent||0);
@@ -431,8 +433,11 @@
         }catch(_){}
       });
     };
-    obj.addEventListener("load",decorate);
-    if(obj.contentDocument?.querySelector("svg")) decorate();
+    if(obj.namespaceURI==="http://www.w3.org/2000/svg") decorate();
+    else {
+      obj.addEventListener("load",decorate);
+      if(obj.contentDocument?.querySelector("svg")) decorate();
+    }
   }
 
   function syncCityUrl(){
