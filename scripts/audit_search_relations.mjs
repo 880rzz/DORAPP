@@ -204,6 +204,34 @@ async function discovery(context,suite) {
  record(suite,"city-country-deep-link-targets",await eventPaths(),[route.eventA,route.eventB]);
  record(suite,"result-layout-no-overflow",await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await targets(page,suite,await eventPaths());
+ await page.goto(base+"/",{waitUntil:"domcontentloaded"});
+ await q.fill("Diofa Iskola");
+ await page.getByRole("button",{name:"Oktatás",exact:true}).click();
+ await waitText(page,"#discoveryEducationCount","1 találat");
+ record(suite,"main-search-education-and-accent-free-query",await visiblePaths(page,"#discoveryEducationList li a"),[route.educationA]);
+ record(suite,"main-search-education-only",await events.isVisible() || await organization.isVisible(),false);
+ const educationLink=new URL(await page.locator("#discoveryShare").getAttribute("href"),base);
+ record(suite,"main-search-no-typing-in-active-url",[new URL(page.url()).search,educationLink.searchParams.get("q"),educationLink.searchParams.get("type")],["","Diofa Iskola","education"]);
+ await page.goto(educationLink.href,{waitUntil:"domcontentloaded"});
+ await waitText(page,"#discoveryEducationCount","1 találat");
+ record(suite,"main-search-share-restores-kind",await page.getByRole("button",{name:"Oktatás",exact:true}).getAttribute("aria-pressed"),"true");
+ await q.fill("teljesen-ismeretlen-123");
+ await waitText(page,"#discoveryStatus","még gyűjtjük az információt");
+ record(suite,"main-search-zero-explains-coverage",await visiblePaths(page,"#discoveryEducationList li a"),[]);
+ await page.getByRole("button",{name:"Programok",exact:true}).click();
+ await q.fill("");
+ await page.locator("#discoveryWhen").selectOption("7");
+ await waitText(page,"#discoveryEventCount","3 találat");
+ const dateLink=new URL(await page.locator("#discoveryShare").getAttribute("href"),base);
+ record(suite,"main-search-filter-only-share-uses-privacy-marker",[dateLink.searchParams.has("q"),dateLink.searchParams.get("type"),dateLink.searchParams.get("days")],[true,"event","7"]);
+ await page.goto(dateLink.href,{waitUntil:"domcontentloaded"});
+ await waitText(page,"#discoveryEventCount","3 találat");
+ record(suite,"main-search-period-deep-link",await page.locator("#discoveryWhen").inputValue(),"7");
+ await page.goto(base+"/?q=Diofa+Iskola&type=education&category=event%3Akezmuves&days=7",{waitUntil:"domcontentloaded"});
+ await waitText(page,"#discoveryEducationCount","1 találat");
+ const normalized=new URL(await page.locator("#discoveryShare").getAttribute("href"),base);
+ record(suite,"conflicting-bookmarked-kind-wins",[await category.inputValue(),await page.locator("#discoveryWhen").inputValue(),normalized.searchParams.get("category"),normalized.searchParams.get("days")],["","",null,null]);
+ record(suite,"main-search-actions-fit-mobile",await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.close();
  context.off("request",track);
 
@@ -222,7 +250,7 @@ async function discovery(context,suite) {
 
 async function home(context,suite) {
  const page=await open(context,"/");
- await inventory(page,suite,["discoveryQuery","discoveryCountry","discoveryCity","discoveryCategory","globalSearch","organizationCountry","organizationType","organizationSearch","globalCalendarCountry","globalCalendarSearch","worldCoverageFilter"],"main");
+ await inventory(page,suite,["discoveryQuery","discoveryCountry","discoveryCity","discoveryCategory","discoveryWhen","globalSearch","organizationCountry","organizationType","organizationSearch","globalCalendarCountry","globalCalendarSearch","worldCoverageFilter"],"main");
  await revealHomeSection(page,"atlasBrowse");
  const q=page.locator("#globalSearch"), options=page.locator("#globalSearchSuggestions [role=option]");
  for(const [input,label,dest] of [
@@ -521,6 +549,17 @@ try {
      finally{ await ctx.close(); }
    }
  }
+ const fallback={name:"discoveryNoScript",width:320,cases:[]};report.suites.push(fallback);
+ const offline=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:844}});
+ try{
+   const page=await offline.newPage();
+   await page.goto(base+"/",{waitUntil:"domcontentloaded"});
+   record(fallback,"main-search-form-not-inert-without-javascript",await page.locator("#discoveryForm").isVisible(),false);
+   record(fallback,"austria-and-netherlands-available-without-javascript",await page.locator("#discoveryFallback a").evaluateAll(anchors=>anchors.slice(0,2).map(a=>a.pathname)),["/countries/at/","/countries/nl/"]);
+   await page.locator("#discoveryFallback").getByRole("link",{name:"Hollandia"}).click();
+   record(fallback,"country-fallback-works",new URL(page.url()).pathname,"/countries/nl/");
+ }catch(error){record(fallback,"completed",String(error.message).split("\n")[0].slice(0,240),"completed");}
+ finally{await offline.close();}
 } finally { await browser.close(); }
 report.summary = {
  suites: report.suites.length, cases: report.suites.reduce((n,s)=>n+s.cases.length,0),

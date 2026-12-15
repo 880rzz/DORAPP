@@ -58,3 +58,18 @@ test("every territory keeps its ISO ID and searches in both Hungarian and Englis
 
 // Country-directory regression tests run in the existing validation job.
 import "./country-directory.test.mjs";
+
+test("one search selects community, education and event results without changing the existing taxonomy",()=>{
+  assert.equal(match({kind:"org",q:"Becs Diofa"}).organizations[0].href,base.href);
+  assert.deepEqual(match({kind:"education",q:"Wien Diofa"}).organizations.map(row=>row.href),[organizations[2].href]);
+  assert.deepEqual(match({kind:"event",q:"Diófa",days:"7"}),{organizations:[],events:[event]});
+  assert.equal(match({kind:"event",q:"Diófa",days:"7",country:"nl"}).events.length,0);
+  assert.equal(match({q:"Diofa",kind:"bogus",days:"36500"}).organizations.length,3);
+  assert.equal(match({q:"Diofa",kind:"event",days:"7",category:"event:zene"}).events.length,1);
+});
+test("date preset limits upcoming starts without hiding an ongoing event",()=>{
+  const later={...event,id:"later",href:"countries/at/events/later.html",startDate:"2030-01-20"};
+  const current={...event,id:"current",href:"countries/at/events/current.html",startDate:"2030-01-01",endDate:"2030-01-05"};
+  assert.deepEqual(discover([], [current,event,later], {kind:"event",days:"7"}, now).events,[current,event]);
+  assert.deepEqual(discover([], [current,event,later], {kind:"event",days:"30"}, now).events,[current,event,later]);
+});
