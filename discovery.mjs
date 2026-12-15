@@ -21,6 +21,11 @@ const nationAliases = {at:"Ausztria Austria Österreich",us:"USA Amerikai Egyes�
   is:"Izland Iceland Ísland",es:"Spanyolország Spain España",it:"Olaszország Italy Italia",cl:"Chile"};
 const aliasesFor = city => cityAliases.get(fold(city)) || [fold(city)];
 const collate = new Intl.Collator("hu");
+const isEducation = row => row.subtype === "education" || /\/education\//.test(row.href || "");
+const resultKind = value => ["org","education","event"].includes(value) ? value : "";
+const daysWindow = value => ["7","30"].includes(String(value)) ? String(value) : "";
+const eventRange = (event, days, now) => upcomingEvent(event,now)
+  && (!days || compareEvents(event,{startDate:new Date(now+Number(days)*86400000).toISOString()})<=0);
 
 function tokensMatch(text, query) {
   const tokens = fold(query).split(" ").filter(Boolean);
@@ -42,9 +47,11 @@ const countryText = (row,nations) => {
 export function discover(organizations, events, queries={}, now=Date.now(), countries=[]) {
   const nations=new Map(countries.map(c => [c.iso2,c]));
   const [lane,id] = String(queries.category || "").split(/:(.*)/s);
+  const kind = resultKind(queries.kind);
+  const days = daysWindow(queries.days);
   const city = fold(queries.city);
   const query = fold(queries.q);
-  if (!(query || city || queries.country || id)) return {organizations:[],events:[]};
+  if (!(query || city || queries.country || id || kind || days)) return {organizations:[],events:[]};
   const matchCity = row => !city || [row.city,...(row.serviceCities || [])].some(place => aliasesFor(place).some(a => a && (a === city || tokensMatch(a,city) && !cityAliases.has(city))));
   const matchBasics = (row,kind) => safeHref(row.href) && (!queries.country || row.country === queries.country)
     && matchCity(row) && (!id || lane === kind && categoryRows(row).some(x => fold(x.id) === id));
@@ -52,11 +59,11 @@ export function discover(organizations, events, queries={}, now=Date.now(), coun
     row.category,row.entityType,row.venue,row.organizer,row.region,row.address,row.startDate,
     ...(row.addresses || []),...(row.serviceCities || []).flatMap(aliasesFor),
     ...categoryRows(row).flatMap(x=>[x.id,x.label])].filter(Boolean).join(" "));
-  const matchingOrgs=organizations.filter(row=>matchBasics(row,"org") && tokensMatch(haystack(row),query)).sort((a,b)=>{
+  const matchingOrgs=organizations.filter(row=>kind!=="event" && (kind!=="education" || isEducation(row)) && (kind!=="org" || !isEducation(row)) && matchBasics(row,"org") && tokensMatch(haystack(row),query)).sort((a,b)=>{
     const score = row => !query ? 0 : fold(row.label) === query ? 3 : fold(row.label).startsWith(query) ? 2 : tokensMatch(fold(row.label),query) ? 1 : 0;
     return score(b)-score(a) || collate.compare(a.label,b.label);
   });
-  const matchingEvents=events.filter(row=>upcomingEvent(row,now) && matchBasics(row,"event") && tokensMatch(haystack(row),query))
+  const matchingEvents=events.filter(row=>(!kind || kind==="event") && eventRange(row,days,now) && matchBasics(row,"event") && tokensMatch(haystack(row),query))
     .sort((a,b)=>compareEvents(a,b)||collate.compare(a.name,b.name));
   return {organizations:matchingOrgs,events:matchingEvents};
 }
@@ -66,18 +73,21 @@ const limitInput = value => String(value || "").trim().slice(0,160);
 function node(tag,text){const n=document.createElement(tag);if(text)n.textContent=text;return n;}
 function renderRows(root, rows, type, limit, increment, error) {
   root.replaceChildren();
-  if (error) {root.append(node("p",type==="org" ? "A szervezeti adatok most nem tölthetők be." : "A programnaptár most nem tölthető be."));return;}
-  if (!rows.length) {root.append(node("p",type==="org" ? "Nincs találat a közzétett szervezeti adatlapok között." : "Nincs találat a közzétett közelgő programok között."));return;}
+  if (error) {root.append(node("p",type==="event" ? "A programnaptár most nem tölthető be." : "Az adatlapok most nem tölthetők be."));return;}
+  if (!rows.length) {
+    const emptyText={org:"Nincs találat a közzétett közösségek között.",education:"Nincs találat a közzétett oktatási lehetőségek között.",event:"Nincs találat a közzétett közelgő programok között."};
+    root.append(node("p",emptyText[type]));return;
+  }
   const list=node("ul");
   for (const row of rows.slice(0,limit)) {
     const item=node("li"), heading=node("h4"), anchor=node("a",row.label || row.name);
     anchor.href=safeHref(row.href);
     heading.append(anchor);
     item.append(heading);
-    const details=type==="org" ? [row.city,row.countryLabel,categoryRows(row).map(x=>x.label).join(" / ") || row.entityType] :
+    const details=type!=="event" ? [row.city,row.countryLabel,categoryRows(row).map(x=>x.label).join(" / ") || row.entityType] :
       [localEventLabel(row.startDate || row.date),row.city,row.countryLabel,row.venue];
     item.append(node("p",details.filter(Boolean).join(" · ")));
-    const description=type==="org" ? (row.addresses || []).slice(0,2).join(" · ") || row.address || row.summary : [row.address,row.organizer].filter(Boolean).join(" · ");
+    const description=type!=="event" ? (row.addresses || []).slice(0,2).join(" · ") || row.address || row.summary : [row.address,row.organizer].filter(Boolean).join(" · ");
     if (description) item.append(node("p",description));
     list.append(item);
   }
@@ -85,9 +95,9 @@ function renderRows(root, rows, type, limit, increment, error) {
   if(rows.length>limit){const more=node("button","További találatok ("+(rows.length-limit)+")");more.type="button";more.className="btn";more.addEventListener("click",increment);root.append(more);}
 }
 const urlDefaults = new URLSearchParams(typeof location === "undefined" ? "" : location.search);
-function inputs(form) {
+function inputs(form,kind,days) {
   const values = new FormData(form);
-  return {q:limitInput(values.get("q")),city:limitInput(values.get("city")),country:values.get("country"),category:values.get("category")};
+  return {q:limitInput(values.get("q")),city:limitInput(values.get("city")),country:values.get("country"),category:values.get("category"),kind,days};
 }
 const cache=new Map();
 function readRows(path,key){
@@ -106,9 +116,17 @@ const eventKey=e=>e.country+"/"+e.id;
 function setup(){
   const byId=id=>document.getElementById(id);
   const form=byId("discoveryForm");if(!form)return;
+  const kinds=byId("discoveryKinds"), whenLabel=byId("discoveryWhenLabel"), when=byId("discoveryWhen"), share=byId("discoveryShare");
+  const kindControls=[...kinds.querySelectorAll("[data-discovery-kind]")];
+  const initialKind=resultKind(urlDefaults.get("type"));
+  const initialDays=daysWindow(urlDefaults.get("days"));
+  let kind=initialKind; when.value=initialDays;
   const query=byId("discoveryQuery"), city=byId("discoveryCity"), country=byId("discoveryCountry"),
     category=byId("discoveryCategory"), clear=byId("discoveryClear"), area=byId("discoveryResults"), status=byId("discoveryStatus"),
-    orgSection=byId("discoveryOrganizations"), eventSection=byId("discoveryEvents");
+    orgSection=byId("discoveryOrganizations"), educationSection=byId("discoveryEducation"), eventSection=byId("discoveryEvents");
+  const sections={org:orgSection,education:educationSection,event:eventSection};
+  const paintKinds=()=>kindControls.forEach(control=>control.setAttribute("aria-pressed",String(control.dataset.discoveryKind===kind)));
+  paintKinds();
   const filterPanel=byId("discoveryFilters"), filterToggle=byId("discoveryFiltersToggle");
   const mobile=matchMedia("(max-width:760px)");
   let filtersExpanded=!!(urlDefaults.get("country") || urlDefaults.get("city") || urlDefaults.get("category"));
@@ -147,26 +165,56 @@ function setup(){
     if ([...category.options].some(option=>option.value===value)) category.value=value;
   }
   function show(){
-    const only=filters.category.split(":")[0];
-    orgSection.hidden=only==="event";
-    eventSection.hidden=only==="org";
-    for(const [type,rows,key,singular] of [["org",results.organizations,"discoveryOrganizationsList","discoveryOrganizationCount"],["event",results.events,"discoveryEventsList","discoveryEventCount"]]){
-      byId(singular).textContent=errors[type]?"":rows.length+" találat";
+    const lane=filters.category.split(":")[0];
+    const visible={
+      org:(!kind || kind==="org") && lane!=="event",
+      education:(!kind || kind==="education") && lane!=="event",
+      event:(!kind || kind==="event") && lane!=="org",
+    };
+    whenLabel.hidden=!visible.event;
+    for(const [type,rows,key,countId] of [
+      ["org",results.organizations.filter(row=>!isEducation(row)),"discoveryOrganizationsList","discoveryOrganizationCount"],
+      ["education",results.organizations.filter(isEducation),"discoveryEducationList","discoveryEducationCount"],
+      ["event",results.events,"discoveryEventsList","discoveryEventCount"],
+    ]){
+      sections[type].hidden=!visible[type];
+      if(!visible[type])continue;
+      byId(countId).textContent=errors[type]?"":rows.length+" találat";
       renderRows(byId(key), rows, type, counts[type], ()=>{
         const previous=counts[type];counts[type]+=pageSize;show();
         byId(key).querySelectorAll("li a")[previous]?.focus({preventScroll:true});
       }, errors[type]);
     }
   }
+  function setShareLink(values,meaningful){
+    share.hidden=!meaningful;
+    // Keep typed text out of the active address/history. Build a link only
+    // for deliberate sharing. The explicit q marker (even empty) also
+    // keeps the existing search-URL analytics exclusion for filter-only links.
+    const sharing=new URL(location.pathname,location.origin);
+    sharing.searchParams.set("q",values.q);
+    const filters={city:values.city,country:values.country,category:values.category,type:values.kind,days:values.days};
+    for(const [name,value] of Object.entries(filters))if(value)sharing.searchParams.set(name,value);
+    sharing.hash="kereses"; share.href=sharing.pathname+sharing.search+sharing.hash;
+  }
+  function normalizeFilters(){
+    const lane=category.value.split(":")[0];
+    // Switching the kind wins over stale topic/period pairs, including
+    // bookmarked URLs. Picking a category directly adjusts kind separately.
+    if((kind==="event" && lane==="org") || ((kind==="org" || kind==="education") && lane==="event"))category.value="";
+    if(kind==="org" || kind==="education" || category.value.startsWith("org:"))when.value="";
+  }
   async function search(){
     clearTimeout(timer);
     const mySession=++session;
-    const values=inputs(form);
-    const meaningful=!!(fold(values.q) || fold(values.city) || values.country || values.category);
+    normalizeFilters();
+    const values=inputs(form,kind,daysWindow(when.value));
+    const meaningful=!!(fold(values.q) || fold(values.city) || values.country || values.category || values.kind || values.days);
+    setShareLink(values,meaningful);
     area.hidden=!meaningful;
     clear.hidden=!meaningful;
     if(!meaningful){area.removeAttribute("aria-busy");status.textContent="";return;}
-    orgSection.hidden=true; eventSection.hidden=true;
+    for(const section of Object.values(sections))section.hidden=true;
     area.setAttribute("aria-busy","true");status.textContent="Keresés a közzétett adatokban…";
     const [index, calendar, registry] = await Promise.allSettled([getIndex(),getEvents(),loadCountries()]);
     if(mySession!==session)return;
@@ -175,14 +223,17 @@ function setup(){
     const programmed=new Map(rawIndex.filter(x=>x.type==="program").map(x=>[eventKey(x),x]));
     const allEvents=new Map((calendar.value || []).map(x=>[eventKey(x),{...x, search:programmed.get(eventKey(x))?.search}]));
     const events=[...allEvents.values()];
-    renderOptions(orgs,events.filter(e=>upcomingEvent(e)));
-    categoriesLoaded=index.status==="fulfilled" && calendar.status==="fulfilled";
+    if(!categoriesLoaded){
+      renderOptions(orgs,events.filter(e=>upcomingEvent(e)));
+      categoriesLoaded=index.status==="fulfilled" && calendar.status==="fulfilled";
+    }
     results=discover(orgs,events,values,Date.now(),registry.value || loadedCountries);
-    filters=values;counts={org:pageSize,event:pageSize};errors={org:index.status==="rejected",event:calendar.status==="rejected"};
+    filters=values;counts={org:pageSize,education:pageSize,event:pageSize};errors={org:index.status==="rejected",education:index.status==="rejected",event:calendar.status==="rejected"};
     area.removeAttribute("aria-busy");
     const pieces = [];
-    if (!values.category?.startsWith("event:") && !errors.org) pieces.push(results.organizations.length+" szervezeti vagy oktatási adatlap");
-    if (!values.category?.startsWith("org:") && !errors.event) pieces.push(results.events.length+" közelgő program");
+    if (kind!=="event" && !values.category?.startsWith("event:") && !errors.org) pieces.push(results.organizations.length+" szervezeti vagy oktatási adatlap");
+    if ((!kind || kind==="event") && !values.category?.startsWith("org:") && !errors.event) pieces.push(results.events.length+" közelgő program");
+    if(!errors.org && !errors.event && !results.organizations.length && !results.events.length)pieces.push("A találatok a már közzétett adatokból állnak. Egyes helyekről még gyűjtjük az információt.");
     if(errors.org || errors.event) pieces.push("Az egyik vagy mindkét adatforrás átmenetileg nem elérhető. A Keresés gombbal újrapróbálhatod.");
     status.textContent=pieces.join(" · ");
     show();
@@ -192,7 +243,15 @@ function setup(){
     ++session;clearTimeout(timer);timer=setTimeout(search,220);
   });
   country.addEventListener("change",()=>{void search();});
-  category.addEventListener("change",()=>{void search();});
+  category.addEventListener("change",()=>{
+    if((category.value.startsWith("event:") && kind!=="event") || (category.value.startsWith("org:") && kind==="event")){kind="";paintKinds();}
+    void search();
+  });
+  for(const control of kindControls)control.addEventListener("click",()=>{
+    kind=control.dataset.discoveryKind;
+    paintKinds();void search();
+  });
+  when.addEventListener("change",()=>{void search();});
   country.addEventListener("focus",()=>{void loadCountries().catch(()=>{});});
   category.addEventListener("focus",()=>{
     if(categoriesLoaded)return;
@@ -200,12 +259,15 @@ function setup(){
       if(!categoriesLoaded)renderOptions((o.value||[]).filter(x=>x.type==="organization"),(e.value||[]).filter(x=>upcomingEvent(x)));
     });
   });
-  clear.addEventListener("click",()=>{form.reset();query.value="";city.value="";query.focus();void search();});
+  clear.addEventListener("click",()=>{form.reset();query.value="";city.value="";when.value="";kind="";paintKinds();query.focus();void search();});
   document.querySelectorAll("[data-discovery-query]").forEach(link=>link.addEventListener("click",event=>{
     if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
     event.preventDefault();
     query.value=limitInput(link.dataset.discoveryQuery);
     category.value="";
+    when.value="";
+    kind="";
+    paintKinds();
     query.focus({preventScroll:true});
     void search();
   }));
@@ -225,7 +287,7 @@ function setup(){
   window.addEventListener("hashchange",restoreBrowseAnchor);restoreBrowseAnchor();
   query.value=limitInput(urlDefaults.get("q"));city.value=limitInput(urlDefaults.get("city"));
   const initialCategory=limitInput(urlDefaults.get("category"));
-  const hasDefaults = !!(query.value || city.value || urlDefaults.get("country") || initialCategory);
+  const hasDefaults = !!(query.value || city.value || urlDefaults.get("country") || initialCategory || kind || when.value);
   if(hasDefaults)void loadCountries().then(async()=>{
     const initial=urlDefaults.get("country");
     if(initial && [...country.options].some(o=>o.value===initial))country.value=initial;
@@ -234,7 +296,7 @@ function setup(){
       renderOptions((index.value || []).filter(x=>x.type==="organization"),(calendar.value || []).filter(event=>upcomingEvent(event)));
       if([...category.options].some(option=>option.value===initialCategory))category.value=initialCategory;
     }
-    if(query.value || city.value || country.value || category.value)void search();
-  }).catch(()=>{if(query.value || city.value)void search();});
+    if(query.value || city.value || country.value || category.value || kind || when.value)void search();
+  }).catch(()=>{if(query.value || city.value || kind || when.value)void search();});
 }
 if(typeof document!=="undefined")setup();
