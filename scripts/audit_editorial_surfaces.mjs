@@ -68,7 +68,40 @@ async function verifyWhatsAppDock(route, width) {
     route + ": shortcut remains keyboard focusable");
 }
 
+async function verifyStableMobileHeader(route) {
+  const viewport = { width: 390, height: 844 };
+  const enabled = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  const disabled = await browser.newContext({ viewport, isMobile: true, hasTouch: true, javaScriptEnabled: false });
+  try {
+    const mobile = await enabled.newPage();
+    let before;
+    await mobile.route("**/ui.js?*", async request => {
+      try {
+        await mobile.waitForFunction(() => document.querySelector("main")
+          && [...document.styleSheets].some(sheet => sheet.href?.includes("/design-editorial.css")), null, { timeout: 5000 });
+        before = await mobile.locator("main").evaluate(node => node.getBoundingClientRect().top);
+      } finally {
+        await request.continue();
+      }
+    });
+    const response = await mobile.goto(base + route, { waitUntil: "load" });
+    assert.equal(response.status(), 200, route);
+    const after = await mobile.locator("main").evaluate(node => node.getBoundingClientRect().top);
+    assert.ok(Number.isFinite(before), route + ": measured pre-enhancement layout");
+    assert.ok(Math.abs(before - after) <= 2, route + ": navigation must not shift content at startup");
+    assert.equal(await mobile.locator(".navrow .menu-toggle").count(), 1, route + ": enhanced menu");
+    const noScript = await disabled.newPage();
+    await noScript.goto(base + route, { waitUntil: "load" });
+    assert.equal(await noScript.locator(".navrow nav a").first().isVisible(), true,
+      route + ": navigation remains visible without JavaScript");
+  } finally {
+    await enabled.close();
+    await disabled.close();
+  }
+}
+
 try {
+  for (const route of ["/index.html", "/countries/at/"]) await verifyStableMobileHeader(route);
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["/index.html", "/countries/at/", "/countries/at/organizations/becsi-magyar-iskola.html"]) {
