@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-15T04:27:30.694814+00:00",
+  "updated": "2026-12-15T05:21:38.836522+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 370,
+    "organizationPagesChecked": 368,
     "education": 148,
     "educationFlags": 0,
     "events": 61,
@@ -950,11 +950,11 @@
       "errors": [
         {
           "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien",
-          "error": "HTTP Error 403: Forbidden"
+          "error": "The read operation timed out"
         },
         {
           "url": "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien/Standorte-%C3%96ffnungszeiten/Zweigstellen/Kinderb%C3%BCcherei-der-Weltsprachen",
-          "error": "HTTP Error 403: Forbidden"
+          "error": "The read operation timed out"
         }
       ],
       "flags": []
@@ -1451,22 +1451,9 @@
         "kultura"
       ],
       "activityCategories": [],
-      "signals": [
-        "oktatas",
-        "neptanc",
-        "szinhaz",
-        "media",
-        "egyhaz",
-        "diak",
-        "irodalom",
-        "muveszet"
-      ],
-      "pagesChecked": 3,
-      "checkedUrls": [
-        "https://europaclub.at/",
-        "https://europaclub.at/rolunk/europa-club-tortenete/",
-        "https://europaclub.at/de/kontakt/"
-      ],
+      "signals": [],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [],
       "flags": []
     },
@@ -1663,7 +1650,12 @@
         "https://bukv.at/hu/linkek/",
         "https://rolunk.at/magazin/ismet-egyutt-unnepeltuk-nemzeti-unnepunket-nickelsdorfban/"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.ris.bka.gv.at/Dokumente/Mrp/MRP_20201223_43/007_001.pdf",
+          "error": "HTTP Error 503: Service Temporarily Unavailable"
+        }
+      ],
       "flags": []
     },
     {
@@ -3104,18 +3096,15 @@
         "oktatas",
         "enekkar",
         "egyhaz",
+        "diak",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 2,
       "checkedUrls": [
+        "https://evang.at/adressen/siget-in-der-wart/",
         "https://evang-bgld.at/ort/siget-in-der-wart/"
       ],
-      "errors": [
-        {
-          "url": "https://evang.at/adressen/siget-in-der-wart/",
-          "error": "The read operation timed out"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -3945,8 +3934,10 @@
       "signals": [
         "oktatas",
         "media",
+        "egyhaz",
         "diak",
         "irodalom",
+        "muveszet",
         "csalad"
       ],
       "pagesChecked": 3,
