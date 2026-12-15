@@ -306,3 +306,126 @@ body:not(.world-home) .hero-actions a,body:not(.world-home) .trust-grid a { over
   html { scroll-behavior:auto }
   *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important }
 }
+
+/* A shared atlas reading rhythm: clear separation, consistent type, quiet surfaces. */
+:root {
+  --atlas-section-gap:clamp(2.6rem,6.6vw,6.15rem);
+  --atlas-heading-gap:clamp(1.05rem,2.3vw,2.05rem);
+  --atlas-card-edge:#d6dfd5;
+  --atlas-card-paper:linear-gradient(152deg,#fffefa 8%,#f6f7ef 100%);
+  --atlas-card-program:linear-gradient(152deg,#fffdf7 12%,#f4f1e7 100%);
+  --atlas-card-shadow:0 6px 18px rgb(34 61 48 / .055);
+}
+main > .section:not([hidden]),
+main > .global-organizations-section:not([hidden]),
+main > .global-calendar-section:not([hidden]) {
+  padding-block:var(--atlas-section-gap);
+}
+main > .section + .section:not([hidden]) { border-block-start:1px solid var(--line) }
+main :is(.section-head,.atlas-section-head,.global-organization-head,.global-calendar-head) {
+  margin-block-end:var(--atlas-heading-gap);
+}
+main :is(.section-head,.atlas-section-head) > :first-child { min-width:0 }
+main :is(.atlas-section-head,.section-head,.trust-grid,.global-organization-head,.global-calendar-head) h2,
+main :is(#communityTitle,.discovery-results-title) {
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  letter-spacing:-.028em;
+}
+main :is(.section-head,.atlas-section-head,.trust-grid,.global-organization-head,.global-calendar-head) .eyebrow {
+  margin-block-end:.55rem;
+}
+main .trust-grid > div > :is(p,ul,ol) {
+  max-inline-size:70ch;
+}
+main .trust-grid > div > :is(p,ul,ol) + :is(p,ul,ol) {
+  margin-block-start:.9rem;
+}
+
+main :is(.cards,.event-grid,.article-grid,.directory-results,.global-calendar-grid) {
+  gap:clamp(.85rem,2.3vw,1.65rem);
+}
+main :is(.card,.event,.article-card,.global-event-card,.umbrella-card,.directory-result,.wiki-item),
+main .section.muted :is(.card,.event,.article-card,.umbrella-card),
+body[data-country] main :is(a.directory-result-card,.event-directory-card),
+body.world-home main .discovery-result-group {
+  border-color:var(--atlas-card-edge);
+  background:var(--atlas-card-paper);
+  box-shadow:var(--atlas-card-shadow);
+}
+main :is(.event,.global-event-card),
+main .section.muted .event,
+body[data-country] main .event-directory-card,
+body.world-home main #discoveryEvents {
+  background:var(--atlas-card-program);
+}
+main :is(.card,.article-card,.global-event-card,.directory-result,.wiki-item),
+body[data-country] main a.directory-result-card {
+  min-inline-size:0;
+  padding:clamp(1rem,2.1vw,1.625rem);
+}
+body[data-country] main a.directory-result-card:focus-visible,
+main :is(.article-card,.directory-result,.global-event-card):focus-within {
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+/* Progressive enhancement. Never start from invisible, and don't animate search UI, cards or maps. */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) and (animation-range:entry 0% cover 24%) {
+    main :is(.atlas-section-head,.section-head,.trust-grid,.global-organization-head,.global-calendar-head) h2,
+    main :is(#communityTitle,.discovery-results-title) {
+      animation-name:atlas-heading-enter;
+      animation-fill-mode:both;
+      animation-timing-function:ease-out;
+      animation-duration:auto;
+      animation-timeline:view(block);
+      animation-range:entry 0% cover 24%;
+    }
+  }
+}
+@keyframes atlas-heading-enter {
+  0% { opacity:.84; transform:translateY(.45rem) }
+  100% { opacity:1; transform:none }
+}
+@media (forced-colors:active) {
+  main :is(.card,.event,.article-card,.directory-result,.directory-result-card,.event-directory-card,.discovery-result-group,.wiki-item) {
+    border:1px solid CanvasText;
+  }
+}
+
+/* Web destinations have italic link text and a real vector arrow; internal actions stay unchanged. */
+:is(main,footer) a:is(.atlas-external-text,[rel~="external"][href^="http"]):not(.whatsapp-fab):not(.brand):not(:has(img,svg)) {
+  font-style:italic;
+  text-decoration:none;
+}
+:is(main,footer) a:is(.atlas-external-text,[rel~="external"][href^="http"]):not(.whatsapp-fab):not(.brand):not(:has(img,svg)):is(:hover,:focus-visible) {
+  text-decoration:none;
+}
+:is(main,footer) a:is(.atlas-external-text,[rel~="external"][href^="http"]):not(.whatsapp-fab):not(.brand):not(:has(img,svg))::after {
+  content:"";
+  display:inline-block;
+  inline-size:.82em;
+  block-size:.82em;
+  flex:0 0 .82em;
+  margin-inline-start:.26em;
+  vertical-align:-.018em;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M4 12 12 4M6 4h6v6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+main .wiki-results > li {
+  border-color:var(--atlas-card-edge);
+  background:var(--atlas-card-paper);
+  box-shadow:var(--atlas-card-shadow);
+}
+
+/* A restrained section marker: one short rule, never a divider through text. */
+main :is(.section-head,.atlas-section-head) h2::after,
+main :is(.discovery-results-title,#communityTitle)::after {
+  content:"";
+  display:block;
+  inline-size:clamp(2rem,4vw,3.8rem);
+  block-size:2px;
+  margin-block-start:.7rem;
+  background:linear-gradient(90deg,#789888 8%,#bb9c62 74%,transparent);
+}
