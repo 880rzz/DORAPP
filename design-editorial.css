@@ -429,3 +429,53 @@ main :is(.discovery-results-title,#communityTitle)::after {
   margin-block-start:.7rem;
   background:linear-gradient(90deg,#789888 8%,#bb9c62 74%,transparent);
 }
+
+/* Country scope: same menu on the landing and its canonical detail pages. */
+.topbar .country-nav { gap:clamp(7px, 1.25vw, 18px); }
+.topbar .country-nav a { gap:.4rem; white-space:nowrap; }
+.country-nav svg { width:1rem; height:1rem; flex:none; color:var(--atlas-ink); }
+.topbar .country-nav .country-nav-return {
+  border-inline-start:1px solid var(--line); padding-inline-start:clamp(8px,1.2vw,16px);
+  font-size:.84rem;
+}
+@media (max-width:900px) {
+  .topbar .country-nav { gap:0; }
+  .topbar .country-nav a {
+    gap:.8rem; min-height:56px; padding:10px 16px; font-size:1.04rem; white-space:normal;
+  }
+  .country-nav svg { width:1.25rem; height:1.25rem; }
+  .topbar .country-nav .country-nav-return {
+    margin-top:8px; border-inline-start:0; border-top:1px solid var(--line);
+    padding:10px 16px; font-size:.96rem; background:var(--soft);
+  }
+  .topbar:has(.country-nav):not(:has(.menu-toggle)) { position:static; }
+  .topbar .navrow:has(.country-nav):not(:has(.menu-toggle)) { height:auto; flex-wrap:wrap; }
+  .topbar .navrow:not(:has(.menu-toggle)) .country-nav {
+    flex-basis:100%; position:static; opacity:1; visibility:visible; transform:none; max-height:none;
+  }
+}
+
+.site-guide-toggle,.site-guide-close {
+  display:inline-grid; place-items:center; flex:0 0 44px; width:44px; height:44px;
+  padding:0; border:1px solid var(--line); border-radius:50%; color:var(--atlas-ink);
+  background:var(--panel); cursor:pointer;
+}
+.site-guide-toggle svg,.site-guide-close svg { width:21px; height:21px; }
+.site-guide-toggle:hover,.site-guide-close:hover { background:var(--soft); }
+.site-guide-toggle:focus-visible,.site-guide-close:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.site-guide-dialog {
+  width:min(580px,calc(100% - 32px)); max-height:calc(100% - 32px); overflow:auto;
+  padding:clamp(20px,4vw,36px); border:1px solid var(--line); border-radius:var(--radius);
+  color:var(--atlas-ink); background:var(--panel);
+}
+.site-guide-dialog::backdrop { background:rgb(17 33 28 / .46); }
+.site-guide-dialog h2 { font-size:clamp(1.35rem,4vw,2rem); margin:0 48px .8rem 0; }
+.site-guide-dialog p { margin:.75rem 0; }
+.site-guide-dialog ol { padding-inline-start:1.55rem; }
+.site-guide-dialog li + li { margin-top:.7rem; }
+.site-guide-dismiss { position:absolute; inset-block-start:12px; inset-inline-end:12px; }
+@media (max-width:900px) {
+  .navrow .site-guide-toggle { margin-inline-start:auto; }
+  .navrow .site-guide-toggle + .menu-toggle { margin-inline-start:0; }
+  .navrow:has(.site-guide-toggle) { gap:8px; }
+}
