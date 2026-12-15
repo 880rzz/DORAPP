@@ -16,7 +16,7 @@
 
   const regionOf = (x) => String(x?.region || x?.state || (x?.scope==="national" ? "Országos" : "") || "Régió nélkül");
   const regionLabel = (x) => regionNames[x] || x;
-  const regionalRecordLabel = iso === "at" ? "nyilvántartott közösségi vagy intézményi adatlap" : "ellenőrzött magyar szervezet";
+  const regionalRecordLabel = (iso === "at" || iso === "nl") ? "nyilvántartott közösségi vagy intézményi adatlap" : "ellenőrzött magyar szervezet";
 
   function activitiesOf(o){
     return [...(o.activities||[]), ...(o.categories||[]), ...(o.activityCategories||[])].filter(Boolean);
@@ -379,19 +379,19 @@
         for(const mapName of mapNames) byMapName.set(norm(mapName),b);
       }
       const ns="http://www.w3.org/2000/svg";
-      const austria=iso==="at";
-      const populated=austria?"#a8c0aa":"#7b1d24";
-      const empty=austria?"#e9e5db":"#e2e3e5";
-      const hover=austria?"#bfd4c0":"#111";
+      const regionalAtlas=iso==="at" || iso==="nl";
+      const populated=regionalAtlas?"#a8c0aa":"#7b1d24";
+      const empty=regionalAtlas?"#e9e5db":"#e2e3e5";
+      const hover=regionalAtlas?"#bfd4c0":"#111";
       doc.querySelectorAll("[data-region]").forEach(path=>{
         const mapName=path.getAttribute("data-region")||"";
         const button=byMapName.get(norm(mapName));
         const count=Number(button?.querySelector(".map-count")?.textContent||0);
         const fill=count>0?populated:empty;
-        const stroke=austria?"#52715f":"#fff";
+        const stroke=regionalAtlas?"#52715f":"#fff";
         path.style.fill=fill;
         path.style.stroke=stroke;
-        path.style.strokeWidth=austria?"1.75":"1.5";
+        path.style.strokeWidth=regionalAtlas?"1.75":"1.5";
         path.style.transition="fill .14s ease";
         if(!button) return;
         path.style.cursor="pointer";
@@ -403,7 +403,7 @@
         path.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate();}});
         path.addEventListener("mouseenter",()=>{path.style.fill=hover;});
         path.addEventListener("mouseleave",()=>{path.style.fill=fill;});
-        if(austria){
+        if(regionalAtlas){
           path.addEventListener("focus",()=>{path.style.stroke="#183f35";path.style.strokeWidth="4";});
           path.addEventListener("blur",()=>{path.style.stroke=stroke;path.style.strokeWidth="1.75";});
         }
@@ -418,7 +418,7 @@
             t.setAttribute("font-family","Arial, sans-serif");
             t.setAttribute("font-weight","800");
             t.setAttribute("font-size",String(Math.max(8,Math.min(18,Math.min(box.width,box.height)*.28))));
-            t.setAttribute("fill",austria?"#203c31":count>0?"#fff":"#555");
+            t.setAttribute("fill",regionalAtlas?"#203c31":count>0?"#fff":"#555");
             t.setAttribute("stroke",fill);
             t.setAttribute("stroke-width","2.5");
             t.setAttribute("paint-order","stroke");
