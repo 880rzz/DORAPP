@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-15T01:01:44+00:00",
+  "updated": "2026-12-15T01:12:30+00:00",
   "pages": 1386,
   "internalLinksChecked": 15986,
   "internalErrors": [],
   "externalLinksDiscovered": 1616,
   "externalLinksChecked": 1616,
   "externalStatusCounts": {
-    "ok": 1493,
+    "ok": 1492,
     "not-found": 41,
     "network-error": 7,
-    "http-error": 10,
-    "tls-error": 19,
-    "site-blocked": 25,
-    "timeout": 19,
-    "rate-limited": 2
+    "http-error": 11,
+    "tls-error": 18,
+    "site-blocked": 24,
+    "rate-limited": 2,
+    "timeout": 21
   },
   "externalResults": [
     {
@@ -1800,8 +1800,8 @@
     },
     {
       "url": "https://hetmerfoldes.co.uk/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://hetmerfoldes.co.uk/"
     },
     {
@@ -2462,13 +2462,13 @@
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgQw2UVnGKCigtkGIi3tR3w8AzpVDr_1QFpFKC0QDvm92jkCkLa4pJCtLmKSb43pA9V6mIvVo5-nGvgyAnJSWgFDYJO3zrPp3OTZzwE"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgQUUyceGKOngtkGIi3t6oFX16kqPR97pefp3htKl8H7gXObw7i3u7oCnCs2CvYlWS0cC11lLxZjUZUyAnJSWgFDYIzjldvg8PmYOw"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html&q=EgQUUyceGKOngtkGIi1NZAtvgr8bUi5BatNKKZMnTR74mOgQ5zejUajGA6A0vguporOVVZw0m160utUyAnJSWgFDYML92-3XpPPLLA"
     },
     {
       "url": "https://kormany.hu/hirek/gyorssegely-a-magyar-kormanytol-a-foldrenges-sujtotta-venezuelanak",
@@ -3224,7 +3224,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=25369a6bb38375309b23a46fff5f3f11"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=082dc405bc50fc7a33782b8dd73e8cdc"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -5406,8 +5406,8 @@
     },
     {
       "url": "https://webarchivum.oszk.hu/miaseed/?offset=17&order=desc&reszgyujt_rovid=VALLAS&sort=reszgyujt_rovid_mia_text_sort",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://webarchivum.oszk.hu/miaseed/?offset=17&order=desc&reszgyujt_rovid=VALLAS&sort=reszgyujt_rovid_mia_text_sort"
     },
     {
@@ -5604,8 +5604,8 @@
     },
     {
       "url": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile"
     },
     {
@@ -6578,13 +6578,13 @@
       "url": "https://www.facebook.com/hagaimagyarenekkar/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhagaimagyarenekkar%2F"
+      "resolvedUrl": "https://www.facebook.com/hagaimagyarenekkar/"
     },
     {
       "url": "https://www.facebook.com/hccswpg/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhccswpg%2F"
+      "resolvedUrl": "https://www.facebook.com/hccswpg/"
     },
     {
       "url": "https://www.facebook.com/hongaarskoor/",
@@ -6596,25 +6596,25 @@
       "url": "https://www.facebook.com/kozpontiszovetseg",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkozpontiszovetseg"
+      "resolvedUrl": "https://www.facebook.com/kozpontiszovetseg"
     },
     {
       "url": "https://www.facebook.com/kozpontiszovetseg/?locale=hu_HU",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkozpontiszovetseg%2F%3Flocale%3Dhu_HU"
+      "resolvedUrl": "https://www.facebook.com/kozpontiszovetseg/?locale=hu_HU"
     },
     {
       "url": "https://www.facebook.com/kultpult",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkultpult"
+      "resolvedUrl": "https://www.facebook.com/kultpult"
     },
     {
       "url": "https://www.facebook.com/leaninfemspace/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fleaninfemspace%2F"
+      "resolvedUrl": "https://www.facebook.com/leaninfemspace/"
     },
     {
       "url": "https://www.facebook.com/magyarszo.at",
@@ -6626,7 +6626,7 @@
       "url": "https://www.facebook.com/napraforgok.becs",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnapraforgok.becs"
+      "resolvedUrl": "https://www.facebook.com/napraforgok.becs"
     },
     {
       "url": "https://www.facebook.com/profile.php?id=100057286665201",
@@ -6722,13 +6722,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3D1halIMrlNe3Tr0uj%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=1halIMrlNe3Tr0uj"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DH2AXZSanEfjwLcSk%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=H2AXZSanEfjwLcSk"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3D6CV3tyBUzrTTloTk&rdid=6CV3tyBUzrTTloTk"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DsIIgG9LhyiHn7r70&rdid=sIIgG9LhyiHn7r70"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -7848,8 +7848,8 @@
     },
     {
       "url": "https://www.kossuthclub.ca/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 502,
       "resolvedUrl": "https://kossuthclub.ca/"
     },
     {
@@ -8052,9 +8052,9 @@
     },
     {
       "url": "https://www.magyarhazbrusszel.be/2026/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/2026/&q=EgQw2UVnGNqigtkGIi2ZbwsL-uZxNUC1E1-3r4Yd1o7guPtH6O-9NL8FsxlTqlc6_Kt_vsXhr_BW778yAnJSWgFDYNPu_Z7DhvaoYg"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.magyarhazbrusszel.be/2026/"
     },
     {
       "url": "https://www.magyariskola.at/",
@@ -8220,7 +8220,7 @@
     },
     {
       "url": "https://www.magyarszo.at/",
-      "status": "tls-error",
+      "status": "timeout",
       "httpStatus": null,
       "resolvedUrl": "https://www.magyarszo.at/"
     },
@@ -8934,8 +8934,8 @@
     },
     {
       "url": "https://www.rtr.at/files/staging/m_ent/27F93A2FA3D3E835C125877C0028F362_KOA%201.202-21-001.pdf",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://www.rtr.at/files/staging/m_ent/27F93A2FA3D3E835C125877C0028F362_KOA%201.202-21-001.pdf"
     },
     {
