@@ -159,6 +159,45 @@
   }
 
 
+  function initSiteGuide(){
+    const row=document.querySelector(".navrow");
+    if(!row||row.querySelector(".site-guide-toggle")||typeof HTMLDialogElement==="undefined") return;
+    const trigger=document.createElement("button");
+    trigger.type="button";
+    trigger.className="site-guide-toggle";
+    trigger.setAttribute("aria-label","Súgó: hogyan működik a DÖR?");
+    trigger.setAttribute("aria-haspopup","dialog");
+    trigger.setAttribute("aria-controls","site-guide-dialog");
+    trigger.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>';
+    const guide=document.createElement("dialog");
+    guide.className="site-guide-dialog";
+    guide.id="site-guide-dialog";
+    guide.setAttribute("aria-labelledby","site-guide-title");
+    const withinCountry=/^\/countries\/[a-z]{2}(?:\/|$)/.test(location.pathname);
+    guide.innerHTML=`<form method="dialog" class="site-guide-dismiss"><button type="submit" class="site-guide-close" aria-label="Súgó bezárása" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+      <h2 id="site-guide-title">Hogyan működik a DÖR?</h2>
+      <p>Magyar közösségeket, oktatási lehetőségeket és programokat találhatsz a világ minden tájáról.</p>
+      <ol>
+        <li><strong>Indulj a térképről.</strong> Válassz országot, vagy keress a főoldalon városra, szervezetre vagy programra.</li>
+        <li><strong>Szűkítsd a keresést.</strong> Az országoldalon helyben kereshetsz. A menü külön a szervezetekhez, az oktatáshoz és a programokhoz visz.</li>
+        <li><strong>Nézd meg a részleteket.</strong> Az adatlapon találod az ismert elérhetőségeket, időpontokat és forrásokat.</li>
+      </ol>
+      <p><a href="/forrasok.html">Részletes működési leírás és források</a></p>`;
+    if(withinCountry){
+      const localNote=document.createElement("p");
+      localNote.textContent="Másik országot keresel? A menü végén visszaléphetsz a világtérképhez.";
+      guide.insertBefore(localNote,guide.lastElementChild);
+    }
+    row.insertBefore(trigger,row.querySelector(".menu-toggle"));
+    document.body.appendChild(guide);
+    trigger.addEventListener("click",()=>{
+      const toggle=row.querySelector(".menu-toggle[aria-expanded=true]");
+      if(toggle) toggle.click();
+      if(!guide.open)guide.showModal();
+    });
+    guide.addEventListener("close",()=>trigger.focus());
+  }
+
   function initCompactFooter(){
     let footer=document.querySelector("footer");
     if(!footer){
@@ -256,6 +295,7 @@
     initAtlasBrand();
     initCompactFooter();
     initMobileNav();
+    initSiteGuide();
     initConsent();
     initWhatsApp();
     initLongTextFitting();
