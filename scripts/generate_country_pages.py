@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-import json, html, subprocess, unicodedata
+import json, html, re, subprocess, unicodedata
 from datetime import datetime
 from pathlib import Path
+from xml.etree import ElementTree
 import pycountry
 from global_profile_schema import PUBLISHER
 from umbrella_profiles import austria_scout_roster
@@ -130,6 +131,54 @@ def region_inventory(divisions, orgs, edus, events, names):
         seen.add(key)
     return ordered
 
+def inline_netherlands_map(svg, regions, counts, label):
+    # A shared geographical extent made the Netherlands tiny in one corner
+    # because the three Caribbean municipalities are thousands of km away.
+    # Fit mainland geometry separately; preserve Caribbean geometry as insets.
+    source = ElementTree.parse(svg).getroot()
+    ns = "{http://www.w3.org/2000/svg}"
+    coords = re.compile(r"(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)")
+    count_by_name = {
+        normalized(alias): counts.get(key, 0)
+        for key, _, _, aliases, _ in regions for alias in aliases
+    }
+    canonical_name = {normalized(alias): map_name for _, _, map_name, aliases, _ in regions for alias in aliases}
+    islands = {"bonaire": (12, "Bonaire"), "saba": (198, "Saba"), "st. eustatius": (384, "Sint Eustatius"),
+               "sint eustatius": (384, "Sint Eustatius")}
+    shapes = [(p.get("data-region", ""), p.get("d", "")) for p in source.iter(ns + "path")]
+    shapes = [(n, d) for n, d in shapes if normalized(n) in count_by_name and coords.search(d)]
+    def fit(ds, box):
+        xy = [(float(m[0]), float(m[1])) for d in ds for m in coords.findall(d)]
+        xs, ys = zip(*xy)
+        x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
+        x, y, w, h = box
+        scale = min(w / max(x1-x0, .001), h / max(y1-y0, .001))
+        tx, ty = x + (w - (x1-x0)*scale)/2, y + (h - (y1-y0)*scale)/2
+        return lambda m: f"{tx + (float(m[1])-x0)*scale:.2f},{ty + (float(m[2])-y0)*scale:.2f}"
+    mainland = [d for n, d in shapes if n.casefold() not in islands]
+    if not mainland:
+        return ""
+    transform_main = fit(mainland, (16, 8, 528, 326))
+    children = []
+    for name, d in shapes:
+        island = islands.get(name.casefold())
+        if island:
+            x, caption = island
+            children.append(f'<rect x="{x}" y="352" width="164" height="76" rx="8" fill="#faf8f2" stroke="#ccc5b7" aria-hidden="true"></rect>'
+                            f'<text x="{x+84}" y="418" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#183f35" stroke="none" aria-hidden="true">{esc(caption)}</text>')
+            transform = fit([d], (x+61, 357, 44, 44))
+        else:
+            transform = transform_main
+        fill = "#a8c0aa" if count_by_name[normalized(name)] else "#e9e5db"
+        children.append(f'<path data-region="{esc(canonical_name[normalized(name)])}" fill="{fill}" d="{esc(coords.sub(transform,d))}"></path>')
+    return (
+        f'<svg id="countrySubdivisionMap" class="country-subdivision-map" role="group" '
+        f'aria-label="{esc(label)}" viewBox="0 0 560 440" preserveAspectRatio="xMidYMid meet">'
+        '<g stroke="#52715f" stroke-width="1.75" stroke-linejoin="round">'
+        + "".join(children) + '</g></svg>'
+    )
+
+
 def map_html(iso, regions, counts):
     if not regions:
         return '<div class="country-map-shell"><div class="country-map-board"><div class="empty">Ehhez az országhoz / területhez nincs külön első szintű közigazgatási felosztás rögzítve.</div></div><div class="country-map-legend"><span>Önálló admin-1 egység nélkül.</span></div></div>'
@@ -139,11 +188,13 @@ def map_html(iso, regions, counts):
     )
     svg=ROOT/"assets"/"maps"/f"{iso}.svg"
     map_label = {"at":"Ausztria tartományi térképe", "nl":"Hollandia területi térképe"}.get(iso,f"{iso.upper()} tartományi térképe")
-    actual=(f'<div class="country-map-interactive"><div class="country-map-toolbar" aria-label="Térkép nagyítása"><button type="button" data-country-map-zoom-out aria-label="Kicsinyítés">−</button><button type="button" data-country-map-zoom-in aria-label="Nagyítás">+</button><button type="button" data-country-map-reset aria-label="Térkép alaphelyzet">↺</button><span data-country-map-status aria-live="polite">100%</span></div><div class="country-map-viewport"><object id="countrySubdivisionMap" class="country-subdivision-map" data="../../assets/maps/{esc(iso)}.svg" type="image/svg+xml" aria-label="{esc(map_label)}"></object></div></div>' if svg.exists() else '')
+    map_surface = (inline_netherlands_map(svg, regions, counts, map_label) if iso == "nl" and svg.exists() else
+                   f'<object id="countrySubdivisionMap" class="country-subdivision-map" data="../../assets/maps/{esc(iso)}.svg" type="image/svg+xml" aria-label="{esc(map_label)}"></object>')
+    actual=(f'<div class="country-map-interactive"><div class="country-map-toolbar" aria-label="Térkép nagyítása"><button type="button" data-country-map-zoom-out aria-label="Kicsinyítés">−</button><button type="button" data-country-map-zoom-in aria-label="Nagyítás">+</button><button type="button" data-country-map-reset aria-label="Térkép alaphelyzet">↺</button><span data-country-map-status aria-live="polite">100%</span></div><div class="country-map-viewport">{map_surface}</div></div>' if svg.exists() else '')
     legend = ("A szám a nyilvántartott közösségek, programszervezők és magyar szolgáltatást nyújtó osztrák intézmények adatlapjait együtt mutatja. A rendszeres foglalkozások nem számítanak külön."
               if iso == "at" else "A szám az ellenőrzött civil és hivatalos magyar szervezetek együttes darabszáma.")
     if iso == "nl":
-        legend = "A szám a területhez rendelt szervezeti és intézményi adatlapok számát mutatja. A külön országoldallal rendelkező karibi területek a világtérképről érhetők el."
+        legend = "A szám a területhez rendelt szervezeti és intézményi adatlapok számát mutatja. Bonaire, Saba és Sint Eustatius külön betéten látható; a külön országoldallal rendelkező karibi területek a világtérképről érhetők el."
     return (
         '<div class="country-map-shell">'
         + actual +
@@ -367,7 +418,7 @@ for country in registry.get("countries",[]):
     country_css_version="20261214-at-map-1" if iso == "at" else COUNTRY_ASSET_VERSION
     country_js_version="20261214-at-map-1" if iso == "at" else "20261211-global-directory-1"
     if iso == "nl":
-        country_css_version = country_js_version = "20261215-nl-map-1"
+        country_css_version = country_js_version = "20261215-nl-map-2"
     directory_label = "nyilvántartott közösségi és intézményi adatlap" if iso in MAP_FIRST_COUNTRIES else "ellenőrzött szervezet"
     education_label = "oktatási lehetőség" if iso in MAP_FIRST_COUNTRIES else "oktatási rekord"
     research_label = "Országos áttekintés készült; a címtár folyamatosan bővül" if iso == "at" and status == "reviewed" else esc(status)
