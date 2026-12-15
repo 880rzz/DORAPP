@@ -748,6 +748,20 @@ function loadWhenNear(selector,load){
   observer.observe(target);
 }
 
+function armAtlasOpening(map){
+  const viewport=map.closest(".world-map-viewport");
+  if(!viewport || !("IntersectionObserver" in window) || !matchMedia("(prefers-reduced-motion: no-preference)").matches)return;
+  map.addEventListener("load",()=>{
+    if(!map.contentDocument?.querySelector("svg"))return;
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      observer.disconnect();
+      viewport.classList.add("atlas-opening-visible");
+    },{threshold:.25});
+    observer.observe(viewport);
+  },{once:true});
+}
+
 function setupAtlasViews(){
   const atlas=$("#atlasBrowse");
   const buttons=[...document.querySelectorAll("[data-atlas-view]")];
@@ -773,6 +787,7 @@ function setupAtlasViews(){
     activated=true;
     // Bind before assigning the URL so a cached SVG cannot outrun its load listener.
     bindWorldMap();
+    armAtlasOpening(map);
     if(map.dataset.mapSrc && !map.hasAttribute("data"))map.setAttribute("data",map.dataset.mapSrc);
   };
   const select=(view,manual=false)=>{

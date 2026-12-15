@@ -227,3 +227,19 @@
 .world-home .atlas-legend-details .legend-building { background-color:var(--map-progress,#C9B58D) }
 .world-home .atlas-legend-details .legend-unresearched { background-color:var(--map-untouched,#DDDCD5) }
 .world-home .atlas-legend-details .legend-zero { background-color:var(--map-zero,#B97A6B) }
+
+/* A one-shot atlas flourish: decorative only, never on a search control. */
+.atlas-opening-trace { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; visibility:hidden }
+.atlas-opening-trace path { fill:none; stroke:#927139; stroke-width:2; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; vector-effect:non-scaling-stroke; opacity:0 }
+.atlas-opening-trace path + path { stroke:#456d59 }
+@media (prefers-reduced-motion:no-preference) {
+  .atlas-opening-visible .atlas-opening-trace { visibility:visible }
+  .atlas-opening-visible .atlas-opening-trace path { animation:atlas-opening-arc 1.65s ease-out 1 both }
+  .atlas-opening-visible .atlas-opening-trace path + path { animation-delay:.16s }
+}
+@keyframes atlas-opening-arc {
+  0% { opacity:0; stroke-dashoffset:1 }
+  16% { opacity:.62 }
+  65% { opacity:.58; stroke-dashoffset:0 }
+  100% { opacity:0; stroke-dashoffset:0 }
+}
