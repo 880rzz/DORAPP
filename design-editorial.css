@@ -430,27 +430,27 @@ main :is(.discovery-results-title,#communityTitle)::after {
   background:linear-gradient(90deg,#789888 8%,#bb9c62 74%,transparent);
 }
 
-/* Country scope: same menu on the landing and its canonical detail pages. */
-.topbar .country-nav { gap:clamp(7px, 1.25vw, 18px); }
-.topbar .country-nav a { gap:.4rem; white-space:nowrap; }
-.country-nav svg { width:1rem; height:1rem; flex:none; color:var(--atlas-ink); }
+/* Shared menu icons and targets for the atlas home and country routes. */
+.topbar :is(.country-nav,.home-nav) { gap:clamp(7px, 1.25vw, 18px); }
+.topbar :is(.country-nav,.home-nav) a { gap:.4rem; white-space:nowrap; }
+:is(.country-nav,.home-nav) svg { width:1rem; height:1rem; flex:none; color:var(--atlas-ink); }
 .topbar .country-nav .country-nav-return {
   border-inline-start:1px solid var(--line); padding-inline-start:clamp(8px,1.2vw,16px);
   font-size:.84rem;
 }
 @media (max-width:900px) {
-  .topbar .country-nav { gap:0; }
-  .topbar .country-nav a {
+  .topbar :is(.country-nav,.home-nav) { gap:0; }
+  .topbar :is(.country-nav,.home-nav) a {
     gap:.8rem; min-height:56px; padding:10px 16px; font-size:1.04rem; white-space:normal;
   }
-  .country-nav svg { width:1.25rem; height:1.25rem; }
+  :is(.country-nav,.home-nav) svg { width:1.25rem; height:1.25rem; }
   .topbar .country-nav .country-nav-return {
     margin-top:8px; border-inline-start:0; border-top:1px solid var(--line);
     padding:10px 16px; font-size:.96rem; background:var(--soft);
   }
-  .topbar:has(.country-nav):not(:has(.menu-toggle)) { position:static; }
-  .topbar .navrow:has(.country-nav):not(:has(.menu-toggle)) { height:auto; flex-wrap:wrap; }
-  .topbar .navrow:not(:has(.menu-toggle)) .country-nav {
+  .topbar:has(:is(.country-nav,.home-nav)):not(:has(.menu-toggle)) { position:static; }
+  .topbar .navrow:has(:is(.country-nav,.home-nav)):not(:has(.menu-toggle)) { height:auto; flex-wrap:wrap; }
+  .topbar .navrow:not(:has(.menu-toggle)) :is(.country-nav,.home-nav) {
     flex-basis:100%; position:static; opacity:1; visibility:visible; transform:none; max-height:none;
   }
 }
