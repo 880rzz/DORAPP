@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-15T07:06:03+00:00",
-  "pages": 1386,
-  "internalLinksChecked": 17463,
+  "updated": "2026-12-15T07:42:39+00:00",
+  "pages": 1387,
+  "internalLinksChecked": 17481,
   "internalErrors": [],
-  "externalLinksDiscovered": 1624,
-  "externalLinksChecked": 1624,
+  "externalLinksDiscovered": 1628,
+  "externalLinksChecked": 1628,
   "externalStatusCounts": {
-    "ok": 1497,
-    "not-found": 41,
-    "network-error": 7,
-    "http-error": 12,
+    "ok": 1463,
+    "not-found": 39,
+    "network-error": 8,
+    "timeout": 50,
+    "http-error": 20,
     "tls-error": 19,
-    "rate-limited": 4,
-    "site-blocked": 25,
-    "timeout": 19
+    "rate-limited": 3,
+    "site-blocked": 26
   },
   "externalResults": [
     {
@@ -60,9 +60,9 @@
     },
     {
       "url": "http://www.vswieselburg.ac.at",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://vswieselburg.ac.at/"
+      "status": "timeout",
+      "httpStatus": null,
+      "resolvedUrl": "http://www.vswieselburg.ac.at"
     },
     {
       "url": "https://1956.is/hu.html",
@@ -288,8 +288,8 @@
     },
     {
       "url": "https://archiv.katolikus.hu/ujember/Archivum/2003.08.17/1502.html",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://archiv.katolikus.hu/ujember/Archivum/2003.08.17/1502.html"
     },
     {
@@ -374,7 +374,7 @@
       "url": "https://barcelonaesgrima.blogspot.com/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://barcelonaesgrima.blogspot.com/&q=EgQUKNT2GPHMg9kGIi0Dr78WGXMQotl-AhdHh-bZM8FP0Tt2aDVYVUBON8hP4hUzwWXNi3p46GDZtWYyAnJSWgFDYI_D1aKCvrDYcQ"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://barcelonaesgrima.blogspot.com/&q=EgQUqyGVGOXdg9kGIi3UVf-BI6uCjSEZtzA7_SxlxaHi62Esp9kwi9Fmri88hueTRTW9d-F3pCvcAVYyAnJSWgFDYMKurofqqNztpgE"
     },
     {
       "url": "https://beinvolved.indiana.edu/organization/hcaiu",
@@ -462,14 +462,14 @@
     },
     {
       "url": "https://bostonhungarians.org/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://www.newenglandhungarians.org/hsm-fooldal"
+      "status": "timeout",
+      "httpStatus": null,
+      "resolvedUrl": "https://bostonhungarians.org/"
     },
     {
       "url": "https://bostonhungarians.org/wp-content/uploads/2022/02/HSM-Bylaws-since-2022-February-9.pdf",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://bostonhungarians.org/wp-content/uploads/2022/02/HSM-Bylaws-since-2022-February-9.pdf"
     },
     {
@@ -486,8 +486,8 @@
     },
     {
       "url": "https://brg-app.tsn.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://brg-app.tsn.at/"
     },
     {
@@ -1038,14 +1038,14 @@
     },
     {
       "url": "https://culture.hu/hu/wien/aboutus-hu",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 502,
       "resolvedUrl": "https://culture.hu/hu/wien/aboutus-hu"
     },
     {
       "url": "https://culture.hu/hu/wien/elerhetoseg",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 502,
       "resolvedUrl": "https://culture.hu/hu/wien/elerhetoseg"
     },
     {
@@ -1056,26 +1056,26 @@
     },
     {
       "url": "https://culture.hu/hu/wien/hirek/programok-szeptemberben",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 502,
       "resolvedUrl": "https://culture.hu/hu/wien/hirek/programok-szeptemberben"
     },
     {
       "url": "https://culture.hu/hu/wien/library-hu",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 502,
       "resolvedUrl": "https://culture.hu/hu/wien/library-hu"
     },
     {
       "url": "https://culture.hu/uk/london",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 502,
       "resolvedUrl": "https://culture.hu/uk/london"
     },
     {
       "url": "https://culture.hu/uk/london/contacts",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 502,
       "resolvedUrl": "https://culture.hu/uk/london/contacts"
     },
     {
@@ -1086,14 +1086,14 @@
     },
     {
       "url": "https://culture.hu/uk/london/lisztinstitute-uk",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 502,
       "resolvedUrl": "https://culture.hu/uk/london/lisztinstitute-uk"
     },
     {
       "url": "https://culture.hu/us/new-york",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 502,
       "resolvedUrl": "https://culture.hu/us/new-york"
     },
     {
@@ -1164,26 +1164,26 @@
     },
     {
       "url": "https://diaszpora.katolikus.hu/kozossegek/mission-catholique-hongroise",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://diaszpora.katolikus.hu/kozossegek/mission-catholique-hongroise"
     },
     {
       "url": "https://diaszpora.katolikus.hu/kozossegek/ungarische-katholische-mission-261",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://diaszpora.katolikus.hu/kozossegek/ungarische-katholische-mission-261"
     },
     {
       "url": "https://diaszpora.katolikus.hu/kozossegek/ungarnseelsorgezentrum-d-diozese-linz",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://diaszpora.katolikus.hu/kozossegek/ungarnseelsorgezentrum-d-diozese-linz"
     },
     {
       "url": "https://diaszpora.katolikus.hu/kozossegek/wiener-ungarische-katholische-gemeinde",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://diaszpora.katolikus.hu/kozossegek/wiener-ungarische-katholische-gemeinde"
     },
     {
@@ -1901,6 +1901,12 @@
       "resolvedUrl": "https://hollandiaimagyarok.nl/rendezveny/"
     },
     {
+      "url": "https://hollandiaimagyarok.nl/szervezetek/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://hollandiaimagyarok.nl/szervezetek/"
+    },
+    {
       "url": "https://holycrosshungarian.com/",
       "status": "site-blocked",
       "httpStatus": 403,
@@ -1908,26 +1914,26 @@
     },
     {
       "url": "https://homepage.bildungsserver.com/scms/content/beitrag.php?beitrag=35138&id=&kat_id=870&schul_id=1080",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://homepage.bildungsserver.com/scms/content/beitrag.php?beitrag=35138&id=&kat_id=870&schul_id=1080"
     },
     {
       "url": "https://homepage.bildungsserver.com/scms/content_neu/index.php?aktuelles_seite=&k_name=Mehrsprachigkeit+&kat_id=1861&schul_id=1062",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://homepage.bildungsserver.com/scms/content_neu/index.php?aktuelles_seite=&k_name=Mehrsprachigkeit+&kat_id=1861&schul_id=1062"
     },
     {
       "url": "https://homepage.bildungsserver.com/scms/content_neu/index.php?aktuelles_seite=&k_name=Ungarisch&kat_id=1860&schul_id=1106",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://homepage.bildungsserver.com/scms/content_neu/index.php?aktuelles_seite=&k_name=Ungarisch&kat_id=1860&schul_id=1106"
     },
     {
       "url": "https://homepage.bildungsserver.com/scms/content_neu/index.php?bname=Leitbild&id=2697&kat_id=323&schul_id=1034",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://homepage.bildungsserver.com/scms/content_neu/index.php?bname=Leitbild&id=2697&kat_id=323&schul_id=1034"
     },
     {
@@ -2460,9 +2466,9 @@
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgQUqyGVGITeg9kGIi298unUjj9Ixphv-woOTPqwXFuzdG_pxvE2IB4nYXaW-8ux4gRakzJG17_YC-4yAnJSWgFDYNL-nM2Ro5OEgQE"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
@@ -2670,14 +2676,14 @@
     },
     {
       "url": "https://lexikon.katolikus.hu/M/Magyar%20Pax%20Romana%20Katolikus%20%C3%89rtelmis%C3%A9gi%20Mozgalom.html",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://lexikon.katolikus.hu/M/Magyar%20Pax%20Romana%20Katolikus%20%C3%89rtelmis%C3%A9gi%20Mozgalom.html"
     },
     {
       "url": "https://lexikon.katolikus.hu/P/P%C3%A1zm%C3%A1neum.html",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://lexikon.katolikus.hu/P/P%C3%A1zm%C3%A1neum.html"
     },
     {
@@ -3168,27 +3174,27 @@
     },
     {
       "url": "https://ourladyofhungary.ca/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://ourladyofhungary.ca/"
     },
     {
       "url": "https://pazmaneum.katolikus.hu/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://pazmaneum.hu/"
+      "status": "timeout",
+      "httpStatus": null,
+      "resolvedUrl": "https://pazmaneum.katolikus.hu/"
     },
     {
       "url": "https://pazmaneum.katolikus.hu/?lang=en&page_id=160",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://pazmaneum.hu/"
+      "status": "timeout",
+      "httpStatus": null,
+      "resolvedUrl": "https://pazmaneum.katolikus.hu/?lang=en&page_id=160"
     },
     {
       "url": "https://pazmaneum.katolikus.hu/?page_id=21",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://pazmaneum.hu/"
+      "status": "timeout",
+      "httpStatus": null,
+      "resolvedUrl": "https://pazmaneum.katolikus.hu/?page_id=21"
     },
     {
       "url": "https://pccnw.ca/churches/",
@@ -3224,7 +3230,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=98d7cbcb683b90d4b0fbbbb3bbe0b2d9"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=894c3d24a43086e69111f5e354a688e8"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -3306,9 +3312,9 @@
     },
     {
       "url": "https://refmont.blogspot.com/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://refmont.blogspot.com/&q=EgQUKNT2GJLNg9kGIi0JTFM0I1y1M7LIWPp8WJD-j9xaoFJWGHqV6OkkrdHm6nJ6oWuH_V5o3XdBZWIyAnJSWgFDYN3suP7v6q63RQ"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://refmont.blogspot.com/"
     },
     {
       "url": "https://reformatus.at/",
@@ -4374,8 +4380,8 @@
     },
     {
       "url": "https://tudoster.unideb.hu/hu/szerzok/1677",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://tudoster.unideb.hu/hu/szerzok/1677"
     },
     {
@@ -5262,8 +5268,8 @@
     },
     {
       "url": "https://vs-angergasse.tsn.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://vs-angergasse.tsn.at/"
     },
     {
@@ -5286,14 +5292,14 @@
     },
     {
       "url": "https://vs-kufsteinsparchen.tsn.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://vs-kufsteinsparchen.tsn.at/"
     },
     {
       "url": "https://vs-rum.tsn.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://vs-rum.tsn.at/"
     },
     {
@@ -5304,8 +5310,8 @@
     },
     {
       "url": "https://vs-stjohann.tsn.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://vs-stjohann.tsn.at/"
     },
     {
@@ -6006,32 +6012,32 @@
     },
     {
       "url": "https://www.burgenland.at/fileadmin/user_upload/Downloads/Buerger_und_Service/Medienverzeichnis_2025.pdf",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.burgenland.at/fileadmin/user_upload/Downloads/Buerger_und_Service/Medienverzeichnis_2025.pdf"
     },
     {
       "url": "https://www.burgenland.at/news-detail/lh-doskozil-laedt-bevoelkerung-zur-eroeffnung-des-jahrhundertprojekts-haus-der-volksgruppen/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.burgenland.at/news-detail/lh-doskozil-laedt-bevoelkerung-zur-eroeffnung-des-jahrhundertprojekts-haus-der-volksgruppen/"
     },
     {
       "url": "https://www.burgenland.at/service/medienservice/aktuelle-meldungen/detail/lh-doskozil-haus-der-volksgruppen-setzt-meilenstein-fuer-vielfalt-und-zusammenhalt/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.burgenland.at/service/medienservice/aktuelle-meldungen/detail/lh-doskozil-haus-der-volksgruppen-setzt-meilenstein-fuer-vielfalt-und-zusammenhalt/"
     },
     {
       "url": "https://www.burgenland.at/service/museen-burgen-und-schloesser-im-burgenland/museum-detail/heimathaus-unterwart/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.burgenland.at/service/museen-burgen-und-schloesser-im-burgenland/museum-detail/heimathaus-unterwart/"
     },
     {
       "url": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.burgenland.at/themen/wissenschaft/landesbibliothek/"
     },
     {
@@ -6390,8 +6396,8 @@
     },
     {
       "url": "https://www.evangelikus.hu/hu/hireink/beszamolo/becsben-ulesezett-a-magyar-evangelikus-tanacskozo-testulet",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.evangelikus.hu/hu/hireink/beszamolo/becsben-ulesezett-a-magyar-evangelikus-tanacskozo-testulet"
     },
     {
@@ -6770,13 +6776,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DzyIvHKPGkidHKqq0%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=zyIvHKPGkidHKqq0"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DgbMrobMA6OgTHBUC%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=gbMrobMA6OgTHBUC"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DzCL9kT0aPYX12JZa&rdid=zCL9kT0aPYX12JZa"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3Dazc8sNNGnitVZ5Az&rdid=azc8sNNGnitVZ5Az"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -7068,8 +7074,8 @@
     },
     {
       "url": "https://www.histoire-immigration.fr/paris-et-nulle-part-ailleurs/vera-molnar",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "site-blocked",
+      "httpStatus": 403,
       "resolvedUrl": "https://www.histoire-immigration.fr/paris-et-nulle-part-ailleurs/vera-molnar"
     },
     {
@@ -7125,6 +7131,18 @@
       "status": "ok",
       "httpStatus": 200,
       "resolvedUrl": "https://www.hongaarsefederatie.nl/wp-content/uploads/2025/02/HMH2025_torzs_INTERNETRE_VEGLEGES_v2.pdf"
+    },
+    {
+      "url": "https://www.hongaarseschool.nl/",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.hongaarseschool.nl/"
+    },
+    {
+      "url": "https://www.hongaarseschool.nl/rooster-info",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.hongaarseschool.nl/rooster-info"
     },
     {
       "url": "https://www.horitschon.at/articles/angebote-6984917b60375bc9eae3cc03",
@@ -7572,8 +7590,8 @@
     },
     {
       "url": "https://www.karpatikum.hu/doc/Karpat_medence.pdf",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.karpatikum.hu/doc/Karpat_medence.pdf"
     },
     {
@@ -8096,13 +8114,13 @@
       "url": "https://www.magyarhazbrusszel.be/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/&q=EgQUKNT2GL_Ng9kGIi3XFz-KQbOSURpPVS-4LT9qoAKe8wgXabyPhg_3gbX8q7IqPL9Tl5TEjeZhO7IyAnJSWgFDYJz0xta7iJ3AmwE"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/&q=EgQUqyGVGMveg9kGIi3FXLO1K5rJmxNS6qjCMiy7Dxs35-8ZiZ5yxmlvULiKJkW3RjE-JdjiLW4R5TEyAnJSWgFDYK7809D2446loQE"
     },
     {
       "url": "https://www.magyarhazbrusszel.be/2026/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/2026/&q=EgQUKNT2GL_Ng9kGIi30rLRFSfylOnLyJ2_KmMa4tu0K9mzioZoUzGckGbhIwWmXDvuGqbT8L9B6C3MyAnJSWgFDYJvD59jIiv7dDg"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.magyarhazbrusszel.be/2026/"
     },
     {
       "url": "https://www.magyariskola.at/",
@@ -8268,7 +8286,7 @@
     },
     {
       "url": "https://www.magyarszo.at/",
-      "status": "timeout",
+      "status": "tls-error",
       "httpStatus": null,
       "resolvedUrl": "https://www.magyarszo.at/"
     },
@@ -8580,9 +8598,15 @@
     },
     {
       "url": "https://www.noe.wifi.at/kurs/29485x-ungarisch-a1-ungarisch-kurs-2?zgab=sv_c",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.noe.wifi.at/kurs/29485x-ungarisch-a1-ungarisch-kurs-2?zgab=sv_c"
+    },
+    {
+      "url": "https://www.noord-holland.nl/Bestuur/Regionale_bestuurskracht/Regio_s/Regionale_bestuurskracht_Zuid_Kennemerland",
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.noord-holland.nl/Bestuur/Regionale_bestuurskracht/Regio_s/Regionale_bestuurskracht_Zuid_Kennemerland"
     },
     {
       "url": "https://www.nyeomszsz.org/tagszervezeteink/",
@@ -8982,8 +9006,8 @@
     },
     {
       "url": "https://www.rtr.at/files/staging/m_ent/27F93A2FA3D3E835C125877C0028F362_KOA%201.202-21-001.pdf",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "network-error",
+      "httpStatus": null,
       "resolvedUrl": "https://www.rtr.at/files/staging/m_ent/27F93A2FA3D3E835C125877C0028F362_KOA%201.202-21-001.pdf"
     },
     {
@@ -8994,7 +9018,7 @@
     },
     {
       "url": "https://www.seebacher.ac.at/",
-      "status": "tls-error",
+      "status": "timeout",
       "httpStatus": null,
       "resolvedUrl": "https://www.seebacher.ac.at/"
     },
