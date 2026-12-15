@@ -1,18 +1,19 @@
 {
-  "updated": "2026-12-15T00:24:53+00:00",
+  "updated": "2026-12-15T01:01:44+00:00",
   "pages": 1386,
   "internalLinksChecked": 15986,
   "internalErrors": [],
   "externalLinksDiscovered": 1616,
   "externalLinksChecked": 1616,
   "externalStatusCounts": {
-    "ok": 1480,
-    "not-found": 40,
-    "network-error": 12,
+    "ok": 1493,
+    "not-found": 41,
+    "network-error": 7,
     "http-error": 10,
     "tls-error": 19,
-    "site-blocked": 24,
-    "timeout": 31
+    "site-blocked": 25,
+    "timeout": 19,
+    "rate-limited": 2
   },
   "externalResults": [
     {
@@ -485,8 +486,8 @@
     },
     {
       "url": "https://brg-app.tsn.at/",
-      "status": "network-error",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://brg-app.tsn.at/"
     },
     {
@@ -977,26 +978,26 @@
     },
     {
       "url": "https://culture.hu/de/wien/jubilaum",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/de/wien/jubilaum"
     },
     {
       "url": "https://culture.hu/de/wien/library-de",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/de/wien/library-de"
     },
     {
       "url": "https://culture.hu/de/wien/ourcommunity-de",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/de/wien/ourcommunity-de"
     },
     {
       "url": "https://culture.hu/de/wien/ueber-das-institut",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/de/wien/ueber-das-institut"
     },
     {
@@ -1037,8 +1038,8 @@
     },
     {
       "url": "https://culture.hu/hu/wien/aboutus-hu",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://culture.hu/hu/wien/aboutus-hu"
     },
     {
@@ -2459,9 +2460,9 @@
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgQw2UVnGKCigtkGIi3tR3w8AzpVDr_1QFpFKC0QDvm92jkCkLa4pJCtLmKSb43pA9V6mIvVo5-nGvgyAnJSWgFDYJO3zrPp3OTZzwE"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
@@ -2665,7 +2666,7 @@
       "url": "https://leaninfemspace.at/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://leaninfemspace.at/en/what-we-do/mentorprogramme/"
+      "resolvedUrl": "https://leaninfemspace.at/hu/mentorprogram/"
     },
     {
       "url": "https://lexikon.katolikus.hu/M/Magyar%20Pax%20Romana%20Katolikus%20%C3%89rtelmis%C3%A9gi%20Mozgalom.html",
@@ -2783,7 +2784,7 @@
     },
     {
       "url": "https://magyarkronika.com/",
-      "status": "tls-error",
+      "status": "timeout",
       "httpStatus": null,
       "resolvedUrl": "https://magyarkronika.com/"
     },
@@ -3223,7 +3224,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=cddcab3a0a9884d6f346beac54f05dda"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=25369a6bb38375309b23a46fff5f3f11"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -5213,8 +5214,8 @@
     },
     {
       "url": "https://vs-angergasse.tsn.at/",
-      "status": "network-error",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://vs-angergasse.tsn.at/"
     },
     {
@@ -5237,14 +5238,14 @@
     },
     {
       "url": "https://vs-kufsteinsparchen.tsn.at/",
-      "status": "network-error",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://vs-kufsteinsparchen.tsn.at/"
     },
     {
       "url": "https://vs-rum.tsn.at/",
-      "status": "network-error",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://vs-rum.tsn.at/"
     },
     {
@@ -5255,8 +5256,8 @@
     },
     {
       "url": "https://vs-stjohann.tsn.at/",
-      "status": "network-error",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://vs-stjohann.tsn.at/"
     },
     {
@@ -5405,8 +5406,8 @@
     },
     {
       "url": "https://webarchivum.oszk.hu/miaseed/?offset=17&order=desc&reszgyujt_rovid=VALLAS&sort=reszgyujt_rovid_mia_text_sort",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://webarchivum.oszk.hu/miaseed/?offset=17&order=desc&reszgyujt_rovid=VALLAS&sort=reszgyujt_rovid_mia_text_sort"
     },
     {
@@ -5603,8 +5604,8 @@
     },
     {
       "url": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "site-blocked",
+      "httpStatus": 403,
       "resolvedUrl": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile"
     },
     {
@@ -6269,14 +6270,14 @@
     },
     {
       "url": "https://www.emsoberwart.at/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.emsoberwart.at/"
     },
     {
       "url": "https://www.emsoberwart.at/wp-content/uploads/2023/07/Erhebung-NM-Betreuung-2324.pdf",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.emsoberwart.at/wp-content/uploads/2023/07/Erhebung-NM-Betreuung-2324.pdf"
     },
     {
@@ -6721,13 +6722,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3D9mB18SLxpnWJOzCd%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=9mB18SLxpnWJOzCd"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3D1halIMrlNe3Tr0uj%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=1halIMrlNe3Tr0uj"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DFqDUUW2GcPdfYwqA&rdid=FqDUUW2GcPdfYwqA"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3D6CV3tyBUzrTTloTk&rdid=6CV3tyBUzrTTloTk"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -6929,14 +6930,14 @@
     },
     {
       "url": "https://www.gtvs-neubau.at/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.gtvs-neubau.at/"
     },
     {
       "url": "https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/documentos/publicaciones/regionalizacion_cultural_del_uruguay.pdf",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/documentos/publicaciones/regionalizacion_cultural_del_uruguay.pdf"
     },
     {
@@ -8051,9 +8052,9 @@
     },
     {
       "url": "https://www.magyarhazbrusszel.be/2026/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://www.magyarhazbrusszel.be/2026/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/2026/&q=EgQw2UVnGNqigtkGIi2ZbwsL-uZxNUC1E1-3r4Yd1o7guPtH6O-9NL8FsxlTqlc6_Kt_vsXhr_BW778yAnJSWgFDYNPu_Z7DhvaoYg"
     },
     {
       "url": "https://www.magyariskola.at/",
@@ -8219,7 +8220,7 @@
     },
     {
       "url": "https://www.magyarszo.at/",
-      "status": "timeout",
+      "status": "tls-error",
       "httpStatus": null,
       "resolvedUrl": "https://www.magyarszo.at/"
     },
@@ -8711,8 +8712,8 @@
     },
     {
       "url": "https://www.pforzheim.de/buerger/rathaus/europa-und-die-partnerstaedte/partnerstaedte.html",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.pforzheim.de/buerger/rathaus/europa-und-die-partnerstaedte/partnerstaedte.html"
     },
     {
@@ -8783,8 +8784,8 @@
     },
     {
       "url": "https://www.psychology.su.se/english/about-the-university/prizes-and-academic-ceremonies/nobel-prize/nobel-laureates-from-stockholm-university",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.psychology.su.se/english/about-the-university/prizes-and-academic-ceremonies/nobel-prize/nobel-laureates-from-stockholm-university"
     },
     {
@@ -9659,8 +9660,8 @@
     },
     {
       "url": "https://www.xn--magyar-grg-katolikus-bbcb.at/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.xn--magyar-grg-katolikus-bbcb.at/"
     },
     {
