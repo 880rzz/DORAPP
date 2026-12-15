@@ -354,3 +354,23 @@ body[data-country="at"] #terkep .country-map-interactive:not(:fullscreen):not(.m
   height:clamp(235px,46vw,500px);
 }
 body[data-country="at"] #terkep .country-map-legend i { background:#A8C0AA; border:1px solid #456653 }
+
+/* Only rendered for the approved snapshot of a directly confirmed profile. */
+.org-confirmation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  max-width: 100%;
+  width: fit-content;
+  margin: .35rem 0 .75rem;
+  padding: .3rem .65rem;
+  border: 1px solid #aac2b0;
+  border-radius: .55rem;
+  color: #214f38;
+  background: #eaf3ec;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.org-confirmation-badge svg { flex: 0 0 20px; }
+.org-confirmation-badge time { white-space: nowrap; }
