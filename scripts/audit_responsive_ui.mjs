@@ -318,6 +318,25 @@ await country.locator("[data-country-map-zoom-in]").click();
 await country.waitForFunction(()=>document.querySelector(".country-map-viewport")?.classList.contains("is-zoomed"));
 report.interactions.countryMapZoom=await country.locator(".country-map-viewport").evaluate(element=>element.classList.contains("is-zoomed"));
 await country.close();
+const dutch=await context.newPage();
+await dutch.setViewportSize({width:390,height:844});
+await dutch.goto(base+"/countries/nl/",{waitUntil:"domcontentloaded"});
+await dutch.waitForFunction(()=>document.querySelector("svg#countrySubdivisionMap")?.dataset.dorappCountryMapBound==="true");
+report.interactions.netherlandsMapFitsMainland=await dutch.locator("svg#countrySubdivisionMap").evaluate(map=>{
+  const mainland=[...map.querySelectorAll("path[data-region]")].filter(p=>!["Bonaire","Saba","Sint Eustatius"].includes(p.dataset.region));
+  const rects=mainland.map(p=>p.getBoundingClientRect());
+  return mainland.length===12 && map.querySelectorAll("path[role=button]").length===15 &&
+    Math.max(...rects.map(r=>r.right))-Math.min(...rects.map(r=>r.left)) > map.getBoundingClientRect().width*.35;
+});
+await dutch.locator('svg#countrySubdivisionMap [data-region="Noord-Holland"]').evaluate(el=>{
+  el.focus();
+  el.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true,cancelable:true}));
+});
+report.interactions.netherlandsMapRegionKeyboard=await dutch.locator("#countryRegion").inputValue()==="Noord-Holland";
+await dutch.locator("[data-country-map-zoom-in]").click();
+report.interactions.netherlandsMapZoomIsScoped=await dutch.locator("[data-country-map-status]").textContent()==="150%" &&
+  await dutch.evaluate(()=>window.visualViewport?.scale===1);
+await dutch.close();
 
 const spain=await context.newPage();
 await spain.setViewportSize({width:390,height:844});
