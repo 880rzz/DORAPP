@@ -113,6 +113,17 @@ try {
     await page.keyboard.press("Enter");
     const guide = page.getByRole("dialog", { name: "Hogyan működik a DÖR?" });
     assert.equal(await guide.isVisible(), true, "navigation guide is reachable by keyboard");
+    const focusAfterClose = await page.evaluate(async () => {
+      const dialog = document.querySelector(".site-guide-dialog");
+      const next = document.querySelector(".submission-trigger");
+      const closed = new Promise(resolve => dialog.addEventListener("close", resolve, {once:true}));
+      dialog.close();
+      next.focus();
+      await closed;
+      return document.activeElement === next;
+    });
+    assert.equal(focusAfterClose,true,"closing help must not steal focus from the visitor's next control");
+    await help.press("Enter");
     await guide.getByRole("link", { name: "Fejlesztési terv", exact: true }).click();
     assert.equal(new URL(page.url()).pathname, "/fejlesztesi-terv.html", "roadmap from guide");
     assert.equal(await page.getByRole("heading", { name: "Fejlesztési terv", level: 1 }).count(), 1);

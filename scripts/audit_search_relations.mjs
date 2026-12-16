@@ -523,7 +523,9 @@ async function errors(context,suite) {
  await homePage.close();
  const p=await open(context,route.at,[["**/data/countries/at/organizations.json",r=>r.fulfill({status:404})]]);
  await p.locator('p.country-status-banner[role="alert"]').waitFor();
- record(suite,"country-configured-dataset-error",(await p.locator("p.country-status-banner[role=alert]").textContent()).includes("organizations.json"));
+ record(suite,"country-configured-dataset-error",(await p.locator("p.country-status-banner[role=alert]").textContent()).includes("A szűrők most nem tölthetők be"));
+ record(suite,"country-outage-retains-generated-directory",await p.locator("#countryOrgGrid article").count()>100);
+ record(suite,"country-outage-labels-filter-unavailability",await p.locator("#countryRegion").isDisabled());
  await p.close();
  const missing=await open(context,"/countries/li/");
  await waitText(missing,".country-status-banner","még nincs közzétett adat");
