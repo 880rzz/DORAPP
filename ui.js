@@ -188,7 +188,19 @@
       localNote.textContent="Másik országot keresel? A menü végén visszaléphetsz a világtérképhez.";
       guide.insertBefore(localNote,guide.lastElementChild);
     }
-    row.insertBefore(trigger,row.querySelector(".menu-toggle"));
+    // Keep visual and keyboard order aligned on both sides of the mobile menu breakpoint.
+    const desktop=window.matchMedia("(min-width:901px)");
+    const nav=row.querySelector(":scope > nav");
+    const menu=row.querySelector(":scope > .menu-toggle");
+    const positionTrigger=()=>{
+      const next=desktop.matches&&nav ? nav.nextElementSibling : menu;
+      if(next===trigger || (trigger.parentNode===row && trigger.nextElementSibling===next)) return;
+      const focused=document.activeElement===trigger;
+      row.insertBefore(trigger,next);
+      if(focused) trigger.focus({preventScroll:true});
+    };
+    positionTrigger();
+    desktop.addEventListener("change",positionTrigger);
     document.body.appendChild(guide);
     trigger.addEventListener("click",()=>{
       const toggle=row.querySelector(".menu-toggle[aria-expanded=true]");
