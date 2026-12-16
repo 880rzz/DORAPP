@@ -388,3 +388,21 @@ body[data-country="nl"] .country-map-viewport svg.country-subdivision-map{
 @media(max-width:900px){
   body[data-country="nl"] .country-directory-search-grid :is(input, select){font-size:max(16px,1rem)}
 }
+
+/* DÖR: compact submission and contact controls; sticky only above the footer. */
+.dor-quick-actions{position:sticky;bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:end;gap:8px;width:max-content;max-width:calc(100% - 24px);margin:0 max(16px,env(safe-area-inset-right)) 10px auto;z-index:110}
+.dor-quick-actions>.whatsapp-fab{position:static;flex:none;margin:0}
+.consent-open .dor-quick-actions{display:none}
+.submission-disclosure{position:relative}
+.submission-trigger{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 13px;list-style:none;border:1px solid var(--accent,#183f35);border-radius:999px;background:var(--accent,#183f35);color:#fff;font-size:.925rem;font-weight:650;cursor:pointer}
+.submission-trigger::-webkit-details-marker{display:none}
+.submission-trigger svg{width:17px;height:17px;flex:none}
+.submission-trigger:hover{background:var(--accent-strong,#103027)}
+.submission-panel{position:absolute;inset:auto 0 calc(100% + 9px) auto;width:min(22rem,calc(100vw - 32px));max-height:calc(100vh - 150px);max-height:max(8rem,min(70dvh,calc(100dvh - 150px)));overflow:auto;overscroll-behavior:contain;padding:15px;box-sizing:border-box;border:1px solid var(--line,#ccc5b7);border-radius:12px;background:var(--panel,#faf8f2);color:var(--text,#26352d);box-shadow:0 8px 24px rgb(24 63 53 / .17)}
+.submission-heading{margin:0;font-size:1.04rem;font-weight:700}
+.submission-help{margin:5px 0 0;color:var(--muted,#5c655c);font-size:.875rem;line-height:1.45}
+.submission-options{display:grid;gap:5px;list-style:none;margin:11px 0;padding:0}
+.submission-options a{display:flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--line,#ccc5b7);border-radius:7px;background:var(--sage,#e7ece3);color:var(--accent,#183f35);text-decoration:none;font-size:.9rem;font-weight:650;line-height:1.3}
+.submission-options a:hover{background:var(--soft,#ebe6dc);text-decoration:underline}
+.submission-direct a{color:inherit;overflow-wrap:anywhere}
+@media(max-width:620px){.dor-quick-actions{margin-inline-end:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}}
