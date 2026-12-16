@@ -477,6 +477,9 @@ main :is(.discovery-results-title,#communityTitle)::after {
 .site-guide-dialog ol { padding-inline-start:1.55rem; }
 .site-guide-dialog li + li { margin-top:.7rem; }
 .site-guide-dismiss { position:absolute; inset-block-start:12px; inset-inline-end:12px; }
+@media (min-width:901px) {
+  .navrow > nav:has(+ .site-guide-toggle) { margin-inline-start:auto; }
+}
 @media (max-width:900px) {
   .navrow .site-guide-toggle { margin-inline-start:auto; }
   .navrow .site-guide-toggle + .menu-toggle { margin-inline-start:0; }
