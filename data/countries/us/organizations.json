@@ -312,7 +312,7 @@
       "email": "hungarianhousenyc@gmail.com",
       "phone": "+1 212-249-9360",
       "address": "213 East 82nd Street, New York, NY 10028",
-      "intro": "New York-i magyar közösségi és kulturális központ, könyvtárral, kiállításokkal, koncertekkel és közösségi eseményekkel.",
+      "intro": "New York-i magyar közösségi és kulturális központ, könyvtárral, kiállításokkal, koncertekkel és közösségi eseményekkel. A Magyar Ház ad otthont a 7. sz. Erős Gusztáv és a 46. sz. Bánffy Kata magyar cserkészcsapatnak. A 6 év feletti gyerekeknek szóló szombati foglalkozások magyar nyelvűek; a meghirdetett napokon 13 órakor kezdődnek.",
       "activities": [
         "kulturális központ",
         "koncertek",
@@ -332,6 +332,11 @@
           "label": "Embassy of Hungary Washington – Northeast directory",
           "url": "https://washington.mfa.gov.hu/en/northeast",
           "type": "government"
+        },
+        {
+          "label": "A New York-i magyar cserkészcsapatok bemutatkozása",
+          "url": "https://www.hungarianhouse.org/hu/hungarian-scout-troops-in-ny",
+          "type": "official"
         }
       ],
       "calendarSources": [
@@ -342,7 +347,19 @@
           "scope": "self",
           "ingestEvents": true
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": [
+          {
+            "url": "https://www.hungarianhouse.org/hu/hungarian-scout-troops-in-ny",
+            "checkedAt": "2026-12-16"
+          },
+          {
+            "url": "https://www.hungarianhouse.org/",
+            "checkedAt": "2026-12-16"
+          }
+        ]
+      }
     },
     {
       "id": "american-hungarian-foundation",

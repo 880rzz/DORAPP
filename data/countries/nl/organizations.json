@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-01",
+  "updated": "2026-12-16",
   "sourcePolicy": "Netherlands country dataset. First-party official sites are preferred, followed by current umbrella, government, church-network and institutional directories. Shared contact details or cross-listing alone do not establish identity or parentage. Historical federation lists are discovery-only unless current evidence exists.",
   "organizations": [
     {
@@ -194,7 +194,7 @@
       "website": "https://cserkesz.nl/",
       "email": "info@cserkesz.nl",
       "phone": "+31 6 44449578",
-      "intro": "Hollandiában működő magyar cserkészcsapat, rendszeres közösségi és nevelési foglalkozásokkal.",
+      "intro": "A Zeistben és Hágában működő magyar cserkészcsapat ötödik életévüket betöltött, magyarul beszélő gyerekeket vár. A csatlakozásról és a foglalkozások rendjéről a csapat honlapján lehet tájékozódni.",
       "activities": [
         "cserkészet",
         "magyar kulturális nevelés",
@@ -213,6 +213,16 @@
         {
           "label": "70. Attila Cserkészcsapat – hivatalos oldal",
           "url": "https://cserkesz.nl/",
+          "type": "official"
+        },
+        {
+          "label": "Attila Cserkészcsapat – kinek szól a magyar cserkészet?",
+          "url": "https://cserkesz.nl/cserkeszetrol/mi-a-cserkeszet/",
+          "type": "official"
+        },
+        {
+          "label": "Attila Cserkészcsapat – a foglalkozások helyszínei",
+          "url": "https://cserkesz.nl/kapcsolat/",
           "type": "official"
         }
       ],
@@ -240,7 +250,19 @@
           "name": "Külföldi Magyar Cserkészszövetség",
           "label": "Cserkészszövetségi kapcsolódás"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": [
+          {
+            "url": "https://cserkesz.nl/cserkeszetrol/mi-a-cserkeszet/",
+            "checkedAt": "2026-12-16"
+          },
+          {
+            "url": "https://cserkesz.nl/kapcsolat/",
+            "checkedAt": "2026-12-16"
+          }
+        ]
+      }
     },
     {
       "id": "hollandiai-mikes-kelemen-kor",
@@ -274,6 +296,11 @@
           "label": "Történeti intézményi oldal",
           "url": "https://www.federatio.org/mikes.html",
           "type": "institutional"
+        },
+        {
+          "label": "Hollandiai Mikes Kelemen Kör – eseménynaptár",
+          "url": "https://mikeskelemenkor.nl/esemenyek/",
+          "type": "official"
         }
       ],
       "region": "Utrecht",
@@ -288,13 +315,19 @@
       ],
       "calendarSources": [
         {
-          "label": "Hollandiai Mikes Kelemen Kör – hivatalos oldal/programközlések",
-          "url": "https://mikeskelemenkor.nl/",
-          "kind": "official-news-events",
-          "scope": "self",
+          "label": "Hollandiai Mikes Kelemen Kör – programok",
+          "url": "https://mikeskelemenkor.nl/esemenyek/",
+          "kind": "official-calendar",
+          "scope": "self-and-clearly-attributed-partners",
           "ingestEvents": false
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "calendarSources": {
+          "url": "https://mikeskelemenkor.nl/esemenyek/",
+          "checkedAt": "2026-12-16"
+        }
+      }
     },
     {
       "id": "hagai-magyar-reformatus-gyulekezet",
@@ -603,14 +636,24 @@
           "label": "Magyarország Nagykövetsége Hága – Családi Nap együttműködés",
           "url": "https://haga.mfa.gov.hu/hu/articles/toebb-mint-ezren-uennepeltek-a-magyar-csaladi-napon-wassenaarban",
           "type": "government"
+        },
+        {
+          "label": "Hollandiai Magyarok – aktuális eseménynaptár",
+          "url": "https://hollandiaimagyarok.nl/events/",
+          "type": "official"
+        },
+        {
+          "label": "Hollandiai Magyarok – saját juniális meghirdetése",
+          "url": "https://hollandiaimagyarok.nl/event/junialis/",
+          "type": "official"
         }
       ],
       "calendarSources": [
         {
-          "label": "Hollandiai Magyarok – rendezvények",
-          "url": "https://hollandiaimagyarok.nl/rendezveny/",
-          "kind": "official-events",
-          "scope": "self",
+          "label": "Hollandiai Magyarok – eseménynaptár",
+          "url": "https://hollandiaimagyarok.nl/events/",
+          "kind": "official-calendar",
+          "scope": "self-and-clearly-attributed-partners",
           "ingestEvents": false
         }
       ],
@@ -621,7 +664,18 @@
           "url": "https://www.facebook.com/HMagyarok/",
           "ownership": "self"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "calendarSources": {
+          "url": "https://hollandiaimagyarok.nl/events/",
+          "checkedAt": "2026-12-16"
+        },
+        "email": {
+          "url": "https://hollandiaimagyarok.nl/event/junialis/",
+          "checkedAt": "2026-12-16"
+        }
+      },
+      "email": "info@hollandiaimagyarok.nl"
     },
     {
       "id": "hagai-magyar-enekkar",
@@ -648,6 +702,11 @@
           "label": "Magyarország Nagykövetsége Hága – 2022 Családi Nap",
           "url": "https://haga.mfa.gov.hu/hu/articles/toebb-mint-ezren-uennepeltek-a-magyar-csaladi-napon-wassenaarban",
           "type": "government"
+        },
+        {
+          "label": "Hágai Magyar Adventi Koncert 2026 – együttműködő szervezeti meghívó",
+          "url": "https://mikeskelemenkor.nl/events/1956-2026-magyar-nap-a-fenix-muzeumban-721/",
+          "type": "institutional"
         }
       ],
       "publicChannels": [
@@ -657,7 +716,8 @@
           "url": "https://www.facebook.com/hagaimagyarenekkar/",
           "ownership": "self"
         }
-      ]
+      ],
+      "fieldEvidence": {}
     },
     {
       "id": "amszterdami-magyar-korus",
@@ -685,6 +745,11 @@
           "label": "Magyarország Nagykövetsége Hága – közös fellépés",
           "url": "https://haga.mfa.gov.hu/hu/articles/toebb-mint-ezren-uennepeltek-a-magyar-csaladi-napon-wassenaarban",
           "type": "government"
+        },
+        {
+          "label": "Hágai Magyar Adventi Koncert 2026 – együttműködő szervezeti meghívó",
+          "url": "https://mikeskelemenkor.nl/events/1956-2026-magyar-nap-a-fenix-muzeumban-721/",
+          "type": "institutional"
         }
       ],
       "publicChannels": [
@@ -694,7 +759,8 @@
           "url": "https://www.facebook.com/hongaarskoor/",
           "ownership": "self"
         }
-      ]
+      ],
+      "fieldEvidence": {}
     },
     {
       "id": "magyarorszag-nagykovetsege-haga",
@@ -858,7 +924,7 @@
       "address": "Sportpark Blankensteijn, Langeweg 6B, Vianen",
       "email": "s.uzonka@gmail.com",
       "phone": "+31 6 19986225",
-      "intro": "Vianenben működő magyar református közösség, amely a Zwollei Magyar Református Egyházközség megbízásából rendszeres magyar nyelvű istentiszteleteket tart.",
+      "intro": "A Zwollei Magyar Református Egyházközséghez kapcsolódó magyar nyelvű gyülekezet Vianenben. Az istentiszteletek helye a gyülekezeti tájékoztató szerint a Sportpark Blankensteijn, nem a Vianeni Magyar Otthon. Az aktuális időpontot utazás előtt érdemes a gyülekezetnél ellenőrizni.",
       "activities": [
         "magyar nyelvű istentisztelet",
         "református közösségi élet",
@@ -875,6 +941,11 @@
           "label": "Hollandiai magyar református gyülekezetek – Vianen",
           "url": "https://zwolleireformatus.nl/magyar-nyelvu-protestans-reformatus-gyulekezetek-hollandiaban/",
           "type": "official"
+        },
+        {
+          "label": "Zwollei Harangszó – a vianeni gyülekezet tájékoztatója",
+          "url": "https://zwolleireformatus.nl/wp-content/uploads/2026/03/zwolle-2026-1-2.pdf",
+          "type": "institutional"
         }
       ],
       "calendarSources": [
@@ -895,7 +966,13 @@
           "url": "https://www.facebook.com/refistentiszteletzwolleban/",
           "ownership": "parent"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": {
+          "url": "https://zwolleireformatus.nl/wp-content/uploads/2026/03/zwolle-2026-1-2.pdf",
+          "checkedAt": "2026-12-16"
+        }
+      }
     },
     {
       "id": "stichting-magyar-nota",
@@ -1140,6 +1217,86 @@
           ]
         }
       }
+    },
+    {
+      "id": "vereniging-hongarije-plaza",
+      "aliases": [
+        "Hongarije Plaza",
+        "Hongarije Plaza Egyesület"
+      ],
+      "country": "nl",
+      "scope": "national",
+      "type": "cultural event association",
+      "entityClass": "organization",
+      "website": "https://www.hongarijeplaza.org/",
+      "email": "info@hongarijeplaza.org",
+      "intro": "Önkéntesek által működtetett hollandiai egyesület, amely a Hongarije Plaza találkozót szervezi magyar és holland közönségnek. A koncertek, előadások, foglalkozások és az információs vásár a magyar kultúrával és a helyi magyar közösségekkel ismertetik meg a látogatókat. A 2027 őszére felvetett következő alkalom pontos ideje és helyszíne még nincs megerősítve.",
+      "activities": [
+        "Magyar–holland kulturális találkozó",
+        "koncertek és előadások",
+        "közösségi információs vásár",
+        "gyermekprogramok"
+      ],
+      "fieldEvidence": {
+        "aliases": {
+          "url": "https://www.hongarijeplaza.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "country": {
+          "url": "https://www.hongarijeplaza.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "scope": {
+          "url": "https://www.hongarijeplaza.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "type": {
+          "url": "https://www.hongarijeplaza.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "entityClass": {
+          "url": "https://www.hongarijeplaza.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "website": {
+          "url": "https://www.hongarijeplaza.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "email": {
+          "url": "https://www.hongarijeplaza.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "intro": {
+          "url": "https://www.hongarijeplaza.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "activities": {
+          "url": "https://www.hongarijeplaza.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "name": {
+          "url": "https://www.hongarijeplaza.org/documenten/MusorfuzetPlaza2025VersieMa-DJYrCNS9nQqq.pdf",
+          "checkedAt": "2026-12-16"
+        }
+      },
+      "evidenceSources": [
+        {
+          "label": "Hongarije Plaza – hivatalos oldal",
+          "url": "https://www.hongarijeplaza.org/",
+          "type": "official"
+        },
+        {
+          "label": "Hongarije Plaza – hivatalos 2025-ös műsorfüzet",
+          "url": "https://www.hongarijeplaza.org/documenten/MusorfuzetPlaza2025VersieMa-DJYrCNS9nQqq.pdf",
+          "type": "official"
+        },
+        {
+          "label": "Hágai Magyar Nagykövetség – a 2025-ös rendezvény beszámolója",
+          "url": "https://haga.mfa.gov.hu/hu/articles/a-hagai-magyar-nagykovetseg-reszvetele-a-barneveldi-hongarije-plaza-rendezvenyen",
+          "type": "institutional"
+        }
+      ],
+      "name": "Vereniging Hongarije Plaza"
     }
   ],
   "researchMethodology": "Az országos áttekintés 2026. október 1-jén készült. A december 15-i célzott ellenőrzés a haarlemi kurzusra és a zwollei decemberi programra terjedt ki. A nyilvántartás folyamatosan bővül; nem teljes országos névjegyzék.",

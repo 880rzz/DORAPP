@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 BASE = "https://www.diaszporaterkep.hu"
 INDEXABLE = {"reviewed", "verified-zero"}
-MAP_FIRST_COUNTRIES = {"at", "nl"}
+MAP_FIRST_COUNTRIES = {"at", "nl", "us"}
 COUNTRY_ASSET_VERSION = "20261020-event-card-2"
 
 def read(path, default):
@@ -179,6 +179,49 @@ def inline_netherlands_map(svg, regions, counts, label):
     )
 
 
+
+def inline_us_map(svg, regions, counts, label):
+    # The source fits the Aleutians, Hawaii and the mainland to one extent.
+    # Give the contiguous states the main view and keep both other states as
+    # labelled, independently scaled insets. Keep standard region IDs.
+    source = ElementTree.parse(svg).getroot()
+    paths = {p.get("data-region"):p.get("d","") for p in source.iter("{http://www.w3.org/2000/svg}path")}
+    coord = re.compile(r"(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)")
+    insets = {"Alaska": ((28, 330, 210, 77), "Alaszka"), "Hawaii": ((260, 331, 185, 75), "Hawaii")}
+    def fit(ds, box):
+        pts = [(float(x),float(y)) for d in ds for x,y in coord.findall(d)]
+        xs, ys = zip(*pts)
+        left, top, right, bottom = min(xs), min(ys), max(xs), max(ys)
+        x,y,w,h = box
+        scale = min(w/(right-left), h/(bottom-top))
+        return lambda a,b: (round(x+(w-(right-left)*scale)/2+(a-left)*scale,1),
+                            round(y+(h-(bottom-top)*scale)/2+(b-top)*scale,1))
+    mainland_fit = fit((d for n,d in paths.items() if n not in insets), (15, 8, 630, 300))
+    parts = []
+    for name, (box, caption) in insets.items():
+        x,y,w,h=box
+        parts.append(f'<rect x="{x-9}" y="{y-5}" width="{w+18}" height="{h+28}" rx="7" fill="#faf8f2" stroke="#ccc5b7" aria-hidden="true"></rect>'
+                     f'<text x="{x+w/2}" y="{y+h+17}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#183f35" stroke="none" aria-hidden="true">{caption}</text>')
+    region_keys = {normalized(n):k for k,_,_,names,_ in regions for n in names}
+    for name,d in paths.items():
+        key = region_keys.get(normalized(name))
+        if not key:
+            continue
+        project = fit([d], insets[name][0]) if name in insets else mainland_fit
+        rings = []
+        for raw in d.split(" Z"):
+            points = [project(float(x),float(y)) for x,y in coord.findall(raw)]
+            compact = [xy for i,xy in enumerate(points) if not i or points[i-1]!=xy]
+            if len(set(compact))<3:
+                continue
+            rings.append("M"+" ".join(f"{x:g},{y:g}" for x,y in compact)+"Z")
+        fill = "#a8c0aa" if counts.get(key,0) else "#e9e5db"
+        parts.append(f'<path data-region="{esc(name)}" fill="{fill}" d="{" ".join(rings)}"></path>')
+    return (f'<svg id="countrySubdivisionMap" class="country-subdivision-map" role="group" '
+            f'aria-label="{esc(label)}" viewBox="0 0 660 444" preserveAspectRatio="xMidYMid meet">'
+            '<g stroke="#52715f" stroke-width="1.25" stroke-linejoin="round">'
+            + "".join(parts) + "</g></svg>")
+
 def map_html(iso, regions, counts):
     if not regions:
         return '<div class="country-map-shell"><div class="country-map-board"><div class="empty">Ehhez az országhoz / területhez nincs külön első szintű közigazgatási felosztás rögzítve.</div></div><div class="country-map-legend"><span>Önálló admin-1 egység nélkül.</span></div></div>'
@@ -187,14 +230,17 @@ def map_html(iso, regions, counts):
         for key,label,map_name,map_regions,map_label in regions
     )
     svg=ROOT/"assets"/"maps"/f"{iso}.svg"
-    map_label = {"at":"Ausztria tartományi térképe", "nl":"Hollandia területi térképe"}.get(iso,f"{iso.upper()} tartományi térképe")
+    map_label = {"at":"Ausztria tartományi térképe", "nl":"Hollandia területi térképe","us":"Az Egyesült Államok tagállamainak térképe"}.get(iso,f"{iso.upper()} tartományi térképe")
     map_surface = (inline_netherlands_map(svg, regions, counts, map_label) if iso == "nl" and svg.exists() else
+                   inline_us_map(svg, regions, counts, map_label) if iso == "us" and svg.exists() else
                    f'<object id="countrySubdivisionMap" class="country-subdivision-map" data="../../assets/maps/{esc(iso)}.svg" type="image/svg+xml" aria-label="{esc(map_label)}"></object>')
     actual=(f'<div class="country-map-interactive"><div class="country-map-toolbar" aria-label="Térkép nagyítása"><button type="button" data-country-map-zoom-out aria-label="Kicsinyítés">−</button><button type="button" data-country-map-zoom-in aria-label="Nagyítás">+</button><button type="button" data-country-map-reset aria-label="Térkép alaphelyzet">↺</button><span data-country-map-status aria-live="polite">100%</span></div><div class="country-map-viewport">{map_surface}</div></div>' if svg.exists() else '')
     legend = ("A szám a nyilvántartott közösségek, programszervezők és magyar szolgáltatást nyújtó osztrák intézmények adatlapjait együtt mutatja. A rendszeres foglalkozások nem számítanak külön."
               if iso == "at" else "A szám az ellenőrzött civil és hivatalos magyar szervezetek együttes darabszáma.")
     if iso == "nl":
         legend = "A szám a területhez rendelt szervezeti és intézményi adatlapok számát mutatja. Bonaire, Saba és Sint Eustatius külön betéten látható; a külön országoldallal rendelkező karibi területek a világtérképről érhetők el."
+    if iso == "us":
+        legend = "A szám a tagállamhoz vagy Washington, D.C.-hez rendelt szervezeti és intézményi adatlapokat jelzi. Alaszka és Hawaii külön betéten látható."
     return (
         '<div class="country-map-shell">'
         + actual +
@@ -230,6 +276,25 @@ def country_research_html(org_data):
         +('<h3 class="research-leads-title">Ellenőrzésre váró közösségi nyomok</h3><div class="cards research-leads">'+lead_html+'</div>' if lead_html else '')
         +'</div></section>'
     )
+
+def us_research_context(org_data):
+    completion=read(DATA/"countries"/"us"/"research-completion.json",{})
+    labels={"national":"Országos hálózatok", "Northeast":"Északkelet", "Midwest":"Középnyugat",
+            "West-Southwest":"Nyugat és Délnyugat", "Southeast":"Délkelet",
+            "Washington-DC-area":"Washington, D.C. és térsége"}
+    coverage=[{"name":labels[r["region"]], "status":
+               f'Országos forráskeresési kör: {r["lastPass"]}.' if r["region"]=="national"
+               else f'Területi forráskeresési kör: {r["lastPass"]}.'}
+              for r in completion.get("regionalCoverage",[]) if r.get("region") in labels and r.get("lastPass")]
+    return {**org_data,
+            "researchMethodology":"Az országos és területi forráskeresés nem teljes népszámlálás. A térképen a nulla csak azt jelenti, hogy az adott helyen jelenleg nincs közzétett szervezeti adatlap. A konkrét adatok forrását az egyes adatlapokon találod.",
+            "researchCoverage":coverage,
+            "discoverySources":[
+                {"label":"Hungarian American Coalition – tagszervezetek","url":"https://hacusa.org/member-organizations/"},
+                {"label":"Magyarország Nagykövetsége, Washington","url":"https://washington.mfa.gov.hu/"},
+                {"label":"Külföldi Magyar Cserkészszövetség","url":"https://www.kmcssz.org/"},
+            ]}
+
 
 def org_cards(orgs, names, iso=""):
     rows=[o for o in orgs if o.get("entityClass")!="activity" and o.get("id") and o.get("name")]
@@ -378,13 +443,19 @@ for country in registry.get("countries",[]):
                        if iso == "at" else "Válassz tartományt / első szintű régiót. A szám mutatja, hány ellenőrzött magyar szervezetet tartunk nyilván ott.")
     if iso == "nl":
         map_description = "Válassz tartományt vagy különleges önkormányzatot. A szám az adott területhez rendelt szervezeti és intézményi adatlapokat jelzi. Az országos közösségeket az Egész ország nézetben találod."
-    map_heading = {"at":"Ausztria tartományai", "nl":"Hollandia területi térképe"}.get(iso,"Hol keresel?")
+    if iso == "us":
+        map_description = "Válassz tagállamot vagy Washington, D.C.-t. A szám az adott területhez rendelt közösségi és intézményi adatlapokat jelzi, nem a teljes helyi magyar közösséget."
+    map_heading = {"at":"Ausztria tartományai", "nl":"Hollandia területi térképe", "us":"Az Egyesült Államok tagállamai"}.get(iso,"Hol keresel?")
     directory_order = " Név szerint, A–Z sorrendben." if iso in MAP_FIRST_COUNTRIES else ""
     hero_links = ('<div class="hero-actions"><a class="btn primary" href="#terkep">Ausztria térképe</a>'
                   '<a class="btn" href="#kozossegek">Szervezetek A–Z</a></div>') if iso == "at" else ""
     if iso == "nl":
         hero_links = ('<div class="hero-actions"><a class="btn primary" href="#terkep">Hollandia térképe</a>'
                       '<a class="btn" href="#kereso">Keresés Hollandiában</a>'
+                      '<a class="btn" href="#kozossegek">Szervezetek A–Z</a></div>')
+    if iso == "us":
+        hero_links = ('<div class="hero-actions"><a class="btn primary" href="#terkep">Az USA térképe</a>'
+                      '<a class="btn" href="#kereso">Keresés az USA-ban</a>'
                       '<a class="btn" href="#kozossegek">Szervezetek A–Z</a></div>')
     province_guide_link = ('<p><a href="#burgenland-szolgaltatasok">Magyar ügyintézés és helyi útmutatók Burgenlandban</a></p>'
                            if iso == "at" else "")
@@ -400,7 +471,7 @@ for country in registry.get("countries",[]):
             f'<section id="programok" tabindex="-1" class="section muted"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Programnaptár</div><h2>Közelgő programok</h2><p>Csak ellenőrzött dátummal, magyar vonatkozással és forráshivatkozással rendelkező program jelenik meg.</p></div></div><div id="countryEventCount" class="result-count"></div>{event_cards(events,division_names)}</div></section>'+
             burgenland_service_guide(iso)+
             (austria_scout_roster(org_doc) if iso == "at" else "")+
-            country_research_html(org_doc)
+            country_research_html(us_research_context(org_doc) if iso == "us" else org_doc)
         )
     else:
         body_sections=(
@@ -419,11 +490,15 @@ for country in registry.get("countries",[]):
     country_js_version="20261214-at-map-1" if iso == "at" else "20261211-global-directory-1"
     if iso == "nl":
         country_css_version = country_js_version = "20261215-nl-map-2"
+    if iso == "us":
+        country_css_version = country_js_version = "20261217-us-atlas-1"
     directory_label = "nyilvántartott közösségi és intézményi adatlap" if iso in MAP_FIRST_COUNTRIES else "ellenőrzött szervezet"
     education_label = "oktatási lehetőség" if iso in MAP_FIRST_COUNTRIES else "oktatási rekord"
     research_label = "Országos áttekintés készült; a címtár folyamatosan bővül" if iso == "at" and status == "reviewed" else esc(status)
     if iso == "nl" and status == "reviewed":
         research_label = "A 2026. október 1-jei országos áttekintés után az adatlapok ellenőrzése és bővítése folytatódik"
+    if iso == "us" and status == "reviewed":
+        research_label = "Országos forráskeresés készült; a helyi adatlapok ellenőrzése és bővítése folytatódik"
     doc=f'''<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="author" content="Központi Szövetség"><meta name="robots" content="{robots}"><link rel="canonical" href="{canonical}"><link rel="alternate" type="text/plain" href="../../llms.txt" title="LLM információ"><meta property="og:type" content="website"><meta property="og:site_name" content="DORAPP"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="../../styles.css?v={country_css_version}"><link rel="stylesheet" href="/design-editorial.css?v={COUNTRY_MENU_VERSION}"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body data-country="{esc(iso)}"><a class="skip" href="#content">Ugrás a tartalomhoz</a><header class="topbar"><div class="wrap navrow"><a class="brand" href="../../"><span class="mark">HU</span><span>DORAPP</span></a>{country_navigation(name)}</div></header><main id="content"><section class="hero country-hero"><div class="wrap"><div class="eyebrow">DORAPP · {iso.upper()}</div><h1>{esc(name)} <span>magyar közösségei</span></h1><p class="lead">{counts.get("organizations",0)} {directory_label} · {counts.get("education",0)} {education_label} · {counts.get("events",0)} program a jelenlegi adatállapot szerint.</p><p class="hero-proof"><strong>Forrásalapú rendszer.</strong> Kutatási állapot: {research_label}.</p>{hero_links}</div></section>{body_sections}</main><footer><div class="wrap footer-grid"><div><b>DORAPP</b><p>Forrásalapú magyar diaszpóra-címtár és programnaptár.</p></div><div><a href="../../forrasok.html">Források és módszertan</a><br><a href="../../adatminoseg.html">Adatminőség</a></div><div><a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a></div><div class="site-credit">A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:marketing@kozpontiszovetseg.at">marketing@kozpontiszovetseg.at</a></div></div></footer><script src="../../country.js?v={country_js_version}" defer></script><script src="../../ui.js?v={COUNTRY_MENU_VERSION}" defer></script></body></html>'''
     (out/"index.html").write_text(doc,encoding="utf-8")
 

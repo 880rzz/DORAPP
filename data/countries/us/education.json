@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-01",
+  "updated": "2026-12-16",
   "institutions": [
     {
       "id": "arany-janos-hungarian-school-new-york",
@@ -12,8 +12,8 @@
       "website": "https://hungarianschoolnyc.com/",
       "email": "ajmoimanhattan@gmail.com",
       "venue": "Unitarian Church of All Souls, 1157 Lexington Ave, New York, NY 10075",
-      "intro": "New York-i hétvégi magyar iskola bölcsődés kortól 14 éves korig, magyar nyelv-, irodalom-, történelem-, földrajz- és kultúraoktatással.",
-      "verifiedAt": "2026-10-01",
+      "intro": "New York-i hétvégi magyar iskola bölcsődés kortól 14 éves korig. Szeptembertől júniusig, tanítási szombatokon 9:30–12:30 között tart foglalkozásokat. A beiratkozás feltétele az életkornak megfelelő magyar nyelvtudás. Helyszín: Unitarian Church of All Souls, 1157 Lexington Ave.",
+      "verifiedAt": "2026-12-16",
       "evidenceSources": [
         {
           "label": "Arany János Hungarian School – official site",
@@ -24,8 +24,19 @@
           "label": "About the school",
           "url": "https://hungarianschoolnyc.com/about-us/",
           "type": "official"
+        },
+        {
+          "label": "Az iskola beiratkozási tájékoztatója",
+          "url": "https://hungarianschoolnyc.com/enrollment/",
+          "type": "official"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": {
+          "url": "https://hungarianschoolnyc.com/janos-arany-hungarian-school-new-york/",
+          "checkedAt": "2026-12-16"
+        }
+      }
     },
     {
       "id": "hungarian-academy-washington",
@@ -69,13 +80,13 @@
       "name": "Bartók Béla Bostoni Magyar Iskola és Óvoda (Boskola)",
       "country": "us",
       "region": "Massachusetts",
-      "city": "Lexington",
+      "city": "Belmont",
       "type": "weekend/community Hungarian school",
       "founded": "2000",
       "website": "https://www.newenglandhungarians.org/boskola",
-      "venue": "Follen Community Church, 755 Massachusetts Avenue, Lexington, MA 02420",
-      "intro": "Boston környéki magyar iskola és óvoda 0–18 éves korig, valamint felnőtt kezdő és haladó csoportokkal.",
-      "verifiedAt": "2026-10-01",
+      "venue": "The First Church in Belmont, 404 Concord Ave, Belmont, MA 02478",
+      "intro": "Boston környéki magyar iskola és óvoda Belmontban. A 0–18 éves korosztály mellett kezdő és haladó felnőtteket is vár. A szombati foglalkozások pontos napjait és időpontjait az iskola naptára mutatja. Helyszín: The First Church in Belmont, 404 Concord Ave.",
+      "verifiedAt": "2026-12-16",
       "evidenceSources": [
         {
           "label": "Boskola – current official community page",
@@ -86,8 +97,28 @@
           "label": "Embassy of Hungary Washington – Northeast",
           "url": "https://washington.mfa.gov.hu/en/northeast",
           "type": "government"
+        },
+        {
+          "label": "Iskolai naptár és aktualitások",
+          "url": "https://www.newenglandhungarians.org/boskola-esemenyek",
+          "type": "official"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "city": {
+          "url": "https://www.newenglandhungarians.org/boskola",
+          "checkedAt": "2026-12-16"
+        },
+        "venue": {
+          "url": "https://www.newenglandhungarians.org/boskola",
+          "checkedAt": "2026-12-16"
+        },
+        "intro": {
+          "url": "https://www.newenglandhungarians.org/boskola",
+          "checkedAt": "2026-12-16"
+        }
+      },
+      "operatorId": "hungarian-society-of-massachusetts"
     },
     {
       "id": "cleveland-hungarian-school",
@@ -122,15 +153,31 @@
       "type": "weekend/community Hungarian school",
       "website": "https://www.csikhago.org/",
       "venue": "800 East Palatine Rd, Palatine, IL 60074",
-      "intro": "Chicago térségében működő magyar iskola és óvoda.",
-      "verifiedAt": "2026-10-01",
+      "intro": "Chicago környéki magyar iskola és óvoda Palatine-ban, elsősorban azoknak a családoknak, amelyek otthon is aktívan beszélik a magyart. Az iskola szombatonként 9:15–12:00 között tart foglalkozásokat, a pontos tanévi dátumokat a hivatalos oldalon közli.",
+      "verifiedAt": "2026-12-16",
       "evidenceSources": [
         {
           "label": "Embassy of Hungary Washington – Midwest",
           "url": "https://washington.mfa.gov.hu/en/midwest",
           "type": "government"
+        },
+        {
+          "label": "Iskolai tájékoztató és tanévi dátumok",
+          "url": "https://www.csikhago.org/",
+          "type": "official"
         }
-      ]
+      ],
+      "founded": "2009",
+      "fieldEvidence": {
+        "founded": {
+          "url": "https://www.csikhago.org/",
+          "checkedAt": "2026-12-16"
+        },
+        "intro": {
+          "url": "https://www.csikhago.org/",
+          "checkedAt": "2026-12-16"
+        }
+      }
     },
     {
       "id": "misi-hungarian-school-minnesota",
@@ -139,18 +186,33 @@
       "region": "Minnesota",
       "city": "Saint Paul",
       "type": "community Hungarian school",
-      "website": "https://www.minnesotahungarians.com/",
+      "website": "https://www.minnesotahungarians.com/misi-hungarian-school",
       "venue": "Unity Church-Unitarian, 733 Portland Ave, St Paul, MN 55104",
-      "intro": "Minnesota Hungarians által támogatott magyar közösségi iskola.",
+      "intro": "A Minnesota Hungarians magyar iskolája Saint Paulban. A beiratkozási tájékoztató 3½ éves kortól tinédzserkorig hirdet magyar nyelvű, 90 perces foglalkozásokat; egy csoport indulásához legalább négy jelentkező szükséges. Helyszín: Unity Church Unitarian, 733 Portland Ave.",
       "operatorId": "minnesota-hungarians",
-      "verifiedAt": "2026-10-01",
+      "verifiedAt": "2026-12-16",
       "evidenceSources": [
         {
           "label": "Minnesota Hungarians – MISI Hungarian School and current events",
           "url": "https://www.minnesotahungarians.com/",
           "type": "official"
+        },
+        {
+          "label": "MISI – csoportok és beiratkozás",
+          "url": "https://www.minnesotahungarians.com/registration",
+          "type": "official"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": {
+          "url": "https://www.minnesotahungarians.com/registration",
+          "checkedAt": "2026-12-16"
+        },
+        "website": {
+          "url": "https://www.minnesotahungarians.com/misi-hungarian-school",
+          "checkedAt": "2026-12-16"
+        }
+      }
     },
     {
       "id": "hungarian-school-seattle",

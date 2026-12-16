@@ -16,7 +16,7 @@
 
   const regionOf = (x) => String(x?.region || x?.state || (x?.scope==="national" ? "Országos" : "") || "Régió nélkül");
   const regionLabel = (x) => regionNames[x] || x;
-  const regionalRecordLabel = (iso === "at" || iso === "nl") ? "nyilvántartott közösségi vagy intézményi adatlap" : "ellenőrzött magyar szervezet";
+  const regionalRecordLabel = (["at","nl","us"].includes(iso)) ? "nyilvántartott közösségi vagy intézményi adatlap" : "ellenőrzött magyar szervezet";
 
   function activitiesOf(o){
     return [...(o.activities||[]), ...(o.categories||[]), ...(o.activityCategories||[])].filter(Boolean);
@@ -381,7 +381,7 @@
         for(const mapName of mapNames) byMapName.set(norm(mapName),b);
       }
       const ns="http://www.w3.org/2000/svg";
-      const regionalAtlas=iso==="at" || iso==="nl";
+      const regionalAtlas=["at","nl","us"].includes(iso);
       const populated=regionalAtlas?"#a8c0aa":"#7b1d24";
       const empty=regionalAtlas?"#e9e5db":"#e2e3e5";
       const hover=regionalAtlas?"#bfd4c0":"#111";
