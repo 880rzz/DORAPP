@@ -540,7 +540,7 @@
       "founded": "2008",
       "website": "https://magyarszalon.nl/",
       "email": "info@magyarszalon.nl",
-      "intro": "Független, nonprofit amszterdami magyar kulturális szalon, irodalmi, zenei és közösségi programokkal.",
+      "intro": "Független, nonprofit amszterdami magyar kulturális szalon. A szervezők közlése szerint a korábbi Goethe Intézet-beli helyszín bizonytalanná vált, ezért új helyet keresnek. A következő alkalom helyét és idejét a szervezők friss közleményeiben érdemes ellenőrizni.",
       "activities": [
         "irodalmi estek",
         "zenei programok",
@@ -549,6 +549,11 @@
       ],
       "profileVerifiedAt": "2026-10-01",
       "evidenceSources": [
+        {
+          "label": "Amszterdami Magyar Szalon – helyszíni tájékoztatás",
+          "url": "https://magyarszalon.nl/",
+          "type": "official"
+        },
         {
           "label": "Amszterdami Magyar Szalon – Bemutatkozás",
           "url": "https://magyarszalon.nl/magunkrol/",
@@ -561,7 +566,13 @@
           "url": "https://www.hongaarsefederatie.nl/",
           "label": "Hollandiai magyar szervezeti háló"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": {
+          "url": "https://magyarszalon.nl/",
+          "checkedAt": "2026-12-16"
+        }
+      }
     },
     {
       "id": "hollandiai-magyarok",
@@ -947,8 +958,7 @@
       "entityClass": "organization",
       "website": "https://hmgy.nl/",
       "email": "magyar.gyulekezet@gmail.com",
-      "address": "Krabbendijkestraat 520, 3084 LP Rotterdam",
-      "intro": "Rotterdami magyar nyelvű evangéliumi keresztény gyülekezet, heti istentiszteletekkel és közösségi programokkal.",
+      "intro": "Rotterdami magyar nyelvű evangéliumi keresztény gyülekezet. A honlap szerint vasárnap 11:00-kor tartanak alkalmat a Pearl Buckplaats 17. alatt. A 3–12 éveseknek a hónap utolsó vasárnapja kivételével gyermek-bibliaóra is van.",
       "activities": [
         "magyar nyelvű istentisztelet",
         "bibliai közösség",
@@ -957,6 +967,11 @@
       ],
       "profileVerifiedAt": "2026-10-01",
       "evidenceSources": [
+        {
+          "label": "HMGY – vasárnapi alkalmak és találkozóhely",
+          "url": "https://hmgy.nl/",
+          "type": "official"
+        },
         {
           "label": "SKIN Rotterdam – jelenlegi csatlakozott gyülekezetek",
           "url": "https://skinrotterdam.nl/aangesloten-kerken/",
@@ -992,6 +1007,23 @@
             "sourceUrl": "https://skinrotterdam.nl/wp-content/uploads/2024/04/Kerkengids-Rotterdam.pdf"
           }
         ]
+      },
+      "serviceLocations": [
+        {
+          "city": "Rotterdam",
+          "label": "Vasárnapi találkozóhely",
+          "address": "Pearl Buckplaats 17, 3069 BZ Rotterdam"
+        }
+      ],
+      "fieldEvidence": {
+        "intro": {
+          "url": "https://hmgy.nl/",
+          "checkedAt": "2026-12-16"
+        },
+        "serviceLocations": {
+          "url": "https://hmgy.nl/",
+          "checkedAt": "2026-12-16"
+        }
       }
     }
   ],
