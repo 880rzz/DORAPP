@@ -108,6 +108,26 @@ try {
       await verifyWhatsAppDock(route, width);
     }
     await visit("/index.html");
+    const help = page.getByRole("button", { name: "Súgó: hogyan működik a DÖR?" });
+    await help.focus();
+    await page.keyboard.press("Enter");
+    const guide = page.getByRole("dialog", { name: "Hogyan működik a DÖR?" });
+    assert.equal(await guide.isVisible(), true, "navigation guide is reachable by keyboard");
+    await guide.getByRole("link", { name: "Fejlesztési terv", exact: true }).click();
+    assert.equal(new URL(page.url()).pathname, "/fejlesztesi-terv.html", "roadmap from guide");
+    assert.equal(await page.getByRole("heading", { name: "Fejlesztési terv", level: 1 }).count(), 1);
+    const roadmap = page.locator("main");
+    for (const [label, href] of [
+      ["Kipróbálom", "/#kereses"], ["Adatot javítok", "#adatjavitas"],
+      ["Tudást megosztok", "#tudasmegosztas"], ["Adatot használok", "/open-data/"],
+    ]) {
+      assert.equal(await roadmap.getByRole("link", { name: label, exact: true }).getAttribute("href"), href);
+    }
+    await roadmap.getByRole("link", { name: "Adatot javítok", exact: true }).click();
+    assert.equal(new URL(page.url()).hash, "#adatjavitas", "jump to feedback details");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
+      "public roadmap has no horizontal overflow at " + width);
+    await visit("/index.html");
     for (const [id, section, color] of [
       ["directoryBrowse", "szervezetek", directory],
       ["calendarBrowse", "programnaptar", contextColor],
@@ -149,7 +169,7 @@ try {
     for (const route of [
       "/szervezetek/becsi-magyar-iskola.html", "/countries/at/organizations/becsi-magyar-iskola.html",
       "/oktatas/abis-linz-hungarian.html", "/kategoriak/csalad.html", "/tartomanyok/wien.html",
-      "/forrasok.html", "/adatminoseg.html", "/impresszum.html", "/wikipedia/",
+      "/forrasok.html", "/fejlesztesi-terv.html", "/adatminoseg.html", "/impresszum.html", "/wikipedia/",
       ...(event ? ["/esemenyek/" + encodeURIComponent(event)] : []),
     ]) {
       await visit(route);
@@ -174,7 +194,18 @@ try {
       colors.forEach((color, i) => assert.equal(color, i % 2 ? contextColor : reading, route + ": chapter " + i));
     }
   }
-  console.log("Verified closed/open directory, country roles and reading chapters at mobile and desktop widths.");
+  const fallback = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const noScript = await fallback.newPage();
+    await noScript.goto(base + "/forrasok.html", { waitUntil: "domcontentloaded" });
+    await noScript.getByRole("link", { name: "Fejlesztési terv: mi működik, és mi következik?" }).click();
+    assert.equal(new URL(noScript.url()).pathname, "/fejlesztesi-terv.html",
+      "roadmap is discoverable via methodology without JavaScript");
+    assert.equal(await noScript.getByRole("heading", { name: "Fejlesztési terv", level: 1 }).isVisible(), true);
+  } finally {
+    await fallback.close();
+  }
+  console.log("Verified directory, country roles, reading chapters and roadmap navigation across mobile and desktop.");
 } finally {
   await browser.close();
 }
