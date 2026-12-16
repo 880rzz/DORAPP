@@ -69,7 +69,7 @@ var DorDirectory = (function () {
       return '\\u'+c.charCodeAt(0).toString(16).padStart(4,'0');
     });
   }
-  return {parse:parse,classify:classify,scriptJSON:scriptJSON};
+  return {parse:parse,classify:classify,eventLink:eventLink,scriptJSON:scriptJSON};
 }());
 
 
@@ -117,87 +117,135 @@ function dorPickerClient_(data) {
 (async function () {
   const $=id=>document.getElementById(id);
   const modes={
-    existing:{title:'Meglévő szervezet adatlapjának javítása',desc:'Válaszd ki az országot, a várost és a szervezetet, majd írd le, mi változott.',fields:['Ország és város','Szervezet neve és DÖR-adatlapja','Mi változott?','Hivatalos forrás']},
-    new:{title:'Új szervezet ajánlása',desc:'Add meg, hol működik, hogy hívják és mivel foglalkozik a szervezet.',fields:['Ország és város','Szervezet neve','Mivel foglalkozik?','Hivatalos weboldal vagy nyilvános forrás']},
-    event:{title:'Esemény beküldése részletekkel',desc:'Adj meg időpontot és helyszínt. Az eseményt egy már szereplő szervezethez is kapcsolhatod.',fields:['Ország és város','Esemény neve','Szervező','Időpont és helyszín','Hivatalos eseménylink']},
-    'event-url':{title:'Csak egy eseménylink beküldése',desc:'Elég az esemény nyilvános linkje. A részleteket a szerkesztők a forrásból ellenőrzik.',fields:['Nyilvános eseménylink']},
+    existing:{title:'Meglévő szervezet adatlapjának javítása',desc:'Válaszd ki az országot, a várost és a szervezetet, majd írd le, mi változott.'},
+    new:{title:'Új szervezet ajánlása',desc:'Add meg, hol működik, hogy hívják és mivel foglalkozik a szervezet.'},
+    event:{title:'Esemény beküldése részletekkel',desc:'Adj meg időpontot és helyszínt. Az eseményt egy már szereplő szervezethez is kapcsolhatod.'},
+    'event-url':{title:'Csak egy eseménylink beküldése',desc:'Elég az esemény nyilvános linkje. A részleteket a szerkesztők a forrásból ellenőrzik.'},
   };
   const query=new URLSearchParams(location.search).get('kind');
   let kind=Object.hasOwn(modes,query)?query:'existing';
-  const form=$('dor-submit-form'), fields=$('dor-fields'), status=$('dor-form-status');
-  const select=$('submissionKind'), protect=$('dor-protection-status'), submit=$('submitRequest');
-  let ready=false;
+  const form=$('dor-submit-form'),fields=$('dor-fields'),status=$('dor-form-status');
+  const select=$('submissionKind'),protect=$('dor-protection-status'),submit=$('submitRequest');
+  const draft=$('dor-draft'),draftBody=$('dor-draft-body');
+  let ready=false,online=false;
   function showMode(value){
-    const mode=modes[value];
-    $('dor-kind-title').textContent=mode.title;
-    $('dor-kind-description').textContent=mode.desc;
-    const body='Jó napot kívánok!\r\n\r\n'+mode.fields.map(k=>k+': ').join('\r\n')+'\r\n';
-    $('dor-direct').href='mailto:marketing@kozpontiszovetseg.at?subject='+encodeURIComponent('DÖR – '+mode.title)+'&body='+encodeURIComponent(body);
-    const checklist=$('dor-mail-checklist');
-    checklist.replaceChildren(...mode.fields.map(label=>{
-      const li=document.createElement('li');
-      li.textContent=label;
-      return li;
-    }));
-    checklist.hidden=false;
-    $('dor-mail-checklist-label').hidden=false;
+    $('dor-kind-title').textContent=modes[value].title;
+    $('dor-kind-description').textContent=modes[value].desc;
     document.querySelectorAll('[data-mode]').forEach(a=>{
       if(a.dataset.mode===value)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
   }
-  function showDisabledPreview(){
-    ready=false;
-    fields.disabled=true;
-    form.removeAttribute('action');
+  showMode(kind);
+  status.textContent='A kitölthető űrlap betöltése…';
+  const directory=await fetch('/data/global-search-index.json',{credentials:'omit'});
+  if(!directory.ok)throw Error('Directory unavailable');
+  const data=DorDirectory.parse(await directory.json());
+  function modeSettings(useOnline) {
+    online=useOnline;
+    $('dor-online-email').hidden=!online;
+    $('email').disabled=!online;
+    $('dor-online-accept').hidden=!online;
+    $('dor-accept').disabled=!online;
+    $('mail-help').hidden=!online;
+    $('dor-retention').hidden=!online;
+    $('dor-protection').hidden=!online;
+    submit.textContent=online?'Visszaigazoló levél kérése':'Levél előkészítése';
+    status.textContent=online?'A javaslat az e-mail-címed igazolása után jut el a szerkesztőkhöz.':
+      'Töltsd ki az űrlapot. Az oldal elkészíti a levelet, de nem küldi el helyetted.';
+  }
+  function showForm() {
     select.value=kind;
-    showMode(kind);
-    $('mail-help').hidden=true;
-    $('dor-retention').hidden=true;
-    submit.hidden=true;
-    status.hidden=false;
-    form.hidden=true;
+    dorPickerClient_(data);
+    select.addEventListener('change',()=>{kind=select.value;showMode(kind);});
+    form.addEventListener('input',()=>{draft.hidden=true;});
+    fields.disabled=false;
+    form.hidden=false;
+  }
+  function fieldLines(row,values) {
+    const out=[];
+    const put=(label,value)=>{if(value)out.push(label+': '+value);};
+    if(row.country)put('Ország',data.countries.find(c=>c[0]===row.country)?.[1]);
+    put('Város',row.city);
+    put(row.kind==='event'?'Esemény':'Szervezet',row.name);
+    put('DÖR-adatlap',row.profile);
+    put('Időpont',row.eventDate?(row.eventDate+(row.eventTime?' '+row.eventTime+' (helyi idő szerint)':'')):'');
+    put('Helyszín',row.eventVenue);
+    put('Nyilvános eseménylink',row.eventSource);
+    if(row.kind!=='event-url')put('Leírás',String(values.details||'').trim());
+    return out;
   }
   form.addEventListener('submit',event=>{
-    if (fields.disabled||!ready||!form.getAttribute('action')){
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if(!fields.disabled)protect.textContent='Várd meg a robotellenőrzés befejezését, vagy írj közvetlenül e-mailt.';
+    if(online&&ready&&form.getAttribute('action'))return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if(online) {
+      protect.textContent='Várd meg a robotellenőrzés befejezését, vagy írj közvetlenül e-mailt.';
+      return;
+    }
+    const values=Object.fromEntries(new FormData(form));
+    const row=DorDirectory.classify(values,data);
+    if(!row){
+      if(values.eventUrl&&!DorDirectory.eventLink(values.eventUrl)){
+        $('eventUrl').setCustomValidity('Adj meg egy nyilvános, https:// kezdetű eseménylinket.');
+        $('eventUrl').reportValidity();
+      }else{
+        status.textContent='Nem sikerült elkészíteni a levelet. Ellenőrizd a kiválasztott adatokat.';
+      }
+      return;
+    }
+    const subject='DÖR – '+modes[kind].title;
+    const body=['Jó napot kívánok!','',...fieldLines(row,values),''].join('\r\n');
+    draftBody.value=body;
+    $('dor-open-draft').href='mailto:marketing@kozpontiszovetseg.at?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    $('dor-draft-status').textContent='';
+    draft.hidden=false;
+    $('dor-draft-heading').focus();
+  });
+  $('eventUrl').addEventListener('input',()=>$('eventUrl').setCustomValidity(''));
+  $('dor-copy-draft').addEventListener('click',async()=>{
+    try {
+      await navigator.clipboard.writeText(draftBody.value);
+      $('dor-draft-status').textContent='A levél szövege a vágólapra került.';
+    }catch{
+      draftBody.focus();
+      draftBody.select();
+      $('dor-draft-status').textContent='A szöveg ki van jelölve. Másold ki a leveleződbe.';
     }
   });
-  showDisabledPreview();
+
+  // Until a separate production service is verified, use only a local draft.
+  modeSettings(false);
+  showForm();
   const reply=await fetch('./release.json',{credentials:'omit'});
-  if(!reply.ok) return;
+  if(!reply.ok)return;
   const cfg=await reply.json();
   if(cfg.enabled!==true||
      !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cfg.endpoint)||
-     !/^[0-9A-Za-z_-]{12,128}$/.test(cfg.sitekey)) return;
-  const directory=await fetch('/data/global-search-index.json',{credentials:'omit'});
-  if(!directory.ok) return;
-  const data=DorDirectory.parse(await directory.json());
+     !/^[0-9A-Za-z_-]{12,128}$/.test(cfg.sitekey))return;
   const script=document.createElement('script');
   script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   script.async=true;
-  const unreachable=()=>{showDisabledPreview();status.textContent='Az ellenőrzött űrlap most nem érhető el. Küldj javaslatot e-mailben.';};
-  script.addEventListener('error',unreachable);
+  const useDraft=()=>{
+    ready=false;
+    form.removeAttribute('action');
+    modeSettings(false);
+  };
+  script.addEventListener('error',useDraft);
   script.addEventListener('load',()=>{
     try {
-      if(typeof window.turnstile?.render!=='function')return unreachable();
+      if(typeof window.turnstile?.render!=='function')return useDraft();
       const expired=()=>{ready=false;protect.textContent='A robotellenőrzés lejárt. Ismételd meg, vagy küldd el e-mailben.';};
+      modeSettings(true);
+      form.action=cfg.endpoint;
       window.turnstile.render('#dor-protection',{sitekey:cfg.sitekey,action:'dor_submit',
         callback(){if(!fields.disabled){ready=true;protect.textContent='A robotellenőrzés sikerült.';}},
-        'expired-callback':expired,'error-callback':expired
+        'expired-callback':expired,'error-callback':useDraft
       });
-      dorPickerClient_(data);
-      select.addEventListener('change',()=>{kind=select.value;showMode(kind);});
-      form.action=cfg.endpoint;
-      fields.disabled=false;
-      status.hidden=true;
-      $('mail-help').hidden=false;
-      $('dor-retention').hidden=false;
-      submit.hidden=false;
-      form.hidden=false;
-    } catch {unreachable();}
+    } catch {useDraft();}
   });
   document.head.append(script);
-})().catch(()=>{ /* The case-specific email route remains available on any setup failure. */ });
+})().catch(()=>{
+  const form=document.getElementById('dor-submit-form');
+  if(form?.hidden)document.getElementById('dor-form-status').textContent='Az űrlap most nem tölthető be. Küldj javaslatot közvetlenül e-mailben.';
+});

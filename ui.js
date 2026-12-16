@@ -286,7 +286,7 @@
     heading.textContent="Mit szeretnél hozzáadni?";
     const help=document.createElement("p");
     help.className="submission-help";
-    help.textContent="Válassz egy lehetőséget a hozzá tartozó beküldőfelület megnyitásához. E-mailben is küldhetsz javaslatot.";
+    help.textContent="Válassz egy lehetőséget a hozzá tartozó űrlap megnyitásához. Közvetlenül e-mailt is írhatsz.";
     const links=document.createElement("ul");
     links.className="submission-options";
     for(const choice of choices){
