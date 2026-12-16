@@ -252,10 +252,10 @@
 
   function initSubmissionMenu(rail){
     const choices = [
-      {label:"Meglévő szervezet adatainak javítása", fields:["Ország és város","Szervezet neve és DÖR-adatlapja","Mi változott?","Hivatalos forrás"]},
-      {label:"Új szervezet ajánlása", fields:["Ország és város","Szervezet neve","Mivel foglalkozik?","Hivatalos weboldal vagy nyilvános forrás"]},
-      {label:"Esemény beküldése", fields:["Ország és város","Esemény neve","Szervező","Időpont és helyszín","Hivatalos eseménylink"]},
-      {label:"Eseménylink beküldése", fields:["Nyilvános eseménylink"]}
+      {kind:"existing",label:"Meglévő szervezet adatainak javítása"},
+      {kind:"new",label:"Új szervezet ajánlása"},
+      {kind:"event",label:"Esemény beküldése"},
+      {kind:"event-url",label:"Eseménylink beküldése"}
     ];
     const disclosure=document.createElement("details");
     disclosure.className="submission-disclosure";
@@ -281,14 +281,13 @@
     heading.textContent="Mit szeretnél hozzáadni?";
     const help=document.createElement("p");
     help.className="submission-help";
-    help.textContent="Válassz egy lehetőséget. Megnyílik egy előkészített e-mail, amit te küldesz el. Az adatokat közzététel előtt ellenőrizzük.";
+    help.textContent="Válassz egy lehetőséget a hozzá tartozó beküldőfelület megnyitásához. E-mailben is küldhetsz javaslatot.";
     const links=document.createElement("ul");
     links.className="submission-options";
     for(const choice of choices){
       const entry=document.createElement("li");
       const link=document.createElement("a");
-      const body="Jó napot kívánok!\r\n\r\n"+choice.fields.map(field=>field+": ").join("\r\n")+"\r\n";
-      link.href="mailto:"+SUBMISSION_ADDRESS+"?subject="+encodeURIComponent("DÖR – "+choice.label)+"&body="+encodeURIComponent(body);
+      link.href="/bekuldes/?kind="+choice.kind;
       link.textContent=choice.label;
       entry.append(link);
       links.append(entry);

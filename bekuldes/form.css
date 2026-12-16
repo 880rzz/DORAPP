@@ -1,0 +1,11 @@
+.dor-submit-main,.dor-submit-header{width:min(calc(100% - 2rem),42rem);margin-inline:auto}.dor-submit-header{margin-block:1.75rem}.dor-submit-main{margin-block-end:3rem;padding:clamp(1rem,3vw,2rem);background:#f7faf6;border:1px solid #cbd9ce;border-radius:20px;color:#21392e}.dor-submit-main h1{font-size:clamp(2rem,4vw,3rem);line-height:1.06}.dor-submit-kicker{font-weight:700;color:#43634e}.dor-submit-main label{display:block;font-weight:650;margin-block-start:1rem}.dor-submit-main :is(input:not([type]),input[type=email],input[type=url],input[type=date],input[type=time],select,textarea){box-sizing:border-box;width:100%;margin-block-start:.25rem;padding:.65rem;min-height:44px;font:inherit;border:1px solid #637d6c;border-radius:8px;color:inherit;background:#fff}.dor-submit-main button{min-height:44px;padding:.7rem 1rem;margin-block-start:1rem;border-radius:8px;border:0;background:#204337;color:#fff;font:inherit}.dor-submit-main button:disabled{opacity:.6}.dor-submit-main :focus-visible{outline:2px solid #185e82;outline-offset:3px}.dor-submit-main .trap,.dor-submit-main [hidden]{display:none!important}.dor-submit-main p{overflow-wrap:anywhere}
+.dor-mode-nav{display:flex;gap:.45rem;flex-wrap:wrap;margin-block:1.5rem}
+.dor-mode-nav a,.dor-mail-fallback{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .75rem;border:1px solid #8a9e90;border-radius:7px;color:#23483a;text-underline-offset:.2em}
+.dor-mode-nav a[aria-current=page]{background:#214337;color:#fff;text-decoration:none}
+.dor-submit-main h2{margin-block:1rem .75rem;line-height:1.2}
+#dor-form-status{margin-block:.9rem;font-weight:650}
+.dor-submit-main fieldset{margin:1.2rem 0 0;padding:0;border:0;min-inline-size:0}
+.dor-form-legend{font-weight:700;font-size:1.1rem}
+.dor-submit-main fieldset:disabled :is(input,textarea,select){background:#e8eee8;color:#496154;border-color:#95a599}
+.dor-submit-main :is([disabled]){cursor:not-allowed}
+.dor-privacy{margin-block:1rem 0}
