@@ -552,7 +552,7 @@
     regionNames=Object.fromEntries((o.states||o.regions||[]).filter(x=>x?.id).map(x=>[x.id,x.name||x.label||x.id]));
     if(iso==="us"){
       // The generated atlas knows about all states, including states without records.
-      for(const button of $(".country-region-button")){
+      for(const button of $$(".country-region-button")){
         const region=button.dataset.region;
         if(region && !Object.hasOwn(regionNames,region)) regionNames[region]=button.querySelector("span")?.textContent || region;
       }
