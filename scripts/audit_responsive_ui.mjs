@@ -353,6 +353,8 @@ report.interactions.unitedStatesRegionalAtlas = await unitedStates.locator("main
   });
 await unitedStates.locator('svg#countrySubdivisionMap [data-region="New York"]').dispatchEvent("keydown",{key:"Enter"});
 report.interactions.unitedStatesMapKeyboard=await unitedStates.locator("#countryRegion").inputValue()==="New York";
+await unitedStates.locator('svg#countrySubdivisionMap [data-region="Alaska"]').dispatchEvent("keydown",{key:"Enter"});
+report.interactions.unitedStatesEmptyStateSelectable=await unitedStates.locator("#countryRegion").inputValue()==="Alaska";
 await unitedStates.locator("[data-country-map-zoom-in]").click();
 report.interactions.unitedStatesMapZoomIsScoped=await unitedStates.locator("[data-country-map-status]").textContent()==="150%"
   && await unitedStates.evaluate(()=>window.visualViewport?.scale===1);
