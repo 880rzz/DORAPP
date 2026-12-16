@@ -1,7 +1,8 @@
 """One local navigation for DÖR country landings and canonical detail pages."""
 from html import escape
 
-COUNTRY_MENU_VERSION = "atlas-20261205-1-country-nav-20261215"
+# Cache key shared by the DÖR navigation JavaScript and editorial CSS.
+COUNTRY_MENU_VERSION = "atlas-20261205-1-dor-intake-20261216"
 LOCAL_LINKS = (
     ("terkep", "Térkép", '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>'),
     ("kereso", "Kereső", '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>'),
