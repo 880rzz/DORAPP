@@ -236,6 +236,72 @@
     footer.replaceChildren(grid);
   }
 
+  const SUBMISSION_ADDRESS = "marketing@kozpontiszovetseg.at";
+
+  function initSubmissionMenu(rail){
+    const choices = [
+      {label:"Meglévő szervezet adatainak javítása", fields:["Ország és város","Szervezet neve és DÖR-adatlapja","Mi változott?","Hivatalos forrás"]},
+      {label:"Új szervezet ajánlása", fields:["Ország és város","Szervezet neve","Mivel foglalkozik?","Hivatalos weboldal vagy nyilvános forrás"]},
+      {label:"Esemény beküldése", fields:["Ország és város","Esemény neve","Szervező","Időpont és helyszín","Hivatalos eseménylink"]},
+      {label:"Eseménylink beküldése", fields:["Nyilvános eseménylink"]}
+    ];
+    const disclosure=document.createElement("details");
+    disclosure.className="submission-disclosure";
+    const trigger=document.createElement("summary");
+    trigger.className="submission-trigger";
+    const icon=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    icon.setAttribute("viewBox","0 0 24 24");
+    icon.setAttribute("aria-hidden","true");
+    icon.setAttribute("focusable","false");
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    path.setAttribute("d","M12 5v14M5 12h14");
+    path.setAttribute("fill","none");
+    path.setAttribute("stroke","currentColor");
+    path.setAttribute("stroke-width","1.8");
+    path.setAttribute("stroke-linecap","round");
+    icon.append(path);
+    trigger.append(icon,"Beküldés");
+
+    const panel=document.createElement("div");
+    panel.className="submission-panel";
+    const heading=document.createElement("p");
+    heading.className="submission-heading";
+    heading.textContent="Mit szeretnél hozzáadni?";
+    const help=document.createElement("p");
+    help.className="submission-help";
+    help.textContent="Válassz egy lehetőséget. Megnyílik egy előkészített e-mail, amit te küldesz el. Az adatokat közzététel előtt ellenőrizzük.";
+    const links=document.createElement("ul");
+    links.className="submission-options";
+    for(const choice of choices){
+      const entry=document.createElement("li");
+      const link=document.createElement("a");
+      const body="Jó napot kívánok!\r\n\r\n"+choice.fields.map(field=>field+": ").join("\r\n")+"\r\n";
+      link.href="mailto:"+SUBMISSION_ADDRESS+"?subject="+encodeURIComponent("DÖR – "+choice.label)+"&body="+encodeURIComponent(body);
+      link.textContent=choice.label;
+      entry.append(link);
+      links.append(entry);
+    }
+    const direct=document.createElement("p");
+    direct.className="submission-help submission-direct";
+    const email=document.createElement("a");
+    email.href="mailto:"+SUBMISSION_ADDRESS;
+    email.textContent=SUBMISSION_ADDRESS;
+    direct.append("Közvetlenül is írhatsz: ",email);
+    panel.append(heading,help,links,direct);
+    disclosure.append(trigger,panel);
+    rail.append(disclosure);
+
+    disclosure.addEventListener("keydown",event=>{
+      if(event.key!=="Escape" || !disclosure.open) return;
+      event.preventDefault();
+      disclosure.open=false;
+      trigger.focus();
+    });
+    document.addEventListener("click",event=>{
+      if(disclosure.open && !disclosure.contains(event.target)) disclosure.open=false;
+    });
+  }
+
   function initWhatsApp(){
     if(document.querySelector(".whatsapp-fab")) return;
     const link=document.createElement("a");
@@ -249,7 +315,11 @@
     link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M5 17.4 3.6 21l3.9-1.1A9 9 0 1 0 5 17.4Z"/><path fill="currentColor" d="M9.3 7.4c-.5-.2-1 .1-1.3.5-.6.7-.7 1.7-.3 2.7.7 2 2.7 4 4.7 5 .9.4 2 .6 2.8-.1.4-.3.7-.8.6-1.3-.1-.2-.3-.3-.5-.4l-1.7-.8c-.2-.1-.4 0-.6.2l-.6.7c-1.3-.6-2.2-1.6-2.8-2.8l.6-.7c.2-.2.2-.4.1-.6L9.7 8c-.1-.3-.2-.5-.4-.6Z"/></svg>';
     // Place the shortcut immediately before the footer so its sticky position
     // returns to the document flow before it can cover any footer control.
-    document.querySelector("footer").before(link);
+    const rail=document.createElement("div");
+    rail.className="dor-quick-actions";
+    rail.append(link);
+    initSubmissionMenu(rail);
+    document.querySelector("footer").before(rail);
   }
 
   const FIT_TEXT_SELECTOR=".card h3,.global-organization-row h3,.global-event-card h3,.article-card strong,.directory-result strong,.country-region-button span";
