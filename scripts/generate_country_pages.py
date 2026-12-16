@@ -82,6 +82,12 @@ def country_data(iso):
                 divisions = [{"id": s.name, "name": s.name, "code": s.code} for s in sorted(pycountry.subdivisions.get(country_code=iso.upper()), key=lambda x: x.name)]
         except Exception:
             divisions = []
+    if iso == "us":
+        # These US territories have separate DÖR country routes. The state
+        # atlas represents the 50 states and the federal district only.
+        outlying = {subdivision.name for subdivision in pycountry.subdivisions.get(country_code="US")
+                    if subdivision.type == "Outlying area"}
+        divisions = [d for d in divisions if d.get("id") not in outlying]
     if iso == "nl":
         # Aruba, Curaçao and Sint Maarten have separate DORAPP country routes.
         constituent_countries = {"Aruba", "Curaçao", "Sint Maarten"}
@@ -365,6 +371,16 @@ def event_cards(events, names):
             except (TypeError,ValueError):
                 pass
         date_text=f'<time class="event-card-date" datetime="{esc(start)}">{esc(display_date)}</time>' if start else ""
+        end=e.get("endDate")
+        if start and end and str(end)[:10]>str(start)[:10]:
+            try:
+                parsed_end=datetime.fromisoformat(str(end).replace("Z","+00:00"))
+                until=f"{parsed_end.year}. {parsed_end.month:02d}. {parsed_end.day:02d}."
+                if "T" in str(end):
+                    until+=f" {parsed_end.hour:02d}:{parsed_end.minute:02d}"
+                date_text=f'<div class="event-card-date-range">{date_text} – <time class="event-card-date" datetime="{esc(end)}">{esc(until)}</time></div>'
+            except (TypeError,ValueError):
+                pass
         location=" · ".join(str(value) for value in (e.get("venue"),e.get("city")) if value)
         organizer=e.get("organizer")
         description=e.get("description") or e.get("summary")
@@ -376,7 +392,7 @@ def event_cards(events, names):
         source=e.get("sourceUrl")
         source_link=(f'<a class="event-card-source" href="{esc(source)}" target="_blank" rel="noopener external" aria-label="Eredeti forrás: {esc(title)}">Eredeti forrás ↗</a>' if source else "")
         return (f'<article class="event event-directory-card" data-region="{esc(region_key(e))}">'
-                f'<a class="event-card-main" href="{detail}" aria-label="{esc(title)} – program adatlap">'
+                f'<a class="event-card-main" href="{detail}">'
                 f'<span class="event-card-category">{esc(category)}</span><h3>{esc(title)}</h3>{date_text}'
                 f'{meta}{description_html}'
                 '<span class="event-card-action">Program adatlap →</span></a>'
@@ -492,6 +508,8 @@ for country in registry.get("countries",[]):
         country_css_version = country_js_version = "20261215-nl-map-2"
     if iso == "us":
         country_css_version = country_js_version = "20261217-us-atlas-1"
+    country_css_version += "-audit-20261217"
+    country_js_version += "-audit-20261217"
     directory_label = "nyilvántartott közösségi és intézményi adatlap" if iso in MAP_FIRST_COUNTRIES else "ellenőrzött szervezet"
     education_label = "oktatási lehetőség" if iso in MAP_FIRST_COUNTRIES else "oktatási rekord"
     research_label = "Országos áttekintés készült; a címtár folyamatosan bővül" if iso == "at" and status == "reviewed" else esc(status)

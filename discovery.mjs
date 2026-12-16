@@ -1,4 +1,4 @@
-import { upcomingEvent, compareEvents, localEventLabel } from "./event-time.mjs";
+import { upcomingEvent, compareEvents, localEventRange } from "./event-time.mjs?v=20261217-range";
 
 export const fold = value => String(value ?? "").normalize("NFKD").replace(/\p{M}/gu, "")
   .toLocaleLowerCase("hu").replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -85,7 +85,7 @@ function renderRows(root, rows, type, limit, increment, error) {
     heading.append(anchor);
     item.append(heading);
     const details=type!=="event" ? [row.city,row.countryLabel,categoryRows(row).map(x=>x.label).join(" / ") || row.entityType] :
-      [localEventLabel(row.startDate || row.date),row.city,row.countryLabel,row.venue];
+      [localEventRange(row),row.city,row.countryLabel,row.venue];
     item.append(node("p",details.filter(Boolean).join(" · ")));
     const description=type!=="event" ? (row.addresses || []).slice(0,2).join(" · ") || row.address || row.summary : [row.address,row.organizer].filter(Boolean).join(" · ");
     if (description) item.append(node("p",description));

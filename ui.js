@@ -207,7 +207,12 @@
       if(toggle) toggle.click();
       if(!guide.open)guide.showModal();
     });
-    guide.addEventListener("close",()=>trigger.focus());
+    guide.addEventListener("close",()=>{
+      // A native dialog restores the opener. Only recover focus if nothing
+      // else has been focused while the deferred close event was queued.
+      const focused=document.activeElement;
+      if(focused===document.body||guide.contains(focused)) trigger.focus({preventScroll:true});
+    });
   }
 
   function initCompactFooter(){

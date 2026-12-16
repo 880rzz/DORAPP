@@ -11,6 +11,7 @@
   const uniq = (a) => [...new Set(a.filter(Boolean).map(x=>String(x).trim()).filter(Boolean))].sort(collator.compare);
 
   let eventTime;
+  let finishCountryMapSelection = async () => {};
   let orgs=[], education=[], events=[], activeRegion="";
   let regionNames={}, orgById=new Map(), eventById=new Map();
 
@@ -189,7 +190,7 @@
     const list=eventList;
     const grid=$("#countryEventGrid"), count=$("#countryEventCount"), empty=$("#countryEventEmpty");
     if(count) count.textContent=`${list.length} közelgő program`;
-    if(grid) grid.innerHTML=list.map(e=>`<article class="event"><div class="date">${esc(eventTime.localEventLabel(e.startDate||e.date))}</div><h3>${esc(e.name||e.title)}</h3><p>${esc([e.organizer,e.city,e.venue].filter(Boolean).join(" · "))}</p><div class="event-links"><a href="events/${encodeURIComponent(e.id)}.html">Program részletei →</a>${e.sourceUrl?`<a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener external">Eredeti forrás ↗</a>`:""}</div></article>`).join("");
+    if(grid) grid.innerHTML=list.map(e=>`<article class="event"><div class="date">${esc(eventTime.localEventRange(e))}</div><h3>${esc(e.name||e.title)}</h3><p>${esc([e.organizer,e.city,e.venue].filter(Boolean).join(" · "))}</p><div class="event-links"><a href="events/${encodeURIComponent(e.id)}.html">Program részletei →</a>${e.sourceUrl?`<a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener external">Eredeti forrás ↗</a>`:""}</div></article>`).join("");
     if(empty) empty.hidden=!!list.length;
   }
 
@@ -210,8 +211,8 @@
     };
     const card = (kind, id, title, location, description, date) => {
       const path=kind==="Program"?"events":kind==="Oktatás"?"education":"organizations";
-      const dateLine=date ? `<span class="directory-card-date">Időpont: ${esc(eventTime.localEventLabel(date))}</span>` : "";
-      return `<a class="directory-result directory-result-card" href="${path}/${encodeURIComponent(id)}.html" aria-label="${esc(kind+": "+title+" – adatlap")}">
+      const dateLine=date ? `<span class="directory-card-date">Időpont: ${esc(date)}</span>` : "";
+      return `<a class="directory-result directory-result-card" href="${path}/${encodeURIComponent(id)}.html">
         <span class="directory-card-kind">${esc(kind)}</span>
         <strong class="directory-card-title">${esc(title)}</strong>
         <span class="directory-card-location">${esc(location||"Helyszín nincs megadva")}</span>
@@ -223,7 +224,7 @@
     root.innerHTML=[
       ...orgList.map(o=>card("Szervezet",o.id,o.name,[o.city,regionLabel(regionOf(o))].filter(Boolean).join(" · "),snippet(o.summary||o.intro||o.description,"Szervezeti adatlap és ellenőrzött elérhetőségek."),"")),
       ...eduList.map(x=>card("Oktatás",x.id,x.name,[x.city,regionLabel(regionOf(x))].filter(Boolean).join(" · "),snippet(x.summary||x.intro||x.description,"Oktatási intézmény adatai és elérhetőségei."),"")),
-      ...eventList.map(e=>card("Program",e.id,e.name||e.title,[e.city,e.venue].filter(Boolean).join(" · "),snippet(e.description||e.summary||e.intro,"A program részletei és forrásai az adatlapon."),e.startDate||e.date||""))
+      ...eventList.map(e=>card("Program",e.id,e.name||e.title,[e.city,e.venue].filter(Boolean).join(" · "),snippet(e.description||e.summary||e.intro,"A program részletei és forrásai az adatlapon."),eventTime.localEventRange(e)))
     ].join("");
   }
 
@@ -260,7 +261,7 @@
       b.classList.toggle("muted-by-filter",filtered && filteredN===0);
       const c=b.querySelector(".map-count"); if(c)c.textContent=n;
       b.title=`${regionLabel(r)} – ${n} ${regionalRecordLabel}`;
-      b.setAttribute("aria-label",b.title);
+      b.setAttribute("aria-pressed",String(r===activeRegion));
     });
     const s=$("#countryMapSummary");
     if(s) s.textContent=activeRegion ? `${regionLabel(activeRegion)}: ${counts[activeRegion]||0} ${regionalRecordLabel}` : `${Object.values(counts).reduce((a,b)=>a+b,0)} ${regionalRecordLabel} a területi bontásban`;
@@ -294,11 +295,20 @@
         fullscreen.setAttribute("aria-label",fullscreen.title);
         document.body.classList.toggle("map-fullscreen-open",active);
       };
-      fullscreen.addEventListener("click",async()=>{
-        const active=document.fullscreenElement===container||container.classList.contains("map-fullscreen-fallback");
-        if(active){
-          if(document.fullscreenElement) await document.exitFullscreen?.();
+      const isFullscreen=()=>document.fullscreenElement===container||container.classList.contains("map-fullscreen-fallback");
+      finishCountryMapSelection=async()=>{
+        if(!isFullscreen()) return;
+        try{
+          if(document.fullscreenElement===container) await document.exitFullscreen?.();
+        }finally{
           container.classList.remove("map-fullscreen-fallback");
+          syncFullscreen();render();
+        }
+      };
+      fullscreen.addEventListener("click",async()=>{
+        if(isFullscreen()){
+          await finishCountryMapSelection().catch(()=>{});
+          return;
         }else if(container.requestFullscreen){
           try{await container.requestFullscreen();}catch(_){container.classList.add("map-fullscreen-fallback");}
         }else container.classList.add("map-fullscreen-fallback");
@@ -448,12 +458,15 @@
   }
 
   function bindRegionMap(){
-    $$(".country-region-button").forEach(b=>b.addEventListener("click",()=>{
+    $$(".country-region-button").forEach(b=>b.addEventListener("click",async()=>{
       const r=b.dataset.region;
       activeRegion=activeRegion===r?"":r;
       const sel=$("#countryRegion"); if(sel)sel.value=activeRegion;
       buildOptions(); syncCityUrl(); apply();
-      $("#countryOrgGrid")?.scrollIntoView({behavior:"smooth",block:"start"});
+      await finishCountryMapSelection().catch(()=>{});
+      const results=$("#kereso");
+      results?.focus({preventScroll:true});
+      results?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
     }));
     $("#countryAllRegions")?.addEventListener("click",()=>{activeRegion="";if($("#countryRegion"))$("#countryRegion").value="";buildOptions();apply();});
   }
@@ -489,18 +502,35 @@
     if(queryField) queryField.value = (parameters.get("q") || "").trim().slice(0,200);
   }
 
+  function preservePublishedDirectory(){
+    const notice=document.createElement("p");
+    notice.className="country-status-banner";
+    notice.setAttribute("role","alert");
+    notice.textContent="A szűrők most nem tölthetők be. A közzétett adatlapok továbbra is megnyithatók. A szűréshez töltsd újra az oldalt.";
+    (document.querySelector("#content")||document.querySelector("main")||document.body).prepend(notice);
+    for(const control of $$("#kereso input,#kereso select,#kereso button,.country-region-button,#countryAllRegions,.country-map-toolbar button")){
+      control.disabled=true;
+    }
+  }
+
   async function init(){
-    eventTime = await import("./event-time.mjs");
+    try{
+      eventTime = await import("./event-time.mjs?v=20261217-range");
+    }catch(error){
+      console.error("[DORAPP] Country directory module unavailable",iso,error);
+      return preservePublishedDirectory();
+    }
     const base=`../../data/countries/${iso}`;
-    const expected = await fetch("../../data/countries/datasets.json",{cache:"no-cache"})
+    const expected = await fetch("../../data/countries/datasets.json",{cache:"no-cache",signal:AbortSignal.timeout?.(7000)})
       .then(r=>r.ok ? r.json() : null)
       .then(data=>Array.isArray(data?.[iso]) ? new Set(data[iso]) : null)
       .catch(()=>null);
     const fields = {"organizations.json":["organizations","items"],"education.json":["institutions","education","items"],"events.json":["events","items"]};
     const absent = [];
+    let failed = false;
     let registryPromise;
     async function expectedZero(filename){
-      registryPromise ||= fetch("../../data/global.json",{cache:"no-cache"})
+      registryPromise ||= fetch("../../data/global.json",{cache:"no-cache",signal:AbortSignal.timeout?.(7000)})
         .then(r=>r.ok ? r.json() : null)
         .then(data=>data?.countries?.find(c=>c.iso2 === iso)?.counts)
         .catch(()=>null);
@@ -513,7 +543,7 @@
         return fallback;
       }
       try {
-        const response=await fetch(base+"/"+filename,{cache:"no-store"});
+        const response=await fetch(base+"/"+filename,{cache:"no-store",signal:AbortSignal.timeout?.(7000)});
         if(response.status === 404 && !expected && await expectedZero(filename)){
           absent.push(filename);
           return fallback;
@@ -524,11 +554,7 @@
         return data;
       } catch(error) {
         console.error("[DORAPP] Country dataset unavailable",iso,filename,error);
-        const notice=document.createElement("p");
-        notice.className="country-status-banner";
-        notice.setAttribute("role","alert");
-        notice.textContent="Az ország egyes adatai jelenleg nem tölthetők be ("+filename+"). Ez technikai hiba, nem azt jelenti, hogy nincs nyilvántartott adat.";
-        (document.querySelector("#content")||document.querySelector("main")||document.body).prepend(notice);
+        failed=true;
         return fallback;
       }
     }
@@ -537,6 +563,7 @@
       loadDataset("education.json",{institutions:[]}),
       loadDataset("events.json",{events:[]})
     ]);
+    if(failed) return preservePublishedDirectory();
     if(absent.length){
       const labels = {"organizations.json":"szervezetek","education.json":"oktatás","events.json":"programok"};
       const note = document.createElement("p");

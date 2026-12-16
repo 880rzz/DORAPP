@@ -133,31 +133,30 @@ function dorPickerClient_(data) {
     $('dor-kind-description').textContent=mode.desc;
     const body='Jó napot kívánok!\r\n\r\n'+mode.fields.map(k=>k+': ').join('\r\n')+'\r\n';
     $('dor-direct').href='mailto:marketing@kozpontiszovetseg.at?subject='+encodeURIComponent('DÖR – '+mode.title)+'&body='+encodeURIComponent(body);
+    const checklist=$('dor-mail-checklist');
+    checklist.replaceChildren(...mode.fields.map(label=>{
+      const li=document.createElement('li');
+      li.textContent=label;
+      return li;
+    }));
+    checklist.hidden=false;
+    $('dor-mail-checklist-label').hidden=false;
     document.querySelectorAll('[data-mode]').forEach(a=>{
       if(a.dataset.mode===value)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
   }
-  function previewGroup(id,visible){$(id).hidden=!visible;}
   function showDisabledPreview(){
     ready=false;
     fields.disabled=true;
     form.removeAttribute('action');
     select.value=kind;
     showMode(kind);
-    previewGroup('countryFields',kind!=='event-url');
-    previewGroup('existingFields',kind==='existing');
-    previewGroup('eventOrgFields',false);
-    previewGroup('newFields',kind==='new');
-    previewGroup('eventFields',kind==='event');
-    previewGroup('linkFields',kind==='event'||kind==='event-url');
-    previewGroup('detailsFields',kind!=='event-url');
-    $('linkLabel').textContent=kind==='event'?'Nyilvános eseménylink (nem kötelező)':'Nyilvános eseménylink';
     $('mail-help').hidden=true;
     $('dor-retention').hidden=true;
     submit.hidden=true;
     status.hidden=false;
-    form.hidden=false;
+    form.hidden=true;
   }
   form.addEventListener('submit',event=>{
     if (fields.disabled||!ready||!form.getAttribute('action')){
@@ -197,6 +196,7 @@ function dorPickerClient_(data) {
       $('mail-help').hidden=false;
       $('dor-retention').hidden=false;
       submit.hidden=false;
+      form.hidden=false;
     } catch {unreachable();}
   });
   document.head.append(script);
