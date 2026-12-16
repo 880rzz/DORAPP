@@ -31,3 +31,15 @@ export function localEventLabel(value) {
   const zone = offset ? "UTC"+(offset.toUpperCase()==="Z" ? "+00:00" : offset.replace(/^([+-]\d{2})(\d{2})$/, "$1:$2")) : "időzóna nincs megadva";
   return label+" "+time+" · megadott helyi idő ("+zone+")";
 }
+
+// The listed date/time is venue-local as provided. For a multi-day event,
+// show both days so an ongoing exhibit doesn't look like a past event.
+export function localEventRange(event) {
+  const start=event?.startDate || event?.date;
+  const end=event?.endDate;
+  const lastDay=dateParts.exec(end || "")?.[1];
+  const firstDay=dateParts.exec(start || "")?.[1];
+  const first=localEventLabel(start);
+  return firstDay && lastDay && lastDay>firstDay && Number.isFinite(parse(end,false))
+    ? first+" – "+localEventLabel(end) : first;
+}

@@ -165,7 +165,7 @@
 .country-region-button:hover,.country-region-button.active{background:#111;color:#fff;border-color:#111;transform:translateY(-1px)}
 .country-region-button .map-count{flex:0 0 auto;margin-left:auto}
 .country-region-button.active .map-count,.country-region-button:hover .map-count{background:#fff;color:#111}
-.country-region-button.muted-by-filter:not(.active){opacity:.42}
+.country-region-button.muted-by-filter:not(.active):not(:hover){background:var(--soft);border-style:dashed}
 .country-map-legend{font-size:.8rem;color:var(--muted)}
 .country-map-legend span{display:flex;align-items:center;gap:8px}
 .country-map-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#111}

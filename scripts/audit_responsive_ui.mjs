@@ -343,6 +343,9 @@ await unitedStates.setViewportSize({width:390,height:844});
 await unitedStates.goto(base+"/countries/us/",{waitUntil:"domcontentloaded"});
 await unitedStates.waitForFunction(()=>document.querySelector("svg#countrySubdivisionMap")?.dataset.dorappCountryMapBound==="true"
   && document.querySelectorAll("#countryRegion option").length>=51);
+report.interactions.unitedStatesScopeAndContrast = await unitedStates.locator("#terkep .country-region-button").count()===51
+  && await unitedStates.locator('[data-region="Alaska"].country-region-button').evaluate(button=>getComputedStyle(button).opacity==="1")
+  && await unitedStates.locator(".event-card-main[aria-label]").count()===0;
 report.interactions.unitedStatesRegionalAtlas = await unitedStates.locator("main > .country-hero + #terkep + #kereso").count()===1
   && await unitedStates.locator("#forrasok a[href='https://hacusa.org/member-organizations/']").count()===1
   && await unitedStates.locator("svg#countrySubdivisionMap").evaluate(map=>{
@@ -421,7 +424,10 @@ report.interactions.expectedMissingDatasetIsNotAnOutage=ignoredRequests===0 &&
   await noData.locator("p.country-status-banner[role=alert]").count()===0;
 await noData.route("**/data/countries/at/organizations.json",r=>r.fulfill({status:404}));
 await noData.goto(base+"/countries/at/",{waitUntil:"networkidle"});
-report.interactions.expectedCountryDataset404IsAnOutage=(await noData.locator("p.country-status-banner[role=alert]").textContent()).includes("organizations.json");
+report.interactions.expectedCountryDataset404IsAnOutage=
+  (await noData.locator("p.country-status-banner[role=alert]").textContent()).includes("A szűrők most nem tölthetők be")
+  && await noData.locator("#countryOrgGrid article").count()>100
+  && await noData.locator("#countryRegion").isDisabled();
 await noData.close();
 
 // Verify that transient API failures are not represented as genuine empty results.

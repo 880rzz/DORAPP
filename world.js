@@ -564,7 +564,7 @@ function renderGlobalCalendar(){
   });
   if(countEl) countEl.textContent = rows.length+" közelgő program";
   if(empty) empty.hidden = !!rows.length;
-  root.innerHTML = rows.map(e => '<article class="global-event-card"><div class="global-event-meta">'+esc(e.countryLabel)+' · '+esc(eventTime.localEventLabel(e.startDate))+'</div><h3>'+esc(e.name)+'</h3><p>'+esc([e.city,e.venue,e.organizer].filter(Boolean).join(" · "))+'</p><a href="'+esc(e.href)+'">Program részletei →</a></article>').join("");
+  root.innerHTML = rows.map(e => '<article class="global-event-card"><div class="global-event-meta">'+esc(e.countryLabel)+' · '+esc(eventTime.localEventRange(e))+'</div><h3>'+esc(e.name)+'</h3><p>'+esc([e.city,e.venue,e.organizer].filter(Boolean).join(" · "))+'</p><a href="'+esc(e.href)+'">Program részletei →</a></article>').join("");
 }
 
 function bindCalendar(){
@@ -815,7 +815,7 @@ function setupAtlasViews(){
 }
 
 async function init(){
-  eventTime = await import("./event-time.mjs");
+  eventTime = await import("./event-time.mjs?v=20261217-range");
   const legacyHashRoutes = {
     "#naptar":"countries/at/#programok",
     "#oktatas":"countries/at/#oktatas",

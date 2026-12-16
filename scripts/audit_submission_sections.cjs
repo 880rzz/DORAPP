@@ -54,13 +54,15 @@ const styles={'html':'text/html; charset=utf-8','js':'text/javascript; charset=u
     assert.equal(await link.count(),1);
     await link.click();
     assert.equal(page.url(),origin+'/bekuldes/?kind='+kind);
-    await $('dor-submit-form').waitFor();
+    await $('dor-mail-checklist').waitFor();
+    assert.equal(await $('dor-submit-form').isHidden(),true);
+    assert.match(await $('dor-mail-address').innerText(),/marketing@kozpontiszovetseg\.at/);
     assert.match(await $('dor-form-status').innerText(),/nem fogad adatot/);
     assert.equal(await $('dor-fields').getAttribute('disabled'),'');
     assert.equal(await $('dor-submit-form').getAttribute('action'),null);
     assert.equal(await $('submissionKind').inputValue(),kind);
     assert.equal(await $(c.field).isDisabled(),true);
-    for(const id of c.shown)assert.equal(await $(id).isVisible(),true,kind+' '+id);
+    for(const id of c.shown)assert.equal(await $(id).isHidden(),true,kind+' '+id);
     for(const id of c.hidden)assert.equal(await $(id).isHidden(),true,kind+' '+id);
     assert.equal(await $('submitRequest').isHidden(),true);
     const mail=new URL(await $('dor-direct').getAttribute('href'));
