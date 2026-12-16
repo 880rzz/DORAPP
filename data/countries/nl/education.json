@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "institutions": [
     {
       "id": "kincskereso-oskola",
@@ -72,7 +72,7 @@
       "city": "Den Haag",
       "type": "weekend/community school",
       "founded": "2006",
-      "intro": "Hágában működő magyar óvoda és iskola, amely a magyar nyelv, kultúra és hagyományok megőrzésére épít.",
+      "intro": "A hágai magyar óvoda és iskola 2–18 éves gyerekeknek tart magyar nyelvi és kulturális foglalkozásokat. A 2026/27-es tanév meghirdetett alkalmai szombatonként 10:00–13:00 között vannak. A pontos napok és a jelentkezési tudnivalók az iskola tájékoztatójában olvashatók.",
       "verifiedAt": "2026-10-01",
       "evidenceSources": [
         {
@@ -98,7 +98,13 @@
           "inclusionRule": "Only named public celebrations or community events; routine school sessions are not public events.",
           "ingestionStatus": "requires-reviewed-inclusion-filter"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": {
+          "url": "https://www.federatio.org/hmoi.html",
+          "checkedAt": "2026-12-16"
+        }
+      }
     },
     {
       "id": "amstelveeni-magyar-ovisuli",
@@ -175,7 +181,7 @@
       "founded": "2010",
       "website": "https://eindhoveni-ovisuli.nl/",
       "venue": "Basisschool De Troubadour, Maria van Bourgondielaan 2d, 5616 EE Eindhoven",
-      "intro": "Eindhovenben működő magyar hétvégi ovi-suli, amely élményalapú anyanyelvi és kulturális foglalkozásokat biztosít a diaszpórában élő gyermekeknek.",
+      "intro": "Az eindhoveni hétvégi Ovi-Suli baba-mama (0–2 év), óvodás (2–6 év) és kisiskolás (6–12 év) csoportban tart magyar nyelvi és kulturális foglalkozásokat. A 2026/27-es tanév foglalkozásai a közzétett szombatokon 14:30–17:30 között zajlanak. A pontos napok az intézmény tanévi naptárában vannak.",
       "verifiedAt": "2026-10-01",
       "evidenceSources": [
         {
@@ -207,8 +213,25 @@
           "kind": "official-news-events",
           "scope": "self",
           "ingestEvents": false
+        },
+        {
+          "label": "Eindhoveni Magyar Ovi-Suli – tanévi időpontok és csoportok",
+          "url": "https://eindhoveni-ovisuli.nl/foglalkozasok/",
+          "kind": "official-calendar",
+          "scope": "self",
+          "ingestEvents": false
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": {
+          "url": "https://eindhoveni-ovisuli.nl/foglalkozasok/",
+          "checkedAt": "2026-12-16"
+        },
+        "calendarSources": {
+          "url": "https://eindhoveni-ovisuli.nl/foglalkozasok/",
+          "checkedAt": "2026-12-16"
+        }
+      }
     },
     {
       "id": "hongaarse-school-haarlem-kezdokurzus-2027-01",
