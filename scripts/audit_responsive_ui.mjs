@@ -338,6 +338,28 @@ report.interactions.netherlandsMapZoomIsScoped=await dutch.locator("[data-countr
   await dutch.evaluate(()=>window.visualViewport?.scale===1);
 await dutch.close();
 
+const unitedStates=await context.newPage();
+await unitedStates.setViewportSize({width:390,height:844});
+await unitedStates.goto(base+"/countries/us/",{waitUntil:"domcontentloaded"});
+await unitedStates.waitForFunction(()=>document.querySelector("svg#countrySubdivisionMap")?.dataset.dorappCountryMapBound==="true"
+  && document.querySelectorAll("#countryRegion option").length>=51);
+report.interactions.unitedStatesRegionalAtlas = await unitedStates.locator("main > .country-hero + #terkep + #kereso").count()===1
+  && await unitedStates.locator("#forrasok a[href='https://hacusa.org/member-organizations/']").count()===1
+  && await unitedStates.locator("svg#countrySubdivisionMap").evaluate(map=>{
+    const mainland=[...map.querySelectorAll("path[data-region]")].filter(p=>!["Alaska","Hawaii"].includes(p.dataset.region));
+    const boxes=mainland.map(p=>p.getBoundingClientRect());
+    return map.querySelectorAll("path[role=button]").length===51 && mainland.length===49
+      && Math.max(...boxes.map(b=>b.right))-Math.min(...boxes.map(b=>b.left))>map.getBoundingClientRect().width*.75;
+  });
+await unitedStates.locator('svg#countrySubdivisionMap [data-region="New York"]').dispatchEvent("keydown",{key:"Enter"});
+report.interactions.unitedStatesMapKeyboard=await unitedStates.locator("#countryRegion").inputValue()==="New York";
+await unitedStates.locator('svg#countrySubdivisionMap [data-region="Alaska"]').dispatchEvent("keydown",{key:"Enter"});
+report.interactions.unitedStatesEmptyStateSelectable=await unitedStates.locator("#countryRegion").inputValue()==="Alaska";
+await unitedStates.locator("[data-country-map-zoom-in]").click();
+report.interactions.unitedStatesMapZoomIsScoped=await unitedStates.locator("[data-country-map-status]").textContent()==="150%"
+  && await unitedStates.evaluate(()=>window.visualViewport?.scale===1);
+await unitedStates.close();
+
 const spain=await context.newPage();
 await spain.setViewportSize({width:390,height:844});
 await spain.goto(base+"/countries/es/",{waitUntil:"networkidle"});

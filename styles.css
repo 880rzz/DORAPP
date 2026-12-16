@@ -349,11 +349,11 @@ body[data-country] .event-card-source:focus-visible{outline:3px solid #225ec7;ou
 @media(max-width:650px){.wiki-filters,.wiki-results li{grid-template-columns:minmax(0,1fr)}.wiki-links{flex-direction:row;align-items:center;flex-wrap:wrap}}
 
 /* Regional atlas: keep the map near the introduction, while preserving full-screen zoom. */
-:is(body[data-country="at"],body[data-country="nl"]) #terkep { padding-block-start:clamp(22px,3vw,42px) }
-:is(body[data-country="at"],body[data-country="nl"]) #terkep .country-map-interactive:not(:fullscreen):not(.map-fullscreen-fallback) .country-map-viewport {
+:is(body[data-country="at"],body[data-country="nl"],body[data-country="us"]) #terkep { padding-block-start:clamp(22px,3vw,42px) }
+:is(body[data-country="at"],body[data-country="nl"],body[data-country="us"]) #terkep .country-map-interactive:not(:fullscreen):not(.map-fullscreen-fallback) .country-map-viewport {
   height:clamp(235px,46vw,500px);
 }
-:is(body[data-country="at"],body[data-country="nl"]) #terkep .country-map-legend i { background:#A8C0AA; border:1px solid #456653 }
+:is(body[data-country="at"],body[data-country="nl"],body[data-country="us"]) #terkep .country-map-legend i { background:#A8C0AA; border:1px solid #456653 }
 
 /* Only rendered for the approved snapshot of a directly confirmed profile. */
 .org-confirmation-badge {

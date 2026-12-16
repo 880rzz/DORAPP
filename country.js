@@ -16,7 +16,7 @@
 
   const regionOf = (x) => String(x?.region || x?.state || (x?.scope==="national" ? "Országos" : "") || "Régió nélkül");
   const regionLabel = (x) => regionNames[x] || x;
-  const regionalRecordLabel = (iso === "at" || iso === "nl") ? "nyilvántartott közösségi vagy intézményi adatlap" : "ellenőrzött magyar szervezet";
+  const regionalRecordLabel = (["at","nl","us"].includes(iso)) ? "nyilvántartott közösségi vagy intézményi adatlap" : "ellenőrzött magyar szervezet";
 
   function activitiesOf(o){
     return [...(o.activities||[]), ...(o.categories||[]), ...(o.activityCategories||[])].filter(Boolean);
@@ -381,7 +381,7 @@
         for(const mapName of mapNames) byMapName.set(norm(mapName),b);
       }
       const ns="http://www.w3.org/2000/svg";
-      const regionalAtlas=iso==="at" || iso==="nl";
+      const regionalAtlas=["at","nl","us"].includes(iso);
       const populated=regionalAtlas?"#a8c0aa":"#7b1d24";
       const empty=regionalAtlas?"#e9e5db":"#e2e3e5";
       const hover=regionalAtlas?"#bfd4c0":"#111";
@@ -550,6 +550,13 @@
     orgById=new Map(orgs.filter(o=>o.entityClass!=="activity").map(o=>[o.id,o]));
     eventById=new Map(events.map(e=>[e.id,e]));
     regionNames=Object.fromEntries((o.states||o.regions||[]).filter(x=>x?.id).map(x=>[x.id,x.name||x.label||x.id]));
+    if(iso==="us"){
+      // The generated atlas knows about all states, including states without records.
+      for(const button of $$(".country-region-button")){
+        const region=button.dataset.region;
+        if(region && !Object.hasOwn(regionNames,region)) regionNames[region]=button.querySelector("span")?.textContent || region;
+      }
+    }
     buildOptions();
     restoreSearchFilters();
     bindRegionMap();

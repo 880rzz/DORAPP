@@ -350,8 +350,8 @@ for token in ('VERSION="5.1.2"', "longitude_wrap_start", "wrap_longitude", "offs
 for iso in ("at", "nl", "be", "us"):
     page = (ROOT / "countries" / iso / "index.html").read_text(encoding="utf-8")
     if 'country-map-viewport' not in page or 'data-country-map-zoom-in' not in page: errors.append(f"{iso}: shared country map controller markup missing")
-    # Austria and the Netherlands deliberately use the map-first layout.
-    if iso in {"at", "nl"}:
+    # The three regional atlases deliberately use the map-first layout.
+    if iso in {"at", "nl", "us"}:
         hero_pos=page.find('class="hero country-hero"')
         map_pos=page.find('id="terkep"')
         search_pos=page.find('id="kereso"')
