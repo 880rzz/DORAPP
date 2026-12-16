@@ -182,7 +182,7 @@
         <li><strong>Szűkítsd a keresést.</strong> Az országoldalon helyben kereshetsz. A menü külön a szervezetekhez, az oktatáshoz és a programokhoz visz.</li>
         <li><strong>Nézd meg a részleteket.</strong> Az adatlapon találod az ismert elérhetőségeket, időpontokat és forrásokat.</li>
       </ol>
-      <p><a href="/forrasok.html">Részletes működési leírás és források</a></p>`;
+      <p><a href="/forrasok.html">Részletes működési leírás és források</a> · <a href="/fejlesztesi-terv.html">Fejlesztési terv</a></p>`;
     if(withinCountry){
       const localNote=document.createElement("p");
       localNote.textContent="Másik országot keresel? A menü végén visszaléphetsz a világtérképhez.";

@@ -304,7 +304,15 @@ for key,expected in (
     if taxonomy_audit.get("summary",{}).get(key)!=expected:
         errors.append(f"stale taxonomy-audit count: {key}")
 
-for p in ("index.html","forrasok.html","szervezet.html"):
+roadmap_path="fejlesztesi-terv.html"
+roadmap_url=BASE+"/"+roadmap_path
+roadmap=(ROOT/roadmap_path).read_text(encoding="utf-8")
+for marker in (f'<link rel="canonical" href="{roadmap_url}">', 'lang="hu"', 'id="adatjavitas"', 'id="tudasmegosztas"'):
+    if marker not in roadmap:
+        errors.append(f"public roadmap metadata or action missing: {marker}")
+if roadmap_url not in sitemap:
+    errors.append("public roadmap missing in sitemap")
+for p in ("index.html","forrasok.html","szervezet.html",roadmap_path):
     text=(ROOT/p).read_text(encoding="utf-8")
     if "googletagmanager.com/gtag/js" in text or "gtag('config','G-MR6ZXXL5JQ')" in text:
         errors.append(f"non-consent analytics bootstrap present: {p}")

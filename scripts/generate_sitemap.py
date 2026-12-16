@@ -26,6 +26,7 @@ urls=[
     (f"{BASE}/",global_updated),
     # Static legal and methodology pages do not change with the event feed.
     (f"{BASE}/forrasok.html",""),
+    (f"{BASE}/fejlesztesi-terv.html",""),
     (f"{BASE}/open-data/",""),
     (f"{BASE}/impresszum.html",""),
     (f"{BASE}/adatminoseg.html",global_updated),
