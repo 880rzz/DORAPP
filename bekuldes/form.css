@@ -9,7 +9,7 @@
   border:1px solid #d8d7cb;border-radius:20px;color:#26352d;
 }
 .dor-submit-intro{padding-block-end:clamp(1.05rem,3vw,1.7rem);border-block-end:1px solid var(--submit-line);margin-block-end:1.25rem}
-.dor-submit-intro h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.09;margin:.3rem 0 .65rem}
+.dor-submit-intro h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.22;margin:.3rem 0 .65rem}
 .dor-submit-intro p:last-child{font-size:1rem;max-width:56ch;margin:0;color:var(--submit-muted)}
 .dor-submit-kicker{margin:0;color:var(--submit-ink);font-weight:750;letter-spacing:.09em;font-size:.73rem;text-transform:uppercase}
 .dor-step{display:flex;align-items:center;gap:.6rem;font-weight:720;font-size:.9rem;color:var(--submit-ink);margin:0 0 .7rem}
@@ -24,7 +24,7 @@
 .dor-mode-nav strong{font-size:.88rem}
 .dor-mode-nav small{margin-block-start:.15rem;font-size:.74rem;color:var(--submit-muted)}
 .dor-submit-sheet,.dor-mail-panel{padding:clamp(.85rem,2.75vw,1.55rem);border:1px solid var(--submit-line);border-radius:14px;background:#fff}
-.dor-submit-main h2{margin:0 0 .45rem;font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.15}
+.dor-submit-main h2{margin:0 0 .45rem;font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.24}
 #dor-kind-description,.dor-mail-panel p{margin-block:.45rem;color:var(--submit-muted)}
 #dor-form-status{margin-block:.75rem;padding:.65rem .8rem;border-inline-start:2px solid #547461;background:var(--submit-soft);border-radius:0 8px 8px 0;color:var(--submit-ink);font-size:.86rem}
 .dor-submit-main :is([role=status],.quiet):empty{display:none}
@@ -61,11 +61,10 @@
 .dor-privacy{margin:0;font-size:.83rem}
 @media(min-width:42rem){
  .dor-mode-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
- #existingFields:not([hidden]),#newFields:not([hidden]),#eventFields:not([hidden]){
+ #existingFields:not([hidden]),#newFields:not([hidden]){
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.7rem
  }
  #existingFields:not([hidden]),#newFields:not([hidden]){grid-template-rows:auto auto;grid-auto-flow:column}
- #eventFields:not([hidden]){display:block}
 }
 @media(max-width:23rem){
  .dor-mode-nav a{grid-template-columns:minmax(0,1fr);gap:.3rem}
