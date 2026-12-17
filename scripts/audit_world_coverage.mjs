@@ -139,12 +139,16 @@ try {
         assert.equal(await shape.getAttribute("data-coverage-status"),status);
         assert.equal(await shape.getAttribute("aria-label"),await shape.locator(":scope > title").textContent());
         assert.ok((await shape.getAttribute("aria-label")).includes(text[status]));
+        const featured = iso === "at";
+        const mapColor = featured ? colors.reviewed : colors[status];
+        assert.equal(await shape.getAttribute("data-map-featured"),featured ? "true" : null);
+        if(featured) assert.match(await shape.getAttribute("aria-label"),/Kutatás alatt.*Bemutatópélda/);
         // Browser style sampling can race a real fill transition; require the exact settled paint.
         await mapFrame(p).waitForFunction(({iso,color}) => {
           const country=document.getElementById(iso);
           const paint=country?.matches("g") ? country.querySelector("path,polygon") : country;
           return !!paint && getComputedStyle(paint).fill===color;
-        }, {iso,color:colors[status]}, {timeout:3000});
+        }, {iso,color:mapColor}, {timeout:3000});
         assert.equal(await p.locator(".legend-"+swatches[status]).evaluate(e=>getComputedStyle(e).backgroundColor),colors[status]);
       });
     }
@@ -223,6 +227,20 @@ try {
       assert.deepEqual(counts.mismatched,[]);
       results.push({width,name:"Actual registry distribution",status:"info",detail:counts});
     });
+    await check(width,"Austria, the Netherlands and the US are green without changing the research states",async()=>{
+      await ordinary.locator("#worldCoverageFilter:enabled").waitFor();
+      const colorsAndStates = await ordinary.evaluate(() => {
+        const doc = document.querySelector("#worldMap").contentDocument;
+        return ["at","nl","us"].map(iso => {
+          const country = doc.getElementById(iso);
+          const paint = country.matches("g") ? country.querySelector("path,polygon") : country;
+          return [country.dataset.coverageStatus,doc.defaultView.getComputedStyle(paint).fill];
+        });
+      });
+      assert.deepEqual(colorsAndStates,["in-progress","reviewed","reviewed"].map(status => [status,colors.reviewed]));
+      await ordinary.locator(".atlas-legend-details > summary").click();
+      assert.match(await ordinary.locator(".world-legend-note").textContent(),/Ausztria.*bemutatópélda.*kutatás még tart/);
+    });
     await check(width,"Physical pointer click selects an actual visible SVG area",async()=>{
       await ordinary.locator("#worldCoverageFilter:enabled").waitFor();
       const reject=ordinary.locator(".consent-reject");
@@ -267,13 +285,34 @@ try {
     });
     await outage.close();
   }
+  const compact = await pageFor(390,"normal");
+  await check(390,"The atlas headline uses its available width and wraps at narrow or enlarged text sizes",async()=>{
+    await compact.evaluate(() => document.fonts.ready);
+    const measure = () => compact.locator("#atlasTitle").evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return {lines:range.getClientRects().length, fits:el.scrollWidth <= el.clientWidth,
+        pageFits:document.documentElement.scrollWidth <= window.innerWidth};
+    });
+    for(const width of [320,360,375,390,430]){
+      await compact.setViewportSize({width,height:960});
+      const result = await measure();
+      assert.ok(result.fits && result.pageFits,"No overflow at "+width+"px");
+      if(width >= 360) assert.equal(result.lines,1,"Single line when it fits at "+width+"px");
+    }
+    await compact.setViewportSize({width:390,height:960});
+    await compact.locator("#atlasTitle").evaluate(el => {el.style.fontSize="200%";});
+    const result = await measure();
+    assert.ok(result.lines > 1 && result.fits && result.pageFits,"Larger text must remain free to wrap");
+  });
+  await compact.close();
 } finally {
   await b.close();
 }
 const failed=results.filter(item=>item.status==="failed");
 const report={
   checks:results.length, failed:failed.length,results,
-  scope:"Chromium at 320 and 1440; fixture-only closed-zero cases are not live geographic claims.",
+  scope:"Chromium at 320 and 1440; heading reflow at 320–430; fixture-only closed-zero cases are not live geographic claims.",
   notTested:["Physical mobile gestures or iOS Safari", "Actual assistive screen-reader announcements", "Whether every underlying external claim is true"]
 };
 await mkdir(dirname(artifact),{recursive:true});
