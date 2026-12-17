@@ -275,6 +275,7 @@ function bindWorldMap(){
   const viewport = $("#worldMapViewport");
   if(!obj || !viewport || obj.dataset.dorappBound) return;
   obj.dataset.dorappBound="true";
+  const featuredCountries = new Set((obj.dataset.mapFeaturedCountries || "").split(/\s+/).filter(Boolean));
 
   let scale = 1;
   let x = 0;
@@ -495,8 +496,10 @@ function bindWorldMap(){
       if(!country || processed.has(iso)) return;
       processed.add(iso);
       const status = countryCoverage(country);
-      const presentation = COVERAGE[status];
-      const label = countryLabel(country)+" · "+coverageText(country,status);
+      // Showcase styling does not change the actual research status or filtering.
+      const featured = status === "in-progress" && featuredCountries.has(iso) && hasPublishedRecord(country);
+      const presentation = COVERAGE[featured ? "reviewed" : status];
+      const label = countryLabel(country)+" · "+coverageText(country,status)+(featured ? " · Bemutatópélda" : "");
       paint(el,presentation.fill);
       el.style.stroke = presentation.fill === "#DDDCD5" ? "#9B9B91" : "#F5F2EA";
       el.style.strokeWidth = presentation.fill === "#DDDCD5" ? "1.1" : ".65";
@@ -504,6 +507,7 @@ function bindWorldMap(){
       title.textContent = label;
       el.prepend(title);
       el.dataset.coverageStatus = status;
+      if(featured) el.dataset.mapFeatured = "true";
       el.setAttribute("aria-label",label);
       el.setAttribute("role","link");
       el.style.cursor = "pointer";
@@ -549,7 +553,8 @@ function populateCalendarCountries(){
   select.innerHTML = '<option value="">Minden ország</option>' + countries.map(([iso,label]) => '<option value="'+esc(iso)+'">'+esc(label)+'</option>').join("");
 }
 
-function renderGlobalCalendar(){
+let calendarMonth, calendarMonthLoading;
+function renderGlobalCalendar(ready = true){
   const root = $("#globalCalendarGrid");
   const countEl = $("#globalCalendarCount");
   const empty = $("#globalCalendarEmpty");
@@ -562,9 +567,16 @@ function renderGlobalCalendar(){
     if(!q) return true;
     return normalize([e.name,e.countryLabel,e.city,e.region,e.venue,e.organizer,(e.categories||[]).join(" ")].filter(Boolean).join(" ")).includes(q);
   });
+  if(ready && !calendarMonthLoading) {
+    calendarMonthLoading=import("./event-month.mjs?v=1").then(({mountEventMonth})=>{
+      calendarMonth=mountEventMonth(root,()=>renderGlobalCalendar());
+      if(calendarPromise) renderGlobalCalendar();
+    }).catch(()=>{});
+  }
+  const visibleRows=calendarMonth?.select(rows,{available:ready}) || rows;
   if(countEl) countEl.textContent = rows.length+" közelgő program";
-  if(empty) empty.hidden = !!rows.length;
-  root.innerHTML = rows.map(e => '<article class="global-event-card"><div class="global-event-meta">'+esc(e.countryLabel)+' · '+esc(eventTime.localEventRange(e))+'</div><h3>'+esc(e.name)+'</h3><p>'+esc([e.city,e.venue,e.organizer].filter(Boolean).join(" · "))+'</p><a href="'+esc(e.href)+'">Program részletei →</a></article>').join("");
+  if(empty) empty.hidden = !!rows.length || !!calendarMonth?.active();
+  root.innerHTML = visibleRows.map(e => '<article class="global-event-card"><div class="global-event-meta">'+esc(e.countryLabel)+' · '+esc(eventTime.localEventRange(e))+'</div><h3>'+esc(e.name)+'</h3><p>'+esc([e.city,e.venue,e.organizer].filter(Boolean).join(" · "))+'</p><a href="'+esc(e.href)+'">Program részletei →</a></article>').join("");
 }
 
 function bindCalendar(){
@@ -732,7 +744,7 @@ function ensureCalendar(){
         calendarPromise = null; // Retry on next calendar interaction.
         globalEvents={events:[]};
         populateCalendarCountries();
-        renderGlobalCalendar();
+        renderGlobalCalendar(false);
         const count = $("#globalCalendarCount");
         if(count){
           count.textContent = "A programnaptár nem tölthető be. Próbáld újra a szűrő használatával.";

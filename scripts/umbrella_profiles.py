@@ -40,7 +40,7 @@ def umbrella_sections(row, rows, umbrellas, *, profile_prefix=""):
             heading=f'<a href="{net_url}">{esc(name)}</a>'
         cards = church_links if rel.get("kind") == "jurisdiction" else links
         cards.append(f'<li><strong>{heading}</strong><br><span>{esc(label)}</span> · '
-                     f'<a href="{esc(rel["sourceUrl"])}" target="_blank" rel="noopener external">Forrás ↗</a></li>')
+                     f'<a href="{esc(rel["sourceUrl"])}" target="_blank" rel="noopener external">Forrás</a></li>')
     section = (f'<section id="ernyoszervezet" class="section"><div class="wrap trust-grid">'
                f'<div><h2>Ernyőszervezeti kapcsolódás</h2></div><div><ul>{"".join(links)}</ul></div></div></section>'
                if links else "")
@@ -60,7 +60,7 @@ def umbrella_sections(row, rows, umbrellas, *, profile_prefix=""):
     if not members:
         return section
     source = target.get("membersUrl")
-    source_link = (f'<p><a href="{esc(source)}" target="_blank" rel="noopener external">Hivatalos taglista ↗</a></p>'
+    source_link = (f'<p><a href="{esc(source)}" target="_blank" rel="noopener external">Hivatalos taglista</a></p>'
                    if public_url(source) else "")
     scope_note = target.get("membersDisplayNote")
     note = f'<p>{esc(scope_note)}</p>' if scope_note else ""
@@ -92,7 +92,7 @@ def austria_scout_roster(org_doc):
             for rel, target in confirmed_relationships(row, umbrellas):
                 if target["id"] == uid:
                     entries.append(f'<li><a href="organizations/{esc(row["id"])}.html">{esc(row["name"])}</a>'
-                                   f' · <a href="{esc(rel["sourceUrl"])}" target="_blank" rel="noopener external">Forrás ↗</a></li>')
+                                   f' · <a href="{esc(rel["sourceUrl"])}" target="_blank" rel="noopener external">Forrás</a></li>')
         if entries:
             lists.append(f'<h3>{esc(label)}</h3><ul>{"".join(entries)}</ul>')
     if not lists:

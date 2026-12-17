@@ -45,7 +45,7 @@ def main():
             title=f"{name} · {locality} · {start[:10]} | DORAPP" if start else f"{name} · {locality} | DORAPP"
             desc=e.get("description") or f"{name} – magyar diaszpóra-program. Ország: {country_name}."
             source=e.get("sourceUrl")
-            source_link=(f'<a class="btn primary" href="{esc(source)}" target="_blank" rel="noopener external">Eredeti forrás ↗</a>' if public_http_url(source) else "")
+            source_link=(f'<a class="btn primary" href="{esc(source)}" target="_blank" rel="noopener external">Eredeti forrás</a>' if public_http_url(source) else "")
             verified=e.get("verifiedAt") if iso_date_or_datetime(e.get("verifiedAt")) and public_http_url(source) else None
             event=verified_event_schema(e,url,name,country_name)
             bread_id=url+"#breadcrumb"
@@ -63,10 +63,10 @@ def main():
             if archived(start, e.get("endDate")):
                 detail_rows.append('<strong>Archív program:</strong> ez az esemény már elmúlt.')
             if e.get("editorialSourceUrl") != source and public_http_url(e.get("editorialSourceUrl")):
-                detail_rows.append(f'<a href="{esc(e["editorialSourceUrl"])}" target="_blank" rel="noopener external">Kiegészítő eseményforrás ↗</a>')
+                detail_rows.append(f'<a href="{esc(e["editorialSourceUrl"])}" target="_blank" rel="noopener external">Kiegészítő eseményforrás</a>')
             location=event["location"] if event else {}
             if location.get("@type")=="VirtualLocation":
-                detail_rows.append(f'<strong>Helyszín:</strong> <a href="{esc(location["url"])}" target="_blank" rel="noopener external">Online esemény ↗</a>')
+                detail_rows.append(f'<strong>Helyszín:</strong> <a href="{esc(location["url"])}" target="_blank" rel="noopener external">Online esemény</a>')
             else:
                 if e.get("city"): detail_rows.append(f'<strong>Város:</strong> {esc(e["city"])}')
                 if e.get("venue") and not public_http_url(e["venue"]): detail_rows.append(f'<strong>Helyszín:</strong> {esc(e["venue"])}')
