@@ -589,7 +589,7 @@
     bindRegionMap();
     bindSubdivisionSvg();
     bindFilters();
-    void import("./autocomplete.mjs?v=1").then(({attachSuggestions})=>{
+    void import("./autocomplete.mjs?v=2").then(({attachSuggestions})=>{
       const scope=row=>(!activeRegion||regionOf(row)===activeRegion)&&inCity(row,$("#countryCity")?.value);
       const records=()=>[...orgs,...education,...events.filter(eventTime.upcomingEvent)].filter(scope);
       const aliases=label=>iso==="at"&&label==="Wien"?["Bécs","Vienna"]:[];

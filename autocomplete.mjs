@@ -4,7 +4,7 @@ let sequence=0;
 function loadStyles(){
   if(document.querySelector("link[data-dor-typeahead]"))return;
   const css=document.createElement("link");
-  css.rel="stylesheet"; css.href=new URL("./autocomplete.css?v=1",import.meta.url);
+  css.rel="stylesheet"; css.href=new URL("./autocomplete.css?v=2",import.meta.url);
   css.dataset.dorTypeahead=""; document.head.append(css);
 }
 export function attachSuggestions(input, candidates, {min=1,onChoose,aliases,matchPhone=false}={}){

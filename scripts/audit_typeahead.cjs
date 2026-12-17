@@ -28,6 +28,13 @@ const assert=require('node:assert/strict');
   await p.goto(root+path);await field(id).fill(text);await opt(id,expected);
   await field(id).press('Escape');assert.equal(await field(id).getAttribute('aria-expanded'),'false');
  }
+ await p.goto(root+'/#directoryBrowse');
+ await field('organizationSearch').fill('Becsi Magyar');
+ await opt('organizationSearch','Bécsi Magyar Iskola');
+ // A visible list must not block adjacent controls on touch or desktop.
+ await p.locator('#organizationReset').click();
+ assert.equal(await field('organizationSearch').inputValue(),'');
+ await field('organizationSearch').waitFor();
  await p.goto(root+'/bekuldes/?kind=existing');
  await field('country-suggest').fill('ausz');
  await (await opt('country-suggest','Ausztria')).click();

@@ -238,7 +238,7 @@ function setup(){
     status.textContent=pieces.join(" · ");
     show();
   }
-  void import("./autocomplete.mjs?v=1").then(({attachSuggestions})=>{
+  void import("./autocomplete.mjs?v=2").then(({attachSuggestions})=>{
     const inScope=row=>!country.value||row.country===country.value;
     const validRow=row=>inScope(row)&&(row.type!=="program"||upcomingEvent(row));
     attachSuggestions(query,async()=>{

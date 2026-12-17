@@ -568,7 +568,7 @@ function renderGlobalCalendar(){
 }
 
 function bindCalendar(){
-  void import("./autocomplete.mjs?v=1").then(({attachSuggestions})=>
+  void import("./autocomplete.mjs?v=2").then(({attachSuggestions})=>
     attachSuggestions($("#globalCalendarSearch"),async()=>{
       await ensureCalendar();
       const iso=$("#globalCalendarCountry")?.value;
@@ -636,7 +636,7 @@ function renderOrganizations(resetLimit = false){
 }
 
 function bindOrganizationDirectory(){
-  void import("./autocomplete.mjs?v=1").then(({attachSuggestions})=>
+  void import("./autocomplete.mjs?v=2").then(({attachSuggestions})=>
     attachSuggestions($("#organizationSearch"),async()=>{
       await ensureSearchIndex();
       const iso=$("#organizationCountry")?.value,type=$("#organizationType")?.value;

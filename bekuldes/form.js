@@ -162,7 +162,7 @@ function dorPickerClient_(data) {
     form.addEventListener('input',()=>{draft.hidden=true;});
     fields.disabled=false;
     form.hidden=false;
-    void import("/autocomplete.mjs?v=1").then(({attachSuggestions,enhancePicker})=>{
+    void import("/autocomplete.mjs?v=2").then(({attachSuggestions,enhancePicker})=>{
       const localRows=()=>rawIndex.items.filter(row=>row.country===$("country").value);
       const cities=()=>localRows().map(row=>row.city);
       const aliases=label=>label==="Wien"?["Bécs","Vienna"]:label==="New York"?["New York City"]:[];
