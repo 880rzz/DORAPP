@@ -20,6 +20,11 @@ const events=[
         await p.waitForFunction(([selector,value])=>[...document.querySelectorAll(selector)].some(n=>n.getClientRects().length&&n.textContent.includes(value)),[q,text]);
       };
       const target=selector=>p.locator(selector).locator("xpath=preceding-sibling::*[1]");
+      async function expectFinish(loc, art) {
+        const image=await loc.evaluate(node => getComputedStyle(node).backgroundImage);
+        assert.match(image,art);
+        assert.match(image,/linear-gradient/);
+      }
       async function month(targetResult) {
         const scope=target(targetResult);
         const mode=scope.getByRole("button",{name:"Havi naptár",exact:true});
@@ -27,6 +32,9 @@ const events=[
         assert.equal(await mode.getAttribute("aria-pressed"),"false");
         await mode.click();
         assert.equal(await mode.getAttribute("aria-pressed"),"true");
+        await expectFinish(scope.locator(".event-month-panel"),/atlas-contours\.svg/);
+        await expectFinish(scope.locator(".event-month-switch"),/atlas-contours\.svg/);
+        await expectFinish(mode,/data:image\/svg/);
         return scope;
       }
       await p.goto(root+"/?q=&type=event&country=nl&city=Den%20Haag#kereses");
@@ -37,6 +45,7 @@ const events=[
       await discovery.getByRole("button",{name:"Következő hónap"}).click();
       const january2=discovery.locator('[data-event-day="2027-01-02"]');
       await january2.press("Enter");
+      await expectFinish(january2,/data:image\/svg/);
       assert.equal(await january2.getAttribute("aria-pressed"),"true");
       assert.equal(await january2.evaluate(n=>n===document.activeElement),true);
       assert.equal(await p.locator("#discoveryEventsList li").count(),2);

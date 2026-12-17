@@ -235,11 +235,63 @@ try {
         route + ": no layout expansion at " + width);
     }
   }
+  const finish = async (selector, label, art = /atlas-contours\.svg/, left = true) => {
+    const node = page.locator(selector).first();
+    await node.waitFor({state:"visible"});
+    const css = await node.evaluate(el => {
+      const style = getComputedStyle(el);
+      return { image:style.backgroundImage, align:style.textAlign };
+    });
+    assert.match(css.image, art, label + ": contour");
+    assert.match(css.image, /linear-gradient/, label + ": wash");
+    if (left) assert.match(css.align, /^(start|left)$/, label + ": preserve left alignment");
+  };
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({width,height:900});
+    await visit("/index.html");
+    for (const selector of [".discovery-form",".atlas-aside",".atlas-country-picks > a"])
+      await finish(selector,"home " + width + " " + selector);
+    for (const selector of [".community-links > a","#directoryBrowse > summary",".atlas-view-switch button"])
+      await finish(selector,"home control " + width + " " + selector,/data:image\/svg/,!selector.endsWith("button"));
+    await page.locator('[data-atlas-view="list"]').click();
+    const countryList = page.locator(".country-directory");
+    if (await countryList.getAttribute("open") === null) await countryList.locator(":scope > summary").click();
+    await finish(".world-country-list > a","world country list " + width);
+    await page.locator("#directoryBrowse > summary").click();
+    await finish(".global-organization-row","global directory row " + width);
+
+    for (const country of ["at","nl","us"]) {
+      await visit("/countries/" + country + "/");
+      for (const selector of ["#kereso","#countryEducationGrid > .card","#countryMapSummary"])
+        await finish(selector,country + " " + width + " " + selector);
+      assert.equal(await page.locator("#countryQuery").evaluate(el => getComputedStyle(el).backgroundImage),"none",
+        country + " leaves text input clear");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
+        country + ": no layout expansion at " + width);
+    }
+    await visit("/countries/at/organizations/becsi-magyar-iskola.html");
+    await finish("main > .section .membership","profile link tile " + width);
+    await visit("/fejlesztesi-terv.html");
+    await finish("main > .section","roadmap chapter " + width);
+    await page.goto(base + "/bekuldes/?kind=new", {waitUntil:"domcontentloaded"});
+    for (const selector of [".dor-submit-main",".dor-submit-sheet",".dor-mail-direct"])
+      await finish(selector,"submission " + width + " " + selector);
+    await finish(".dor-mode-nav a","submission choice " + width,/data:image\/svg/);
+    assert.equal(await page.locator("#details").evaluate(el => getComputedStyle(el).backgroundImage),"none",
+      "submission text field remains untextured");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
+      "submission: no layout expansion at " + width);
+  }
   await page.emulateMedia({ forcedColors: "active" });
   try {
     await page.goto(base + "/forrasok.html", { waitUntil: "domcontentloaded" });
     assert.notEqual(await page.locator("main h1").evaluate(node => getComputedStyle(node).webkitTextFillColor),
       "rgba(0, 0, 0, 0)", "high contrast mode keeps a solid readable title");
+    await page.goto(base + "/bekuldes/", {waitUntil:"domcontentloaded"});
+    for (const selector of [".dor-submit-main",".dor-submit-sheet",".dor-mode-nav a"]) {
+      assert.equal(await page.locator(selector).first().evaluate(el => getComputedStyle(el).backgroundImage),"none",
+        selector + ": forced colors omit decorative fills");
+    }
   } finally {
     await page.emulateMedia({ forcedColors: "none" });
   }
