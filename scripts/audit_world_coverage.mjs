@@ -11,6 +11,7 @@ const text = {
   "in-progress":"Kutatás alatt",
   untouched:"Még nem kutatott"
 };
+const showcaseColor = "rgb(75, 130, 103)";
 const colors = {reviewed:"rgb(140, 169, 148)","verified-zero":"rgb(185, 122, 107)",
   "in-progress":"rgb(201, 181, 141)",untouched:"rgb(221, 220, 213)"};
 const swatches = {reviewed:"ready","verified-zero":"zero","in-progress":"building",untouched:"unresearched"};
@@ -140,8 +141,9 @@ try {
         assert.equal(await shape.getAttribute("aria-label"),await shape.locator(":scope > title").textContent());
         assert.ok((await shape.getAttribute("aria-label")).includes(text[status]));
         const featured = ["at","nl","us"].includes(iso);
-        const mapColor = featured ? colors.reviewed : colors[status];
+        const mapColor = featured ? showcaseColor : colors[status];
         assert.equal(await shape.getAttribute("data-map-featured"),featured ? "true" : null);
+        assert.equal(await shape.getAttribute("data-map-showcase"),featured ? "true" : null);
         if(featured) assert.match(await shape.getAttribute("aria-label"),/Kutatás alatt.*Bemutatópélda/);
         // Browser style sampling can race a real fill transition; require the exact settled paint.
         await mapFrame(p).waitForFunction(({iso,color}) => {
@@ -242,7 +244,9 @@ try {
           return [country.dataset.coverageStatus,doc.defaultView.getComputedStyle(paint).fill];
         });
       });
-      assert.deepEqual(colorsAndStates,["in-progress","reviewed","reviewed"].map(status => [status,colors.reviewed]));
+      assert.deepEqual(colorsAndStates,["in-progress","reviewed","reviewed"].map(status => [status,showcaseColor]));
+      assert.equal(await ordinary.locator(".atlas-country-picks .atlas-demo-tag").count(),3);
+      for(const iso of ["at","nl","us"]) assert.equal(await mapFrame(ordinary).locator(`[data-showcase-badge="${iso}"]`).count(),1);
       await ordinary.locator(".atlas-legend-details > summary").click();
       assert.match(await ordinary.locator(".world-legend-note").textContent(),/Ausztria, Hollandia és az Egyesült Államok.*nem hitelesítési jelölés.*kutatása még tart/);
     });

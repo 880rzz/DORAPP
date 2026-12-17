@@ -1,4 +1,5 @@
 let eventTime;
+const SHOWCASE_PAINT = {fill:"#4B8267", hover:"#35654E"};
 const COMPLETION_STATES = new Set(["reviewed", "verified-zero"]);
 const COVERAGE = {
   reviewed: {label:"Áttekintett ország", css:"ready", fill:"#8CA994", hover:"#6E9078"},
@@ -244,7 +245,7 @@ function renderCountryList(){
   ).join("") : '<p class="world-country-empty">Ebben az állapotban nincs ország vagy terület.</p>';
 }
 
-function addMapCountLabel(doc, el, country, status){
+function addMapCountLabel(doc, el, country, showcase){
   let box;
   try{ box = el.getBBox(); }catch(_){ return null; }
   if(!box || !Number.isFinite(box.x) || !Number.isFinite(box.y)) return null;
@@ -266,8 +267,31 @@ function addMapCountLabel(doc, el, country, status){
   text.setAttribute("pointer-events","none");
   text.setAttribute("aria-hidden","true");
   text.textContent = String(count);
-  (el.parentNode || doc.documentElement).appendChild(text);
-  return text;
+  const layer = el.parentNode || doc.documentElement;
+  if (!showcase) {
+    layer.appendChild(text);
+    return text;
+  }
+  const badge = doc.createElementNS(ns,"g");
+  badge.setAttribute("pointer-events","none");
+  badge.setAttribute("aria-hidden","true");
+  badge.dataset.showcaseBadge = country.iso2;
+  const background = doc.createElementNS(ns,"rect");
+  const width = String(count).length * 5 + 6;
+  background.setAttribute("x",String(box.x + (box.width - width)/2));
+  background.setAttribute("y",String(box.y + box.height/2 - 5.5));
+  background.setAttribute("width",String(width));
+  background.setAttribute("height","11");
+  background.setAttribute("rx","5.5");
+  background.setAttribute("fill","#23533F");
+  background.setAttribute("stroke","#F5F2EA");
+  background.setAttribute("stroke-width","1.4");
+  text.setAttribute("font-size","7.5");
+  text.setAttribute("fill","#FFFFFF");
+  text.setAttribute("stroke","none");
+  badge.append(background,text);
+  layer.appendChild(badge);
+  return badge;
 }
 
 function bindWorldMap(){
@@ -497,8 +521,9 @@ function bindWorldMap(){
       processed.add(iso);
       const status = countryCoverage(country);
       // Showcase styling does not change the actual research status or filtering.
-      const featured = status === "in-progress" && featuredCountries.has(iso) && hasPublishedRecord(country);
-      const presentation = COVERAGE[featured ? "reviewed" : status];
+      const showcase = featuredCountries.has(iso) && hasPublishedRecord(country);
+      const featured = status === "in-progress" && showcase;
+      const presentation = showcase ? SHOWCASE_PAINT : COVERAGE[status];
       const label = countryLabel(country)+" · "+coverageText(country,status)+(featured ? " · Bemutatópélda" : "");
       paint(el,presentation.fill);
       el.style.stroke = presentation.fill === "#DDDCD5" ? "#9B9B91" : "#F5F2EA";
@@ -508,6 +533,7 @@ function bindWorldMap(){
       el.prepend(title);
       el.dataset.coverageStatus = status;
       if(featured) el.dataset.mapFeatured = "true";
+      if(showcase) el.dataset.mapShowcase = "true";
       el.setAttribute("aria-label",label);
       el.setAttribute("role","link");
       el.style.cursor = "pointer";
@@ -527,7 +553,7 @@ function bindWorldMap(){
       el.addEventListener("keydown",e => {
         if(e.key === "Enter" || e.key === " "){e.preventDefault();go();}
       });
-      mapRows.push({el, status, countLabel:addMapCountLabel(doc,el,country,status)});
+      mapRows.push({el, status, countLabel:addMapCountLabel(doc,el,country,showcase)});
     });
     refreshFilter();
   };

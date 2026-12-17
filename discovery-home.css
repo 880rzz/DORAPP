@@ -279,3 +279,15 @@
     }
   }
 }
+
+/* Showcase countries must be recognizable even when their land area is tiny at mobile scale. */
+.world-home .atlas-legend-details .legend-showcase { background:#4B8267 }
+.atlas-country-picks .atlas-showcase-country { column-gap:8px; }
+.atlas-country-picks .atlas-showcase-country .atlas-pick-name {
+  font-size:inherit; flex:1 1 auto; min-inline-size:0;
+}
+.atlas-country-picks .atlas-showcase-country .atlas-demo-tag {
+  padding:2px 6px; border:1px solid #82a895; border-radius:4px;
+  background:#e1eee6; color:#24513e; font-size:.69rem; font-weight:650;
+}
+.atlas-country-picks .atlas-showcase-country:hover .atlas-demo-tag { border-color:#e1eee6 }
