@@ -28,6 +28,38 @@ const assert=require('node:assert/strict');
   await p.goto(root+path);await field(id).fill(text);await opt(id,expected);
   await field(id).press('Escape');assert.equal(await field(id).getAttribute('aria-expanded'),'false');
  }
+ await p.goto(root+'/countries/nl/?city=The%20Hague');
+ const nlQuery=field('countryQuery'), nlAddress=field('countryAddress');
+ const nlCards=p.locator('#countryOrgGrid article[data-org-id]');
+ await nlQuery.waitFor();
+ assert.equal(await p.locator('#countryCity').inputValue(),'Den Haag');
+ assert.ok(await nlCards.count()>0);
+ await p.locator('#countryReset').click();
+ await nlQuery.fill('Den Haag');
+ const hagueIds=await nlCards.evaluateAll(cards=>cards.map(card=>card.dataset.orgId));
+ assert.ok(hagueIds.includes('70-attila-cserkeszcsapat'));
+ assert.ok(!hagueIds.includes('amszterdami-magyar-reformatus-gyulekezet'));
+ for(const alias of ['Hága','The Hague']){
+  await nlQuery.fill(alias);
+  const local=await opt('countryQuery','Den Haag');
+  assert.deepEqual(await nlCards.evaluateAll(cards=>cards.map(card=>card.dataset.orgId)),hagueIds);
+  if(options.isMobile)await local.tap();
+  else{
+   await nlQuery.press('ArrowDown');
+   await nlQuery.press('Enter');
+  }
+  assert.equal(await nlQuery.inputValue(),'Den Haag');
+  assert.equal(await nlQuery.getAttribute('aria-expanded'),'false');
+ }
+ await nlQuery.fill('HYA');
+ await opt('countryQuery','Hungarian Youth Association – Netherlands');
+ assert.deepEqual(await nlCards.evaluateAll(cards=>cards.map(card=>card.dataset.orgId)),['hya-netherlands']);
+ await nlQuery.press('ArrowDown');await nlQuery.press('Enter');
+ assert.equal(await nlQuery.inputValue(),'Hungarian Youth Association – Netherlands');
+ await p.locator('#countryReset').click();
+ await nlAddress.fill('Haga');
+ await opt('countryAddress','Den Haag');
+ assert.deepEqual(await nlCards.evaluateAll(cards=>cards.map(card=>card.dataset.orgId)),hagueIds);
  await p.goto(root+'/#directoryBrowse');
  await field('organizationSearch').fill('Becsi Magyar');
  await opt('organizationSearch','Bécsi Magyar Iskola');

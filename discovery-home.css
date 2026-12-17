@@ -214,10 +214,9 @@
 }
 
 /* The program finder is a text link, independent of the illustrated nav cards. */
-.community-band .community-prose-link:any-link { color:#F5F2EA; font-style:italic; text-decoration:underline; text-decoration-color:#D9C49C; text-underline-offset:.2em }
+.community-band .community-prose-link:any-link { color:#F5F2EA; font-style:italic; text-decoration:none }
 .community-band .community-prose-link:hover { color:#F1DEB6 }
 .community-band .community-prose-link:focus-visible { outline-color:#F5F2EA }
-.community-prose-link > svg { display:inline-block; margin-inline-start:.34em; vertical-align:-.05em; inline-size:.78em; block-size:.78em }
 
 /* Map mode keeps its own desktop grid, independently of hero geometry. */
 @media (min-width:1101px) {

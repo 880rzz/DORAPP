@@ -262,11 +262,11 @@ def country_research_html(org_data):
     if not (leads or sources or coverage or org_data.get("researchMethodology")):
         return ""
     lead_html="".join(
-        f'<article class="card research-lead"><div class="meta">{esc(x.get("city") or x.get("region") or "országos")} · További ellenőrzés szükséges</div><h3>{esc(x.get("name"))}</h3><p>{esc(x.get("reason"))}</p><div class="links">{(f"<a href=\"{esc(x.get('url'))}\" target=\"_blank\" rel=\"noopener external\">Közösségi hivatkozás ↗</a>" if x.get("url") else "")}<a href="{esc(x.get("sourceUrl"))}" target="_blank" rel="noopener external">Ellenőrzési forrás ↗</a></div></article>'
+        f'<article class="card research-lead"><div class="meta">{esc(x.get("city") or x.get("region") or "országos")} · További ellenőrzés szükséges</div><h3>{esc(x.get("name"))}</h3><p>{esc(x.get("reason"))}</p><div class="links">{(f"<a href=\"{esc(x.get('url'))}\" target=\"_blank\" rel=\"noopener external\">Közösségi hivatkozás</a>" if x.get("url") else "")}<a href="{esc(x.get("sourceUrl"))}" target="_blank" rel="noopener external">Ellenőrzési forrás</a></div></article>'
         for x in leads
     )
     source_html="".join(
-        f'<li><a href="{esc(x.get("url"))}" target="_blank" rel="noopener external">{esc(x.get("label") or x.get("url"))} ↗</a>{(f" — {esc(x.get('scope'))}" if x.get("scope") else "")}</li>'
+        f'<li><a href="{esc(x.get("url"))}" target="_blank" rel="noopener external">{esc(x.get("label") or x.get("url"))}</a>{(f" — {esc(x.get('scope'))}" if x.get("scope") else "")}</li>'
         for x in sources if x.get("url")
     )
     coverage_html="".join(
@@ -309,10 +309,10 @@ def org_cards(orgs, names, iso=""):
     def one(o):
         socials=[]
         for label,key in (("Weboldal","website"),("Facebook","facebook"),("Instagram","instagram"),("YouTube","youtube"),("LinkedIn","linkedin")):
-            if o.get(key): socials.append(f'<a href="{esc(o.get(key))}" target="_blank" rel="noopener external">{label} ↗</a>')
+            if o.get(key): socials.append(f'<a href="{esc(o.get(key))}" target="_blank" rel="noopener external">{label}</a>')
         for ch in o.get("publicChannels") or []:
             if ch.get("url"):
-                socials.append(f'<a href="{esc(ch.get("url"))}" target="_blank" rel="noopener external">{esc(ch.get("label") or ch.get("platform") or "Közösségi oldal")} ↗</a>')
+                socials.append(f'<a href="{esc(ch.get("url"))}" target="_blank" rel="noopener external">{esc(ch.get("label") or ch.get("platform") or "Közösségi oldal")}</a>')
         calendars=[x for x in (o.get("calendarSources") or []) if x.get("url")]
         auto=sum(1 for x in calendars if x.get("ingestEvents"))
         calendar_note=""
@@ -346,7 +346,7 @@ process.stdout.write(JSON.stringify(names.map((_, i) => i)
 def edu_cards(edus, names):
     rows=[e for e in edus if e.get("id") and e.get("name")]
     return '<div id="countryEducationGrid" class="cards">'+"".join(
-        f'<article class="card" data-region="{esc(region_key(e))}"><div class="meta" title="{esc(e.get("type") or "oktatás")}">{esc(region_label(region_key(e),names))} · {esc(e.get("city") or "")} · Oktatás</div><h3>{esc(e.get("name"))}</h3><p>{esc(e.get("summary") or e.get("intro") or "Magyar oktatási lehetőség.")}</p><div class="links"><a href="education/{esc(e.get("id"))}.html">Teljes adatlap →</a>{(f"""<a href="{esc(e.get("website"))}" target="_blank" rel="noopener external">Weboldal ↗</a>""" if e.get("website") else "")}</div></article>'
+        f'<article class="card" data-region="{esc(region_key(e))}"><div class="meta" title="{esc(e.get("type") or "oktatás")}">{esc(region_label(region_key(e),names))} · {esc(e.get("city") or "")} · Oktatás</div><h3>{esc(e.get("name"))}</h3><p>{esc(e.get("summary") or e.get("intro") or "Magyar oktatási lehetőség.")}</p><div class="links"><a href="education/{esc(e.get("id"))}.html">Teljes adatlap →</a>{(f"""<a href="{esc(e.get("website"))}" target="_blank" rel="noopener external">Weboldal</a>""" if e.get("website") else "")}</div></article>'
         for e in sorted(rows,key=lambda x:str(x.get("name","")).casefold())
     )+'</div><div id="countryEducationEmpty" class="empty" hidden>Nincs a szűrésnek megfelelő oktatási rekord.</div>'
 
@@ -390,7 +390,7 @@ def event_cards(events, names):
         if organizer: meta_parts.append(f'<span><strong>Szervező:</strong> {esc(organizer)}</span>')
         meta=f'<p class="event-card-meta">{"".join(meta_parts)}</p>' if meta_parts else ""
         source=e.get("sourceUrl")
-        source_link=(f'<a class="event-card-source" href="{esc(source)}" target="_blank" rel="noopener external" aria-label="Eredeti forrás: {esc(title)}">Eredeti forrás ↗</a>' if source else "")
+        source_link=(f'<a class="event-card-source" href="{esc(source)}" target="_blank" rel="noopener external" aria-label="Eredeti forrás: {esc(title)}">Eredeti forrás</a>' if source else "")
         return (f'<article class="event event-directory-card" data-region="{esc(region_key(e))}">'
                 f'<a class="event-card-main" href="{detail}">'
                 f'<span class="event-card-category">{esc(category)}</span><h3>{esc(title)}</h3>{date_text}'
@@ -510,6 +510,10 @@ for country in registry.get("countries",[]):
         country_css_version = country_js_version = "20261217-us-atlas-1"
     country_css_version += "-audit-20261217"
     country_js_version += "-suggestions-20261217"
+    if iso == "nl":
+        country_js_version += "-nl-aliases-1"
+    if events:
+        country_js_version += "-event-month"
     directory_label = "nyilvántartott közösségi és intézményi adatlap" if iso in MAP_FIRST_COUNTRIES else "ellenőrzött szervezet"
     education_label = "oktatási lehetőség" if iso in MAP_FIRST_COUNTRIES else "oktatási rekord"
     research_label = "Országos áttekintés készült; a címtár folyamatosan bővül" if iso == "at" and status == "reviewed" else esc(status)

@@ -23,8 +23,19 @@
     return [...(o.activities||[]), ...(o.categories||[]), ...(o.activityCategories||[])].filter(Boolean);
   }
   // Aliases are country-scoped; don't infer a place from a description.
+  // Official English name: https://www.denhaag.nl/en/
+  // Hungarian name: https://haga.mfa.gov.hu/
+  const nlCityNames = new Map([["haga","Den Haag"],["the hague","Den Haag"],["den haag","Den Haag"]]);
   const cityAliases = iso === "at" ? { "bécs":"Wien", "becs":"Wien", "vienna":"Wien", "wien":"Wien" } : {};
-  const cityLabel = value => Object.hasOwn(cityAliases,norm(value)) ? cityAliases[norm(value)] : value;
+  const wordFold = value => norm(value).replace(/\s+/g," ");
+  function cityLabel(value){
+    const key=wordFold(value);
+    if(iso==="nl") return nlCityNames.get(key) || value;
+    return Object.hasOwn(cityAliases,key) ? cityAliases[key] : value;
+  }
+  // Verified self-name: https://www.hunyouth.org/netherlands
+  const nlOrgAliases = new Map([["hya-netherlands",["HYA","HYA Netherlands"]]]);
+  const nlOrgLabels = new Map([...nlOrgAliases].flatMap(([id,labels])=>labels.map(label=>[wordFold(label),id])));
   const nonCities = new Set(["online", "orszagos", "national", ...(iso==="at" ? ["burgenland","also-ausztria"] : [])]);
   function cityNames(x){
     return uniq([x?.city,...(x?.serviceLocations||[]).map(l=>l?.city)].flatMap(value =>
@@ -70,7 +81,7 @@
 
   function card(o){
     const region=regionLabel(regionOf(o));
-    const socials=socialLinks(o).slice(0,3).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener external">${esc(l)} ↗</a>`).join("");
+    const socials=socialLinks(o).slice(0,3).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener external">${esc(l)}</a>`).join("");
     const cal=calendarSummary(o);
     return `<article class="card country-org-card" data-org-id="${esc(o.id)}" data-region="${esc(regionOf(o))}">
       <div class="meta">${esc(region)} · ${esc(o.city||"országos")} · ${esc(o.type||"szervezet")}</div>
@@ -121,6 +132,25 @@
     return query.replace(/[\p{L}]+/gu,queryToken).split(/\s+/).every(token=>hay.includes(token));
   }
 
+  function matchesRecordQuery(query,row,fields,providers=[]){
+    if(iso!=="nl" || !query) return matchesQuery(query,fields);
+    const key=wordFold(query);
+    const city=nlCityNames.get(key);
+    if(city) return inCity(row,city);
+    const orgId=nlOrgLabels.get(key);
+    // Exact known acronyms must not match unrelated street substrings.
+    if(orgId) return row.id===orgId || providers.some(provider=>provider.id===orgId);
+    const localNames=cityNames(row).includes("Den Haag")?["Hága","The Hague"]:[];
+    return matchesQuery(key,[...fields,...localNames,...(nlOrgAliases.get(row.id)||[]),
+      ...providers.flatMap(provider=>nlOrgAliases.get(provider.id)||[])]);
+  }
+
+  function matchesAddress(query,row,fields){
+    if(!query) return true;
+    const city=iso==="nl" && nlCityNames.get(wordFold(query));
+    return city ? inCity(row,city) : norm(fields.filter(Boolean).join(" ")).includes(query);
+  }
+
   function matchingOrg(o,f){
     if(o.entityClass==="activity") return false;
     if(f.region && regionOf(o)!==f.region) return false;
@@ -128,9 +158,9 @@
     if(f.org && o.id!==f.org) return false;
     if(!matchesActivity(f.activity,[o])) return false;
     if(!matchesContact(f.contact,[o])) return false;
-    if(f.address && !norm([o.address,o.city,o.region,o.state,...(o.serviceLocations||[]).flatMap(x=>[x.address,x.city,x.label])].filter(Boolean).join(" ")).includes(f.address)) return false;
+    if(!matchesAddress(f.address,o,[o.address,o.city,o.region,o.state,...(o.serviceLocations||[]).flatMap(x=>[x.address,x.city,x.label])])) return false;
     if(f.program && !eventOrgIds(eventById.get(f.program)).includes(o.id)) return false;
-    if(!matchesQuery(f.query,[o.name,o.city,o.region,o.state,o.type,o.intro,o.summary,o.email,o.phone,o.address,...activitiesOf(o),...(o.targetGroups||[])])) return false;
+    if(!matchesRecordQuery(f.query,o,[o.name,o.city,o.region,o.state,o.type,o.intro,o.summary,o.email,o.phone,o.address,...activitiesOf(o),...(o.targetGroups||[])])) return false;
     return true;
   }
 
@@ -153,8 +183,8 @@
     const providers=providerRows([x.parentOrganizationId]);
     if(!matchesActivity(f.activity,[x])) return false;
     if(!matchesContact(f.contact,[x,...providers])) return false;
-    if(f.address && !norm([x.venue,x.address,x.city,x.region,x.state].filter(Boolean).join(" ")).includes(f.address)) return false;
-    if(!matchesQuery(f.query,[x.name,x.city,x.region,x.type,x.intro,x.summary,x.venue])) return false;
+    if(!matchesAddress(f.address,x,[x.venue,x.address,x.city,x.region,x.state])) return false;
+    if(!matchesRecordQuery(f.query,x,[x.name,x.city,x.region,x.type,x.intro,x.summary,x.venue],providers)) return false;
     return true;
   }
   function renderEducation(){
@@ -162,7 +192,7 @@
     const list=education.filter(x=>matchingEducation(x,f)).sort((a,b)=>collator.compare(a.name||"",b.name||""));
     const grid=$("#countryEducationGrid"), count=$("#countryEducationCount"), empty=$("#countryEducationEmpty");
     if(count) count.textContent=`${list.length} találat`;
-    if(grid) grid.innerHTML=list.map(x=>`<article class="card"><div class="meta">${esc(regionLabel(regionOf(x)))} · ${esc(x.city||"")}</div><h3>${esc(x.name)}</h3><p>${esc(x.summary||x.intro||x.type||"Magyar oktatási lehetőség")}</p><div class="links"><a href="education/${encodeURIComponent(x.id)}.html">Teljes adatlap →</a>${x.website?`<a href="${esc(x.website)}" target="_blank" rel="noopener external">Weboldal ↗</a>`:""}</div></article>`).join("");
+    if(grid) grid.innerHTML=list.map(x=>`<article class="card"><div class="meta">${esc(regionLabel(regionOf(x)))} · ${esc(x.city||"")}</div><h3>${esc(x.name)}</h3><p>${esc(x.summary||x.intro||x.type||"Magyar oktatási lehetőség")}</p><div class="links"><a href="education/${encodeURIComponent(x.id)}.html">Teljes adatlap →</a>${x.website?`<a href="${esc(x.website)}" target="_blank" rel="noopener external">Weboldal</a>`:""}</div></article>`).join("");
     if(empty){
       empty.textContent=f.program ? "A kiválasztott program nem oktatási szűrő. Más oktatási lehetőségekhez töröld a programszűrőt." : "Nincs a szűrésnek megfelelő oktatási lehetőség.";
       empty.hidden=!!list.length;
@@ -177,8 +207,8 @@
     if(!matchesContact(f.contact,[e,...providers])) return false;
     if(f.program && e.id!==f.program) return false;
     if(f.org && !(e.organizerId===f.org||e.organizationId===f.org)) return false;
-    if(f.address && !norm([e.address,e.venue,e.city,e.region].filter(Boolean).join(" ")).includes(f.address)) return false;
-    if(!matchesQuery(f.query,[e.name,e.title,e.organizer,e.city,e.region,e.venue,e.description,...(e.categories||[])])) return false;
+    if(!matchesAddress(f.address,e,[e.address,e.venue,e.city,e.region])) return false;
+    if(!matchesRecordQuery(f.query,e,[e.name,e.title,e.organizer,e.city,e.region,e.venue,e.description,...(e.categories||[])],providers)) return false;
     return true;
   }
 
@@ -186,12 +216,20 @@
     return events.filter(e=>matchingEvent(e,f,now)).sort(eventTime.compareEvents);
   }
 
+  let eventMonth, eventMonthLoading, lastEventList;
   function renderEvents(eventList){
-    const list=eventList;
+    lastEventList=eventList;
     const grid=$("#countryEventGrid"), count=$("#countryEventCount"), empty=$("#countryEventEmpty");
-    if(count) count.textContent=`${list.length} közelgő program`;
-    if(grid) grid.innerHTML=list.map(e=>`<article class="event"><div class="date">${esc(eventTime.localEventRange(e))}</div><h3>${esc(e.name||e.title)}</h3><p>${esc([e.organizer,e.city,e.venue].filter(Boolean).join(" · "))}</p><div class="event-links"><a href="events/${encodeURIComponent(e.id)}.html">Program részletei →</a>${e.sourceUrl?`<a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener external">Eredeti forrás ↗</a>`:""}</div></article>`).join("");
-    if(empty) empty.hidden=!!list.length;
+    if(events.length && grid && !eventMonthLoading) {
+      eventMonthLoading=import("./event-month.mjs?v=1").then(({mountEventMonth})=>{
+        eventMonth=mountEventMonth(grid,()=>renderEvents(lastEventList));
+        renderEvents(lastEventList);
+      }).catch(()=>{});
+    }
+    const list=eventMonth?.select(eventList) || eventList;
+    if(count) count.textContent=`${eventList.length} közelgő program`;
+    if(grid) grid.innerHTML=list.map(e=>`<article class="event"><div class="date">${esc(eventTime.localEventRange(e))}</div><h3>${esc(e.name||e.title)}</h3><p>${esc([e.organizer,e.city,e.venue].filter(Boolean).join(" · "))}</p><div class="event-links"><a href="events/${encodeURIComponent(e.id)}.html">Program részletei →</a>${e.sourceUrl?`<a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener external">Eredeti forrás</a>`:""}</div></article>`).join("");
+    if(empty) empty.hidden=!!list.length || !!eventMonth?.active();
   }
 
   function renderDirectoryResults(f,matchingEventList){
@@ -592,11 +630,32 @@
     void import("./autocomplete.mjs?v=2").then(({attachSuggestions})=>{
       const scope=row=>(!activeRegion||regionOf(row)===activeRegion)&&inCity(row,$("#countryCity")?.value);
       const records=()=>[...orgs,...education,...events.filter(eventTime.upcomingEvent)].filter(scope);
-      const aliases=label=>iso==="at"&&label==="Wien"?["Bécs","Vienna"]:[];
-      attachSuggestions($("#countryQuery"),()=>records().flatMap(row=>
-        [row.name||row.title,...cityNames(row),...activitiesOf(row)]),{aliases});
-      attachSuggestions($("#countryAddress"),()=>records().flatMap(row=>
-        [row.address,row.venue,...cityNames(row),...(row.serviceLocations||[]).map(place=>place?.address)]),{aliases});
+      const aliases=label=>{
+        if(iso==="at"&&label==="Wien")return ["Bécs","Vienna"];
+        if(iso==="nl"&&label==="Den Haag")return ["Hága","The Hague"];
+        return [];
+      };
+      function exactLocalCitySuggestion(query,list){
+        const city=iso==="nl"&&nlCityNames.get(wordFold(query));
+        return city ? (list.some(row=>inCity(row,city))?[city]:[]) : null;
+      }
+      attachSuggestions($("#countryQuery"),query=>{
+        const list=records();
+        const cityChoices=exactLocalCitySuggestion(query,list);
+        if(cityChoices!==null)return cityChoices;
+        const orgId=iso==="nl"&&nlOrgLabels.get(wordFold(query));
+        if(orgId) return list.filter(row=>row.id===orgId)
+          .map(row=>({label:row.name,hint:nlOrgAliases.get(orgId).join(" ")}));
+        return list.flatMap(row=>[
+          {label:row.name||row.title,hint:iso==="nl"?(nlOrgAliases.get(row.id)||[]).join(" "):""},
+          ...cityNames(row),...activitiesOf(row)
+        ]);
+      },{aliases});
+      attachSuggestions($("#countryAddress"),query=>{
+        const list=records();
+        return exactLocalCitySuggestion(query,list) ?? list.flatMap(row=>
+          [row.address,row.venue,...cityNames(row),...(row.serviceLocations||[]).map(place=>place?.address)]);
+      },{aliases});
       attachSuggestions($("#countryContact"),()=>[...orgs,...education].filter(scope)
         .flatMap(contactFields),{min:3,matchPhone:true});
     }).catch(()=>{});

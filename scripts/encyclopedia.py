@@ -6,6 +6,7 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+from country_navigation import COUNTRY_MENU_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data/encyclopedia.json"
@@ -118,7 +119,7 @@ def render_directory(registry):
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wikipédia-kereső | DORAPP</title><meta name="description" content="A magyar diaszpóra szervezeteinek és közéleti szereplőinek ellenőrzött Wikipédia-hivatkozásai.">
 <link rel="canonical" href="{SITE}/wikipedia/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/design-editorial.css?v=atlas-20261205-1"><script src="/wikipedia/search.js" defer></script></head>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/design-editorial.css?v={COUNTRY_MENU_VERSION}"><script src="/wikipedia/search.js" defer></script></head>
 <body><a class="skip-link" href="#main">Ugrás a tartalomra</a>
 <header class="topbar"><div class="wrap navrow"><a class="brand" href="/"><span class="mark">HU</span><span>DORAPP</span></a>
 <nav aria-label="Fő navigáció"><a href="/">Térkép</a><a href="/#szervezetek">Szervezetek</a><a href="/forrasok.html">Források</a></nav></div></header>

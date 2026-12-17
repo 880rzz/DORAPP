@@ -53,3 +53,34 @@ test("Vienna aliases do not merge separate towns or leak to other countries",()=
   assert.deepEqual([...de.cityNames({city:"Berlin / online"})],["Berlin"]);
   assert.equal(harness("aq",{orgs:[],events:[]}).matchingEvent(events[0],{contact:"schule@example.invalid"}),false);
 });
+
+test("Hague aliases match structured Dutch cities and service locations, not mentions",()=>{
+  const rows=[
+    {id:"local",city:"Den Haag"},
+    {id:"scouts",city:"Zeist",serviceLocations:[{city:"Hága"}]},
+    {id:"remote",city:"Amsterdam",intro:"A Hágai közösség kezdeményezése."}
+  ];
+  const nl=harness("nl",{orgs:rows,events:[]});
+  for(const name of ["Hága","Haga","The Hague","THE  HAGUE","Den Haag"]){
+    assert.deepEqual(rows.filter(row=>nl.matchingOrg(row,{city:name})).map(row=>row.id),["local","scouts"]);
+    assert.deepEqual(rows.filter(row=>nl.matchingOrg(row,{query:name})).map(row=>row.id),["local","scouts"]);
+    assert.deepEqual(rows.filter(row=>nl.matchingOrg(row,{address:name})).map(row=>row.id),["local","scouts"]);
+  }
+  assert.equal(nl.matchingOrg(rows[2],{query:"hágai közösség"}),true);
+  assert.equal(nl.matchingEducation({city:"Den Haag"},{query:"the hague"}),true);
+  assert.equal(nl.matchingEvent({city:"Amsterdam",venue:"Hága Klub"},{query:"hága"}),false);
+  assert.equal(harness("at",{orgs:rows,events:[]}).matchingOrg(rows[2],{query:"haga"}),true);
+});
+
+test("Dutch HYA acronym names the association, not another record's street",()=>{
+  const rows=[
+    {id:"hya-netherlands",name:"Hungarian Youth Association – Netherlands"},
+    {id:"other",name:"Közösség",address:"Hyacinthstraat 22"}
+  ];
+  const nl=harness("nl",{orgs:rows,events:[]});
+  for(const query of ["hya","HYA","HYA Netherlands","HYA   Netherlands","hya association","Hungarian Youth Association"]){
+    assert.deepEqual(rows.filter(row=>nl.matchingOrg(row,{query})).map(row=>row.id),["hya-netherlands"]);
+  }
+  assert.equal(nl.matchingOrg(rows[1],{address:"hyacinthstraat"}),true);
+  assert.equal(harness("at",{orgs:rows,events:[]}).matchingOrg(rows[1],{query:"hya"}),true);
+});

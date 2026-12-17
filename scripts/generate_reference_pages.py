@@ -162,9 +162,9 @@ for e in [*events,*EV.get("archive",[])]:
     if e.get("performers"): details.append(f'<p><strong>Fellépők / közreműködők:</strong> {esc(", ".join(e.get("performers")))}</p>')
     if e.get("price") is not None: details.append(f'<p><strong>Ár:</strong> {esc(e.get("price"))} {esc(e.get("priceCurrency") or "")}</p>')
     links=[]
-    if e.get("registrationUrl"): links.append(f'<a class="btn primary" href="{esc(e.get("registrationUrl"))}" target="_blank" rel="noopener external">Regisztráció / jegy ↗</a>')
-    if e.get("editorialSourceUrl"): links.append(f'<a class="btn" href="{esc(e["editorialSourceUrl"])}" target="_blank" rel="noopener external">Kiegészítő forrás ↗</a>')
-    if e.get("sourceUrl"): links.append(f'<a class="btn" href="{esc(e.get("sourceUrl"))}" target="_blank" rel="noopener external">Programforrás ↗</a>')
+    if e.get("registrationUrl"): links.append(f'<a class="btn primary" href="{esc(e.get("registrationUrl"))}" target="_blank" rel="noopener external">Regisztráció / jegy</a>')
+    if e.get("editorialSourceUrl"): links.append(f'<a class="btn" href="{esc(e["editorialSourceUrl"])}" target="_blank" rel="noopener external">Kiegészítő forrás</a>')
+    if e.get("sourceUrl"): links.append(f'<a class="btn" href="{esc(e.get("sourceUrl"))}" target="_blank" rel="noopener external">Programforrás</a>')
     if oid: links.append(f'<a class="btn" href="../szervezetek/{esc(oid)}.html">Szervező profilja →</a>')
     body=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Program · {esc(states.get(e.get("state"),{}).get("name") or e.get("state"))}</div><h1>{esc(e.get("name"))}</h1><p class="lead">{esc(org.get("name") or e.get("organizer") or "")}</p><div class="hero-actions">{"".join(links)}</div></div></section>
 <section class="section"><div class="wrap trust-grid"><div><h2>Programinformáció</h2></div><div>{"".join(details)}</div></div></section>'''

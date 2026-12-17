@@ -59,7 +59,7 @@ def source_list(items, empty="Nincs külön forrás rögzítve."):
             if x.get("ownership") in {"parent","related"}: extra.append("kapcsolódó szervezeti csatorna")
             if "ingestEvents" in x: extra.append("automatikus import" if x.get("ingestEvents") else "ellenőrzött hivatkozás")
             note=(" · "+" · ".join(extra)) if extra else ""
-        if url: rows.append(f'<li><a href="{esc(url)}" target="_blank" rel="noopener external">{esc(label)} ↗</a>{esc(note)}</li>')
+        if url: rows.append(f'<li><a href="{esc(url)}" target="_blank" rel="noopener external">{esc(label)}</a>{esc(note)}</li>')
     return '<ul class="source-list">'+"".join(rows)+'</ul>' if rows else f'<p>{esc(empty)}</p>'
 
 def text_list(items):
@@ -141,7 +141,7 @@ def main():
                     socials.append((ch.get("label") or ch.get("platform") or "Közösségi oldal",ch.get("url")))
 
             wiki = lookup_organization(encyclopedia, iso, eid).get("wikipedia", [])
-            hero_actions="".join(f'<a class="btn{" primary" if i==0 else ""}" href="{esc(u)}" target="_blank" rel="noopener external">{esc(l)} ↗</a>' for i,(l,u) in enumerate(socials[:6])) + encyclopedia_badge(wiki)
+            hero_actions="".join(f'<a class="btn{" primary" if i==0 else ""}" href="{esc(u)}" target="_blank" rel="noopener external">{esc(l)}</a>' for i,(l,u) in enumerate(socials[:6])) + encyclopedia_badge(wiki)
             contact=[]
             official_contact=public_contact(o, evidence_items)
             email, phone=official_contact.get("email"), official_contact.get("phone")
@@ -149,12 +149,12 @@ def main():
             if phone:contact.append(f'<a href="tel:{esc(phone)}">{esc(phone)}</a>')
             if o.get("address"):contact.append("Cím: "+esc(o.get("address")))
             if o.get("contactName"):contact.append("Kapcsolattartó: "+esc(o.get("contactName")))
-            if o.get("contactUrl"):contact.append(f'<a href="{esc(o.get("contactUrl"))}" target="_blank" rel="noopener external">Kapcsolati oldal ↗</a>')
+            if o.get("contactUrl"):contact.append(f'<a href="{esc(o.get("contactUrl"))}" target="_blank" rel="noopener external">Kapcsolati oldal</a>')
             contact_html="<p>"+"<br>".join(contact)+"</p>" if contact else "<p>Nincs külön nyilvános kapcsolati adat rögzítve.</p>"
             people=verified_public_roles(o.get("people"))
             related_people=public_related_people(encyclopedia, iso, eid, people)
             people_html='<ul class="source-list">'+"".join(
-                f'<li><strong>{esc(x.get("name"))}</strong>{(" — "+esc(x.get("role"))) if x.get("role") else ""}{(f""" <a href="{esc(x.get("sourceUrl"))}" target="_blank" rel="noopener external">Forrás ↗</a>""" if x.get("sourceUrl") else "")}{person_link(encyclopedia, iso, eid, x.get("name"))}</li>'
+                f'<li><strong>{esc(x.get("name"))}</strong>{(" — "+esc(x.get("role"))) if x.get("role") else ""}{(f""" <a href="{esc(x.get("sourceUrl"))}" target="_blank" rel="noopener external">Forrás</a>""" if x.get("sourceUrl") else "")}{person_link(encyclopedia, iso, eid, x.get("name"))}</li>'
                 for x in people if x.get("name")
             )+'</ul>' if people else ""
             if related_people:
@@ -167,7 +167,7 @@ def main():
             milestones=history.get("milestones") or []
             if milestones:
                 history_parts.append('<ul class="source-list">'+"".join(
-                    f'<li><strong>{esc(m.get("date") or m.get("year") or "")}</strong>{(" — "+esc(m.get("title"))) if m.get("title") else ""}{(": "+esc(m.get("description"))) if m.get("description") else ""}{(f""" <a href="{esc(m.get("sourceUrl"))}" target="_blank" rel="noopener external">Forrás ↗</a>""" if m.get("sourceUrl") else "")}</li>'
+                    f'<li><strong>{esc(m.get("date") or m.get("year") or "")}</strong>{(" — "+esc(m.get("title"))) if m.get("title") else ""}{(": "+esc(m.get("description"))) if m.get("description") else ""}{(f""" <a href="{esc(m.get("sourceUrl"))}" target="_blank" rel="noopener external">Forrás</a>""" if m.get("sourceUrl") else "")}</li>'
                     for m in milestones
                 )+'</ul>')
             if not history_parts and o.get("founded"):history_parts.append(f'<p><strong>Alapítás:</strong> {esc(o.get("founded"))}</p>')
@@ -210,13 +210,13 @@ def main():
             related=[e for e in events if event_future(e) and (e.get("organizerId")==eid or e.get("organizationId")==eid)]
             related.sort(key=lambda x:str(x.get("startDate") or x.get("date") or ""))
             events_html='<div class="event-grid">'+"".join(
-                f'<article class="event"><div class="date">{esc(e.get("startDate") or e.get("date") or "")}</div><h3>{esc(e.get("name") or e.get("title"))}</h3><p>{esc(" · ".join(str(x) for x in [e.get("city"),e.get("venue")] if x))}</p><div class="event-links"><a href="../events/{esc(e.get("id"))}.html">DORAPP programoldal →</a>{(f"""<a href="{esc(e.get("sourceUrl"))}" target="_blank" rel="noopener external">Forrás ↗</a>""" if e.get("sourceUrl") else "")}</div></article>'
+                f'<article class="event"><div class="date">{esc(e.get("startDate") or e.get("date") or "")}</div><h3>{esc(e.get("name") or e.get("title"))}</h3><p>{esc(" · ".join(str(x) for x in [e.get("city"),e.get("venue")] if x))}</p><div class="event-links"><a href="../events/{esc(e.get("id"))}.html">DORAPP programoldal →</a>{(f"""<a href="{esc(e.get("sourceUrl"))}" target="_blank" rel="noopener external">Forrás</a>""" if e.get("sourceUrl") else "")}</div></article>'
                 for e in related
             )+'</div>' if related else '<div class="empty">Most nincs olyan közelgő program, amit biztos forrásból ehhez a szervezethez tudunk kötni.</div>'
 
             articles=(article_doc.get("articles") or {}).get(eid,[])
             article_html='<div class="article-grid">'+"".join(
-                f'<a class="article-card" href="{esc(a.get("url"))}" target="_blank" rel="noopener external"><span>{esc(a.get("source") or "Cikk")}</span><strong>{esc(a.get("title") or a.get("url"))}</strong><i>Megnyitás ↗</i></a>'
+                f'<a class="article-card" href="{esc(a.get("url"))}" target="_blank" rel="noopener external"><span>{esc(a.get("source") or "Cikk")}</span><strong>{esc(a.get("title") or a.get("url"))}</strong><i>Megnyitás</i></a>'
                 for a in articles if a.get("url")
             )+'</div>' if articles else '<p>Még nincs külön sajtó- vagy háttéranyag rögzítve.</p>'
 
