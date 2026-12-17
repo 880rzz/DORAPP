@@ -132,15 +132,24 @@ for(const width of widths){
       const heroAsset=compact?"diaspora-hero-atlas-mobile.webp":"diaspora-hero-atlas.webp";
       const masthead=document.querySelector(".discovery-masthead");
       const heroPreloads=[...document.querySelectorAll('link[rel="preload"][as="image"]')].filter(link=>!link.media||matchMedia(link.media).matches);
-      const heroReady=Boolean(masthead&&getComputedStyle(masthead).backgroundImage.includes("/"+heroAsset)&&
+      const heroPaint=compact ? getComputedStyle(document.querySelector(".discovery-hero"),"::before") : getComputedStyle(masthead);
+      const heroReady=Boolean(masthead&&heroPaint.backgroundImage.includes("/"+heroAsset)&&
         heroPreloads.length===1&&new URL(heroPreloads[0].href).pathname.endsWith("/"+heroAsset));
-      return {lines,color,fontStyle,decoration,arrowWidth,arrowMask,internalLinkReadable,heroReady,
+      const search=document.getElementById("discoveryQuery");
+      const searchBox=search.getBoundingClientRect();
+      const opening=document.querySelector(".discovery-opening-logo");
+      const searchHit=document.elementFromPoint(searchBox.x+searchBox.width/2,searchBox.y+searchBox.height/2);
+      const openingUsable=!compact||(!search.disabled&&searchBox.bottom<=innerHeight&&searchHit===search&&
+        heroPaint.pointerEvents==="none"&&getComputedStyle(opening).display!=="none");
+      const actionPaint=getComputedStyle(document.querySelector(".discovery-submit")).backgroundImage;
+      const buttonFinished=actionPaint.includes("linear-gradient")&&actionPaint.includes("image/svg+xml");
+      return {lines,color,fontStyle,decoration,arrowWidth,arrowMask,internalLinkReadable,heroReady,openingUsable,buttonFinished,
         linkReadable:color==="rgb(245, 242, 234)" && fontStyle==="italic" && decoration==="none" &&
           arrowWidth>0 && arrowMask.includes("image/svg+xml") && !link.textContent.includes("↗") &&
           !link.querySelector("svg") && internalLinkReadable};
     }) : null;
     const row={width,route,status:response?.status()||0,...audit,homeTypography};
-    if(homeTypography&&(!homeTypography.linkReadable||!homeTypography.heroReady||(width>=1024&&homeTypography.lines!==1)))
+    if(homeTypography&&(!homeTypography.linkReadable||!homeTypography.heroReady||!homeTypography.openingUsable||!homeTypography.buttonFinished||(width>=1024&&homeTypography.lines!==1)))
       report.failures.push({width,route,homeTypography});
     report.pages.push(row);
     if(row.status>=400||!row.designLoaded||!row.atlasTheme||!row.editorialRulesIntact||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.homeLayout))report.failures.push(row);

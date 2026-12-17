@@ -2,7 +2,7 @@
 from html import escape
 
 # Cache key shared by the DÖR navigation JavaScript and editorial CSS.
-COUNTRY_MENU_VERSION = "atlas-20261205-1-footer-20261217"
+COUNTRY_MENU_VERSION = "atlas-20261205-1-mobile-opening-20261217"
 LOCAL_LINKS = (
     ("terkep", "Térkép", '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>'),
     ("kereso", "Kereső", '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>'),

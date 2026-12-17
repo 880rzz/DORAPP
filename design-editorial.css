@@ -585,3 +585,28 @@ main :is(.discovery-results-title,#communityTitle)::after {
     }
   }
 }
+
+
+/* Finish existing controls with their own base hue; leave text actions and inputs alone. */
+@media (forced-colors:none) {
+  :root {
+    --atlas-control-contour:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 44'%3E%3Cpath d='M34 44C55 42 39 5 90 4M42 44C63 41 48 13 90 12M53 44C72 40 60 21 90 21M65 44C80 39 74 31 90 30' fill='none' stroke='%23775838' stroke-opacity='.20' stroke-width='1'/%3E%3C/svg%3E");
+    --atlas-control-on-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 44'%3E%3Cpath d='M34 44C55 42 39 5 90 4M42 44C63 41 48 13 90 12M53 44C72 40 60 21 90 21M65 44C80 39 74 31 90 30' fill='none' stroke='%23f3e8cc' stroke-opacity='.31' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  body :is(main,#content,#main,#tartalom,header,footer,.dor-quick-actions,dialog,.consent-banner)
+    :is(button,.btn,.whatsapp-fab,.submission-trigger,.submission-options a,.dor-mode-nav a,.dor-mail-fallback):not(:where(
+      .text-btn,.consent-settings,[disabled],.autocomplete-option,[role=option],.site-guide-dismiss
+    )) {
+      --atlas-button-art:var(--atlas-control-contour);
+      --atlas-button-wash:linear-gradient(115deg,rgb(255 255 255 / .30),rgb(100 130 106 / .07) 68%,rgb(156 128 87 / .10));
+      background-image:var(--atlas-button-art),var(--atlas-button-wash);
+      background-position:right bottom,center;
+      background-size:min(80%,74px) auto,cover;
+      background-repeat:no-repeat;
+  }
+  body :is(main,#content,#main,#tartalom,header,footer,.dor-quick-actions,dialog,.consent-banner)
+    :is(.btn.primary,button[aria-pressed="true"],button[type=submit],.submission-trigger,.whatsapp-fab,.dor-mail-fallback):not([disabled]) {
+      --atlas-button-art:var(--atlas-control-on-dark);
+      --atlas-button-wash:linear-gradient(115deg,rgb(255 255 255 / .10),transparent 63%,rgb(0 0 0 / .14));
+  }
+}
