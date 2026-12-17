@@ -139,7 +139,7 @@ try {
         assert.equal(await shape.getAttribute("data-coverage-status"),status);
         assert.equal(await shape.getAttribute("aria-label"),await shape.locator(":scope > title").textContent());
         assert.ok((await shape.getAttribute("aria-label")).includes(text[status]));
-        const featured = iso === "at";
+        const featured = ["at","nl","us"].includes(iso);
         const mapColor = featured ? colors.reviewed : colors[status];
         assert.equal(await shape.getAttribute("data-map-featured"),featured ? "true" : null);
         if(featured) assert.match(await shape.getAttribute("aria-label"),/Kutatás alatt.*Bemutatópélda/);
@@ -155,7 +155,12 @@ try {
     await check(width,"Zero state is dated; published record and technical evidence failures do not imply zero",async()=>{
       assert.match(await selectors(p,"fr")[0].textContent(),/2026-12-01/);
       assert.match(await selectors(p,"za")[0].textContent(),/Kutatás alatt/);
-      assert.match(await selectors(p,"nl")[0].textContent(),/Kutatás alatt/);
+      for(const iso of ["at","nl","us"]){
+        const [row,shape] = selectors(p,iso);
+        assert.match(await row.textContent(),/Kutatás alatt/);
+        assert.match(await shape.getAttribute("aria-label"),/Kutatás alatt.*Bemutatópélda/);
+        assert.equal(await shape.getAttribute("data-map-featured"),"true");
+      }
     });
     await check(width,"Filter projects same state to all countries and interactive map; reset restores all",async()=>{
       const filter=p.locator("#worldCoverageFilter");
@@ -239,7 +244,7 @@ try {
       });
       assert.deepEqual(colorsAndStates,["in-progress","reviewed","reviewed"].map(status => [status,colors.reviewed]));
       await ordinary.locator(".atlas-legend-details > summary").click();
-      assert.match(await ordinary.locator(".world-legend-note").textContent(),/Ausztria.*bemutatópélda.*kutatás még tart/);
+      assert.match(await ordinary.locator(".world-legend-note").textContent(),/Ausztria, Hollandia és az Egyesült Államok.*nem hitelesítési jelölés.*kutatása még tart/);
     });
     await check(width,"Physical pointer click selects an actual visible SVG area",async()=>{
       await ordinary.locator("#worldCoverageFilter:enabled").waitFor();
