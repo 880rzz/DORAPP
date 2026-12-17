@@ -1,0 +1,64 @@
+const {chromium,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.DORAPP_CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
+ try{
+ for(const options of [devices["iPhone 13"],{viewport:{width:1440,height:950}}]){
+ const p=await b.newPage(options);
+ await p.clock.setFixedTime(new Date('2026-12-17T06:00:00Z'));
+ const errors=[],posts=[]; p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(r.method()==='POST')posts.push(r.url())});
+ await p.addInitScript(()=>localStorage.setItem('dorapp_analytics_consent','denied'));
+ const root=process.env.DORAPP_TEST_BASE||'http://127.0.0.1:4173';
+ function field(id){return p.locator('#'+id+'[data-dor-typeahead]')}
+ const choice=(el,text)=>p.locator('[id="'+el+'"]').filter({hasText:text});
+ async function opt(id,text){const key=await field(id).getAttribute('aria-controls');const match=choice(key,text).getByRole('option',{name:text,exact:true});await match.waitFor({timeout:8000});return match;}
+ await p.goto(root+'/');
+ await field('discoveryQuery').pressSequentially('Holl',{delay:40});
+ const n=await opt('discoveryQuery','Hollandia');
+ assert.equal(await field('discoveryQuery').getAttribute('aria-expanded'),'true');
+ if(options.isMobile)await n.tap();else {await field('discoveryQuery').press('ArrowDown');await field('discoveryQuery').press('Enter');}
+ assert.equal(await field('discoveryQuery').inputValue(),'Hollandia');
+ await p.waitForFunction(()=>document.querySelector('#discoveryStatus').textContent.includes('adatlap'));
+ assert.equal(await field('discoveryQuery').getAttribute('aria-expanded'),'false');
+ for(const [path,id,text,expected] of [
+  ['/?country=at','discoveryCity','Becs','Wien'],['/#directoryBrowse','organizationSearch','Becsi Magyar','Bécsi Magyar Iskola'],
+  ['/#calendarBrowse','globalCalendarSearch','Arias','Arias & Cheers Celebration'],
+  ['/countries/at/','countryQuery','Becsi Magyar','Bécsi Magyar Iskola'],
+  ['/wikipedia/','wikiQuery','Anna P','Anna Porter']]){
+  await p.goto(root+path);await field(id).fill(text);await opt(id,expected);
+  await field(id).press('Escape');assert.equal(await field(id).getAttribute('aria-expanded'),'false');
+ }
+ await p.goto(root+'/#directoryBrowse');
+ await field('organizationSearch').fill('Becsi Magyar');
+ await opt('organizationSearch','Bécsi Magyar Iskola');
+ // A visible list must not block adjacent controls on touch or desktop.
+ await p.locator('#organizationReset').click();
+ assert.equal(await field('organizationSearch').inputValue(),'');
+ await field('organizationSearch').waitFor();
+ await p.goto(root+'/bekuldes/?kind=existing');
+ await field('country-suggest').fill('ausz');
+ await (await opt('country-suggest','Ausztria')).click();
+ assert.equal(await p.locator('#country').inputValue(),'at');
+ await field('orgCity-suggest').fill('becs');
+ await (await opt('orgCity-suggest','Wien')).click();
+ await field('organization-suggest').fill('becsi magyar isk');
+ await (await opt('organization-suggest','Bécsi Magyar Iskola')).click();
+ assert.match(await p.locator('#organization').inputValue(),/becsi-magyar-iskola/);
+ await p.locator('#details').fill('Teszt. Ne küldd és ne tedd közzé.');
+ await p.locator('#submitRequest').click();
+ await p.getByRole('heading',{name:'A levél elkészült, még nincs elküldve'}).waitFor();
+ assert.match(await p.locator('#dor-draft-body').inputValue(),/Bécsi Magyar Iskola/);
+ await p.goto(root+'/bekuldes/?kind=new');
+ await field('country-suggest').fill('holl');
+ await (await opt('country-suggest','Hollandia')).click();
+ await field('newCity').fill('ams');
+ await (await opt('newCity','Amsterdam')).click();
+ assert.equal(await field('newCity').inputValue(),'Amsterdam');
+ await field('newCity').fill('Újváros ami nincs a listában');
+ assert.equal(await field('newCity').inputValue(),'Újváros ami nincs a listában');
+ assert.equal(await p.locator('#newName').getAttribute('data-dor-typeahead'),null);
+ assert.deepEqual(posts,[]);assert.deepEqual(errors,[]);
+ console.log('PASS',options.isMobile?'mobile-touch':'desktop-keyboard');await p.close();
+ }
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exit(1)});

@@ -125,6 +125,7 @@ jobs:
           python -m http.server 4173 > /tmp/dorapp-http.log 2>&1 &
           node scripts/audit_responsive_ui.mjs
           node scripts/audit_editorial_surfaces.mjs
+          node scripts/audit_typeahead.cjs
       - name: Audit search fields and cross-record browser behavior
         run: node scripts/audit_search_relations.mjs
       - name: Audit world map coverage

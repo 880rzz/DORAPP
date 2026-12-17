@@ -238,6 +238,17 @@ function setup(){
     status.textContent=pieces.join(" · ");
     show();
   }
+  void import("./autocomplete.mjs?v=2").then(({attachSuggestions})=>{
+    const inScope=row=>!country.value||row.country===country.value;
+    const validRow=row=>inScope(row)&&(row.type!=="program"||upcomingEvent(row));
+    attachSuggestions(query,async()=>{
+      const rows=(await getIndex()).filter(validRow);
+      return rows.flatMap(row=>[row.label,row.city,...(row.categories||[])]);
+    },{aliases:label=>label==="Wien"?["Bécs","Vienna"]:label==="Amerikai Egyesült Államok"?["USA","Amerika"]:[]});
+    attachSuggestions(city,async()=>(await getIndex()).filter(inScope).map(row=>row.city),{
+      aliases:label=>label==="Wien"?["Bécs","Vienna"]:[]
+    });
+  }).catch(()=>{});
   form.addEventListener("submit",event=>{event.preventDefault();void search();});
   for(const field of [query,city])field.addEventListener("input",()=>{
     ++session;clearTimeout(timer);timer=setTimeout(search,220);

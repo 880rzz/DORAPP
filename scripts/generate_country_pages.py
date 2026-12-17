@@ -509,7 +509,7 @@ for country in registry.get("countries",[]):
     if iso == "us":
         country_css_version = country_js_version = "20261217-us-atlas-1"
     country_css_version += "-audit-20261217"
-    country_js_version += "-audit-20261217"
+    country_js_version += "-suggestions-20261217"
     directory_label = "nyilvántartott közösségi és intézményi adatlap" if iso in MAP_FIRST_COUNTRIES else "ellenőrzött szervezet"
     education_label = "oktatási lehetőség" if iso in MAP_FIRST_COUNTRIES else "oktatási rekord"
     research_label = "Országos áttekintés készült; a címtár folyamatosan bővül" if iso == "at" and status == "reviewed" else esc(status)

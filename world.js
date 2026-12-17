@@ -568,6 +568,13 @@ function renderGlobalCalendar(){
 }
 
 function bindCalendar(){
+  void import("./autocomplete.mjs?v=2").then(({attachSuggestions})=>
+    attachSuggestions($("#globalCalendarSearch"),async()=>{
+      await ensureCalendar();
+      const iso=$("#globalCalendarCountry")?.value;
+      return (globalEvents.events||[]).filter(row=>(!iso||row.country===iso)&&eventTime.upcomingEvent(row))
+        .flatMap(row=>[row.name,row.city,row.venue,row.organizer,...(row.categories||[])]);
+    })).catch(()=>{});
   $("#globalCalendarCountry")?.addEventListener("change",()=>{void ensureCalendar().then(()=>{if(calendarPromise)renderGlobalCalendar();});});
   $("#globalCalendarSearch")?.addEventListener("input",()=>{void ensureCalendar().then(()=>{if(calendarPromise)renderGlobalCalendar();});});
 }
@@ -629,6 +636,13 @@ function renderOrganizations(resetLimit = false){
 }
 
 function bindOrganizationDirectory(){
+  void import("./autocomplete.mjs?v=2").then(({attachSuggestions})=>
+    attachSuggestions($("#organizationSearch"),async()=>{
+      await ensureSearchIndex();
+      const iso=$("#organizationCountry")?.value,type=$("#organizationType")?.value;
+      return organizationItems().filter(row=>(!iso||row.country===iso)&&(!type||organizationType(row)===type))
+        .flatMap(row=>[row.label,row.city,...(row.categories||[])]);
+    })).catch(()=>{});
   $("#organizationCountry")?.addEventListener("change",()=>renderOrganizations(true));
   $("#organizationType")?.addEventListener("change",()=>renderOrganizations(true));
   $("#organizationSearch")?.addEventListener("input",()=>renderOrganizations(true));
