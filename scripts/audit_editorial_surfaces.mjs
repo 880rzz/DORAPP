@@ -205,6 +205,44 @@ try {
       colors.forEach((color, i) => assert.equal(color, i % 2 ? contextColor : reading, route + ": chapter " + i));
     }
   }
+  // Check visible paint, not merely the presence of the stylesheet.
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [route, panel, subheading] of [
+      ["/index.html", ".community-band", "#communityTitle"],
+      ["/countries/at/", "main > #kozossegek", "main > #kozossegek h2"],
+      ["/countries/nl/", "main > #oktatas", "main > #oktatas h2"],
+      ["/countries/us/", "main > #programok", "main > #programok h2"],
+      ["/countries/us/education/arany-janos-hungarian-school-new-york.html", "main > .section", "main > .section h2"],
+      ["/fejlesztesi-terv.html", "main > .section", "main > .section h2"],
+      ["/bekuldes/", ".dor-submit-sheet", ".dor-submit-sheet h2"],
+    ]) {
+      const response = await page.goto(base + route, { waitUntil: "domcontentloaded" });
+      assert.equal(response.status(), 200, route);
+      const paint = loc => loc.first().evaluate(node => ({
+        layers: getComputedStyle(node).backgroundImage,
+        fill: getComputedStyle(node).webkitTextFillColor,
+      }));
+      for (const heading of [page.locator("main h1"), page.locator(subheading)]) {
+        const { layers, fill } = await paint(heading);
+        assert.match(layers, /linear-gradient/, route + ": heading has a gradient");
+        assert.equal(fill, "rgba(0, 0, 0, 0)", route + ": gradient paints the letterforms");
+      }
+      const { layers } = await paint(page.locator(panel));
+      assert.match(layers, /atlas-contours\.svg/, route + ": contour artwork");
+      assert.match(layers, /linear-gradient/, route + ": gradient panel");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
+        route + ": no layout expansion at " + width);
+    }
+  }
+  await page.emulateMedia({ forcedColors: "active" });
+  try {
+    await page.goto(base + "/forrasok.html", { waitUntil: "domcontentloaded" });
+    assert.notEqual(await page.locator("main h1").evaluate(node => getComputedStyle(node).webkitTextFillColor),
+      "rgba(0, 0, 0, 0)", "high contrast mode keeps a solid readable title");
+  } finally {
+    await page.emulateMedia({ forcedColors: "none" });
+  }
   const fallback = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   try {
     const noScript = await fallback.newPage();

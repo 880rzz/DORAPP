@@ -500,31 +500,48 @@ main :is(.discovery-results-title,#communityTitle)::after {
   .navrow:has(.site-guide-toggle) { gap:8px; }
 }
 
-/* Quiet atlas contours: present at the edge, never a repeated texture behind text. */
+/* Shared atlas finishes: subtle contour work sits at the edge, off the copy. */
 :root {
   --atlas-contours:url("/assets/atlas-contours.svg");
-  --atlas-title-wash:linear-gradient(112deg,#183F35 12%,#2C5142 56%,#615232 100%);
+  --atlas-title-wash:linear-gradient(112deg,#183F35 3%,#2C5142 46%,#73562d 100%);
+  --atlas-light-wash:linear-gradient(116deg,#f9faf3 2%,#ebf2e7 56%,#e0ebe0 100%);
+  --atlas-dark-wash:linear-gradient(118deg,#173b32 0%,#245244 57%,#355d4d 100%);
+  --atlas-title-on-dark:linear-gradient(112deg,#fff9ec 0%,#f0e7ce 55%,#e3ce9c 100%);
 }
 @media (forced-colors:none) {
-  main > .hero, main > section:is(.section,.global-organizations-section,.global-calendar-section):not(.directory-search,[hidden]),
-  main > section.section:nth-child(even of section.section:not(.directory-search,[hidden])),
+  main > .hero, main > section:is(.section,.global-organizations-section,.global-calendar-section):not([hidden]),
   body[data-country] main > :is(#terkep,#kozossegek,#oktatas,#programok) {
-    background-image:var(--atlas-contours),linear-gradient(112deg,rgb(255 254 248 / .22),rgb(119 151 134 / .07));
+    background-image:var(--atlas-contours),linear-gradient(112deg,rgb(255 254 248 / .34),rgb(119 151 134 / .10));
     background-position:right top,center;
     background-repeat:no-repeat;
     background-size:min(54%,520px) auto,cover;
   }
+  main > section.muted:not([hidden]), main :is(.hero-note,.reference-note,.country-map-board) {
+    background-image:var(--atlas-contours),var(--atlas-light-wash);
+    background-position:right top,center;
+    background-repeat:no-repeat;
+    background-size:min(66%,430px) auto,cover;
+  }
+  main :is(.choice-card.primary-choice,.community-band) {
+    background-image:var(--atlas-contours),var(--atlas-dark-wash);
+    background-position:right bottom,center;
+    background-repeat:no-repeat;
+    background-size:min(78%,740px) auto,cover;
+  }
   :root {
-    --atlas-card-paper:var(--atlas-contours) right top / min(44%,190px) auto no-repeat,linear-gradient(152deg,#fffefa 8%,#f6f7ef 100%);
-    --atlas-card-program:var(--atlas-contours) right top / min(44%,190px) auto no-repeat,linear-gradient(152deg,#fffdf7 12%,#f4f1e7 100%);
+    --atlas-card-paper:var(--atlas-contours) right top / min(55%,220px) auto no-repeat,linear-gradient(152deg,#fffefa 8%,#edf3e9 100%);
+    --atlas-card-program:var(--atlas-contours) right top / min(50%,200px) auto no-repeat,linear-gradient(152deg,#fffdf7 12%,#f4f1e7 100%);
   }
   @supports ((background-clip:text) or (-webkit-background-clip:text)) {
-    main :is(.hero h1,.world-intro h1,.section-head h2,.trust-grid h2,.global-organization-head h2,.global-calendar-head h2):not(:has(a,button)) {
+    main :is(h1,h2):not(:has(a,button)) {
       background-image:var(--atlas-title-wash);
       background-clip:text;
       -webkit-background-clip:text;
       color:transparent;
       -webkit-text-fill-color:transparent;
+    }
+    main :is(.community-band,.choice-card.primary-choice) :is(h1,h2):not(:has(a,button)) {
+      background-image:var(--atlas-title-on-dark);
     }
   }
 }
