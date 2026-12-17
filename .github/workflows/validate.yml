@@ -127,6 +127,7 @@ jobs:
           node scripts/audit_editorial_surfaces.mjs
           node scripts/audit_typeahead.cjs
           node scripts/audit_event_month.cjs
+          node scripts/audit_heading_motion.cjs
       - name: Audit search fields and cross-record browser behavior
         run: node scripts/audit_search_relations.mjs
       - name: Audit world map coverage
