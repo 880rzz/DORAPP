@@ -215,7 +215,7 @@ function dorPickerClient_(data) {
     const subject='DÖR – '+modes[kind].title;
     const body=['Jó napot kívánok!','',...fieldLines(row,values),''].join('\r\n');
     draftBody.value=body;
-    $('dor-open-draft').href='mailto:marketing@kozpontiszovetseg.at?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    $('dor-open-draft').href='mailto:dor@ukkv.at?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     $('dor-draft-status').textContent='';
     draft.hidden=false;
     $('dor-draft-heading').focus();

@@ -180,7 +180,7 @@ jobs:
           require_marker index.html 'href="/impresszum.html#adatvedelem"'
           require_marker impresszum.html 'mailto:iroda@kozpontiszovetseg.at'
           require_marker impresszum.html '079797621'
-          require_marker impresszum.html 'mailto:marketing@kozpontiszovetseg.at'
+          require_marker impresszum.html 'mailto:dor@ukkv.at'
           require_marker impresszum.html 'id="adatvedelem"'
           for page in country-at.html forrasok.html adatminoseg.html; do
             require_marker "$page" 'design-editorial.css?v='

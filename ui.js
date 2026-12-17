@@ -275,7 +275,7 @@
     footer.replaceChildren(grid);
   }
 
-  const SUBMISSION_ADDRESS = "marketing@kozpontiszovetseg.at";
+  const SUBMISSION_ADDRESS = "dor@ukkv.at";
 
   function initSubmissionMenu(rail){
     const choices = [

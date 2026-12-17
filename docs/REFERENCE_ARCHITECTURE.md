@@ -69,7 +69,7 @@ Machine entry points: `/llms.txt`, `/ai.txt`, `/ai-entry.json`, `/entity.jsonld`
 
 The required footer attribution is: “A Bécsi Magyar Iskola – Be Smart Kids Club csapata hozta létre.”
 
-Official project contact: `marketing@kozpontiszovetseg.at`.
+Official project contact: `dor@ukkv.at`.
 
 The canonical Bécsi Magyar Iskola record is a child institution of `kozponti-szovetseg`, with public contact and leadership data supported by the official BMI contact page.
 
