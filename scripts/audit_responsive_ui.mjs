@@ -118,17 +118,26 @@ for(const width of widths){
       range.selectNodeContents(heading);
       const lines=new Set([...range.getClientRects()].filter(r=>r.width>0).map(r=>Math.round(r.top))).size;
       const link=document.querySelector('.community-band p a[href*="programvalaszto"]');
-      const linkStyle=getComputedStyle(link), arrow=link.querySelector('svg[aria-hidden="true"]');
+      const linkStyle=getComputedStyle(link), arrow=getComputedStyle(link,"::after");
       const color=linkStyle.color, fontStyle=linkStyle.fontStyle, decoration=linkStyle.textDecorationLine;
-      const arrowWidth=arrow?.getBoundingClientRect().width || 0;
+      const arrowWidth=parseFloat(arrow.width)||0;
+      const arrowMask=arrow.maskImage||arrow.webkitMaskImage;
+      const internal=document.querySelector('.discovery-other a[href="wikipedia/"]');
+      const frame=getComputedStyle(internal,"::before");
+      const internalLinkReadable=getComputedStyle(internal).textDecorationLine==="none"&&
+        frame.borderTopWidth==="0px"&&parseFloat(frame.borderBottomWidth)>0&&
+        parseFloat(frame.borderBottomLeftRadius)>0&&parseFloat(frame.borderBottomRightRadius)>0&&
+        getComputedStyle(internal,"::after").content==="none";
       const compact=matchMedia("(max-width:760px)").matches;
       const heroAsset=compact?"diaspora-hero-atlas-mobile.webp":"diaspora-hero-atlas.webp";
       const masthead=document.querySelector(".discovery-masthead");
       const heroPreloads=[...document.querySelectorAll('link[rel="preload"][as="image"]')].filter(link=>!link.media||matchMedia(link.media).matches);
       const heroReady=Boolean(masthead&&getComputedStyle(masthead).backgroundImage.includes("/"+heroAsset)&&
         heroPreloads.length===1&&new URL(heroPreloads[0].href).pathname.endsWith("/"+heroAsset));
-      return {lines,color,fontStyle,decoration,arrowWidth,heroReady, linkReadable:color==="rgb(245, 242, 234)" &&
-        fontStyle==="italic" && decoration.includes("underline") && arrowWidth>0};
+      return {lines,color,fontStyle,decoration,arrowWidth,arrowMask,internalLinkReadable,heroReady,
+        linkReadable:color==="rgb(245, 242, 234)" && fontStyle==="italic" && decoration==="none" &&
+          arrowWidth>0 && arrowMask.includes("image/svg+xml") && !link.textContent.includes("↗") &&
+          !link.querySelector("svg") && internalLinkReadable};
     }) : null;
     const row={width,route,status:response?.status()||0,...audit,homeTypography};
     if(homeTypography&&(!homeTypography.linkReadable||!homeTypography.heroReady||(width>=1024&&homeTypography.lines!==1)))

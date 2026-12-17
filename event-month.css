@@ -1,0 +1,20 @@
+.event-month[hidden],.event-month-panel[hidden]{display:none}
+.event-month{margin:0 0 16px}
+.event-month-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--input-line,var(--line));border-radius:8px;background:var(--bg,#fff)}
+.event-month button{font:inherit;line-height:1.2;color:var(--atlas-ink,var(--text,#222));cursor:pointer}
+.event-month button:focus-visible{outline:2px solid var(--accent,#7b1d24);outline-offset:2px}
+.event-month-switch button{min-height:44px;border:0;border-radius:5px;padding:8px 14px;background:transparent;font-size:.88rem;font-weight:650}
+.event-month-switch button[aria-pressed=true],button.event-month-day[aria-pressed=true]{background:var(--accent,#7b1d24);color:var(--bg,#fff)}
+.event-month-switch button[aria-pressed=false]:hover,.event-month-nav button:not(:disabled):hover{background:var(--soft,#f5f5f7)}
+.event-month-panel{max-width:37rem;margin-top:12px;padding:clamp(6px,2vw,16px);border:1px solid var(--line,#ddd);border-radius:12px;background:var(--panel,var(--bg,#fff))}
+.event-month-nav{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;align-items:center;margin-bottom:8px}
+.event-month-nav button{min-height:44px;padding:0;border:1px solid var(--line,#ddd);border-radius:8px;background:transparent;font-size:1.45rem}
+.event-month-nav button:disabled{opacity:.42;cursor:default}
+.event-month-caption{margin:0;text-align:center;font-weight:700}
+.event-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.event-month-weekday{padding:0 0 4px;color:var(--muted,#555);font-size:.75rem}
+.event-month-day{position:relative;display:grid;place-items:center;min-height:44px;padding:0;border:1px solid transparent;border-radius:8px;color:var(--muted,#555);font-size:.875rem;line-height:1}
+button.event-month-day{border-color:var(--line,#ddd);background:var(--soft,#f5f5f7);font-size:.875rem;font-weight:700}
+button.event-month-day:hover{border-color:var(--accent,#7b1d24)}
+.event-month-dot{position:absolute;inset:auto auto 4px 50%;width:4px;height:4px;border-radius:50%;background:currentColor;transform:translateX(-50%)}
+.event-month-summary{margin:10px 0 2px;color:var(--muted,#555);font-size:.88rem;line-height:1.45}

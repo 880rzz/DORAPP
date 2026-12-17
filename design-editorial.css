@@ -31,37 +31,41 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:var(--atla
 h1,h2,h3,h4 { font-family:inherit; letter-spacing:-.014em; color:var(--atlas-ink); word-break:normal; overflow-wrap:break-word; hyphens:none }
 h1,h2 { font-family:var(--atlas-serif); font-weight:400; color:var(--atlas-ink); line-height:1.24 }
 :where(a,button,summary,input,select,textarea):focus-visible { outline:2px solid var(--accent); outline-offset:3px }
-/* Text links use the atlas palette, including when visited. Navigation and
-   action buttons keep their own labels and existing interaction treatments. */
+/* Reading links keep a recognizable shape without relying on color or script.
+   Existing navigation, cards and controls keep their own affordances. */
 :where(a:any-link) { color:var(--atlas-link) }
-:is(main,footer) :is(p,li) a:any-link:not(:where(.btn,.text-btn,.community-prose-link,[role=button])),
-.discovery-quicklinks a:any-link,
-.discovery-other a:any-link,
-.footer-grid a:any-link {
-  font-style:italic; text-decoration:underline; text-underline-offset:.2em;
+:is(main,footer) a:any-link:not(:where(.brand,.btn,.text-btn,.article-card,.directory-result-card,.world-country-list *,[role=button],[role=tab],[aria-controls],[download],.membership,.community-links *,a:has(img,svg))):is(:not([href*=":"]):not([href^="//"]),[href^="/"]:not([href^="//"]),[href^="./"],[href^="../"],[href^="#"],[href^="?"]),
+:is(main,footer) a:any-link:not(:where(.brand,.btn,.text-btn,.article-card,.directory-result-card,.world-country-list *,[role=button],[role=tab],[aria-controls],[download],.membership,.community-links *,a:has(img,svg))):is(
+  [href^="https://www.diaszporaterkep.hu/" i],[href^="https://diaszporaterkep.hu/" i],
+  [href^="http://www.diaszporaterkep.hu/" i],[href^="http://diaszporaterkep.hu/" i],
+  [href^="//www.diaszporaterkep.hu/" i],[href^="//diaszporaterkep.hu/" i],
+  [href="https://www.diaszporaterkep.hu" i],[href="https://diaszporaterkep.hu" i],
+  [href="http://www.diaszporaterkep.hu" i],[href="http://diaszporaterkep.hu" i],
+  [href="//www.diaszporaterkep.hu" i],[href="//diaszporaterkep.hu" i]
+) {
+  position:relative;
+  text-decoration:none;
+  font-weight:550;
+  --atlas-link-frame:currentColor;
+  /* Open along the top; only the lower corners and base are inked. */
+  &::before {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    inset-inline:0;
+    inset-block-end:-.10em;
+    block-size:.34em;
+    border:1px solid var(--atlas-link-frame);
+    border-block-start:0;
+    border-radius:0 0 .30em .30em;
+    opacity:.72;
+  }
+  &:is(:hover,:focus-visible)::before { opacity:1 }
+  @media (forced-colors:active) { &::before { border-color:LinkText; opacity:1 } }
 }
-:is(main,footer) :is(p,li) a:any-link:not(:where(.btn,.text-btn,.community-prose-link,[role=button]))::after,
-.discovery-quicklinks a:any-link::after,
-.discovery-other a:any-link::after,
-.footer-grid a:any-link::after {
-  content:""; display:inline-block; inline-size:.78em; block-size:.78em; flex:none;
-  margin-inline-start:.34em; vertical-align:-.05em; background:currentColor;
-  -webkit-mask:var(--atlas-link-arrow) center / contain no-repeat;
-  mask:var(--atlas-link-arrow) center / contain no-repeat;
-}
-:root {
-  --atlas-link-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10m-4-4 4 4-4 4'/%3E%3C/svg%3E");
-}
-.community-band p a:any-link { color:var(--bg); text-decoration-color:#D9C49C }
+.community-band p a:any-link { color:var(--bg) }
 .community-band p a:hover { color:#F1DEB6 }
 .community-band p a:focus-visible { outline-color:var(--bg) }
-@media (forced-colors:active) {
-  :is(main,footer) :is(p,li) a:any-link::after,
-  :is(.discovery-quicklinks,.discovery-other,.footer-grid) a:any-link::after {
-    background:LinkText; forced-color-adjust:none;
-  }
-}
-main a:not(.btn) { text-underline-offset:.18em }
 .topbar { background:var(--bg); border-bottom:1px solid var(--line); backdrop-filter:none }
 .navrow { height:var(--header-height); gap:16px }
 .brand { gap:12px; min-width:0; white-space:nowrap; color:var(--atlas-ink); font-weight:650 }
@@ -394,24 +398,32 @@ main :is(.article-card,.directory-result,.global-event-card):focus-within {
   }
 }
 
-/* Web destinations have italic link text and a real vector arrow; internal actions stay unchanged. */
-:is(main,footer) a:is(.atlas-external-text,[rel~="external"][href^="http"]):not(.whatsapp-fab):not(.brand):not(:has(img,svg)) {
+/* Off-site text links get one decorative diagonal vector, even without JS. */
+:is(main,footer) a:is([href^="https://" i],[href^="http://" i],[href^="//"]):not(:where(
+  [href^="https://www.diaszporaterkep.hu/" i],[href^="https://diaszporaterkep.hu/" i],
+  [href^="http://www.diaszporaterkep.hu/" i],[href^="http://diaszporaterkep.hu/" i],
+  [href^="//www.diaszporaterkep.hu/" i],[href^="//diaszporaterkep.hu/" i],
+  [href="https://www.diaszporaterkep.hu" i],[href="https://diaszporaterkep.hu" i],
+  [href="http://www.diaszporaterkep.hu" i],[href="http://diaszporaterkep.hu" i],
+  [href="//www.diaszporaterkep.hu" i],[href="//diaszporaterkep.hu" i],
+  .brand,.whatsapp-fab,[role=button],[role=tab],[aria-controls],[download],.membership,.article-card,a:has(img,svg)
+)) {
   font-style:italic;
   text-decoration:none;
-}
-:is(main,footer) a:is(.atlas-external-text,[rel~="external"][href^="http"]):not(.whatsapp-fab):not(.brand):not(:has(img,svg)):is(:hover,:focus-visible) {
-  text-decoration:none;
-}
-:is(main,footer) a:is(.atlas-external-text,[rel~="external"][href^="http"]):not(.whatsapp-fab):not(.brand):not(:has(img,svg))::after {
-  content:"";
-  display:inline-block;
-  inline-size:.82em;
-  block-size:.82em;
-  flex:0 0 .82em;
-  margin-inline-start:.26em;
-  vertical-align:-.018em;
-  background:currentColor;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M4 12 12 4M6 4h6v6'/%3E%3C/svg%3E") center/contain no-repeat;
+  &::after {
+    --atlas-link-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M4 12 12 4M6 4h6v6'/%3E%3C/svg%3E");
+    content:"";
+    display:inline-block;
+    inline-size:.82em;
+    block-size:.82em;
+    flex:0 0 .82em;
+    margin-inline-start:.26em;
+    vertical-align:-.018em;
+    background:currentColor;
+    -webkit-mask:var(--atlas-link-arrow) center / contain no-repeat;
+    mask:var(--atlas-link-arrow) center / contain no-repeat;
+    @media (forced-colors:active) { background:LinkText; forced-color-adjust:none }
+  }
 }
 main .wiki-results > li {
   border-color:var(--atlas-card-edge);

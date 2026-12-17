@@ -22,7 +22,7 @@ def evidence_rows(items):
     rows=[]
     for item in items or []:
         if not isinstance(item,dict) or not item.get("url"): continue
-        rows.append(f'<li><a href="{esc(item["url"])}" target="_blank" rel="noopener external">{esc(item.get("label") or "Ellenőrző forrás")} ↗</a></li>')
+        rows.append(f'<li><a href="{esc(item["url"])}" target="_blank" rel="noopener external">{esc(item.get("label") or "Ellenőrző forrás")}</a></li>')
     return "".join(rows)
 
 EDUCATION_TYPE_LABELS = {
@@ -115,9 +115,9 @@ def main():
                 evidence.insert(0, {"url":source,"label":"A rekord forrásoldala"})
             actions=[]
             if item.get("website"):
-                actions.append(f'<a class="btn primary" href="{esc(item["website"])}" target="_blank" rel="noopener external">Hivatalos oldal ↗</a>')
+                actions.append(f'<a class="btn primary" href="{esc(item["website"])}" target="_blank" rel="noopener external">Hivatalos oldal</a>')
             elif evidence:
-                actions.append(f'<a class="btn primary" href="{esc(evidence[0]["url"])}" target="_blank" rel="noopener external">Forrásoldal ↗</a>')
+                actions.append(f'<a class="btn primary" href="{esc(evidence[0]["url"])}" target="_blank" rel="noopener external">Forrásoldal</a>')
             operator=""
             if operator_row.get("name"):
                 operator_name=esc(operator_row["name"])

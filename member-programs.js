@@ -19,7 +19,7 @@ for(const root of widgets){
    const title=document.createElement('h3');title.textContent=p.title;
    const details=document.createElement('p');details.textContent='A szervezői hivatkozás elérhető, az esemény dátuma és helyszíne még nincs megerősítve.';
    const links=document.createElement('div');links.className='event-links';
-   const anchor=document.createElement('a');anchor.href=url.href;anchor.target='_blank';anchor.rel='noopener noreferrer';anchor.textContent='Eredeti szervezői forrás ↗';
+   const anchor=document.createElement('a');anchor.href=url.href;anchor.target='_blank';anchor.rel='noopener noreferrer';anchor.textContent='Eredeti szervezői forrás';
    links.append(anchor);article.append(state,title,details,links);grid.append(article);
   }
   if(grid.children.length){root.replaceChildren(grid);section.hidden=false;}

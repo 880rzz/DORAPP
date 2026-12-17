@@ -164,6 +164,26 @@ function setup(){
     }
     if ([...category.options].some(option=>option.value===value)) category.value=value;
   }
+  let eventMonth, eventMonthLoading;
+  function showEvents(rows){
+    const target=byId("discoveryEventsList"), ready=!errors.event;
+    if(ready && !eventMonthLoading) {
+      eventMonthLoading=import("./event-month.mjs?v=1").then(({mountEventMonth})=>{
+        eventMonth=mountEventMonth(target,()=>showEvents(results.events));
+        if(!eventSection.hidden)showEvents(results.events);
+      }).catch(()=>{});
+    }
+    const visibleRows=eventMonth?.select(rows,{available:ready}) || rows;
+    if(eventMonth?.active()) {
+      if(visibleRows.length)renderRows(target,visibleRows,"event",visibleRows.length,()=>{},false);
+      else target.replaceChildren();
+      return;
+    }
+    renderRows(target,rows,"event",counts.event,()=>{
+      const previous=counts.event;counts.event+=pageSize;showEvents(rows);
+      target.querySelectorAll("li a")[previous]?.focus({preventScroll:true});
+    },errors.event);
+  }
   function show(){
     const lane=filters.category.split(":")[0];
     const visible={
@@ -180,6 +200,7 @@ function setup(){
       sections[type].hidden=!visible[type];
       if(!visible[type])continue;
       byId(countId).textContent=errors[type]?"":rows.length+" találat";
+      if(type==="event"){showEvents(rows);continue;}
       renderRows(byId(key), rows, type, counts[type], ()=>{
         const previous=counts[type];counts[type]+=pageSize;show();
         byId(key).querySelectorAll("li a")[previous]?.focus({preventScroll:true});
