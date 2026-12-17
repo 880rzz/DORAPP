@@ -257,7 +257,7 @@
     background-size:min(75%,480px) auto,cover;
   }
   .world-home .community-band {
-    background-image:var(--atlas-contours),linear-gradient(118deg,#173b32,#204b3e);
+    background-image:var(--atlas-contours),var(--atlas-dark-wash);
     background-position:right bottom,center;
     background-repeat:no-repeat;
     background-size:min(78%,740px) auto,cover;
@@ -271,7 +271,7 @@
       -webkit-text-fill-color:transparent;
     }
     .world-home .community-band #communityTitle {
-      background-image:linear-gradient(112deg,#fbf8ee 15%,#f0e7ce 62%,#ddc796 100%);
+      background-image:var(--atlas-title-on-dark);
       background-clip:text;
       -webkit-background-clip:text;
       color:transparent;

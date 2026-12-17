@@ -70,3 +70,16 @@
  .dor-mode-nav a{grid-template-columns:minmax(0,1fr);gap:.3rem}
  .dor-mode-nav small{font-size:.7rem}
 }
+
+/* Editorial surface only: response inputs, disabled states and buttons keep their fills. */
+@media (forced-colors:none) {
+  .dor-submit-main :is(.dor-submit-sheet,.dor-mail-panel) {
+    background-image:var(--atlas-contours),var(--atlas-light-wash);
+    background-repeat:no-repeat;
+    background-position:right top,center;
+    background-size:min(62%,370px) auto,cover;
+  }
+  .dor-submit-main .dor-mail-direct {
+    background-image:var(--atlas-contours),linear-gradient(117deg,#fdfbf4,#eee9da);
+  }
+}
