@@ -1,0 +1,7 @@
+.dor-typeahead{position:relative;display:block;min-width:0;width:100%}
+.dor-typeahead-list:not([hidden]){display:block;position:absolute;z-index:25;inset:auto 0;top:calc(100% + .3rem);box-sizing:border-box;max-height:min(16rem,42vh);overflow-y:auto;overscroll-behavior:contain;border:1px solid #87988c;border-radius:10px;background:#fff;color:#183f35;box-shadow:0 10px 24px #15352b26;text-align:start}
+.dor-typeahead-list[hidden]{display:none!important}
+.dor-typeahead-option{display:flex;align-items:center;min-height:44px;padding:.5rem .76rem;box-sizing:border-box;cursor:pointer;font-size:.95rem;font-weight:550;line-height:1.35;overflow-wrap:anywhere}
+.dor-typeahead-option + .dor-typeahead-option{border-top:1px solid #e1e9e3}
+.dor-typeahead-option:hover,.dor-typeahead-option[aria-selected=true]{background:#e5eee7}
+.dor-typeahead-native{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;clip-path:inset(50%);overflow:hidden}

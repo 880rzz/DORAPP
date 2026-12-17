@@ -140,7 +140,8 @@ function dorPickerClient_(data) {
   status.textContent='A kitölthető űrlap betöltése…';
   const directory=await fetch('/data/global-search-index.json',{credentials:'omit'});
   if(!directory.ok)throw Error('Directory unavailable');
-  const data=DorDirectory.parse(await directory.json());
+  const rawIndex=await directory.json();
+  const data=DorDirectory.parse(rawIndex);
   function modeSettings(useOnline) {
     online=useOnline;
     $('dor-online-email').hidden=!online;
@@ -161,6 +162,23 @@ function dorPickerClient_(data) {
     form.addEventListener('input',()=>{draft.hidden=true;});
     fields.disabled=false;
     form.hidden=false;
+    void import("/autocomplete.mjs?v=1").then(({attachSuggestions,enhancePicker})=>{
+      const localRows=()=>rawIndex.items.filter(row=>row.country===$("country").value);
+      const cities=()=>localRows().map(row=>row.city);
+      const aliases=label=>label==="Wien"?["Bécs","Vienna"]:label==="New York"?["New York City"]:[];
+      ["country","orgCity","organization"].forEach(id=>enhancePicker($(id),{aliases}));
+      ["newCity","eventCity"].forEach(id=>attachSuggestions($(id),cities,{aliases}));
+      let venueRows;
+      attachSuggestions($("eventVenue"),async()=>{
+        const country=$("country").value;
+        if(!country)return [];
+        venueRows||=fetch("/data/global-events.json",{credentials:"omit"})
+          .then(r=>r.ok?r.json():Promise.reject(Error("Program sources unavailable")))
+          .then(json=>Array.isArray(json?.events)?json.events:[])
+          .catch(()=>{venueRows=null;return [];});
+        return (await venueRows).filter(row=>row.country===country).map(row=>row.venue);
+      });
+    }).catch(()=>{});
   }
   function fieldLines(row,values) {
     const out=[];

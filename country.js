@@ -589,6 +589,17 @@
     bindRegionMap();
     bindSubdivisionSvg();
     bindFilters();
+    void import("./autocomplete.mjs?v=1").then(({attachSuggestions})=>{
+      const scope=row=>(!activeRegion||regionOf(row)===activeRegion)&&inCity(row,$("#countryCity")?.value);
+      const records=()=>[...orgs,...education,...events.filter(eventTime.upcomingEvent)].filter(scope);
+      const aliases=label=>iso==="at"&&label==="Wien"?["Bécs","Vienna"]:[];
+      attachSuggestions($("#countryQuery"),()=>records().flatMap(row=>
+        [row.name||row.title,...cityNames(row),...activitiesOf(row)]),{aliases});
+      attachSuggestions($("#countryAddress"),()=>records().flatMap(row=>
+        [row.address,row.venue,...cityNames(row),...(row.serviceLocations||[]).map(place=>place?.address)]),{aliases});
+      attachSuggestions($("#countryContact"),()=>[...orgs,...education].filter(scope)
+        .flatMap(contactFields),{min:3,matchPhone:true});
+    }).catch(()=>{});
     apply();
   }
   requestAnimationFrame(()=>requestAnimationFrame(init));

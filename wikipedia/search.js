@@ -21,6 +21,10 @@
     count.textContent = total + " találat";
     empty.hidden = total !== 0;
   }
+  void import("/autocomplete.mjs?v=1").then(({attachSuggestions})=>
+    attachSuggestions(query,()=>entries.filter(entry=>(!kind.value||entry.dataset.kind===kind.value)&&
+      (!country.value||entry.dataset.countries.split(" ").includes(country.value)))
+      .map(entry=>entry.querySelector("h2, h3")?.textContent?.trim()))).catch(()=>{});
   query.addEventListener("input", filter);
   kind.addEventListener("change", filter);
   country.addEventListener("change", filter);
