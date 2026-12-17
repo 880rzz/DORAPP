@@ -257,7 +257,10 @@ try {
         return b.right <= innerWidth && (!guide?.width || b.right <= guide.left) && (!menu?.width || b.right <= menu.left);
       }), route + ": wordmark does not intersect the navigation controls");
       assert.match(await page.locator('link[rel="icon"]').first().getAttribute("href"),
-        /favicon\.svg\?v=dor-logo-20261217/, route + ": versioned favicon");
+        /favicon\.svg\?v=dor-logo-clean-20261217/, route + ": versioned favicon");
+      const footerLogo=page.locator("footer .footer-name img");
+      assert.equal(await footerLogo.count(),1,route + ": the same logo appears in the footer");
+      assert.match(await footerLogo.getAttribute("src"),/dor-wordmark\.svg\?v=clean-20261217/);
       const nav = page.locator("footer .footer-nav");
       const resources = nav.getByRole("group", { name: "A DÖR-ről", exact: true });
       const legal = nav.getByRole("group", { name: "Jogi információk", exact: true });

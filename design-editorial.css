@@ -78,7 +78,7 @@ main a:any-link:not(:where(.brand,.btn,.text-btn,.article-card,.directory-result
   .topbar .brand::before {
     content:""; display:block; flex:none;
     inline-size:clamp(154px,46vw,215px); block-size:48px;
-    background:url("/assets/dor-wordmark.svg") left center / contain no-repeat;
+    background:url("/assets/dor-wordmark.svg?v=clean-20261217") left center / contain no-repeat;
   }
   .topbar .brand > span:not(.mark) {
     position:absolute; inline-size:1px; block-size:1px; padding:0;
@@ -265,6 +265,7 @@ footer:has(.footer-compact) {
   font-size:clamp(1.13rem,2.1vw,1.55rem); font-weight:550;
   line-height:1.26; letter-spacing:-.012em; max-width:32ch;
 }
+.footer-name img { display:block; inline-size:clamp(170px,46vw,215px); block-size:auto; max-inline-size:100% }
 .footer-nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; min-inline-size:0 }
 .footer-nav:has(.footer-group) {
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.95fr); align-items:start;
