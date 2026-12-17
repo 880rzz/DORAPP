@@ -179,7 +179,7 @@
   .discovery-results-grid { grid-template-columns:minmax(0,1fr) }
   .atlas-discovery { padding-top:22px }
   .atlas-section-head { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:20px }
-  .atlas-section-head h2 { font-size:clamp(1.6rem,5.6vw,2.3rem); max-width:24ch; text-wrap:balance }
+  #atlasTitle { font-size:clamp(1.5rem,5.6vw,2.3rem); max-inline-size:none; text-wrap:wrap }
   .atlas-view-switch { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
   .atlas-view-switch button { min-width:0; min-height:44px }
   .atlas-discovery .atlas-panel { grid-template-columns:minmax(0,1fr); gap:24px }

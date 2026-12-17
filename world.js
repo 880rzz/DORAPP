@@ -275,6 +275,7 @@ function bindWorldMap(){
   const viewport = $("#worldMapViewport");
   if(!obj || !viewport || obj.dataset.dorappBound) return;
   obj.dataset.dorappBound="true";
+  const featuredCountries = new Set((obj.dataset.mapFeaturedCountries || "").split(/\s+/).filter(Boolean));
 
   let scale = 1;
   let x = 0;
@@ -495,8 +496,10 @@ function bindWorldMap(){
       if(!country || processed.has(iso)) return;
       processed.add(iso);
       const status = countryCoverage(country);
-      const presentation = COVERAGE[status];
-      const label = countryLabel(country)+" · "+coverageText(country,status);
+      // Showcase styling does not change the actual research status or filtering.
+      const featured = status === "in-progress" && featuredCountries.has(iso) && hasPublishedRecord(country);
+      const presentation = COVERAGE[featured ? "reviewed" : status];
+      const label = countryLabel(country)+" · "+coverageText(country,status)+(featured ? " · Bemutatópélda" : "");
       paint(el,presentation.fill);
       el.style.stroke = presentation.fill === "#DDDCD5" ? "#9B9B91" : "#F5F2EA";
       el.style.strokeWidth = presentation.fill === "#DDDCD5" ? "1.1" : ".65";
@@ -504,6 +507,7 @@ function bindWorldMap(){
       title.textContent = label;
       el.prepend(title);
       el.dataset.coverageStatus = status;
+      if(featured) el.dataset.mapFeatured = "true";
       el.setAttribute("aria-label",label);
       el.setAttribute("role","link");
       el.style.cursor = "pointer";
