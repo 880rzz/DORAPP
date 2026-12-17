@@ -114,14 +114,14 @@
       "city": "Amstelveen",
       "type": "weekend/community school",
       "founded": "2012",
-      "website": "https://www.amstelveeni-magyariskola.nl/",
+      "website": "https://amstelveeni-magyariskola.nl/",
       "email": "magyarovisuli@gmail.com",
-      "intro": "Amstelveenben működő magyar hétvégi iskola és óvodai közösség, több korcsoporttal, anyanyelvápolással és kulturális programokkal. Az első próbaalkalomra a szokásos alkalmi díj vonatkozik. Beiratkozás esetén ezt beszámítják a bérlet vagy a teljes félév díjába. Az aktuális időpontok és díjak az iskola szülői tájékoztatójában találhatók.",
+      "intro": "Magyar hétvégi iskola és óvodai közösség Amstelveenben. A foglalkozások rendszerint kéthetente szombaton 10:00–12:45 között zajlanak, 9:45-ös gyülekezővel. Az első próbaalkalom díja beiratkozáskor beszámítható. A hivatalos szülői tájékoztató mutatja az aktuális időpontokat, díjakat és a jelentkezést.",
       "verifiedAt": "2026-10-01",
       "evidenceSources": [
         {
           "label": "Amstelveeni Magyar OviSuli – hivatalos oldal",
-          "url": "https://www.amstelveeni-magyariskola.nl/",
+          "url": "https://amstelveeni-magyariskola.nl/",
           "type": "official"
         },
         {
@@ -132,6 +132,11 @@
         {
           "label": "Amstelveeni Magyar OviSuli – jelentkezés és órarend",
           "url": "https://amstelveeni-magyariskola.nl/szuloknek",
+          "type": "official"
+        },
+        {
+          "label": "Amstelveeni Magyar OviSuli – hivatalos helyszín",
+          "url": "https://amstelveeni-magyariskola.nl/jogi",
           "type": "official"
         }
       ],
@@ -159,17 +164,20 @@
         "magyar nyelvi és kulturális foglalkozások"
       ],
       "fieldEvidence": {
-        "intro": [
-          {
-            "url": "https://www.amstelveeni-magyariskola.nl/",
-            "checkedAt": "2026-12-15"
-          },
-          {
-            "url": "https://amstelveeni-magyariskola.nl/szuloknek",
-            "checkedAt": "2026-12-15"
-          }
-        ]
-      }
+        "intro": {
+          "url": "https://amstelveeni-magyariskola.nl/szuloknek",
+          "checkedAt": "2026-12-17"
+        },
+        "website": {
+          "url": "https://amstelveeni-magyariskola.nl/",
+          "checkedAt": "2026-12-17"
+        },
+        "venue": {
+          "url": "https://amstelveeni-magyariskola.nl/jogi",
+          "checkedAt": "2026-12-17"
+        }
+      },
+      "venue": "De Meent ontmoetingscentrum, Orion 3, 1188 AM Amstelveen"
     },
     {
       "id": "eindhoveni-magyar-ovisuli",
