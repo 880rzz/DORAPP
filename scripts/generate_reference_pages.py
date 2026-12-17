@@ -3,6 +3,7 @@ import json, html
 from collections import Counter
 from pathlib import Path
 from country_navigation import COUNTRY_MENU_VERSION
+from profile_emphasis import profile_emphasis
 from event_time import archived, upcoming
 from event_aliases import event_alias_records, write_event_alias_pages
 from profile_evidence import austria_canonical, canonical_mirror_graph
@@ -158,7 +159,7 @@ for e in [*events,*EV.get("archive",[])]:
     if e.get("startDate"): details.append(f'<p><strong>Kezdés:</strong> {esc(e.get("startDate"))}</p>')
     if e.get("endDate"): details.append(f'<p><strong>Vége:</strong> {esc(e.get("endDate"))}</p>')
     if e.get("venue") or e.get("address"): details.append(f'<p><strong>Helyszín:</strong> {esc(" · ".join(x for x in [e.get("venue"),e.get("address")] if x))}</p>')
-    if e.get("description"): details.append(f'<p>{esc(e.get("description"))}</p>')
+    if e.get("description"): details.append(f'<p>{profile_emphasis(e.get("description"), e)}</p>')
     if e.get("performers"): details.append(f'<p><strong>Fellépők / közreműködők:</strong> {esc(", ".join(e.get("performers")))}</p>')
     if e.get("price") is not None: details.append(f'<p><strong>Ár:</strong> {esc(e.get("price"))} {esc(e.get("priceCurrency") or "")}</p>')
     links=[]
