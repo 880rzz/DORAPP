@@ -69,7 +69,7 @@ Machine entry points: `/llms.txt`, `/ai.txt`, `/ai-entry.json`, `/entity.jsonld`
 
 The required footer attribution is: “A Bécsi Magyar Iskola – Be Smart Kids Club csapata hozta létre.”
 
-Official project contact: `dor@ukkv.at`.
+DÖR is a project of Ungarischer Kunst und Kultur Verein • Wien (UKKV Wien), an association in formation. Editorial contact: `dor@ukkv.at`. The current legal and data-protection disclosures are separate, in the imprint.
 
 The canonical Bécsi Magyar Iskola record is a child institution of `kozponti-szovetseg`, with public contact and leadership data supported by the official BMI contact page.
 
