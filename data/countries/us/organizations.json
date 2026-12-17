@@ -496,8 +496,29 @@
           "label": "Diaspora communities today",
           "url": "https://washington.mfa.gov.hu/hu/a-diaszpora-koezoessegek-napjainkban",
           "type": "government"
+        },
+        {
+          "label": "Washingtoni Nagykövetség – hivatalos cím és általános kapcsolat",
+          "url": "https://washington.mfa.gov.hu/hu/consulates",
+          "type": "government"
         }
-      ]
+      ],
+      "address": "3910 Shoemaker Street NW, Washington, DC 20008",
+      "email": "info.was@mfa.gov.hu",
+      "fieldEvidence": {
+        "address": [
+          {
+            "url": "https://washington.mfa.gov.hu/hu/consulates",
+            "checkedAt": "2026-12-17"
+          }
+        ],
+        "email": [
+          {
+            "url": "https://washington.mfa.gov.hu/hu/consulates",
+            "checkedAt": "2026-12-17"
+          }
+        ]
+      }
     },
     {
       "id": "hungarian-society-of-massachusetts",
@@ -763,7 +784,7 @@
       "email": "museum@clevelandhungarianmuseum.org",
       "phone": "+1 216-523-3900",
       "address": "1301 East 9th Street, Cleveland, OH 44114",
-      "intro": "A Northeast Ohio-i magyar örökséget gyűjtő, megőrző és bemutató társaság, amely múzeumot és könyvtárat működtet.",
+      "intro": "Az északkelet-ohiói magyar örökséget gyűjtő, megőrző és bemutató társaság, amely múzeumot és könyvtárat működtet.",
       "activities": [
         "múzeum",
         "könyvtár",
@@ -793,7 +814,15 @@
           "scope": "self",
           "ingestEvents": true
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": [
+          {
+            "url": "https://clevelandhungarianmuseum.org/",
+            "checkedAt": "2026-12-17"
+          }
+        ]
+      }
     },
     {
       "id": "west-side-hungarian-reformed-church-cleveland",
@@ -878,7 +907,7 @@
       "entityClass": "organization",
       "website": "https://www.reformatustemplom.com/",
       "address": "35660 Cedar Blvd, Newark, CA 94560",
-      "intro": "San Francisco Bay Area magyar nyelvű református gyülekezete.",
+      "intro": "A San Franciscó-i öböl térségének magyar nyelvű református gyülekezete, amely Newarkban tart istentiszteleteket.",
       "activities": [
         "magyar református istentisztelet",
         "közösségi ebéd",
@@ -895,8 +924,21 @@
           "label": "Embassy of Hungary Washington – West Coast",
           "url": "https://washington.mfa.gov.hu/en/westcoast-northwest-hawaii",
           "type": "government"
+        },
+        {
+          "label": "Gyülekezet – bemutatkozás és istentiszteletek",
+          "url": "https://www.reformatustemplom.com/new-here/",
+          "type": "official"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": [
+          {
+            "url": "https://www.reformatustemplom.com/new-here/",
+            "checkedAt": "2026-12-17"
+          }
+        ]
+      }
     },
     {
       "id": "st-stephen-king-hungary-church-chicago",
@@ -972,7 +1014,7 @@
       "type": "Hungarian community directory and media platform",
       "entityClass": "media",
       "website": "https://hungarianhub.com/",
-      "intro": "Amerikai magyar közösségi kereső, szervezeti és programplatform, amely országos discovery-forrásként segíti a magyar közösségek, helyek és események feltárását.",
+      "intro": "Amerikai magyar közösségi kereső, amely országos kiindulópontot ad a magyar szervezetek, helyszínek és programok megtalálásához.",
       "activities": [
         "közösségi címtár",
         "programok",
@@ -996,7 +1038,15 @@
           "scope": "discovery-only",
           "ingestEvents": false
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": [
+          {
+            "url": "https://hungarianhub.com/",
+            "checkedAt": "2026-12-17"
+          }
+        ]
+      }
     },
     {
       "id": "consulate-general-hungary-new-york",
@@ -1019,8 +1069,22 @@
           "label": "Embassy of Hungary Washington – U.S. consulates",
           "url": "https://washington.mfa.gov.hu/en/consulates",
           "type": "government"
+        },
+        {
+          "label": "New York-i Főkonzulátus – hivatalos kapcsolat",
+          "url": "https://newyork.mfa.gov.hu/hu/contact",
+          "type": "government"
         }
-      ]
+      ],
+      "address": "223 East 52nd Street, New York, NY 10022",
+      "fieldEvidence": {
+        "address": [
+          {
+            "url": "https://newyork.mfa.gov.hu/hu/contact",
+            "checkedAt": "2026-12-17"
+          }
+        ]
+      }
     },
     {
       "id": "consulate-general-hungary-chicago",
@@ -1032,7 +1096,7 @@
       "entityClass": "institution",
       "website": "https://chicago.mfa.gov.hu/",
       "email": "mission.chi@mfa.gov.hu",
-      "address": "303 East Wacker Drive, Chicago, IL 60601",
+      "address": "303 East Wacker Drive, Unit 2050, Chicago, IL 60601",
       "intro": "Magyarország chicagói főkonzulátusa, a középnyugati államok konzuli és diaszpóra-kapcsolati központja.",
       "activities": [
         "konzuli ügyintézés",
@@ -1045,8 +1109,21 @@
           "label": "Embassy of Hungary Washington – U.S. consulates",
           "url": "https://washington.mfa.gov.hu/en/consulates",
           "type": "government"
+        },
+        {
+          "label": "Chicagói Főkonzulátus – hivatalos konzuli cím",
+          "url": "https://chicago.mfa.gov.hu/hu/konzuli-informaciok",
+          "type": "government"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "address": [
+          {
+            "url": "https://chicago.mfa.gov.hu/hu/konzuli-informaciok",
+            "checkedAt": "2026-12-17"
+          }
+        ]
+      }
     },
     {
       "id": "consulate-general-hungary-los-angeles",
@@ -1082,22 +1159,61 @@
       "city": "Houston",
       "type": "Hungarian diplomatic mission",
       "entityClass": "institution",
-      "website": "https://losangeles.mfa.gov.hu/",
+      "website": "https://losangeles.mfa.gov.hu/hu/magyarorszag-houston-i-alkonzulatusa",
       "email": "houston@mfa.gov.hu",
-      "address": "5847 San Felipe St, Suite 1700, Houston, TX 77057",
-      "intro": "Magyarország houstoni alkonzulátusa konzuli szolgáltatásokkal.",
+      "address": "1980 Post Oak Boulevard, Houston, TX 77056",
+      "intro": "Magyarország houstoni alkonzulátusán a hivatalos tájékoztatás szerint átmenetileg szünetel a szokásos konzuli ügyintézés. Konzuli ügyben a Los Angeles-i Főkonzulátust keresd. Személyes látogatás előtt ellenőrizd a houstoni iroda aktuális ügyfélfogadását és pontos címét.",
       "activities": [
-        "konzuli ügyintézés",
-        "diaszpóra kapcsolattartás"
+        "külgazdasági kapcsolatok",
+        "konzuli tájékoztatás"
       ],
       "profileVerifiedAt": "2026-10-01",
       "evidenceSources": [
         {
-          "label": "Embassy of Hungary Washington – U.S. consulates",
-          "url": "https://washington.mfa.gov.hu/en/consulates",
+          "label": "Houstoni Alkonzulátus – hivatalos elérhetőség és ügyfélfogadás",
+          "url": "https://losangeles.mfa.gov.hu/hu/magyarorszag-houston-i-alkonzulatusa",
+          "type": "government"
+        },
+        {
+          "label": "Houstoni Alkonzulátus – angol nyelvű tájékoztatás",
+          "url": "https://losangeles.mfa.gov.hu/en/magyarorszag-houston-i-alkonzulatusa",
           "type": "government"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "address": [
+          {
+            "url": "https://losangeles.mfa.gov.hu/hu/magyarorszag-houston-i-alkonzulatusa",
+            "checkedAt": "2026-12-17"
+          },
+          {
+            "url": "https://losangeles.mfa.gov.hu/en/magyarorszag-houston-i-alkonzulatusa",
+            "checkedAt": "2026-12-17"
+          }
+        ],
+        "website": [
+          {
+            "url": "https://losangeles.mfa.gov.hu/hu/magyarorszag-houston-i-alkonzulatusa",
+            "checkedAt": "2026-12-17"
+          }
+        ],
+        "intro": [
+          {
+            "url": "https://losangeles.mfa.gov.hu/hu/magyarorszag-houston-i-alkonzulatusa",
+            "checkedAt": "2026-12-17"
+          },
+          {
+            "url": "https://losangeles.mfa.gov.hu/en/magyarorszag-houston-i-alkonzulatusa",
+            "checkedAt": "2026-12-17"
+          }
+        ],
+        "activities": [
+          {
+            "url": "https://losangeles.mfa.gov.hu/hu/magyarorszag-houston-i-alkonzulatusa",
+            "checkedAt": "2026-12-17"
+          }
+        ]
+      }
     },
     {
       "id": "vice-consulate-hungary-miami",
@@ -2172,7 +2288,7 @@
           "label": "Cserkészszövetségi tagság"
         }
       ],
-      "intro": "Cleveland egyik jelenleg működő magyar leánycserkész-csapata, a helyi magyar cserkészet és a Külföldi Magyar Cserkészszövetség hálózatában.",
+      "intro": "Cleveland egyik jelenleg működő magyar leánycserkészcsapata, a helyi magyar cserkészet és a Külföldi Magyar Cserkészszövetség hálózatában.",
       "activities": [
         "cserkészet",
         "magyar nyelvi és kulturális nevelés",
@@ -2191,7 +2307,15 @@
           "url": "https://www.clevelandcserkesz.org/wp-content/uploads/2012/12/100HuCserk.pdf",
           "type": "official"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": [
+          {
+            "url": "https://csbk.org/en/together-for-hungarian-scouting-in-cleveland-69th-hungarian-festival/",
+            "checkedAt": "2026-12-17"
+          }
+        ]
+      }
     },
     {
       "id": "zrinyi-ilona-scout-troop-34-cleveland",
@@ -2211,7 +2335,7 @@
           "label": "Cserkészszövetségi tagság"
         }
       ],
-      "intro": "Cleveland egyik jelenleg működő magyar leánycserkész-csapata, saját vezetői kapcsolattal és a helyi magyar cserkészhálózat részeként.",
+      "intro": "Cleveland egyik jelenleg működő magyar leánycserkészcsapata, saját vezetői kapcsolattal és a helyi magyar cserkészhálózat részeként.",
       "activities": [
         "cserkészet",
         "magyar nyelvi és kulturális nevelés",
@@ -2230,7 +2354,15 @@
           "url": "https://csbk.org/en/together-for-hungarian-scouting-in-cleveland-69th-hungarian-festival/",
           "type": "official"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": [
+          {
+            "url": "https://csbk.org/en/troop-34/",
+            "checkedAt": "2026-12-17"
+          }
+        ]
+      }
     },
     {
       "id": "hungarian-club-of-chicago",
