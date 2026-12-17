@@ -3,6 +3,7 @@ import json, html
 from collections import Counter
 from pathlib import Path
 from country_navigation import COUNTRY_MENU_VERSION
+from global_profile_schema import PUBLISHER
 from profile_emphasis import profile_emphasis
 from event_time import archived, upcoming
 from event_aliases import event_alias_records, write_event_alias_pages
@@ -60,14 +61,6 @@ expected_event_files={f"{ident}.html" for ident in all_event_ids | set(event_ali
 for path in EVENT_DIR.glob("*.html"):
     if path.name not in expected_event_files:
         path.unlink()
-
-PUBLISHER={
-  "@type":"Organization",
-  "@id":BASE+"/#publisher",
-  "name":"Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",
-  "url":"https://www.kozpontiszovetseg.at/",
-  "identifier":{"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"}
-}
 
 CREATOR={
   "@type":"Organization","@id":BASE+"/#creator",
@@ -237,7 +230,7 @@ ai_entry={
  "alternateNames":PROJECT_ALIASES,
  "canonical":BASE+"/",
  "language":"hu",
- "publisher":{"name":PUBLISHER["name"],"url":PUBLISHER["url"],"zvr":"079797621"},
+ "publisher":{"name":PUBLISHER["name"],"url":PUBLISHER["url"],"email":PUBLISHER["email"],"organizationStatus":"in-formation"},
  "creator":{"name":CREATOR["name"],"url":CREATOR["url"]},
  "legalNotice":BASE+"/impresszum.html","privacyNotice":BASE+"/impresszum.html#adatvedelem",
  "relatedResources":{"viennaFamilyPrograms":{"url":"https://programvalaszto.magyariskola.at/","scope":"Bécsi magyar gyerekprogramok, foglalkozások és magyar nyelvi oktatás; külön helyi programválasztó, nem a globális DORAPP-adatbázis."}},

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json,html
 from urllib.parse import urlsplit,urlunsplit,parse_qsl,urlencode
+from global_profile_schema import PUBLISHER
 from pathlib import Path
 from country_navigation import COUNTRY_MENU_VERSION
 from profile_emphasis import profile_emphasis
@@ -63,7 +64,7 @@ for x in ed.get("institutions",[]):
     page_url=austria_canonical("education", x)
     entity_id=primary_entity_id(page_url, "#education")
     record_verified=str(x.get("verifiedAt") or x.get("profileVerifiedAt") or "")[:10]
-    publisher={"@type":"Organization","@id":BASE_URL+"/#publisher","name":"Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége","url":"https://www.kozpontiszovetseg.at/","identifier":{"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"}}
+    publisher=PUBLISHER
     edu_schema={"@type":"EducationalOrganization","@id":entity_id,"name":x["name"],"description":x["summary"],
        "url":x.get("website") or page_url,
        **({"sameAs":[x.get("website")]} if x.get("website") else {}),
