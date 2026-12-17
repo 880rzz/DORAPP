@@ -83,7 +83,7 @@ def footer(prefix="../", worldwide=False):
     return f'''<footer><div class="wrap footer-grid">
     <div{' data-footer-project' if worldwide else ''}><b>{esc(name)}</b><p>{esc(summary)}</p></div>
     <div><a href="{prefix}forrasok.html">Módszertan és források</a><br><a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a></div>
-    <div>A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:marketing@kozpontiszovetseg.at">marketing@kozpontiszovetseg.at</a></div>
+    <div>A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:dor@ukkv.at">dor@ukkv.at</a></div>
     </div></footer>'''
 
 def shell(title,description,canonical,body,schema,prefix="../",worldwide=False):
@@ -102,7 +102,7 @@ def shell(title,description,canonical,body,schema,prefix="../",worldwide=False):
 <script type="application/ld+json">{jsonld(schema)}</script></head><body>
 <a class="skip" href="#main">Ugrás a tartalomhoz</a>
 <header class="topbar"><div class="wrap navrow"><a class="brand" href="{home}"><span class="mark">{mark}</span><span>{brand}</span></a><nav><a href="{home}#vilag">Térkép</a><a href="{home}#szervezetek">Közösségek</a><a href="{home}countries/at/#oktatas">Oktatás</a><a href="{home}#programnaptar">Programok</a></nav></div></header>
-<main id="main">{body}</main>{footer(prefix,worldwide)}<script src="{prefix}ui.js?v={COUNTRY_MENU_VERSION}" defer></script></body></html>'''
+<main id="main">{body}</main>{footer(prefix,worldwide)}<script src="{prefix}ui.js?v={COUNTRY_MENU_VERSION}-ukkv-contact" defer></script></body></html>'''
 
 def place_schema(e):
     addr=e.get("address")
@@ -323,7 +323,7 @@ quality_body=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Á
 <section class="section muted"><div class="wrap trust-grid"><div><h2>Ausztriai eseményforrások</h2></div><div><ul class="source-list">{event_rows}</ul><p>A technikai hiba nem jelenti automatikusan azt, hogy a forrás vagy a szervezet megszűnt. 403/429, TLS-, DNS- és timeout-hibát külön technikai állapotként kezelünk.</p></div></div></section>
 <section class="section"><div class="wrap trust-grid"><div><h2>Ausztriai oktatási webaudit</h2></div><div><ul class="source-list">{edu_rows}</ul><p>A saját honlapon nem talált kulcsszó nem írja felül az intézményi, hatósági vagy közszolgálati forrásból igazolt magyar oktatást.</p></div></div></section>
 <section class="section muted"><div class="wrap trust-grid"><div><h2>Hivatkozások állapota</h2></div><div><p><strong>{LINK_AUDIT.get("internalLinksChecked",0)}</strong> belső hivatkozás ellenőrizve · <strong>{len(LINK_AUDIT.get("internalErrors",[]))}</strong> belső hiba</p><ul class="source-list">{link_rows}</ul><p>A külső oldal technikai hibája ellenőrzendő tétel, nem bizonyíték a szervezet megszűnésére.</p></div></div></section>
-<section class="section"><div class="wrap trust-grid"><div><h2>Szerkesztési elv</h2></div><div><p>Hiányzó történeti, tagsági, kapcsolati vagy eseményadatot nem találunk ki. A szervezeti adatlapokat szerkesztői ellenőrzéssel, nyilvános források alapján bővítjük. Az automatikus esemény- és sajtókeresés nem írhatja felül az ellenőrzött adatokat. Az osztrák fogadóintézmény külön jelölést kap: ez azt jelenti, hogy az intézmény igazolt magyar szolgáltatást, gyűjteményt vagy képzést kínál, nem pedig azt, hogy magyar szervezet.</p><p><a href="forrasok.html">Teljes módszertan →</a><br><a href="mailto:marketing@kozpontiszovetseg.at">Hibajelentés / korrekció →</a></p></div></div></section>'''
+<section class="section"><div class="wrap trust-grid"><div><h2>Szerkesztési elv</h2></div><div><p>Hiányzó történeti, tagsági, kapcsolati vagy eseményadatot nem találunk ki. A szervezeti adatlapokat szerkesztői ellenőrzéssel, nyilvános források alapján bővítjük. Az automatikus esemény- és sajtókeresés nem írhatja felül az ellenőrzött adatokat. Az osztrák fogadóintézmény külön jelölést kap: ez azt jelenti, hogy az intézmény igazolt magyar szolgáltatást, gyűjteményt vagy képzést kínál, nem pedig azt, hogy magyar szervezet.</p><p><a href="forrasok.html">Teljes módszertan →</a><br><a href="mailto:dor@ukkv.at">Hibajelentés / korrekció →</a></p></div></div></section>'''
 (ROOT/"adatminoseg.html").write_text(shell("DORAPP adatminőség és transzparencia",quality_desc,quality_url,quality_body,quality_schema,prefix="",worldwide=True),encoding="utf-8")
 
 print(f"events={len(events)} states={len(states)} categories={len(categories)} entity=1 ai_entry=1 quality=1")

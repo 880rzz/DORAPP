@@ -544,7 +544,7 @@ for(const route of ["/", "/countries/at/", "/countries/at/organizations/becsi-ma
         && await imprint.locator("#kozzetetel").isVisible();
       contacts=true;
       for(const path of ["tel:+4315326048","tel:+436503312090",
-        "mailto:iroda@kozpontiszovetseg.at","mailto:office@magyariskola.at","mailto:marketing@kozpontiszovetseg.at"]){
+        "mailto:iroda@kozpontiszovetseg.at","mailto:office@magyariskola.at","mailto:dor@ukkv.at"]){
         const contact=imprint.locator('a[href="'+path+'"]');
         contacts &&= (await contact.count())===1 && await contact.isVisible();
       }
