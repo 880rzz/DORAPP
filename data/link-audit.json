@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T06:54:57+00:00",
+  "updated": "2026-12-17T07:27:36+00:00",
   "pages": 1403,
   "internalLinksChecked": 17696,
   "internalErrors": [],
@@ -9,11 +9,11 @@
     "ok": 1545,
     "not-found": 40,
     "network-error": 9,
-    "timeout": 8,
+    "timeout": 7,
     "http-error": 11,
     "tls-error": 18,
     "rate-limited": 10,
-    "site-blocked": 24
+    "site-blocked": 25
   },
   "externalResults": [
     {
@@ -398,7 +398,7 @@
       "url": "https://barcelonaesgrima.blogspot.com/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://barcelonaesgrima.blogspot.com/&q=EgSsqfZBGN2NjtkGIi2gUehwkGgrCLYSUg_F4KpP5QRggcqK98NaxOIDCxFoF0NL1MdNgxREJV3iMm0yAnJSWgFDYIDEloC1pdKCEA"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://barcelonaesgrima.blogspot.com/&q=EgQwyGvMGP6cjtkGIi22Ba-Q8jmBjQ9TszYs-SA6KFeK5Yv-dqHCkisFPuY2GIW7qk82SpCzuamCSUIyAnJSWgFDYIWe5pmC5PbViAE"
     },
     {
       "url": "https://beinvolved.indiana.edu/organization/hcaiu",
@@ -408,8 +408,8 @@
     },
     {
       "url": "https://berlin.lutheran.hu/gyulekezetunkrol",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://berlin.lutheran.hu/gyulekezetunkrol"
     },
     {
@@ -2988,8 +2988,8 @@
     },
     {
       "url": "https://mb.211.ca/detail/44798881/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://mb.211.ca/detail/44798881/"
     },
     {
@@ -3210,8 +3210,8 @@
     },
     {
       "url": "https://old.aspu.am/en/page/center_for_hungarian_studies/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 500,
       "resolvedUrl": "https://old.aspu.am/en/page/center_for_hungarian_studies/"
     },
     {
@@ -3332,7 +3332,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=4dbaf6a0bc535edcf6f0fad63f850911"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=3f60e072aa5f2e10199823171ce721d2"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -3414,9 +3414,9 @@
     },
     {
       "url": "https://refmont.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://refmont.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://refmont.blogspot.com/&q=EgQwyGvMGKGdjtkGIi1BlmqKko7jMFqJ8JpDIR9aS__Ml-FX53_o0vrwV_oYYB7oBxJCAYaNfsATXuEyAnJSWgFDYO30m6eklMHNkwE"
     },
     {
       "url": "https://reformatus.at/",
@@ -4206,8 +4206,8 @@
     },
     {
       "url": "https://sprachenzentrum.univie.ac.at/de/kursbuchung?begonneneKurse=0&kathaupt=26&kfs_kursbereich=429&orderby=kurzbez&suchesetzen=false",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://sprachenzentrum.univie.ac.at/de/kursbuchung?begonneneKurse=0&kathaupt=26&kfs_kursbereich=429&orderby=kurzbez&suchesetzen=false"
     },
     {
@@ -5718,8 +5718,8 @@
     },
     {
       "url": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "site-blocked",
+      "httpStatus": 403,
       "resolvedUrl": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile"
     },
     {
@@ -6372,14 +6372,14 @@
     },
     {
       "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-      "status": "http-error",
-      "httpStatus": 500,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf"
     },
     {
       "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
     },
     {
@@ -6854,13 +6854,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DFBuOu4QRjmmY22Ox%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=FBuOu4QRjmmY22Ox"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3Dy0pUyFX9ZbZy2Wwm%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=y0pUyFX9ZbZy2Wwm"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3D0VMrbvxv1jewIC2r&rdid=0VMrbvxv1jewIC2r"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DDlE5csHPSKg2akmQ&rdid=DlE5csHPSKg2akmQ"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -7566,14 +7566,14 @@
     },
     {
       "url": "https://www.huvac.ca/aboutus",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.huvac.ca/aboutus"
     },
     {
       "url": "https://www.huvac.ca/exhibitions",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.huvac.ca/exhibitions"
     },
     {
@@ -8226,9 +8226,9 @@
     },
     {
       "url": "https://www.magyarhazbrusszel.be/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/&q=EgSsqfZBGKiOjtkGIi04eHe6AqRDmkdRGR8OZCcBcO1lDbrOsC4NmIDRFKZoNH-3QasVyxBfI9Ity2IyAnJSWgFDYIPQ59ztzMfU3AE"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.magyarhazbrusszel.be/"
     },
     {
       "url": "https://www.magyarhazbrusszel.be/2026/",
@@ -8424,8 +8424,8 @@
     },
     {
       "url": "https://www.martinus.at/pfarre/1122",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122"
     },
     {
@@ -8436,8 +8436,8 @@
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/kalender",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "rate-limited",
+      "httpStatus": 429,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/kalender"
     },
     {
