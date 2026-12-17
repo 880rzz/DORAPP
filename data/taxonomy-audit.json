@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-17T00:31:03.446938+00:00",
+  "updated": "2026-12-17T04:23:37.511682+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 374,
+    "organizationPagesChecked": 375,
     "education": 148,
     "educationFlags": 0,
     "events": 61,
@@ -126,15 +126,15 @@
       ],
       "activityCategories": [],
       "signals": [
-        "egyhaz"
+        "media",
+        "egyhaz",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.martinus.at/"
+      ],
       "errors": [
-        {
-          "url": "https://www.martinus.at/",
-          "error": "HTTP Error 429: Too Many Requests"
-        },
         {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
           "error": "HTTP Error 429: Too Many Requests"
@@ -2501,7 +2501,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -3332,6 +3332,7 @@
       "activityCategories": [],
       "signals": [
         "media",
+        "egyhaz",
         "irodalom"
       ],
       "pagesChecked": 2,
