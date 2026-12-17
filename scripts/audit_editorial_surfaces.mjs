@@ -189,7 +189,7 @@ try {
           "parent country route stays available");
       }
       if (route === "/impresszum.html") {
-        for (const marker of ["079797621", "+43 1 532 60 48", "office@magyariskola.at", "Be Smart Kids Club"]) {
+        for (const marker of ["Ungarischer Kunst und Kultur Verein • Wien", "alapítás alatt", "Bánhalmi Norbert és Hierholcz Anna", "dor@ukkv.at", "office@magyariskola.at", "Be Smart Kids Club"]) {
           assert.ok((await page.locator("main").innerText()).includes(marker), "imprint retains " + marker);
         }
         const settings = page.locator("footer").getByRole("button", { name: "Adatvédelmi beállítások" });

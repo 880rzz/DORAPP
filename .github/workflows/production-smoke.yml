@@ -178,8 +178,12 @@ jobs:
           require_marker index.html 'class="footer-nav"'
           require_marker index.html 'href="/impresszum.html"'
           require_marker index.html 'href="/impresszum.html#adatvedelem"'
-          require_marker impresszum.html 'mailto:iroda@kozpontiszovetseg.at'
-          require_marker impresszum.html '079797621'
+          require_marker impresszum.html 'Ungarischer Kunst und Kultur Verein • Wien'
+          require_marker impresszum.html 'Bánhalmi Norbert és Hierholcz Anna'
+          if grep -Fq '079797621' "$work/impresszum.html"; then
+            printf '::error::The DÖR imprint contains the previous association identifier\n' >&2
+            exit 1
+          fi
           require_marker impresszum.html 'mailto:dor@ukkv.at'
           require_marker impresszum.html 'id="adatvedelem"'
           for page in country-at.html forrasok.html adatminoseg.html; do
