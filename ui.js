@@ -265,7 +265,12 @@
     grid.className="wrap footer-grid footer-compact";
     const name=document.createElement("strong");
     name.className="footer-name";
-    name.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
+    const logo=document.createElement("img");
+    logo.src="/assets/dor-wordmark.svg?v=clean-20261217";
+    logo.width=200;
+    logo.height=43;
+    logo.alt="DÖR – Diaszpóra Ökoszisztéma Rendszer";
+    name.appendChild(logo);
     grid.append(name,nav);
     footer.replaceChildren(grid);
   }
