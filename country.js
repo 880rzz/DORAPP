@@ -186,12 +186,20 @@
     return events.filter(e=>matchingEvent(e,f,now)).sort(eventTime.compareEvents);
   }
 
+  let eventMonth, eventMonthLoading, lastEventList;
   function renderEvents(eventList){
-    const list=eventList;
+    lastEventList=eventList;
     const grid=$("#countryEventGrid"), count=$("#countryEventCount"), empty=$("#countryEventEmpty");
-    if(count) count.textContent=`${list.length} közelgő program`;
+    if(events.length && grid && !eventMonthLoading) {
+      eventMonthLoading=import("./event-month.mjs?v=1").then(({mountEventMonth})=>{
+        eventMonth=mountEventMonth(grid,()=>renderEvents(lastEventList));
+        renderEvents(lastEventList);
+      }).catch(()=>{});
+    }
+    const list=eventMonth?.select(eventList) || eventList;
+    if(count) count.textContent=`${eventList.length} közelgő program`;
     if(grid) grid.innerHTML=list.map(e=>`<article class="event"><div class="date">${esc(eventTime.localEventRange(e))}</div><h3>${esc(e.name||e.title)}</h3><p>${esc([e.organizer,e.city,e.venue].filter(Boolean).join(" · "))}</p><div class="event-links"><a href="events/${encodeURIComponent(e.id)}.html">Program részletei →</a>${e.sourceUrl?`<a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener external">Eredeti forrás ↗</a>`:""}</div></article>`).join("");
-    if(empty) empty.hidden=!!list.length;
+    if(empty) empty.hidden=!!list.length || !!eventMonth?.active();
   }
 
   function renderDirectoryResults(f,matchingEventList){
