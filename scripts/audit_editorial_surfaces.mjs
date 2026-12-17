@@ -243,6 +243,41 @@ try {
   } finally {
     await page.emulateMedia({ forcedColors: "none" });
   }
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ["/index.html", "/countries/at/"]) {
+      await visit(route);
+      const brand = page.locator(".topbar .brand");
+      assert.match(await brand.evaluate(node => getComputedStyle(node, "::before").backgroundImage),
+        /dor-wordmark\.svg/, route + ": the approved wordmark is painted");
+      assert.ok(await brand.evaluate(node => {
+        const b = node.getBoundingClientRect();
+        const guide = document.querySelector(".site-guide-toggle")?.getBoundingClientRect();
+        const menu = document.querySelector(".menu-toggle")?.getBoundingClientRect();
+        return b.right <= innerWidth && (!guide?.width || b.right <= guide.left) && (!menu?.width || b.right <= menu.left);
+      }), route + ": wordmark does not intersect the navigation controls");
+      assert.match(await page.locator('link[rel="icon"]').first().getAttribute("href"),
+        /favicon\.svg\?v=dor-logo-20261217/, route + ": versioned favicon");
+      const nav = page.locator("footer .footer-nav");
+      const resources = nav.getByRole("group", { name: "A DÖR-ről", exact: true });
+      const legal = nav.getByRole("group", { name: "Jogi információk", exact: true });
+      assert.equal(await resources.count(), 1, route + ": grouped site information");
+      assert.equal(await legal.getByRole("link", { name: "Impresszum", exact: true }).count(), 1);
+      const settings = legal.getByRole("button", { name: "Adatvédelmi beállítások", exact: true });
+      assert.equal(await settings.count(), 1, route + ": privacy button within legal links");
+      const links = await nav.locator("a, button").evaluateAll(nodes => nodes.map(node => {
+        const rect = node.getBoundingClientRect();
+        const css = getComputedStyle(node);
+        return { minTouch: rect.height, left: rect.left, right: rect.right,
+          decoration: css.textDecorationLine, frame: getComputedStyle(node, "::before").content };
+      }));
+      for (const link of links) {
+        assert.ok(link.minTouch >= 44 && link.left >= 0 && link.right <= width, route + ": footer control geometry " + width);
+        assert.match(link.frame, /^(none|normal)$/, route + ": no partial boxes in the footer");
+        assert.equal(link.decoration, "none", route + ": no default underlines in the footer");
+      }
+    }
+  }
   const fallback = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   try {
     const noScript = await fallback.newPage();

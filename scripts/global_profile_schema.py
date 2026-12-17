@@ -12,7 +12,7 @@ PUBLISHER = {
     "url": "https://www.kozpontiszovetseg.at/",
     "identifier": {"@type": "PropertyValue", "propertyID": "ZVR", "value": "079797621"},
 }
-SOCIAL_IMAGE = BASE + "/og-diaszpora.jpg"
+SOCIAL_IMAGE = BASE + "/assets/dor-social-card-v2.jpg"
 SOCIAL_IMAGE_ALT = "DORAPP – Magyar diaszpóra-térkép"
 
 

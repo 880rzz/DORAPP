@@ -118,7 +118,7 @@ def render_directory(registry):
     p.write_text(f'''<!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wikipédia-kereső | DORAPP</title><meta name="description" content="A magyar diaszpóra szervezeteinek és közéleti szereplőinek ellenőrzött Wikipédia-hivatkozásai.">
-<link rel="canonical" href="{SITE}/wikipedia/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="{SITE}/wikipedia/"><link rel="icon" href="/favicon.svg?v=dor-logo-20261217" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/design-editorial.css?v={COUNTRY_MENU_VERSION}"><script src="/wikipedia/search.js" defer></script></head>
 <body><a class="skip-link" href="#main">Ugrás a tartalomra</a>
 <header class="topbar"><div class="wrap navrow"><a class="brand" href="/"><span class="mark">HU</span><span>DORAPP</span></a>
