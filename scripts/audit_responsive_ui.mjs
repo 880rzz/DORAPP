@@ -514,10 +514,11 @@ const legalLink=legalPage.locator("footer").getByRole("link",{name:"Impresszum",
 report.interactions.legalFooterLink=(await legalLink.count())===1;
 await legalPage.goto(base+"/impresszum.html", {waitUntil:"domcontentloaded"});
 report.interactions.legalAttribution=await legalPage.locator("#keszito").getByText("Be Smart Kids Club",{exact:true}).isVisible()
-  && await legalPage.locator("#fenntarto").getByText("Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",{exact:true}).isVisible();
-report.interactions.legalPrivacyContact=(await legalPage.locator("#adatvedelem a[href='mailto:iroda@kozpontiszovetseg.at']").count())===1;
+  && await legalPage.locator("#fenntarto").getByText("Ungarischer Kunst und Kultur Verein • Wien",{exact:true}).isVisible();
+report.interactions.legalPrivacyContact=(await legalPage.locator("#adatvedelem a[href='mailto:dor@ukkv.at']").count())===1;
 report.interactions.legalDisclosure=await legalPage.locator("#kozzetetel").isVisible()
-  && (await legalPage.locator("#impresszum").innerText()).includes("079797621");
+  && (await legalPage.locator("#adatkezelok").innerText()).includes("Bánhalmi Norbert és Hierholcz Anna")
+  && !(await legalPage.locator("#impresszum").innerText()).includes("079797621");
 const legalFooterChecks=[];
 for(const route of ["/", "/countries/at/", "/countries/at/organizations/becsi-magyar-iskola.html", "/wikipedia/", "/forrasok.html"]){
   for(const width of [320,1440]){
@@ -538,13 +539,13 @@ for(const route of ["/", "/countries/at/", "/countries/at/organizations/becsi-ma
       await legalPage.waitForURL(new URL("/impresszum.html",base).href);
       const imprint=legalPage.locator("main #impresszum");
       const copy=await imprint.innerText();
-      disclosures=copy.includes("079797621") && copy.includes("Schwedenplatz 2, 1010 Wien")
+      disclosures=!copy.includes("079797621") && copy.includes("Schwedenplatz 2 / Laurenzenberg 5, Top 8–9, 1010 Wien")
         && await imprint.locator("#fenntarto").isVisible()
         && await imprint.locator("#keszito").isVisible()
         && await imprint.locator("#kozzetetel").isVisible();
       contacts=true;
-      for(const path of ["tel:+4315326048","tel:+436503312090",
-        "mailto:iroda@kozpontiszovetseg.at","mailto:office@magyariskola.at","mailto:dor@ukkv.at"]){
+      for(const path of ["https://www.ukkv.at/","tel:+436503312090",
+        "mailto:office@magyariskola.at","mailto:dor@ukkv.at"]){
         const contact=imprint.locator('a[href="'+path+'"]');
         contacts &&= (await contact.count())===1 && await contact.isVisible();
       }

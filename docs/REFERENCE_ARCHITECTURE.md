@@ -56,7 +56,7 @@ The WhatsApp control is an ordinary external link to `+43 677 616 555 92`. No Wh
 
 Trust is structural:
 
-- identified publisher and ZVR `079797621`;
+- identified UKKV Wien project affiliation, with separately disclosed joint data controllers and the DÖR contact;
 - visible evidence sources and verification timestamps;
 - public methodology, data-quality report and correction channel;
 - protected steward fields and explicit relation types;
