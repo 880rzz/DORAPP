@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-16T05:15:05.864551+00:00",
+  "updated": "2026-12-17T00:26:48.952875+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 373,
+    "organizationPagesChecked": 371,
     "education": 148,
     "educationFlags": 0,
     "events": 61,
@@ -126,19 +126,22 @@
       ],
       "activityCategories": [],
       "signals": [
-        "media",
-        "egyhaz",
-        "csalad"
+        "egyhaz"
       ],
-      "pagesChecked": 2,
-      "checkedUrls": [
-        "https://www.martinus.at/",
-        "https://www.martinus.at/pfarre/1127/kalender"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
+          "url": "https://www.martinus.at/",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://www.martinus.at/pfarre/1127/kalender",
+          "error": "<urlopen error timed out>"
+        },
+        {
           "url": "https://www.martinus.at/unterwart",
-          "error": "The read operation timed out"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -1564,15 +1567,15 @@
       "errors": [
         {
           "url": "https://www.martinus.at/pfarre/1122",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         },
         {
           "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -1733,17 +1736,13 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://grazerungarischestheater.com/",
         "https://volksgruppen.orf.at/magyarok/stories/3312129/",
         "https://volksgruppen.orf.at/magyarok/stories/3298895/"
       ],
-      "errors": [
-        {
-          "url": "https://grazerungarischestheater.com/",
-          "error": "The read operation timed out"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -1860,6 +1859,8 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
+        "szinhaz",
         "media",
         "egyhaz",
         "irodalom",
@@ -2021,7 +2022,7 @@
       "errors": [
         {
           "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -2098,14 +2099,16 @@
       "signals": [
         "egyhaz"
       ],
-      "pagesChecked": 1,
-      "checkedUrls": [
-        "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
         {
+          "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
+          "error": "<urlopen error timed out>"
+        },
+        {
           "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-          "error": "HTTP Error 429: Too Many Requests"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -2476,13 +2479,17 @@
         "irodalom",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
         "https://www.xn--magyar-grg-katolikus-bbcb.at/",
-        "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
         "https://hd.gorogkatolikus.hu/Magyar-gorogkatolikus-lelkeszseg-alakult-Becsben-2023-junius-06"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
+          "error": "<urlopen error timed out>"
+        }
+      ],
       "flags": []
     },
     {
@@ -2505,7 +2512,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -3010,6 +3017,7 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
         "media",
         "irodalom",
         "sport",
@@ -3046,16 +3054,12 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 2,
       "checkedUrls": [
-        "https://vhs-ungarn.at/hu/hagyomanyorzes/ori-banda/"
+        "https://vhs-ungarn.at/hu/hagyomanyorzes/ori-banda/",
+        "https://www.vhs-burgenland.at/wp_neu/mc-events/ori-banda-volksmusik-volksliedcamp-ori-banda-nepzene-nepdaltabor/"
       ],
-      "errors": [
-        {
-          "url": "https://www.vhs-burgenland.at/wp_neu/mc-events/ori-banda-volksmusik-volksliedcamp-ori-banda-nepzene-nepdaltabor/",
-          "error": "The read operation timed out"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
