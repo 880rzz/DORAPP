@@ -162,7 +162,7 @@
       "entityClass": "organization",
       "website": "https://www.hunyouth.org/netherlands",
       "email": "netherlands@hunyouth.org",
-      "intro": "A Hungarian Youth Association hollandiai nemzeti bizottsága, amely a Hollandiában tanuló magyar egyetemistákat és fiatalokat közösségi, információs és érdekképviseleti hálózatba kapcsolja.",
+      "intro": "A Hungarian Youth Association hollandiai csapata a Hollandiában tanuló magyar fiatalokat kapcsolja össze. A továbbtanuláshoz és a hollandiai élet első lépéseihez tájékoztatást ad, és közösségi programokat szervez.",
       "activities": [
         "fiatalok és hallgatók kapcsolatépítése",
         "közösségi programok",
@@ -181,7 +181,13 @@
           "type": "government"
         }
       ],
-      "publicChannels": []
+      "publicChannels": [],
+      "fieldEvidence": {
+        "intro": {
+          "url": "https://www.hunyouth.org/netherlands",
+          "checkedAt": "2026-12-17"
+        }
+      }
     },
     {
       "id": "70-attila-cserkeszcsapat",
@@ -547,6 +553,11 @@
           "label": "Hollandiai Magyar Szövetség – Családi Nap 2026",
           "url": "https://www.hongaarsefederatie.nl/hollandiai-magyar-csaladi-nap-2026/",
           "type": "institutional"
+        },
+        {
+          "label": "StiHon – az alapítás éve a szervezet saját közleményében",
+          "url": "https://www.stihon.eu/blog/",
+          "type": "official"
         }
       ],
       "calendarSources": [
@@ -559,7 +570,14 @@
         }
       ],
       "region": "Noord-Holland",
-      "city": "Amstelveen"
+      "city": "Amstelveen",
+      "founded": "2020",
+      "fieldEvidence": {
+        "founded": {
+          "url": "https://www.stihon.eu/blog/",
+          "checkedAt": "2026-12-17"
+        }
+      }
     },
     {
       "id": "amszterdami-magyar-szalon",
@@ -921,10 +939,10 @@
       "type": "Hungarian Reformed congregation",
       "entityClass": "organization",
       "parentOrganizationId": "zwollei-magyar-reformatus-egyhazkozseg",
-      "address": "Sportpark Blankensteijn, Langeweg 6B, Vianen",
+      "address": "Sportpark Blankensteijn, Langeweg, Vianen",
       "email": "s.uzonka@gmail.com",
       "phone": "+31 6 19986225",
-      "intro": "A Zwollei Magyar Református Egyházközséghez kapcsolódó magyar nyelvű gyülekezet Vianenben. Az istentiszteletek helye a gyülekezeti tájékoztató szerint a Sportpark Blankensteijn, nem a Vianeni Magyar Otthon. Az aktuális időpontot utazás előtt érdemes a gyülekezetnél ellenőrizni.",
+      "intro": "A Zwollei Magyar Református Egyházközséghez kapcsolódó magyar nyelvű gyülekezet Vianenben. Az istentiszteletek helyszíneként a gyülekezeti tájékoztatók a Sportpark Blankensteijnt nevezik meg, de a házszám eltér. Indulás előtt érdemes a pontos bejáratot és az időpontot a gyülekezettel egyeztetni.",
       "activities": [
         "magyar nyelvű istentisztelet",
         "református közösségi élet",
@@ -946,6 +964,11 @@
           "label": "Zwollei Harangszó – a vianeni gyülekezet tájékoztatója",
           "url": "https://zwolleireformatus.nl/wp-content/uploads/2026/03/zwolle-2026-1-2.pdf",
           "type": "institutional"
+        },
+        {
+          "label": "Zwollei Harangszó 2026/3–4 – a vianeni helyszín eltérő házszáma",
+          "url": "https://zwolleireformatus.nl/wp-content/uploads/2026/03/zwolle-2026-3-4.pdf",
+          "type": "official"
         }
       ],
       "calendarSources": [
@@ -969,8 +992,12 @@
       ],
       "fieldEvidence": {
         "intro": {
-          "url": "https://zwolleireformatus.nl/wp-content/uploads/2026/03/zwolle-2026-1-2.pdf",
-          "checkedAt": "2026-12-16"
+          "url": "https://zwolleireformatus.nl/wp-content/uploads/2026/04/zwolle-2026-5.pdf",
+          "checkedAt": "2026-12-17"
+        },
+        "address": {
+          "url": "https://zwolleireformatus.nl/wp-content/uploads/2026/04/zwolle-2026-5.pdf",
+          "checkedAt": "2026-12-17"
         }
       }
     },
