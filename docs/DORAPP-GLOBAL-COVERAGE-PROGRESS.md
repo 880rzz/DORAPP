@@ -76,3 +76,8 @@ A [meglévő gyűjtési szabályrendszer](GLOBAL-DIASPORA-RESEARCH-HANDOFF-2026-
 
 - GE +1 oktatási adatlap: a Tbiliszi Állami Egyetem magyar nyelvi alapkurzusa, az egyetem kurzusleírása és a magyar külképviselet együttműködési tájékoztatója alapján. AM +1 oktatási adatlap: a jereváni ASPU Magyar Központja, az egyetem bemutatkozó oldala és 2026. október 5-i működési beszámolója alapján. Egyik sem önálló diaszpóra-egyesület; nincs új szervezeti rekord, naptárimport vagy országstátusz-változás. A régebbi és évszám nélküli órarendből nem következtettünk a következő tanfolyam időpontjára vagy elérhetőségére.
 - A 2026-12-16-i 02:45 UTC-s éles forráspróba 426 szervezetből 259-hez talált rögzített eseményforrást; 167-hez még nincs. A 290 próbált egyedi URL-ből 254 válaszolt. Ez elérhetőségi mérés, nem teljes tartalmi átvizsgálás.
+
+## 2026-12-18 — Japán: két külön tokiói szervezet
+
+- A Tokiói Magyar Klub informális közösségi kezdeményezésként és a Liszt Intézet kulturális intézményként szerepel. Elsődleges saját forrás, illetve PTE- és nagykövetségi ellenőrzés támasztja alá a két külön adatlapot. A Tokiói Magyar Iskola már külön oktatási adatlap; nem duplikáltuk. A kulturális intézet hivatalos naptára tájékoztató hivatkozás, nincs automatikus import. Nem vettünk át személyes elérhetőséget, találkozási címet vagy ismétlődő eseményt.
+- A Tokyo Maruru és a Csikós Népi Együttes intézményi programban azonosítható, de a jelenlegi működésüket nem igazoltuk friss forrással. Japán országállapota változatlan. Az éles 02:46 UTC forrásmérés: 428 szervezetből 259-hez rendelhető forrás, 169-hez nincs; 290 URL-ből 258 volt elérhető. Ez HTTP-elérhetőség, nem teljes tartalmi átvizsgálás.
