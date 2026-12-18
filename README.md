@@ -1,12 +1,14 @@
 # DORAPP — Magyar Programok Ausztriában
 
-Országos, forrásalapú ausztriai magyar szervezeti és eseményplatform.
+A DÖR (Diaszpóra Ökoszisztéma Rendszer) a világ magyar közösségeinek forrásalapú [térképe, címtára és programnaptára](https://www.diaszporaterkep.hu/). Ausztria az első, részletes országos példa.
+
+A DÖR az alapítás alatt álló [Ungarischer Kunst und Kultur Verein • Wien (UKKV Wien)](https://www.ukkv.at/) projektje. A Bécsi Magyar Iskola Be Smart Kids Club csapata indította. Szerkesztőségi kapcsolat: [dor@ukkv.at](mailto:dor@ukkv.at); [adatbeküldés](https://www.diaszporaterkep.hu/bekuldes/), [impresszum és adatvédelem](https://www.diaszporaterkep.hu/impresszum.html#adatvedelem).
 
 ## Cél
 
 Egyetlen kereshető felületre hozza az Ausztriában működő magyar egyesületeket, civileket, oktatási és kulturális szervezőket, közösségeket és nyilvános eseményeiket.
 
-## Jelenlegi lefedettség
+## Az ausztriai kiinduló változat
 
 - 9 osztrák tartomány
 - 162 szervezet, civil közösség, kulturális intézmény, médiafelület, néptánc-/népzenei csoport és programgazda

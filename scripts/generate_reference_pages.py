@@ -3,7 +3,7 @@ import json, html
 from collections import Counter
 from pathlib import Path
 from country_navigation import COUNTRY_MENU_VERSION
-from global_profile_schema import PUBLISHER
+from global_profile_schema import PUBLISHER, PUBLISHER_ENTITY
 from profile_emphasis import profile_emphasis
 from event_time import archived, upcoming
 from event_aliases import event_alias_records, write_event_alias_pages
@@ -209,7 +209,7 @@ entity={
  "@context":"https://schema.org",
  "@graph":[
    {"@type":"WebSite","@id":BASE+"/#website","name":PROJECT_NAME,"alternateName":PROJECT_ALIASES,"url":BASE+"/","inLanguage":"hu","publisher":{"@id":BASE+"/#publisher"},"creator":{"@id":BASE+"/#creator"}},
-   PUBLISHER,
+   PUBLISHER_ENTITY,
    CREATOR,
    {"@type":"Dataset","@id":BASE+"/#global-dataset","name":"DORAPP – globális magyar közösségi címtár","description":GLOBAL_DESC,
     "url":BASE+"/","inLanguage":"hu","creator":{"@id":BASE+"/#creator"},"publisher":{"@id":BASE+"/#publisher"},
@@ -230,7 +230,8 @@ ai_entry={
  "alternateNames":PROJECT_ALIASES,
  "canonical":BASE+"/",
  "language":"hu",
- "publisher":{"name":PUBLISHER["name"],"url":PUBLISHER["url"],"email":PUBLISHER["email"],"organizationStatus":"in-formation"},
+ "publisher":{"name":PUBLISHER["name"],"url":PUBLISHER["url"],"entityId":PUBLISHER_ENTITY["sameAs"],"email":PUBLISHER["email"],"organizationStatus":"in-formation"},
+ "editorialContact":{"email":PUBLISHER["email"],"submissionGuide":BASE+"/bekuldes/"},
  "creator":{"name":CREATOR["name"],"url":CREATOR["url"]},
  "legalNotice":BASE+"/impresszum.html","privacyNotice":BASE+"/impresszum.html#adatvedelem",
  "relatedResources":{"viennaFamilyPrograms":{"url":"https://programvalaszto.magyariskola.at/","scope":"Bécsi magyar gyerekprogramok, foglalkozások és magyar nyelvi oktatás; külön helyi programválasztó, nem a globális DORAPP-adatbázis."}},

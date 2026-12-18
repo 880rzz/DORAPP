@@ -14,6 +14,26 @@ PUBLISHER = {
     "email": "dor@ukkv.at",
     "description": "Alapítás alatt álló bécsi egyesületi kezdeményezés, amelynek projektje a DÖR.",
 }
+# Rich cross-site publisher identification on the two primary discovery surfaces.
+# Detail pages keep the same stable DÖR publisher ID and compact representation.
+PUBLISHER_ENTITY = {
+    **PUBLISHER,
+    "sameAs": "https://www.ukkv.at/#ukkv",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Schwedenplatz 2 / Laurenzenberg 5, Top 8–9",
+        "postalCode": "1010",
+        "addressLocality": "Wien",
+        "addressCountry": "AT",
+    },
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "email": PUBLISHER["email"],
+        "contactType": "editorial contact",
+        "availableLanguage": "hu",
+        "url": BASE + "/bekuldes/",
+    },
+}
 SOCIAL_IMAGE = BASE + "/assets/dor-social-card-v3.jpg"
 SOCIAL_IMAGE_ALT = "DORAPP – Magyar diaszpóra-térkép"
 
