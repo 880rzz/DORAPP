@@ -73,8 +73,14 @@
 
 /* Editorial surface only: response inputs, disabled states and buttons keep their fills. */
 @media (forced-colors:none) {
+  .dor-submit-main {
+    background-image:var(--atlas-contours),var(--atlas-panel-wash);
+    background-position:right top,center;
+    background-repeat:no-repeat;
+    background-size:min(62%,410px) auto,cover;
+  }
   .dor-submit-main :is(.dor-submit-sheet,.dor-mail-panel) {
-    background-image:var(--atlas-contours),var(--atlas-light-wash);
+    background-image:var(--atlas-contours),var(--atlas-panel-wash);
     background-repeat:no-repeat;
     background-position:right top,center;
     background-size:min(62%,370px) auto,cover;
@@ -83,3 +89,5 @@
     background-image:var(--atlas-contours),linear-gradient(117deg,#fdfbf4,#eee9da);
   }
 }
+
+.dor-submit-kicker img { display:block; inline-size:172px; max-inline-size:100%; block-size:auto }

@@ -21,10 +21,14 @@ class ProfileSchemaTests(unittest.TestCase):
     def schema(self, **changes):
         return verified_event_schema({**self.event, **changes}, "https://example.test/dor-event", "Concert", "Ausztria")
 
-    def test_publisher_matches_maintainer(self):
+    def test_publisher_marks_ukkv_as_in_formation_without_registration_id(self):
         self.assertEqual(PUBLISHER["@id"], PUBLISHER_ID)
         self.assertTrue(PUBLISHER_ID.endswith("/#publisher"))
-        self.assertEqual(PUBLISHER["identifier"]["value"], "079797621")
+        self.assertEqual(PUBLISHER["name"], "Ungarischer Kunst und Kultur Verein • Wien")
+        self.assertEqual(PUBLISHER["url"], "https://www.ukkv.at/")
+        self.assertEqual(PUBLISHER["email"], "dor@ukkv.at")
+        self.assertIn("Alapítás alatt", PUBLISHER["description"])
+        self.assertNotIn("identifier", PUBLISHER)
 
     def test_city_placement_is_not_coverage_or_an_invented_address(self):
         geo = profile_geo({"city": "Wien"}, "Ausztria", "Bécs")

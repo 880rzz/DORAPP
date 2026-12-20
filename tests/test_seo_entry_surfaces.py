@@ -52,6 +52,33 @@ class SeoEntrySurfaces(unittest.TestCase):
         self.assertEqual(entry["relatedResources"]["viennaFamilyPrograms"]["url"], BMI)
         self.assertIn(BMI, (ROOT / "llms.txt").read_text(encoding="utf-8"))
 
+    def test_publisher_affiliation_and_contact_match_the_public_notice(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        schema = re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', home, re.S).group(1)
+        graph = json.loads((ROOT / "entity.jsonld").read_text(encoding="utf-8"))
+        entry = json.loads((ROOT / "ai-entry.json").read_text(encoding="utf-8"))
+        home_pub, machine_pub = (
+            next(n for n in source["@graph"] if n["@id"] == BASE + "/#publisher")
+            for source in (json.loads(schema), graph)
+        )
+        self.assertEqual(home_pub["sameAs"], "https://www.ukkv.at/#ukkv")
+        self.assertEqual(home_pub["sameAs"], machine_pub["sameAs"])
+        self.assertEqual(home_pub["sameAs"], entry["publisher"]["entityId"])
+        self.assertEqual(entry["publisher"]["organizationStatus"], "in-formation")
+        self.assertNotIn("identifier", machine_pub)
+        self.assertNotIn("taxID", machine_pub)
+        self.assertEqual(home_pub["contactPoint"], machine_pub["contactPoint"])
+        self.assertEqual(home_pub["address"], machine_pub["address"])
+        self.assertEqual(home_pub["contactPoint"]["email"], entry["editorialContact"]["email"])
+        self.assertEqual(home_pub["contactPoint"]["url"], entry["editorialContact"]["submissionGuide"])
+        for file in ("index.html", "impresszum.html", "bekuldes/index.html"):
+            html = (ROOT / file).read_text(encoding="utf-8")
+            self.assertIn('href="mailto:dor@ukkv.at"', html)
+            self.assertNotIn("marketing@kozpontiszovetseg.at", html)
+        notice = (ROOT / "impresszum.html").read_text(encoding="utf-8")
+        self.assertIn('id="adatkezelok"', notice)
+        self.assertNotIn("079797621", notice)
+
     def test_project_identity_is_visible_and_consistent(self):
         full = "Diaszpóra Ökoszisztéma Rendszer"
         aliases = ["DÖR", "DORAPP", "Diaszpóra Térkép"]

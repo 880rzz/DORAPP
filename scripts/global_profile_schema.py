@@ -8,11 +8,33 @@ PUBLISHER_ID = BASE + "/#publisher"
 PUBLISHER = {
     "@type": "Organization",
     "@id": PUBLISHER_ID,
-    "name": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",
-    "url": "https://www.kozpontiszovetseg.at/",
-    "identifier": {"@type": "PropertyValue", "propertyID": "ZVR", "value": "079797621"},
+    "name": "Ungarischer Kunst und Kultur Verein • Wien",
+    "alternateName": "UKKV Wien",
+    "url": "https://www.ukkv.at/",
+    "email": "dor@ukkv.at",
+    "description": "Alapítás alatt álló bécsi egyesületi kezdeményezés, amelynek projektje a DÖR.",
 }
-SOCIAL_IMAGE = BASE + "/og-diaszpora.jpg"
+# Rich cross-site publisher identification on the two primary discovery surfaces.
+# Detail pages keep the same stable DÖR publisher ID and compact representation.
+PUBLISHER_ENTITY = {
+    **PUBLISHER,
+    "sameAs": "https://www.ukkv.at/#ukkv",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Schwedenplatz 2 / Laurenzenberg 5, Top 8–9",
+        "postalCode": "1010",
+        "addressLocality": "Wien",
+        "addressCountry": "AT",
+    },
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "email": PUBLISHER["email"],
+        "contactType": "editorial contact",
+        "availableLanguage": "hu",
+        "url": BASE + "/bekuldes/",
+    },
+}
+SOCIAL_IMAGE = BASE + "/assets/dor-social-card-v3.jpg"
 SOCIAL_IMAGE_ALT = "DORAPP – Magyar diaszpóra-térkép"
 
 

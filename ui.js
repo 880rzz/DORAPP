@@ -98,19 +98,21 @@
       b.className="consent-settings";
       b.textContent="Adatvédelmi beállítások";
       b.addEventListener("click",()=>showConsent(b));
-      (footer.querySelector(".footer-nav") || footer).appendChild(b);
+      (footer.querySelector(".footer-legal") || footer.querySelector(".footer-nav") || footer).appendChild(b);
     }
   }
 
   function initAtlasBrand(){
     const brand=document.querySelector(".topbar .brand");
-    if(!brand || brand.querySelector(".brand-wordmark")) return;
+    if(!brand) return;
+    brand.setAttribute("aria-label","DÖR – Diaszpóra Ökoszisztéma Rendszer, főoldal");
+    if(brand.querySelector(".brand-wordmark")) return;
     const mark=document.createElement("span");
     mark.className="mark";
     mark.setAttribute("aria-hidden","true");
     const wordmark=document.createElement("span");
     wordmark.className="brand-wordmark";
-    wordmark.textContent="DORAPP";
+    wordmark.textContent="DÖR";
     const subtitle=document.createElement("small");
     subtitle.textContent="DIASZPÓRA TÉRKÉP";
     wordmark.appendChild(subtitle);
@@ -224,6 +226,21 @@
     const nav=document.createElement("nav");
     nav.className="footer-nav";
     nav.setAttribute("aria-label","Lábléc");
+    function makeGroup(className,label){
+      const group=document.createElement("div");
+      group.className="footer-group "+className;
+      const title=document.createElement("span");
+      title.className="footer-label";
+      title.id=className+"-label";
+      title.textContent=label;
+      group.setAttribute("role","group");
+      group.setAttribute("aria-labelledby",title.id);
+      group.appendChild(title);
+      return group;
+    }
+    const resources=makeGroup("footer-resources","A DÖR-ről");
+    const legal=makeGroup("footer-legal","Jogi információk");
+    nav.append(resources,legal);
     const seen=new Set();
     function add(label,path){
       const url=new URL(path,location.href);
@@ -232,7 +249,7 @@
       const link=document.createElement("a");
       link.href=url.pathname+url.search+url.hash;
       link.textContent=label;
-      nav.appendChild(link);
+      (url.pathname==="/impresszum.html" ? legal : resources).appendChild(link);
     }
     // Keep contextual navigation (such as the parent country) and methodology.
     // The imprint is the single source for the team and its contact details.
@@ -248,12 +265,17 @@
     grid.className="wrap footer-grid footer-compact";
     const name=document.createElement("strong");
     name.className="footer-name";
-    name.textContent="DÖR – Diaszpóra Ökoszisztéma Rendszer";
+    const logo=document.createElement("img");
+    logo.src="/assets/dor-wordmark.svg?v=clean-20261217";
+    logo.width=200;
+    logo.height=43;
+    logo.alt="DÖR – Diaszpóra Ökoszisztéma Rendszer";
+    name.appendChild(logo);
     grid.append(name,nav);
     footer.replaceChildren(grid);
   }
 
-  const SUBMISSION_ADDRESS = "marketing@kozpontiszovetseg.at";
+  const SUBMISSION_ADDRESS = "dor@ukkv.at";
 
   function initSubmissionMenu(rail){
     const choices = [

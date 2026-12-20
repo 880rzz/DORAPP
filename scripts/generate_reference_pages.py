@@ -3,6 +3,7 @@ import json, html
 from collections import Counter
 from pathlib import Path
 from country_navigation import COUNTRY_MENU_VERSION
+from global_profile_schema import PUBLISHER, PUBLISHER_ENTITY
 from profile_emphasis import profile_emphasis
 from event_time import archived, upcoming
 from event_aliases import event_alias_records, write_event_alias_pages
@@ -61,14 +62,6 @@ for path in EVENT_DIR.glob("*.html"):
     if path.name not in expected_event_files:
         path.unlink()
 
-PUBLISHER={
-  "@type":"Organization",
-  "@id":BASE+"/#publisher",
-  "name":"Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",
-  "url":"https://www.kozpontiszovetseg.at/",
-  "identifier":{"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"}
-}
-
 CREATOR={
   "@type":"Organization","@id":BASE+"/#creator",
   "name":"Bécsi Magyar Iskola – Be Smart Kids Club",
@@ -83,7 +76,7 @@ def footer(prefix="../", worldwide=False):
     return f'''<footer><div class="wrap footer-grid">
     <div{' data-footer-project' if worldwide else ''}><b>{esc(name)}</b><p>{esc(summary)}</p></div>
     <div><a href="{prefix}forrasok.html">Módszertan és források</a><br><a href="/impresszum.html">Impresszum</a><br><a href="/impresszum.html#adatvedelem">Adatvédelem</a></div>
-    <div>A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:marketing@kozpontiszovetseg.at">marketing@kozpontiszovetseg.at</a></div>
+    <div>A <a href="https://www.magyariskola.at/" target="_blank" rel="noopener external">Bécsi Magyar Iskola</a> – <a href="https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/" target="_blank" rel="noopener external">Be Smart Kids Club</a> csapata hozta létre.<br><a href="mailto:dor@ukkv.at">dor@ukkv.at</a></div>
     </div></footer>'''
 
 def shell(title,description,canonical,body,schema,prefix="../",worldwide=False):
@@ -93,16 +86,16 @@ def shell(title,description,canonical,body,schema,prefix="../",worldwide=False):
     mark="HU" if worldwide else "AT×HU"
     return f'''<!doctype html><html lang="{locale}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="https://www.diaszporaterkep.hu/favicon.svg" type="image/svg+xml"><title>{esc(title)}</title><meta name="description" content="{esc(description)}">
+<link rel="icon" href="https://www.diaszporaterkep.hu/favicon.svg?v=dor-logo-clean-20261217" type="image/svg+xml"><title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="https://www.diaszporaterkep.hu/og-diaszpora.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="DORAPP – Magyar diaszpóra-térkép"><meta name="twitter:image" content="https://www.diaszporaterkep.hu/og-diaszpora.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}">
+<meta property="og:image" content="https://www.diaszporaterkep.hu/assets/dor-social-card-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="DORAPP – Magyar diaszpóra-térkép"><meta name="twitter:image" content="https://www.diaszporaterkep.hu/assets/dor-social-card-v3.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}">
 <link rel="stylesheet" href="{prefix}styles.css"><link rel="stylesheet" href="/design-editorial.css?v={COUNTRY_MENU_VERSION}">
 <script type="application/ld+json">{jsonld(schema)}</script></head><body>
 <a class="skip" href="#main">Ugrás a tartalomhoz</a>
 <header class="topbar"><div class="wrap navrow"><a class="brand" href="{home}"><span class="mark">{mark}</span><span>{brand}</span></a><nav><a href="{home}#vilag">Térkép</a><a href="{home}#szervezetek">Közösségek</a><a href="{home}countries/at/#oktatas">Oktatás</a><a href="{home}#programnaptar">Programok</a></nav></div></header>
-<main id="main">{body}</main>{footer(prefix,worldwide)}<script src="{prefix}ui.js?v={COUNTRY_MENU_VERSION}" defer></script></body></html>'''
+<main id="main">{body}</main>{footer(prefix,worldwide)}<script src="{prefix}ui.js?v={COUNTRY_MENU_VERSION}-ukkv-contact" defer></script></body></html>'''
 
 def place_schema(e):
     addr=e.get("address")
@@ -216,7 +209,7 @@ entity={
  "@context":"https://schema.org",
  "@graph":[
    {"@type":"WebSite","@id":BASE+"/#website","name":PROJECT_NAME,"alternateName":PROJECT_ALIASES,"url":BASE+"/","inLanguage":"hu","publisher":{"@id":BASE+"/#publisher"},"creator":{"@id":BASE+"/#creator"}},
-   PUBLISHER,
+   PUBLISHER_ENTITY,
    CREATOR,
    {"@type":"Dataset","@id":BASE+"/#global-dataset","name":"DORAPP – globális magyar közösségi címtár","description":GLOBAL_DESC,
     "url":BASE+"/","inLanguage":"hu","creator":{"@id":BASE+"/#creator"},"publisher":{"@id":BASE+"/#publisher"},
@@ -237,7 +230,8 @@ ai_entry={
  "alternateNames":PROJECT_ALIASES,
  "canonical":BASE+"/",
  "language":"hu",
- "publisher":{"name":PUBLISHER["name"],"url":PUBLISHER["url"],"zvr":"079797621"},
+ "publisher":{"name":PUBLISHER["name"],"url":PUBLISHER["url"],"entityId":PUBLISHER_ENTITY["sameAs"],"email":PUBLISHER["email"],"organizationStatus":"in-formation"},
+ "editorialContact":{"email":PUBLISHER["email"],"submissionGuide":BASE+"/bekuldes/"},
  "creator":{"name":CREATOR["name"],"url":CREATOR["url"]},
  "legalNotice":BASE+"/impresszum.html","privacyNotice":BASE+"/impresszum.html#adatvedelem",
  "relatedResources":{"viennaFamilyPrograms":{"url":"https://programvalaszto.magyariskola.at/","scope":"Bécsi magyar gyerekprogramok, foglalkozások és magyar nyelvi oktatás; külön helyi programválasztó, nem a globális DORAPP-adatbázis."}},
@@ -323,7 +317,7 @@ quality_body=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Á
 <section class="section muted"><div class="wrap trust-grid"><div><h2>Ausztriai eseményforrások</h2></div><div><ul class="source-list">{event_rows}</ul><p>A technikai hiba nem jelenti automatikusan azt, hogy a forrás vagy a szervezet megszűnt. 403/429, TLS-, DNS- és timeout-hibát külön technikai állapotként kezelünk.</p></div></div></section>
 <section class="section"><div class="wrap trust-grid"><div><h2>Ausztriai oktatási webaudit</h2></div><div><ul class="source-list">{edu_rows}</ul><p>A saját honlapon nem talált kulcsszó nem írja felül az intézményi, hatósági vagy közszolgálati forrásból igazolt magyar oktatást.</p></div></div></section>
 <section class="section muted"><div class="wrap trust-grid"><div><h2>Hivatkozások állapota</h2></div><div><p><strong>{LINK_AUDIT.get("internalLinksChecked",0)}</strong> belső hivatkozás ellenőrizve · <strong>{len(LINK_AUDIT.get("internalErrors",[]))}</strong> belső hiba</p><ul class="source-list">{link_rows}</ul><p>A külső oldal technikai hibája ellenőrzendő tétel, nem bizonyíték a szervezet megszűnésére.</p></div></div></section>
-<section class="section"><div class="wrap trust-grid"><div><h2>Szerkesztési elv</h2></div><div><p>Hiányzó történeti, tagsági, kapcsolati vagy eseményadatot nem találunk ki. A szervezeti adatlapokat szerkesztői ellenőrzéssel, nyilvános források alapján bővítjük. Az automatikus esemény- és sajtókeresés nem írhatja felül az ellenőrzött adatokat. Az osztrák fogadóintézmény külön jelölést kap: ez azt jelenti, hogy az intézmény igazolt magyar szolgáltatást, gyűjteményt vagy képzést kínál, nem pedig azt, hogy magyar szervezet.</p><p><a href="forrasok.html">Teljes módszertan →</a><br><a href="mailto:marketing@kozpontiszovetseg.at">Hibajelentés / korrekció →</a></p></div></div></section>'''
+<section class="section"><div class="wrap trust-grid"><div><h2>Szerkesztési elv</h2></div><div><p>Hiányzó történeti, tagsági, kapcsolati vagy eseményadatot nem találunk ki. A szervezeti adatlapokat szerkesztői ellenőrzéssel, nyilvános források alapján bővítjük. Az automatikus esemény- és sajtókeresés nem írhatja felül az ellenőrzött adatokat. Az osztrák fogadóintézmény külön jelölést kap: ez azt jelenti, hogy az intézmény igazolt magyar szolgáltatást, gyűjteményt vagy képzést kínál, nem pedig azt, hogy magyar szervezet.</p><p><a href="forrasok.html">Teljes módszertan →</a><br><a href="mailto:dor@ukkv.at">Hibajelentés / korrekció →</a></p></div></div></section>'''
 (ROOT/"adatminoseg.html").write_text(shell("DORAPP adatminőség és transzparencia",quality_desc,quality_url,quality_body,quality_schema,prefix="",worldwide=True),encoding="utf-8")
 
 print(f"events={len(events)} states={len(states)} categories={len(categories)} entity=1 ai_entry=1 quality=1")

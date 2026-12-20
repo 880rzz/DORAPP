@@ -92,7 +92,7 @@ const styles={'html':'text/html; charset=utf-8','js':'text/javascript; charset=u
     await $('dor-draft').waitFor();
     assert.equal(page.url(),origin+'/bekuldes/?kind='+kind);
     const mail=new URL(await $('dor-open-draft').getAttribute('href'));
-    assert.equal(mail.pathname,'marketing@kozpontiszovetseg.at');
+    assert.equal(mail.pathname,'dor@ukkv.at');
     assert.match(mail.searchParams.get('subject'),c.subject);
     const body=mail.searchParams.get('body');
     assert.equal(body, (await $('dor-draft-body').inputValue()).replaceAll('\n','\r\n'));

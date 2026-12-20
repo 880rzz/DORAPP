@@ -10,7 +10,7 @@
 .discovery-intro .eyebrow { margin:0 0 13px; font-size:.72rem; letter-spacing:.16em }
 .discovery-intro h1 { margin:0; color:var(--atlas-ink); font-family:var(--atlas-serif); font-size:var(--type-display); font-weight:400; letter-spacing:-.04em; line-height:1.22; word-break:normal; overflow-wrap:normal; text-wrap:wrap }
 .discovery-intro p:last-child { color:var(--atlas-muted); font-size:clamp(1rem,.95rem + .25vw,1.125rem); line-height:1.6; margin:17px 0 0; max-width:67ch }
-.discovery-compass { display:none }
+.discovery-compass,.discovery-opening-logo { display:none }
 .discovery-form { display:grid; grid-template-columns:minmax(220px,2fr) minmax(0,1.15fr) minmax(0,.8fr) minmax(0,1.25fr) auto; align-items:center; gap:12px; padding:10px 12px; min-width:0; background:var(--panel); border:1px solid var(--input-line); border-radius:8px; box-shadow:none }
 .discovery-query-field { position:relative; min-width:0; display:block }
 .discovery-query-field svg { position:absolute; top:50%; left:10px; width:22px; height:22px; transform:translateY(-50%); color:var(--atlas-ink); pointer-events:none }
@@ -158,8 +158,19 @@
   .community-arrow { display:none }
 }
 @media(max-width:760px) {
-  .discovery-hero { padding-top:26px }
-  .discovery-masthead { grid-template-columns:minmax(0,1fr); margin-bottom:24px; gap:0; min-height:0; background:linear-gradient(180deg,rgb(245 242 234 / .92) 0%,rgb(245 242 234 / .72) 58%,rgb(245 242 234 / .9) 100%),url("assets/diaspora-hero-atlas-mobile.webp") center / cover no-repeat; padding:24px 18px 26px; border-radius:6px }
+  .discovery-hero {
+    position:relative; isolation:isolate; box-sizing:border-box;
+    min-block-size:calc(100vh - var(--header-height));
+    min-block-size:calc(100svh - var(--header-height));
+    padding-block:clamp(24px,6svh,56px) 25px;
+  }
+  .discovery-hero::before {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.72;
+    background:linear-gradient(180deg,rgba(245,242,234,.80),rgba(245,242,234,.91) 54%,#f5f2ea 100%),
+      url("assets/diaspora-hero-atlas-mobile.webp") 62% top / cover no-repeat;
+  }
+  .discovery-masthead { grid-template-columns:minmax(0,1fr); margin-bottom:22px; gap:0; min-height:0; background:none; padding:0; border-radius:0 }
+  .discovery-opening-logo { display:block; inline-size:clamp(174px,57vw,242px); block-size:auto; margin:0 0 16px }
   .discovery-compass { display:none }
   .discovery-intro .eyebrow { font-size:.65rem; letter-spacing:.12em; max-width:42ch; margin-bottom:13px }
   .discovery-intro::after { display:none }
@@ -249,6 +260,18 @@
 
 /* Keep the masthead photo and map graphics untouched; tint the chapter surfaces instead. */
 @media (forced-colors:none) {
+  .world-home :is(.discovery-form,.discovery-filters:not(:empty),.global-organization-row,.atlas-country-picks > a) {
+    background-image:var(--atlas-contours),var(--atlas-tile-wash);
+    background-position:right top,center;
+    background-repeat:no-repeat;
+    background-size:min(43%,180px) auto,cover;
+  }
+  .world-home :is(.community-links > a,.atlas-country-picks > a:hover) {
+    background-image:var(--atlas-control-on-dark),linear-gradient(115deg,rgb(255 249 227 / .055),transparent 75%);
+    background-position:right bottom,center;
+    background-repeat:no-repeat;
+    background-size:min(48%,92px) auto,cover;
+  }
   .world-home .atlas-discovery .atlas-aside,
   .world-home .discovery-disclosure > :is(#szervezetek,#programnaptar) {
     background-image:var(--atlas-contours),linear-gradient(117deg,rgb(255 252 238 / .30),rgb(131 161 141 / .13));
@@ -291,3 +314,16 @@
   background:#e1eee6; color:#24513e; font-size:.69rem; font-weight:650;
 }
 .atlas-country-picks .atlas-showcase-country:hover .atlas-demo-tag { border-color:#e1eee6 }
+
+
+/* The mobile opening art is not a splash screen: controls never animate or wait. */
+@media(max-width:760px) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .discovery-hero::before { animation:atlas-opening-wash 560ms ease-out both }
+}
+@keyframes atlas-opening-wash {
+  from { opacity:1 }
+  to { opacity:.72 }
+}
+@media (forced-colors:active) {
+  .discovery-hero::before { display:none }
+}

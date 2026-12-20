@@ -132,15 +132,24 @@ for(const width of widths){
       const heroAsset=compact?"diaspora-hero-atlas-mobile.webp":"diaspora-hero-atlas.webp";
       const masthead=document.querySelector(".discovery-masthead");
       const heroPreloads=[...document.querySelectorAll('link[rel="preload"][as="image"]')].filter(link=>!link.media||matchMedia(link.media).matches);
-      const heroReady=Boolean(masthead&&getComputedStyle(masthead).backgroundImage.includes("/"+heroAsset)&&
+      const heroPaint=compact ? getComputedStyle(document.querySelector(".discovery-hero"),"::before") : getComputedStyle(masthead);
+      const heroReady=Boolean(masthead&&heroPaint.backgroundImage.includes("/"+heroAsset)&&
         heroPreloads.length===1&&new URL(heroPreloads[0].href).pathname.endsWith("/"+heroAsset));
-      return {lines,color,fontStyle,decoration,arrowWidth,arrowMask,internalLinkReadable,heroReady,
+      const search=document.getElementById("discoveryQuery");
+      const searchBox=search.getBoundingClientRect();
+      const opening=document.querySelector(".discovery-opening-logo");
+      const searchHit=document.elementFromPoint(searchBox.x+searchBox.width/2,searchBox.y+searchBox.height/2);
+      const openingUsable=!compact||(!search.disabled&&searchBox.bottom<=innerHeight&&searchHit===search&&
+        heroPaint.pointerEvents==="none"&&getComputedStyle(opening).display!=="none");
+      const actionPaint=getComputedStyle(document.querySelector(".discovery-submit")).backgroundImage;
+      const buttonFinished=actionPaint.includes("linear-gradient")&&actionPaint.includes("image/svg+xml");
+      return {lines,color,fontStyle,decoration,arrowWidth,arrowMask,internalLinkReadable,heroReady,openingUsable,buttonFinished,
         linkReadable:color==="rgb(245, 242, 234)" && fontStyle==="italic" && decoration==="none" &&
           arrowWidth>0 && arrowMask.includes("image/svg+xml") && !link.textContent.includes("↗") &&
           !link.querySelector("svg") && internalLinkReadable};
     }) : null;
     const row={width,route,status:response?.status()||0,...audit,homeTypography};
-    if(homeTypography&&(!homeTypography.linkReadable||!homeTypography.heroReady||(width>=1024&&homeTypography.lines!==1)))
+    if(homeTypography&&(!homeTypography.linkReadable||!homeTypography.heroReady||!homeTypography.openingUsable||!homeTypography.buttonFinished||(width>=1024&&homeTypography.lines!==1)))
       report.failures.push({width,route,homeTypography});
     report.pages.push(row);
     if(row.status>=400||!row.designLoaded||!row.atlasTheme||!row.editorialRulesIntact||row.horizontalOverflow||row.clipped.length||!row.hasHeader||!row.hasFooter||!row.hasMain||(route==="/index.html"&&!row.homeLayout))report.failures.push(row);
@@ -505,10 +514,11 @@ const legalLink=legalPage.locator("footer").getByRole("link",{name:"Impresszum",
 report.interactions.legalFooterLink=(await legalLink.count())===1;
 await legalPage.goto(base+"/impresszum.html", {waitUntil:"domcontentloaded"});
 report.interactions.legalAttribution=await legalPage.locator("#keszito").getByText("Be Smart Kids Club",{exact:true}).isVisible()
-  && await legalPage.locator("#fenntarto").getByText("Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",{exact:true}).isVisible();
-report.interactions.legalPrivacyContact=(await legalPage.locator("#adatvedelem a[href='mailto:iroda@kozpontiszovetseg.at']").count())===1;
+  && await legalPage.locator("#fenntarto").getByText("Ungarischer Kunst und Kultur Verein • Wien",{exact:true}).isVisible();
+report.interactions.legalPrivacyContact=(await legalPage.locator("#adatvedelem a[href='mailto:dor@ukkv.at']").count())===1;
 report.interactions.legalDisclosure=await legalPage.locator("#kozzetetel").isVisible()
-  && (await legalPage.locator("#impresszum").innerText()).includes("079797621");
+  && (await legalPage.locator("#adatkezelok").innerText()).includes("Bánhalmi Norbert és Hierholcz Anna")
+  && !(await legalPage.locator("#impresszum").innerText()).includes("079797621");
 const legalFooterChecks=[];
 for(const route of ["/", "/countries/at/", "/countries/at/organizations/becsi-magyar-iskola.html", "/wikipedia/", "/forrasok.html"]){
   for(const width of [320,1440]){
@@ -529,13 +539,13 @@ for(const route of ["/", "/countries/at/", "/countries/at/organizations/becsi-ma
       await legalPage.waitForURL(new URL("/impresszum.html",base).href);
       const imprint=legalPage.locator("main #impresszum");
       const copy=await imprint.innerText();
-      disclosures=copy.includes("079797621") && copy.includes("Schwedenplatz 2, 1010 Wien")
+      disclosures=!copy.includes("079797621") && copy.includes("Schwedenplatz 2 / Laurenzenberg 5, Top 8–9, 1010 Wien")
         && await imprint.locator("#fenntarto").isVisible()
         && await imprint.locator("#keszito").isVisible()
         && await imprint.locator("#kozzetetel").isVisible();
       contacts=true;
-      for(const path of ["tel:+4315326048","tel:+436503312090",
-        "mailto:iroda@kozpontiszovetseg.at","mailto:office@magyariskola.at","mailto:marketing@kozpontiszovetseg.at"]){
+      for(const path of ["https://www.ukkv.at/","tel:+436503312090",
+        "mailto:office@magyariskola.at","mailto:dor@ukkv.at"]){
         const contact=imprint.locator('a[href="'+path+'"]');
         contacts &&= (await contact.count())===1 && await contact.isVisible();
       }
