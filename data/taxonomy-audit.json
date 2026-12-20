@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-20T04:21:18.042783+00:00",
+  "updated": "2026-12-20T05:14:21.691556+00:00",
   "summary": {
     "organizations": 164,
-    "organizationFlags": 1,
-    "organizationPagesChecked": 362,
+    "organizationFlags": 2,
+    "organizationPagesChecked": 364,
     "education": 148,
     "educationFlags": 0,
     "events": 62,
@@ -429,14 +429,9 @@
       "signals": [
         "oktatas",
         "neptanc",
-        "nepzene",
         "enekkar",
         "media",
-        "diak",
-        "irodalom",
-        "muveszet",
-        "sport",
-        "csalad"
+        "sport"
       ],
       "pagesChecked": 3,
       "checkedUrls": [
@@ -638,6 +633,7 @@
       "signals": [
         "oktatas",
         "media",
+        "egyhaz",
         "diak",
         "irodalom",
         "muveszet",
@@ -714,10 +710,8 @@
         "oktatas",
         "szinhaz",
         "media",
-        "diak",
         "irodalom",
-        "muveszet",
-        "csalad"
+        "muveszet"
       ],
       "pagesChecked": 3,
       "checkedUrls": [
@@ -1301,14 +1295,9 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
         "neptanc",
         "nepzene",
         "enekkar",
-        "szinhaz",
-        "media",
-        "diak",
-        "irodalom",
         "sport",
         "csalad"
       ],
@@ -1503,10 +1492,6 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
-        "egyhaz",
-        "irodalom",
-        "muveszet",
         "csalad"
       ],
       "pagesChecked": 3,
@@ -1516,7 +1501,9 @@
         "https://fecskeklub.at/titkok-nyomaban/"
       ],
       "errors": [],
-      "flags": []
+      "flags": [
+        "weak-source-signal:oktatas"
+      ]
     },
     {
       "id": "felso-ausztriai-magyarok",
@@ -2311,18 +2298,16 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
-        "nepzene",
         "szinhaz",
-        "media",
         "irodalom",
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
         "https://kultpult.eu/",
-        "https://kultpult.eu/itthonotthon/"
+        "https://kultpult.eu/itthonotthon/",
+        "https://kultpult.eu/wp-content/uploads/2024/06/Altalanos-Szerzodesi-Feltetelek-kultpult.pdf"
       ],
       "errors": [],
       "flags": []
@@ -2474,18 +2459,19 @@
       ],
       "activityCategories": [],
       "signals": [
-        "media",
-        "egyhaz",
-        "irodalom",
-        "csalad"
+        "egyhaz"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
         "https://www.xn--magyar-grg-katolikus-bbcb.at/",
-        "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
         "https://hd.gorogkatolikus.hu/Magyar-gorogkatolikus-lelkeszseg-alakult-Becsben-2023-junius-06"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
       "flags": []
     },
     {
@@ -2594,13 +2580,7 @@
       ],
       "activityCategories": [],
       "signals": [
-        "neptanc",
-        "media",
-        "diak",
-        "irodalom",
-        "muveszet",
-        "sport",
-        "csalad"
+        "diak"
       ],
       "pagesChecked": 3,
       "checkedUrls": [
@@ -2829,22 +2809,16 @@
         "cserkesz",
         "media",
         "egyhaz",
-        "sport"
+        "sport",
+        "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://ne-felejts.weebly.com/",
+        "https://ne-felejts.weebly.com/uumlber-uns.html",
         "https://volksgruppen.orf.at/magyarok/stories/3173798/"
       ],
-      "errors": [
-        {
-          "url": "https://ne-felejts.weebly.com/",
-          "error": "HTTP Error 429: Too Many Requests"
-        },
-        {
-          "url": "https://ne-felejts.weebly.com/uumlber-uns.html",
-          "error": "HTTP Error 429: Too Many Requests"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -3450,16 +3424,7 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
-        "neptanc",
-        "nepzene",
-        "enekkar",
-        "szinhaz",
-        "media",
-        "diak",
-        "muveszet",
-        "sport",
-        "csalad"
+        "nepzene"
       ],
       "pagesChecked": 3,
       "checkedUrls": [
@@ -4026,8 +3991,6 @@
       "activityCategories": [],
       "signals": [
         "szinhaz",
-        "media",
-        "irodalom",
         "muveszet",
         "csalad"
       ],
@@ -4164,12 +4127,7 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
         "neptanc",
-        "nepzene",
-        "enekkar",
-        "media",
-        "diak",
         "csalad"
       ],
       "pagesChecked": 3,
