@@ -3,6 +3,125 @@
   "sourcePolicy": "Netherlands country dataset. First-party official sites are preferred, followed by current umbrella, government, church-network and institutional directories. Shared contact details or cross-listing alone do not establish identity or parentage. Historical federation lists are discovery-only unless current evidence exists.",
   "organizations": [
     {
+      "id": "hun-rotterdam",
+      "name": "Hun Rotterdam",
+      "country": "nl",
+      "region": "Zuid-Holland",
+      "city": "Rotterdam",
+      "type": "student and youth community",
+      "entityClass": "organization",
+      "organizationForm": "informal-public",
+      "founded": "2024",
+      "website": "https://hunrotterdam.nl/",
+      "intro": "A Hun Rotterdam 2024-ben létrejött magyar diákközösség Rotterdam városában. Az Erasmus Universiteit Rotterdam magyar hallgatói köréből indult, és közösségi, illetve kapcsolatépítő programokat szervez, amelyek egy részébe helyi magyarok is bekapcsolódnak.",
+      "activities": [
+        "magyar diákközösség",
+        "közösségi találkozók",
+        "kapcsolatépítés"
+      ],
+      "evidenceSources": [
+        {
+          "label": "Hun Rotterdam – bemutatkozás",
+          "url": "https://hunrotterdam.nl/",
+          "type": "official"
+        },
+        {
+          "label": "Hun Rotterdam – programok",
+          "url": "https://hunrotterdam.nl/events",
+          "type": "official"
+        },
+        {
+          "label": "Hollandiai Magyarok – fiatalok és egyetemisták közösségei",
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "type": "independent-editorial"
+        }
+      ],
+      "fieldEvidence": {
+        "name": {
+          "url": "https://hunrotterdam.nl/",
+          "checkedAt": "2026-12-22"
+        },
+        "website": {
+          "url": "https://hunrotterdam.nl/",
+          "checkedAt": "2026-12-22"
+        },
+        "founded": {
+          "url": "https://hunrotterdam.nl/",
+          "checkedAt": "2026-12-22"
+        },
+        "city": {
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "checkedAt": "2026-12-22"
+        },
+        "region": {
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "checkedAt": "2026-12-22"
+        },
+        "country": {
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "checkedAt": "2026-12-22"
+        },
+        "type": {
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "checkedAt": "2026-12-22"
+        },
+        "entityClass": {
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "checkedAt": "2026-12-22"
+        },
+        "organizationForm": {
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "checkedAt": "2026-12-22"
+        },
+        "intro": [
+          {
+            "url": "https://hunrotterdam.nl/",
+            "checkedAt": "2026-12-22"
+          },
+          {
+            "url": "https://hollandiaimagyarok.nl/szervezetek/",
+            "checkedAt": "2026-12-22"
+          }
+        ],
+        "activities": [
+          {
+            "url": "https://hunrotterdam.nl/",
+            "checkedAt": "2026-12-22"
+          },
+          {
+            "url": "https://hunrotterdam.nl/events",
+            "checkedAt": "2026-12-22"
+          }
+        ]
+      },
+      "civicEvidence": {
+        "lastPublicActivityDate": "2026-05-11",
+        "organizerSource": {
+          "url": "https://hunrotterdam.nl/events",
+          "checkedAt": "2026-12-22",
+          "operator": "Hun Rotterdam",
+          "role": "public-organizer",
+          "supports": [
+            "name",
+            "locality",
+            "hungarian-community",
+            "activity"
+          ]
+        },
+        "independentSource": {
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "checkedAt": "2026-12-22",
+          "operator": "Hollandiai Magyarok",
+          "role": "independent-editorial",
+          "supports": [
+            "name",
+            "locality",
+            "hungarian-community"
+          ]
+        }
+      }
+    },
+    {
       "id": "hollandiai-magyar-szovetseg",
       "name": "Hollandiai Magyar Szövetség",
       "country": "nl",
