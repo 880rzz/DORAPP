@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-23T04:22:57.273872+00:00",
+  "updated": "2026-12-23T05:16:02.820872+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 371,
+    "organizationPagesChecked": 367,
     "education": 148,
     "educationFlags": 0,
     "events": 62,
@@ -1617,23 +1617,24 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
-        "nepzene",
-        "szinhaz",
-        "media",
-        "egyhaz",
-        "diak",
-        "irodalom",
-        "muveszet",
         "csalad"
       ],
-      "pagesChecked": 3,
-      "checkedUrls": [
-        "https://femconnectgraz.at/",
-        "https://femconnectgraz.at/events/",
-        "https://femconnectgraz.at/rolunk-2/"
+      "pagesChecked": 0,
+      "checkedUrls": [],
+      "errors": [
+        {
+          "url": "https://femconnectgraz.at/",
+          "error": "HTTP Error 521: <none>"
+        },
+        {
+          "url": "https://femconnectgraz.at/events/",
+          "error": "HTTP Error 521: <none>"
+        },
+        {
+          "url": "https://femconnectgraz.at/rolunk-2/",
+          "error": "HTTP Error 521: <none>"
+        }
       ],
-      "errors": [],
       "flags": []
     },
     {
@@ -1946,14 +1947,15 @@
       ],
       "activityCategories": [],
       "signals": [
-        "sport",
-        "csalad"
+        "sport"
       ],
-      "pagesChecked": 1,
-      "checkedUrls": [
-        "http://www.geschriebensteinlauf.at"
-      ],
+      "pagesChecked": 0,
+      "checkedUrls": [],
       "errors": [
+        {
+          "url": "http://www.geschriebensteinlauf.at",
+          "error": "<urlopen error timed out>"
+        },
         {
           "url": "https://www.askoe.at/de/verband-vereine/askoe-vereine/clubshow-10438",
           "error": "HTTP Error 404: Not Found"
@@ -2510,7 +2512,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
