@@ -1,42 +1,44 @@
 {
-  "updated": "2026-12-22T02:45:18.385380+00:00",
+  "updated": "2026-12-23T02:44:43.333248+00:00",
   "country": "nl",
   "sources": [
     {
       "source": "https://www.hongaarsefederatie.nl/esemenyek/",
-      "checkedAt": "2026-12-22T02:44:51.721239+00:00",
-      "status": "network-error",
+      "checkedAt": "2026-12-23T02:44:08.340420+00:00",
+      "status": "partial",
       "eventsFound": 0,
-      "pagesChecked": 0,
-      "detailPagesAttempted": 0,
-      "detailCandidatesFound": 0,
-      "detailIssues": {},
-      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>",
+      "pagesChecked": 13,
+      "detailPagesAttempted": 12,
+      "detailCandidatesFound": 15,
+      "detailIssues": {
+        "detail-budget": 3
+      },
       "entityId": "hollandiai-magyar-szovetseg",
       "entityType": "organization"
     },
     {
       "source": "https://www.hungariaclub1929.nl/nl/programma/",
-      "checkedAt": "2026-12-22T02:44:51.721511+00:00",
+      "checkedAt": "2026-12-23T02:44:08.340729+00:00",
+      "status": "partial",
+      "eventsFound": 0,
+      "pagesChecked": 1,
+      "detailPagesAttempted": 1,
+      "detailCandidatesFound": 1,
+      "detailIssues": {
+        "not-found": 1
+      },
+      "entityId": "hungaria-club-1929",
+      "entityType": "organization"
+    },
+    {
+      "source": "https://www.magyarnota.nl/magyar-nota-nl/activiteiten-magyarnota/",
+      "checkedAt": "2026-12-23T02:44:08.341106+00:00",
       "status": "ok-no-structured-event",
       "eventsFound": 0,
       "pagesChecked": 1,
       "detailPagesAttempted": 0,
       "detailCandidatesFound": 0,
       "detailIssues": {},
-      "entityId": "hungaria-club-1929",
-      "entityType": "organization"
-    },
-    {
-      "source": "https://www.magyarnota.nl/magyar-nota-nl/activiteiten-magyarnota/",
-      "checkedAt": "2026-12-22T02:44:51.721763+00:00",
-      "status": "network-error",
-      "eventsFound": 0,
-      "pagesChecked": 0,
-      "detailPagesAttempted": 0,
-      "detailCandidatesFound": 0,
-      "detailIssues": {},
-      "error": "<urlopen error timed out>",
       "entityId": "stichting-magyar-nota",
       "entityType": "organization"
     }
