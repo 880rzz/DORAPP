@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-23T05:16:02.820872+00:00",
+  "updated": "2026-12-24T04:23:06.721900+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 367,
+    "organizationPagesChecked": 368,
     "education": 148,
     "educationFlags": 0,
     "events": 62,
@@ -1402,7 +1402,8 @@
         "diak",
         "irodalom",
         "muveszet",
-        "sport"
+        "sport",
+        "csalad"
       ],
       "pagesChecked": 2,
       "checkedUrls": [
@@ -1617,24 +1618,23 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
+        "nepzene",
+        "szinhaz",
+        "media",
+        "egyhaz",
+        "diak",
+        "irodalom",
+        "muveszet",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://femconnectgraz.at/",
-          "error": "HTTP Error 521: <none>"
-        },
-        {
-          "url": "https://femconnectgraz.at/events/",
-          "error": "HTTP Error 521: <none>"
-        },
-        {
-          "url": "https://femconnectgraz.at/rolunk-2/",
-          "error": "HTTP Error 521: <none>"
-        }
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://femconnectgraz.at/",
+        "https://femconnectgraz.at/events/",
+        "https://femconnectgraz.at/rolunk-2/"
       ],
+      "errors": [],
       "flags": []
     },
     {
@@ -1947,15 +1947,14 @@
       ],
       "activityCategories": [],
       "signals": [
-        "sport"
+        "sport",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "http://www.geschriebensteinlauf.at"
+      ],
       "errors": [
-        {
-          "url": "http://www.geschriebensteinlauf.at",
-          "error": "<urlopen error timed out>"
-        },
         {
           "url": "https://www.askoe.at/de/verband-vereine/askoe-vereine/clubshow-10438",
           "error": "HTTP Error 404: Not Found"
@@ -2474,6 +2473,7 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
         "media",
         "egyhaz",
         "irodalom",
@@ -2512,7 +2512,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error timed out>"
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
         }
       ],
       "flags": []
@@ -2800,9 +2800,7 @@
         "oktatas",
         "neptanc",
         "nepzene",
-        "enekkar",
         "cserkesz",
-        "media",
         "egyhaz",
         "diak",
         "irodalom",
@@ -3017,7 +3015,6 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
         "neptanc",
         "media",
         "egyhaz",
@@ -3491,6 +3488,7 @@
         "egyhaz",
         "diak",
         "irodalom",
+        "muveszet",
         "csalad"
       ],
       "pagesChecked": 2,
@@ -3697,6 +3695,10 @@
       "pagesChecked": 0,
       "checkedUrls": [],
       "errors": [
+        {
+          "url": "https://stadt-salzburg.at/fileadmin/user_upload/20646/ungarischer_verein.pdf#page=2",
+          "error": "<urlopen error timed out>"
+        },
         {
           "url": "https://salzung.com/hu/projektek/hatartalanul",
           "error": "HTTP Error 404: Not Found"
@@ -3944,21 +3946,25 @@
       ],
       "activityCategories": [],
       "signals": [
-        "oktatas",
-        "media",
-        "egyhaz",
         "diak",
-        "irodalom",
-        "muveszet",
-        "csalad"
+        "irodalom"
       ],
-      "pagesChecked": 3,
-      "checkedUrls": [
-        "https://buch.stadt-salzburg.at/",
-        "https://buch.stadt-salzburg.at/Mediensuche/Erweiterte-Suche",
-        "https://buch.stadt-salzburg.gv.at/Mediensuche/Einfache-Suche?detail=6&focusModule=searchmodule&pagesize=50&searchhash=OCLC_c58b9092580f15d9d195d8ca279d096abfc183c4&top=y"
+      "pagesChecked": 0,
+      "checkedUrls": [],
+      "errors": [
+        {
+          "url": "https://buch.stadt-salzburg.at/",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://buch.stadt-salzburg.at/Mediensuche/Erweiterte-Suche",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://buch.stadt-salzburg.gv.at/Mediensuche/Einfache-Suche?detail=6&focusModule=searchmodule&pagesize=50&searchhash=OCLC_c58b9092580f15d9d195d8ca279d096abfc183c4&top=y",
+          "error": "<urlopen error timed out>"
+        }
       ],
-      "errors": [],
       "flags": []
     },
     {
