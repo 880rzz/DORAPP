@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-23T16:54:08+00:00",
+  "updated": "2026-12-24T02:52:02+00:00",
   "pages": 1428,
   "internalLinksChecked": 18181,
   "internalErrors": [],
   "externalLinksDiscovered": 1710,
   "externalLinksChecked": 1710,
   "externalStatusCounts": {
-    "ok": 1564,
+    "ok": 1576,
     "not-found": 40,
     "network-error": 9,
-    "timeout": 11,
-    "http-error": 17,
+    "timeout": 29,
+    "http-error": 10,
     "tls-error": 18,
-    "rate-limited": 25,
-    "site-blocked": 26
+    "site-blocked": 25,
+    "rate-limited": 3
   },
   "externalResults": [
     {
@@ -408,9 +408,9 @@
     },
     {
       "url": "https://barcelonaesgrima.blogspot.com/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://barcelonaesgrima.blogspot.com/&q=EgSs0gcLGM74r9kGIi1FpM2L_gJMs_UK14tYQmUNLxPEZ-4hxT_CUuP4iPJsT8frLBBdD4DKVe9to-syAnJSWgFDYKqT08uUrbTesQE"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://barcelonaesgrima.blogspot.com/"
     },
     {
       "url": "https://beinvolved.indiana.edu/organization/hcaiu",
@@ -420,8 +420,8 @@
     },
     {
       "url": "https://berlin.lutheran.hu/gyulekezetunkrol",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://berlin.lutheran.hu/gyulekezetunkrol"
     },
     {
@@ -1561,7 +1561,7 @@
     {
       "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
       "status": "ok",
-      "httpStatus": 202,
+      "httpStatus": 200,
       "resolvedUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
     },
     {
@@ -1944,8 +1944,8 @@
     },
     {
       "url": "https://hetmerfoldes.co.uk/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://hetmerfoldes.co.uk/"
     },
     {
@@ -2310,8 +2310,8 @@
     },
     {
       "url": "https://hungarianheritageincanada.ca/en",
-      "status": "http-error",
-      "httpStatus": 500,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://hungarianheritageincanada.ca/en"
     },
     {
@@ -2322,26 +2322,26 @@
     },
     {
       "url": "https://hungarianheritageincanada.ca/en/place/first-hungarian-presbyterian-calvin-church-vancouver-bc",
-      "status": "http-error",
-      "httpStatus": 500,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://hungarianheritageincanada.ca/en/place/first-hungarian-presbyterian-calvin-church-vancouver-bc"
     },
     {
       "url": "https://hungarianheritageincanada.ca/en/place/hungarian-canadian-cultural-association-of-calgary-ab-hungarian-hall",
-      "status": "http-error",
-      "httpStatus": 500,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://hungarianheritageincanada.ca/en/place/hungarian-canadian-cultural-association-of-calgary-ab-hungarian-hall"
     },
     {
       "url": "https://hungarianheritageincanada.ca/en/place/hungarian-canadian-cultural-society-of-manitoba-szent-istvan-hall",
-      "status": "http-error",
-      "httpStatus": 500,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://hungarianheritageincanada.ca/en/place/hungarian-canadian-cultural-society-of-manitoba-szent-istvan-hall"
     },
     {
       "url": "https://hungarianheritageincanada.ca/en/place/our-lady-of-hungary-parish-montreal-qc",
-      "status": "http-error",
-      "httpStatus": 500,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://hungarianheritageincanada.ca/en/place/our-lady-of-hungary-parish-montreal-qc"
     },
     {
@@ -2636,13 +2636,13 @@
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgSs0gcLGOn4r9kGIi140WdLExExeSMHcCTK1waNXVGptaHNVFjZtP74qjgj7dKSM_JXwUvhiKm7IbAyAnJSWgFDYKjHhOqIifmUFA"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgQEm68xGOmQstkGIi0io1N6ofYO9R7HcIb0xfBg7GWac5TO_GYY2X3RHfBs50KwxQ6d2svRCiWyJ40yAnJSWgFDYMblmpTe17uFAw"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html&q=EgSs0gcLGOn4r9kGIi0ktwgOdy9RFlKbiZdDbFTKHojm1I9e4y5tQowi4sv7R7jA4q3gLlbvezWFDhAyAnJSWgFDYNr22eqXnNKtvgE"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html&q=EgQEm68xGOmQstkGIi1wZPkzcdksglLX75fAkiGFDctHxzJ0xrQUJxYIvGxR3JeEViJYY_LXR5hw4YoyAnJSWgFDYNntsJfyxIm2YQ"
     },
     {
       "url": "https://kormany.hu/hirek/gyorssegely-a-magyar-kormanytol-a-foldrenges-sujtotta-venezuelanak",
@@ -2852,7 +2852,7 @@
       "url": "https://leaninfemspace.at/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://leaninfemspace.at/en/what-we-do/mentorprogramme/"
+      "resolvedUrl": "https://leaninfemspace.at/hu/mentorprogram/"
     },
     {
       "url": "https://lengyelorszagimagyarok.hu/iskola/",
@@ -3330,8 +3330,8 @@
     },
     {
       "url": "https://nebuloschool.com/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://nebuloschool.com/"
     },
     {
@@ -3500,7 +3500,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=37e130c921802ede222132bfe0c3761e"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=d27bbdf429ca48edbe102ac90e2120e9"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -3584,7 +3584,7 @@
       "url": "https://refmont.blogspot.com/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://refmont.blogspot.com/&q=EgSs0gcLGPT4r9kGIi3Y-oaxN3ayy95nq3YS0XxW2bIf8twz_iUSaoBWdRY7gU7cvjELjkqFYZmdrMAyAnJSWgFDYPWsl9zmms-BUw"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://refmont.blogspot.com/&q=EgQEm68xGPWQstkGIi2ZMmzyJ_2EVJJlu0fcaOCO9-Pe24IgtrDkUuyxkem3100GddVsBVxBjOFy3vIyAnJSWgFDYIrf58jlvoak7QE"
     },
     {
       "url": "https://reformatus.at/",
@@ -4386,8 +4386,8 @@
     },
     {
       "url": "https://sprachenzentrum.univie.ac.at/de/kursbuchung?begonneneKurse=0&kathaupt=26&kfs_kursbereich=429&orderby=kurzbez&suchesetzen=false",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://sprachenzentrum.univie.ac.at/de/kursbuchung?begonneneKurse=0&kathaupt=26&kfs_kursbereich=429&orderby=kurzbez&suchesetzen=false"
     },
     {
@@ -4404,32 +4404,32 @@
     },
     {
       "url": "https://stadtbibliothek.graz.at/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://stadtbibliothek.graz.at/"
     },
     {
       "url": "https://stadtbibliothek.graz.at/Angebote/Sprachenbibliothek/Sprachen-im-Depot",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://stadtbibliothek.graz.at/Angebote/Sprachenbibliothek/Sprachen-im-Depot"
     },
     {
       "url": "https://stadtbibliothek.graz.at/Kontakt",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://stadtbibliothek.graz.at/Kontakt"
     },
     {
       "url": "https://stadtbibliothek.graz.at/Portals/0/adam/Content/b2kuaV22rEye8W20hKafwQ/Text/Bibliothek_interkulturell_2105_2024_100x210mm_finalfinalfinal.pdf",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://stadtbibliothek.graz.at/Portals/0/adam/Content/b2kuaV22rEye8W20hKafwQ/Text/Bibliothek_interkulturell_2105_2024_100x210mm_finalfinalfinal.pdf"
     },
     {
       "url": "https://stadtbibliothek.graz.at/Stadtbibliothek-Graz-einfach-erkl%C3%A4rt",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://stadtbibliothek.graz.at/Stadtbibliothek-Graz-einfach-erkl%C3%A4rt"
     },
     {
@@ -5712,8 +5712,8 @@
     },
     {
       "url": "https://webarchivum.oszk.hu/miaseed/?offset=17&order=desc&reszgyujt_rovid=VALLAS&sort=reszgyujt_rovid_mia_text_sort",
-      "status": "not-found",
-      "httpStatus": 404,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://webarchivum.oszk.hu/miaseed/?offset=17&order=desc&reszgyujt_rovid=VALLAS&sort=reszgyujt_rovid_mia_text_sort"
     },
     {
@@ -5910,8 +5910,8 @@
     },
     {
       "url": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile"
     },
     {
@@ -6546,8 +6546,8 @@
     },
     {
       "url": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.dioezese-linz.at/institution/8038/ueberuns/gottesdiensteveranstaltun/article/21612.html"
     },
     {
@@ -6558,14 +6558,14 @@
     },
     {
       "url": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf",
-      "status": "http-error",
-      "httpStatus": 500,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.edsbg.at/dl/klOKJmMJKNLMKJqx4KJK/ungarischsprachige_Gottesdienstgemeinde_Salzburg_pdf"
     },
     {
       "url": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.edsbg.at/seelsorge/weltkirche/anderssprachige-seelsorge/ungarische-gemeinde"
     },
     {
@@ -6594,14 +6594,14 @@
     },
     {
       "url": "https://www.erzdioezese-wien.at/pages/inst/14425215",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.erzdioezese-wien.at/pages/inst/14425215"
     },
     {
       "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien"
     },
     {
@@ -7046,13 +7046,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DvlEWHkQLScGnmxY8%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=vlEWHkQLScGnmxY8"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DX2NXUBE451Lz1NVv%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=X2NXUBE451Lz1NVv"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DnKvIBe6YvkS4WrsR&rdid=nKvIBe6YvkS4WrsR"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DwBJF4JagJqh7eofX&rdid=wBJF4JagJqh7eofX"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -7800,62 +7800,62 @@
     },
     {
       "url": "https://www.instagram.com/hungaromedia",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fhungaromedia&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/imike_ujkv/",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fimike_ujkv%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/mdevus/",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmdevus%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/napraforgok.becs",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fnapraforgok.becs&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/radiohu.hu/",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fradiohu.hu%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/salzburgi.neptanc/",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fsalzburgi.neptanc%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/schulverein",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fschulverein&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/stadtbibliothek.innsbruck/",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fstadtbibliothek.innsbruck%2F&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/violadancebrussels",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fvioladancebrussels&is_from_rle"
     },
     {
       "url": "https://www.instagram.com/vorarlbergerlandesbibliothek",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fvorarlbergerlandesbibliothek&is_from_rle"
     },
     {
@@ -8256,14 +8256,14 @@
     },
     {
       "url": "https://www.kossuthclub.ca/",
-      "status": "http-error",
-      "httpStatus": 500,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://kossuthclub.ca/"
     },
     {
       "url": "https://www.kossuthclub.ca/index.php/en/about-us/about-the-club",
-      "status": "http-error",
-      "httpStatus": 500,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://kossuthclub.ca/en/about-us/about-the-club"
     },
     {
@@ -8460,15 +8460,15 @@
     },
     {
       "url": "https://www.magyarhazbrusszel.be/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/&q=EgSs0gcLGJr5r9kGIi3_Kgxh2u44nEAKpRWL8QTVbTyHyYDPI9RpTGltZmB41KZceIUM5oa67jqKExsyAnJSWgFDYPqh8PKxrKigxwE"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.magyarhazbrusszel.be/"
     },
     {
       "url": "https://www.magyarhazbrusszel.be/2026/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/2026/&q=EgSs0gcLGJr5r9kGIi1IESFsP-7YXESyU2MInKTbauYGKQPga-aLuStc7DjmG5kWPqX_fz_LfPQlVncyAnJSWgFDYMjtobrAtuCmIQ"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.magyarhazbrusszel.be/2026/"
     },
     {
       "url": "https://www.magyariskola.at/",
@@ -8658,44 +8658,44 @@
     },
     {
       "url": "https://www.martinus.at/",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/geschichte",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/geschichte"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/kalender",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/kalender"
     },
     {
       "url": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1122/kalender/calendar/1808040.html"
     },
     {
       "url": "https://www.martinus.at/pfarre/1127/kalender",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/pfarre/1127/kalender"
     },
     {
       "url": "https://www.martinus.at/unterwart",
-      "status": "rate-limited",
-      "httpStatus": 429,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.martinus.at/unterwart"
     },
     {
@@ -9006,8 +9006,8 @@
     },
     {
       "url": "https://www.nyeomszsz.org/tagszervezeteink/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 500,
       "resolvedUrl": "https://www.nyeomszsz.org/tagszervezeteink/"
     },
     {
@@ -9516,8 +9516,8 @@
     },
     {
       "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
     },
     {
