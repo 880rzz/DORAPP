@@ -322,6 +322,29 @@ await noScriptPage.goto(base+"/countries/at/",{waitUntil:"domcontentloaded"});
 const staticOrganizationNames=await noScriptPage.locator("#countryOrgGrid article h3").allTextContents();
 report.interactions.austriaStaticDirectoryHungarianOrder=staticOrganizationNames.length===organizationNames.length &&
   staticOrganizationNames.every((name,i)=>i===0||huDirectoryOrder.compare(staticOrganizationNames[i-1],name)<=0);
+// Off-screen optimization must preserve the entire server-rendered directory,
+// scroll-to-card geometry, visible content and keyboard-link access.
+const lastStaticCard=noScriptPage.locator("#countryOrgGrid article").last();
+await lastStaticCard.scrollIntoViewIfNeeded();
+const staticLink=lastStaticCard.locator("a").first();
+await staticLink.focus();
+report.interactions.austriaDeferredStaticCard=await lastStaticCard.locator("h3").isVisible() &&
+  await staticLink.isVisible() && await staticLink.evaluate(link=>{
+    const r=link.getBoundingClientRect();
+    return document.activeElement===link && r.height>0 && r.width>0 && r.bottom>0 && r.top<innerHeight &&
+      link.closest("article").getBoundingClientRect().height>0;
+  });
+const lastLiveCard=country.locator("#countryOrgGrid article").last();
+await lastLiveCard.scrollIntoViewIfNeeded();
+const liveLink=lastLiveCard.locator("a").first();
+await liveLink.focus();
+report.interactions.austriaDeferredHydratedCard=await lastLiveCard.locator("h3").isVisible() &&
+  await liveLink.isVisible() && await liveLink.evaluate(link=>{
+    const r=link.getBoundingClientRect();
+    return document.activeElement===link && r.height>0 && r.width>0 && r.bottom>0 && r.top<innerHeight &&
+      link.closest("article").getBoundingClientRect().height>0;
+  });
+await country.locator(".country-hero").scrollIntoViewIfNeeded();
 await noScriptCountry.close();
 await country.locator("#countrySubdivisionMap").evaluate(map=>{
   const doc=map.contentDocument;

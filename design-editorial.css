@@ -632,3 +632,16 @@ main :is(.discovery-results-title,#communityTitle)::after {
       --atlas-button-wash:linear-gradient(115deg,rgb(255 255 255 / .10),transparent 63%,rgb(0 0 0 / .14));
   }
 }
+
+/* Large Austrian directories keep their server-rendered links and text, but
+   defer layout and paint of off-screen cards until approaching the viewport.
+   The browser remembers measured card heights, rather than hiding records. */
+@supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 220px) {
+  body[data-country="at"] :is(#countryOrgGrid,#countryEducationGrid,#countryEventGrid) > :is(.card,.event) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 220px;
+  }
+  body[data-country="at"] :is(#countryOrgGrid,#countryEducationGrid,#countryEventGrid) > :is(.card,.event):focus-within {
+    content-visibility:visible;
+  }
+}
