@@ -11,8 +11,7 @@ const text = {
   "in-progress":"Kutatás alatt",
   untouched:"Még nem kutatott"
 };
-const showcaseColor = "rgb(75, 130, 103)";
-const colors = {reviewed:"rgb(140, 169, 148)","verified-zero":"rgb(185, 122, 107)",
+const colors = {reviewed:"rgb(75, 130, 103)","verified-zero":"rgb(185, 122, 107)",
   "in-progress":"rgb(201, 181, 141)",untouched:"rgb(221, 220, 213)"};
 const swatches = {reviewed:"ready","verified-zero":"zero","in-progress":"building",untouched:"unresearched"};
 const expected = new Map([
@@ -141,7 +140,7 @@ try {
         assert.equal(await shape.getAttribute("aria-label"),await shape.locator(":scope > title").textContent());
         assert.ok((await shape.getAttribute("aria-label")).includes(text[status]));
         const featured = ["at","nl","us"].includes(iso);
-        const mapColor = featured ? showcaseColor : colors[status];
+        const mapColor = colors[status];
         assert.equal(await shape.getAttribute("data-map-featured"),featured ? "true" : null);
         assert.equal(await shape.getAttribute("data-map-showcase"),featured ? "true" : null);
         if(featured) assert.match(await shape.getAttribute("aria-label"),/Kutatás alatt.*Bemutatópélda/);
@@ -215,7 +214,14 @@ try {
     const ordinary = await pageFor(width,"normal");
     await check(width,"Actual registry has 249 one-to-one country destinations and aligns all mapped states",async()=>{
       await ordinary.locator("[data-open-country-list]").click();
-      const counts=await ordinary.evaluate(()=>{
+      await mapFrame(ordinary).waitForFunction(palette => {
+        const shapes=[...document.querySelectorAll("[data-coverage-status]")];
+        return shapes.length>150 && shapes.every(shape=>{
+          const paint=shape.matches("g") ? shape.querySelector("path,polygon,rect,circle,ellipse") : shape;
+          return !!paint && getComputedStyle(paint).fill===palette[shape.dataset.coverageStatus];
+        });
+      }, colors, {timeout:3000});
+      const counts=await ordinary.evaluate(colors=>{
         const doc=document.querySelector("#worldMap").contentDocument;
         const registry=[...document.querySelectorAll("#worldCountryList a")];
         const byRoute=new Map(registry.map(a=>[a.getAttribute("href"),a]));
@@ -224,17 +230,22 @@ try {
           total:registry.length, unique:byRoute.size, mapped:mapped.length,
           mismatched:mapped.filter(shape=>byRoute.get("countries/"+shape.id.toLowerCase()+"/")?.dataset.coverageStatus!==shape.dataset.coverageStatus)
             .map(shape=>shape.id),
+          colorMismatches:mapped.filter(shape=>{
+            const paint=shape.matches("g") ? shape.querySelector("path,polygon,rect,circle,ellipse") : shape;
+            return !paint || doc.defaultView.getComputedStyle(paint).fill!==colors[shape.dataset.coverageStatus];
+          }).map(shape=>shape.id),
           status:Object.fromEntries(["reviewed","verified-zero","in-progress","untouched"].map(status=>[status,
             registry.filter(a=>a.dataset.coverageStatus===status).length]))
         };
-      });
+      },colors);
       assert.equal(counts.total,249);
       assert.equal(counts.unique,249);
       assert.ok(counts.mapped>150);
       assert.deepEqual(counts.mismatched,[]);
+      assert.deepEqual(counts.colorMismatches,[]);
       results.push({width,name:"Actual registry distribution",status:"info",detail:counts});
     });
-    await check(width,"Austria, the Netherlands and the US are green without changing the research states",async()=>{
+    await check(width,"Showcase badges do not override the country research-state colors",async()=>{
       await ordinary.locator("#worldCoverageFilter:enabled").waitFor();
       const colorsAndStates = await ordinary.evaluate(() => {
         const doc = document.querySelector("#worldMap").contentDocument;
@@ -244,11 +255,15 @@ try {
           return [country.dataset.coverageStatus,doc.defaultView.getComputedStyle(paint).fill];
         });
       });
-      assert.deepEqual(colorsAndStates,["in-progress","reviewed","reviewed"].map(status => [status,showcaseColor]));
+      assert.deepEqual(colorsAndStates,["in-progress","reviewed","reviewed"].map(status => [status,colors[status]]));
       assert.equal(await ordinary.locator(".atlas-country-picks .atlas-demo-tag").count(),3);
-      for(const iso of ["at","nl","us"]) assert.equal(await mapFrame(ordinary).locator(`[data-showcase-badge="${iso}"]`).count(),1);
+      for(const iso of ["at","nl","us"]){
+        const badge=mapFrame(ordinary).locator(`[data-showcase-badge="${iso}"]`);
+        assert.equal(await badge.count(),1);
+        assert.equal(await badge.locator("rect").getAttribute("fill"),"#37434A");
+      }
       await ordinary.locator(".atlas-legend-details > summary").click();
-      assert.match(await ordinary.locator(".world-legend-note").textContent(),/Ausztria, Hollandia és az Egyesült Államok.*nem hitelesítési jelölés.*kutatása még tart/);
+      assert.match(await ordinary.locator(".world-legend-note").textContent(),/zöld szín kizárólag.*dokumentáltan áttekintettük és lezártuk.*nem kutatási státusz/);
     });
     await check(width,"Physical pointer click selects an actual visible SVG area",async()=>{
       await ordinary.locator("#worldCoverageFilter:enabled").waitFor();

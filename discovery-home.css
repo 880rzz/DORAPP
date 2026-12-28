@@ -237,7 +237,7 @@
 }
 
 /* Keep the visible key in exact parity with world.js, never the legacy swatches. */
-.world-home .atlas-legend-details .legend-ready { background-color:var(--map-reviewed,#8CA994) }
+.world-home .atlas-legend-details .legend-ready { background-color:var(--map-reviewed,#4B8267) }
 .world-home .atlas-legend-details .legend-building { background-color:var(--map-progress,#C9B58D) }
 .world-home .atlas-legend-details .legend-unresearched { background-color:var(--map-untouched,#DDDCD5) }
 .world-home .atlas-legend-details .legend-zero { background-color:var(--map-zero,#B97A6B) }
@@ -304,7 +304,7 @@
 }
 
 /* Showcase countries must be recognizable even when their land area is tiny at mobile scale. */
-.world-home .atlas-legend-details .legend-showcase { background:#4B8267 }
+.world-home .atlas-legend-details .legend-showcase { background:#37434A }
 .atlas-country-picks .atlas-showcase-country { column-gap:8px; }
 .atlas-country-picks .atlas-showcase-country .atlas-pick-name {
   font-size:inherit; flex:1 1 auto; min-inline-size:0;
