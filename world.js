@@ -1,8 +1,7 @@
 let eventTime;
-const SHOWCASE_PAINT = {fill:"#4B8267", hover:"#35654E"};
 const COMPLETION_STATES = new Set(["reviewed", "verified-zero"]);
 const COVERAGE = {
-  reviewed: {label:"Áttekintett ország", css:"ready", fill:"#8CA994", hover:"#6E9078"},
+  reviewed: {label:"Áttekintett ország", css:"ready", fill:"#4B8267", hover:"#35654E"},
   "verified-zero": {label:"Dokumentáltan nincs igazolt találat", css:"zero", fill:"#B97A6B", hover:"#A66456"},
   "in-progress": {label:"Kutatás alatt", css:"building", fill:"#C9B58D", hover:"#B59C6E"},
   untouched: {label:"Még nem kutatott", css:"unresearched", fill:"#DDDCD5", hover:"#C6C8BE"}
@@ -283,7 +282,7 @@ function addMapCountLabel(doc, el, country, showcase){
   background.setAttribute("width",String(width));
   background.setAttribute("height","11");
   background.setAttribute("rx","5.5");
-  background.setAttribute("fill","#23533F");
+  background.setAttribute("fill","#37434A");
   background.setAttribute("stroke","#F5F2EA");
   background.setAttribute("stroke-width","1.4");
   text.setAttribute("font-size","7.5");
@@ -520,10 +519,10 @@ function bindWorldMap(){
       if(!country || processed.has(iso)) return;
       processed.add(iso);
       const status = countryCoverage(country);
-      // Showcase styling does not change the actual research status or filtering.
+      // Only independently verified research status determines the country fill; showcase badges remain separate.
       const showcase = featuredCountries.has(iso) && hasPublishedRecord(country);
       const featured = status === "in-progress" && showcase;
-      const presentation = showcase ? SHOWCASE_PAINT : COVERAGE[status];
+      const presentation = COVERAGE[status];
       const label = countryLabel(country)+" · "+coverageText(country,status)+(featured ? " · Bemutatópélda" : "");
       paint(el,presentation.fill);
       el.style.stroke = presentation.fill === "#DDDCD5" ? "#9B9B91" : "#F5F2EA";
