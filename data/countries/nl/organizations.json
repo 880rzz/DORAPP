@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-28",
   "sourcePolicy": "Netherlands country dataset. First-party official sites are preferred, followed by current umbrella, government, church-network and institutional directories. Shared contact details or cross-listing alone do not establish identity or parentage. Historical federation lists are discovery-only unless current evidence exists.",
   "organizations": [
     {
@@ -398,7 +398,7 @@
       "founded": "1951",
       "website": "https://mikeskelemenkor.nl/",
       "email": "hollandiaimikes@gmail.com",
-      "intro": "1951-ben alapított hollandiai magyar kulturális és értelmiségi közösség, amely előadásokat, kulturális találkozókat és tanulmányi programokat szervez.",
+      "intro": "1951-ben alapított hollandiai magyar kulturális és értelmiségi közösség, amely előadásokat, kulturális találkozókat és tanulmányi programokat szervez. A kör évközi nyilvános előadásainak helyszíne Hága; a közhasznúsági tájékoztatóban szereplő levelezési település Leiderdorp.",
       "activities": [
         "tanulmányi napok",
         "kulturális programok",
@@ -426,10 +426,25 @@
           "label": "Hollandiai Mikes Kelemen Kör – eseménynaptár",
           "url": "https://mikeskelemenkor.nl/esemenyek/",
           "type": "official"
+        },
+        {
+          "label": "Mikes Kelemen Kör – évközi összejövetelek",
+          "url": "https://mikeskelemenkor.nl/evkozi-osszejovetelek/",
+          "type": "official"
+        },
+        {
+          "label": "Mikes Kelemen Kör – ANBI közhasznúsági tájékoztató",
+          "url": "https://mikeskelemenkor.nl/anbi-kozhasznusagi-beszamolo/",
+          "type": "official"
+        },
+        {
+          "label": "Hollandiai Magyarok – szervezeti áttekintés",
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "type": "institutional"
         }
       ],
-      "region": "Utrecht",
-      "city": "Vianen",
+      "region": "Zuid-Holland",
+      "city": "Den Haag",
       "legalForm": "stichting",
       "memberships": [
         {
@@ -451,8 +466,54 @@
         "calendarSources": {
           "url": "https://mikeskelemenkor.nl/esemenyek/",
           "checkedAt": "2026-12-16"
+        },
+        "city": [
+          {
+            "url": "https://mikeskelemenkor.nl/evkozi-osszejovetelek/",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://hollandiaimagyarok.nl/szervezetek/",
+            "checkedAt": "2026-12-28"
+          }
+        ],
+        "region": [
+          {
+            "url": "https://mikeskelemenkor.nl/evkozi-osszejovetelek/",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://hollandiaimagyarok.nl/szervezetek/",
+            "checkedAt": "2026-12-28"
+          }
+        ],
+        "intro": [
+          {
+            "url": "https://mikeskelemenkor.nl/evkozi-osszejovetelek/",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://mikeskelemenkor.nl/anbi-kozhasznusagi-beszamolo/",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://hollandiaimagyarok.nl/szervezetek/",
+            "checkedAt": "2026-12-28"
+          }
+        ],
+        "serviceLocations": [
+          {
+            "url": "https://mikeskelemenkor.nl/evkozi-osszejovetelek/",
+            "checkedAt": "2026-12-28"
+          }
+        ]
+      },
+      "serviceLocations": [
+        {
+          "city": "Den Haag",
+          "label": "Évközi nyilvános előadások – Buurthuis ’t Lindenkwadrant"
         }
-      }
+      ]
     },
     {
       "id": "hagai-magyar-reformatus-gyulekezet",
@@ -822,7 +883,7 @@
       "city": "Den Haag",
       "type": "Hungarian choir",
       "entityClass": "group",
-      "intro": "Hágában működő magyar énekkar, rendszeres kulturális és ünnepi fellépésekkel.",
+      "intro": "A 2015-ben létrejött hágai magyar énekkar amatőr énekeseket és hivatásos zenészeket is összekapcsol. A CultuurSchakel kulturális jegyzékében közzétett bemutatkozásuk szerint elsősorban klasszikus magyar kórusműveket énekelnek, és új tagokat is várnak.",
       "activities": [
         "kóruséneklés",
         "koncertek",
@@ -844,6 +905,16 @@
           "label": "Hágai Magyar Adventi Koncert 2026 – együttműködő szervezeti meghívó",
           "url": "https://mikeskelemenkor.nl/events/1956-2026-magyar-nap-a-fenix-muzeumban-721/",
           "type": "institutional"
+        },
+        {
+          "label": "Hollandiai Magyar Hírek 2025 – Hágai Magyar Énekkar (31. oldal)",
+          "url": "https://www.hongaarsefederatie.nl/wp-content/uploads/2025/02/HMH2025_torzs_INTERNETRE_VEGLEGES_v2.pdf#page=32",
+          "type": "institutional"
+        },
+        {
+          "label": "CultuurSchakel – Haags Hongaars Koor",
+          "url": "https://www.cultuurschakel.nl/aanbieder/haags-hongaars-koor/",
+          "type": "institutional"
         }
       ],
       "publicChannels": [
@@ -854,7 +925,33 @@
           "ownership": "self"
         }
       ],
-      "fieldEvidence": {}
+      "fieldEvidence": {
+        "founded": [
+          {
+            "url": "https://www.hongaarsefederatie.nl/wp-content/uploads/2025/02/HMH2025_torzs_INTERNETRE_VEGLEGES_v2.pdf#page=32",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://hollandiaimagyarok.nl/szervezetek/",
+            "checkedAt": "2026-12-28"
+          }
+        ],
+        "intro": [
+          {
+            "url": "https://www.hongaarsefederatie.nl/wp-content/uploads/2025/02/HMH2025_torzs_INTERNETRE_VEGLEGES_v2.pdf#page=32",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://www.cultuurschakel.nl/aanbieder/haags-hongaars-koor/",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://mikeskelemenkor.nl/events/1956-2026-magyar-nap-a-fenix-muzeumban-721/",
+            "checkedAt": "2026-12-28"
+          }
+        ]
+      },
+      "founded": "2015"
     },
     {
       "id": "amszterdami-magyar-korus",
@@ -865,7 +962,7 @@
       "type": "Hungarian choir",
       "entityClass": "group",
       "founded": "2014",
-      "intro": "Amszterdam és környéke magyar közösségéhez kötődő vegyeskar, magyar és nemzetközi kórusrepertoárral.",
+      "intro": "A 2014-ben alakult amszterdami vegyeskar magyar és nemzetközi kórusműveket ad elő. A 2025-ös bemutatkozása magyar és más anyanyelvű énekeseket egyaránt megszólít; részben angol nyelvű próbákról és a magyar kiejtéshez nyújtott segítségről számol be.",
       "activities": [
         "kóruséneklés",
         "koncertek",
@@ -887,6 +984,16 @@
           "label": "Hágai Magyar Adventi Koncert 2026 – együttműködő szervezeti meghívó",
           "url": "https://mikeskelemenkor.nl/events/1956-2026-magyar-nap-a-fenix-muzeumban-721/",
           "type": "institutional"
+        },
+        {
+          "label": "Hollandiai Magyar Hírek 2025 – Amszterdami Magyar Kórus (30. oldal)",
+          "url": "https://www.hongaarsefederatie.nl/wp-content/uploads/2025/02/HMH2025_torzs_INTERNETRE_VEGLEGES_v2.pdf#page=31",
+          "type": "institutional"
+        },
+        {
+          "label": "Hollandiai Magyarok – szervezeti áttekintés",
+          "url": "https://hollandiaimagyarok.nl/szervezetek/",
+          "type": "institutional"
         }
       ],
       "publicChannels": [
@@ -897,7 +1004,28 @@
           "ownership": "self"
         }
       ],
-      "fieldEvidence": {}
+      "fieldEvidence": {
+        "founded": [
+          {
+            "url": "https://www.hongaarsefederatie.nl/wp-content/uploads/2025/02/HMH2025_torzs_INTERNETRE_VEGLEGES_v2.pdf#page=31",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://hollandiaimagyarok.nl/szervezetek/",
+            "checkedAt": "2026-12-28"
+          }
+        ],
+        "intro": [
+          {
+            "url": "https://www.hongaarsefederatie.nl/wp-content/uploads/2025/02/HMH2025_torzs_INTERNETRE_VEGLEGES_v2.pdf#page=31",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://mikeskelemenkor.nl/events/1956-2026-magyar-nap-a-fenix-muzeumban-721/",
+            "checkedAt": "2026-12-28"
+          }
+        ]
+      }
     },
     {
       "id": "magyarorszag-nagykovetsege-haga",
@@ -949,7 +1077,7 @@
       "city": "Den Haag",
       "type": "student and youth community",
       "entityClass": "organization",
-      "intro": "Hollandiában tanuló és élő magyar fiatalok közössége, rendszeres találkozókkal és előadásokkal.",
+      "intro": "Hollandiában élő és tanuló magyar fiatalok közössége. A 2025-ös bemutatkozásuk felsőoktatásban tanuló diákoknak szóló, főként hágai előadásos találkozókat ismertet. A Hollandiai Magyar Szövetség 2025. októberi beszámolója az Európai Magyar Ifjúsági Tanács hollandiai tagszervezeteként mutatja be.",
       "activities": [
         "egyetemi és főiskolai közösség",
         "előadások",
@@ -967,8 +1095,25 @@
           "label": "Hollandiai Magyar Szövetség – NYEOMSZSZ beszámoló, MaFi mint holland tagszervezet",
           "url": "https://www.hongaarsefederatie.nl/beszamolo-nyugat-europai-orszagos-magyar-szervezetek-kozgyulese/",
           "type": "institutional"
+        },
+        {
+          "label": "Hollandiai Magyar Hírek 2025 – Magyar Fiatalok Hollandiában (33. oldal)",
+          "url": "https://www.hongaarsefederatie.nl/wp-content/uploads/2025/02/HMH2025_torzs_INTERNETRE_VEGLEGES_v2.pdf#page=34",
+          "type": "institutional"
         }
-      ]
+      ],
+      "fieldEvidence": {
+        "intro": [
+          {
+            "url": "https://www.hongaarsefederatie.nl/wp-content/uploads/2025/02/HMH2025_torzs_INTERNETRE_VEGLEGES_v2.pdf#page=34",
+            "checkedAt": "2026-12-28"
+          },
+          {
+            "url": "https://www.hongaarsefederatie.nl/beszamolo-nyugat-europai-orszagos-magyar-szervezetek-kozgyulese/",
+            "checkedAt": "2026-12-28"
+          }
+        ]
+      }
     },
     {
       "id": "mikes-international",
