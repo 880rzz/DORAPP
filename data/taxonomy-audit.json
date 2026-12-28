@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-28T04:26:55.596584+00:00",
+  "updated": "2026-12-28T05:17:49.775963+00:00",
   "summary": {
     "organizations": 164,
-    "organizationFlags": 2,
-    "organizationPagesChecked": 359,
+    "organizationFlags": 1,
+    "organizationPagesChecked": 370,
     "education": 148,
     "educationFlags": 0,
     "events": 62,
@@ -126,15 +126,15 @@
       ],
       "activityCategories": [],
       "signals": [
-        "egyhaz"
+        "media",
+        "egyhaz",
+        "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "pagesChecked": 1,
+      "checkedUrls": [
+        "https://www.martinus.at/"
+      ],
       "errors": [
-        {
-          "url": "https://www.martinus.at/",
-          "error": "HTTP Error 429: Too Many Requests"
-        },
         {
           "url": "https://www.martinus.at/pfarre/1127/kalender",
           "error": "HTTP Error 429: Too Many Requests"
@@ -428,9 +428,14 @@
       "signals": [
         "oktatas",
         "neptanc",
+        "nepzene",
         "enekkar",
         "media",
-        "sport"
+        "diak",
+        "irodalom",
+        "muveszet",
+        "sport",
+        "csalad"
       ],
       "pagesChecked": 3,
       "checkedUrls": [
@@ -718,6 +723,7 @@
         "szinhaz",
         "media",
         "egyhaz",
+        "diak",
         "irodalom",
         "muveszet",
         "csalad"
@@ -818,12 +824,7 @@
         "https://kerekasztal.at/tagok/",
         "https://atalon.hu/vilagjarok-klubja-becs-2eyhjn"
       ],
-      "errors": [
-        {
-          "url": "https://www.karpatikum.hu/doc/Karpat_medence.pdf",
-          "error": "<urlopen error timed out>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -1129,13 +1130,17 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
-        "https://culture.hu/hu/wien",
         "https://culture.hu/hu/wien/esemenyek",
         "https://culture.hu/de/wien/jubilaum"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://culture.hu/hu/wien",
+          "error": "HTTP Error 502: Bad Gateway"
+        }
+      ],
       "flags": []
     },
     {
@@ -1307,9 +1312,14 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
         "neptanc",
         "nepzene",
         "enekkar",
+        "szinhaz",
+        "media",
+        "diak",
+        "irodalom",
         "sport",
         "csalad"
       ],
@@ -1463,9 +1473,22 @@
         "kultura"
       ],
       "activityCategories": [],
-      "signals": [],
-      "pagesChecked": 0,
-      "checkedUrls": [],
+      "signals": [
+        "oktatas",
+        "neptanc",
+        "szinhaz",
+        "media",
+        "egyhaz",
+        "diak",
+        "irodalom",
+        "muveszet"
+      ],
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://europaclub.at/",
+        "https://europaclub.at/rolunk/europa-club-tortenete/",
+        "https://europaclub.at/de/kontakt/"
+      ],
       "errors": [],
       "flags": []
     },
@@ -1505,6 +1528,10 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
+        "egyhaz",
+        "irodalom",
+        "muveszet",
         "csalad"
       ],
       "pagesChecked": 3,
@@ -1514,9 +1541,7 @@
         "https://fecskeklub.at/titkok-nyomaban/"
       ],
       "errors": [],
-      "flags": [
-        "weak-source-signal:oktatas"
-      ]
+      "flags": []
     },
     {
       "id": "felso-ausztriai-magyarok",
@@ -1947,7 +1972,8 @@
       ],
       "activityCategories": [],
       "signals": [
-        "sport"
+        "sport",
+        "csalad"
       ],
       "pagesChecked": 1,
       "checkedUrls": [
@@ -1956,7 +1982,7 @@
       "errors": [
         {
           "url": "https://www.askoe.at/de/verband-vereine/askoe-vereine/clubshow-10438",
-          "error": "HTTP Error 406: Not Acceptable"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -1986,7 +2012,7 @@
       "errors": [
         {
           "url": "https://kalaka-club.at/",
-          "error": "Remote end closed connection without response"
+          "error": "HTTP Error 503: Service Unavailable"
         }
       ],
       "flags": []
@@ -2012,17 +2038,13 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
         "https://www.grazimagyaregyesuelet.at/magyar-katolikus-k%C3%B6z%C3%B6ss%C3%A9g-magyar-evang%C3%A9likus-gy%C3%BClekezet/",
-        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar"
+        "https://www.petofiprogram.hu/hirek/grac-hivek-szamara-fontos-az-anyanyelv-gyakorlasa-imaban-enekben-beszelgetesben-graci-magyar",
+        "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste"
       ],
-      "errors": [
-        {
-          "url": "https://www.sr-grazmitte.graz-seckau.at/pfarre/94013/pfarren/gottesdienste",
-          "error": "HTTP Error 429: Too Many Requests"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2309,16 +2331,18 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
+        "nepzene",
         "szinhaz",
+        "media",
         "irodalom",
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
         "https://kultpult.eu/",
-        "https://kultpult.eu/itthonotthon/",
-        "https://kultpult.eu/wp-content/uploads/2024/06/Altalanos-Szerzodesi-Feltetelek-kultpult.pdf"
+        "https://kultpult.eu/itthonotthon/"
       ],
       "errors": [],
       "flags": []
@@ -2470,19 +2494,19 @@
       ],
       "activityCategories": [],
       "signals": [
-        "egyhaz"
+        "oktatas",
+        "media",
+        "egyhaz",
+        "irodalom",
+        "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
         "https://www.xn--magyar-grg-katolikus-bbcb.at/",
+        "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
         "https://hd.gorogkatolikus.hu/Magyar-gorogkatolikus-lelkeszseg-alakult-Becsben-2023-junius-06"
       ],
-      "errors": [
-        {
-          "url": "https://www.erzdioezese-wien.at/unit/katholischeostkirchen/unseregemeinden/katholischeostkirchen/gemeindeninwien",
-          "error": "HTTP Error 429: Too Many Requests"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2505,7 +2529,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
@@ -2591,7 +2615,13 @@
       ],
       "activityCategories": [],
       "signals": [
-        "diak"
+        "neptanc",
+        "media",
+        "diak",
+        "irodalom",
+        "muveszet",
+        "sport",
+        "csalad"
       ],
       "pagesChecked": 3,
       "checkedUrls": [
@@ -2789,9 +2819,7 @@
         "oktatas",
         "neptanc",
         "nepzene",
-        "enekkar",
         "cserkesz",
-        "media",
         "egyhaz",
         "diak",
         "irodalom",
@@ -2822,19 +2850,16 @@
         "cserkesz",
         "media",
         "egyhaz",
-        "sport"
+        "sport",
+        "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
         "https://ne-felejts.weebly.com/",
+        "https://ne-felejts.weebly.com/uumlber-uns.html",
         "https://volksgruppen.orf.at/magyarok/stories/3173798/"
       ],
-      "errors": [
-        {
-          "url": "https://ne-felejts.weebly.com/uumlber-uns.html",
-          "error": "HTTP Error 429: Too Many Requests"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -3441,7 +3466,16 @@
       ],
       "activityCategories": [],
       "signals": [
-        "nepzene"
+        "oktatas",
+        "neptanc",
+        "nepzene",
+        "enekkar",
+        "szinhaz",
+        "media",
+        "diak",
+        "muveszet",
+        "sport",
+        "csalad"
       ],
       "pagesChecked": 3,
       "checkedUrls": [
@@ -3591,7 +3625,7 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/?start=8",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -3621,11 +3655,11 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/rolunk/az-egyesulet-bemutatasa",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         },
         {
           "url": "https://salzung.com/hu/rolunk/",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -3654,11 +3688,11 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/hirek/indul-a-brumi-ovi",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         },
         {
           "url": "https://salzung.com/hu",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -3684,7 +3718,7 @@
         },
         {
           "url": "https://salzung.com/hu/projektek/hatartalanul",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -3713,7 +3747,7 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/projektek/igylettunkmagyarok",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": [
@@ -3744,11 +3778,11 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/projektek/minikonyvtar/minikoenyvtar",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         },
         {
           "url": "https://salzung.com/hu/hirek/tervezett-programjaink-a-2021-es-evben",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -3777,11 +3811,11 @@
       "errors": [
         {
           "url": "https://salzung.com/hu/?start=8",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         },
         {
           "url": "https://salzung.com/hu/projektek/oktatas",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
+          "error": "HTTP Error 404: Not Found"
         }
       ],
       "flags": []
@@ -4017,25 +4051,18 @@
       "activityCategories": [],
       "signals": [
         "szinhaz",
+        "media",
+        "irodalom",
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://svung.at/",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://www.svung.at/show/aktualis-eloadasok/",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://www.svung.at/",
-          "error": "<urlopen error timed out>"
-        }
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://svung.at/",
+        "https://www.svung.at/show/aktualis-eloadasok/",
+        "https://www.svung.at/"
       ],
+      "errors": [],
       "flags": []
     },
     {
@@ -4080,23 +4107,22 @@
         "neptanc"
       ],
       "signals": [
+        "oktatas",
         "nepzene",
         "media",
+        "egyhaz",
         "diak",
         "muveszet",
-        "sport"
+        "sport",
+        "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://ungarball.at/",
         "https://volksgruppen.orf.at/v2/magyarok/stories/2694653/",
         "https://www.flickr.com/photos/vipach/55099423490"
       ],
-      "errors": [
-        {
-          "url": "https://ungarball.at/",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -4122,20 +4148,13 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://ungarball.at/",
+        "https://ungarball.at/impressum",
         "https://www.kozpontiszovetseg.at/tagszervezetek"
       ],
-      "errors": [
-        {
-          "url": "https://ungarball.at/",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
-        },
-        {
-          "url": "https://ungarball.at/impressum",
-          "error": "<urlopen error [Errno 101] Network is unreachable>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -4170,7 +4189,12 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
         "neptanc",
+        "nepzene",
+        "enekkar",
+        "media",
+        "diak",
         "csalad"
       ],
       "pagesChecked": 3,
