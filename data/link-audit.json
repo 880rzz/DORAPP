@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-28T08:15:01+00:00",
+  "updated": "2026-12-28T09:14:58+00:00",
   "pages": 1441,
   "internalLinksChecked": 18357,
   "internalErrors": [],
   "externalLinksDiscovered": 1741,
   "externalLinksChecked": 1741,
   "externalStatusCounts": {
-    "ok": 1602,
-    "not-found": 41,
+    "ok": 1596,
+    "not-found": 42,
     "network-error": 9,
-    "timeout": 29,
-    "http-error": 10,
-    "tls-error": 17,
-    "rate-limited": 5,
-    "site-blocked": 28
+    "timeout": 35,
+    "http-error": 11,
+    "tls-error": 18,
+    "site-blocked": 26,
+    "rate-limited": 4
   },
   "externalResults": [
     {
@@ -438,9 +438,9 @@
     },
     {
       "url": "https://barcelonaesgrima.blogspot.com/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://barcelonaesgrima.blogspot.com/&q=EgQUDPcnGPCzyNkGIi36eMW6YdYzuAy4iOgWypJJTlPwrEGO06XT58P0kSM4bs6ICLleTCutJyxheOoyAnJSWgFDYJmj58WluNyeAw"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://barcelonaesgrima.blogspot.com/"
     },
     {
       "url": "https://beinvolved.indiana.edu/organization/hcaiu",
@@ -1092,32 +1092,32 @@
     },
     {
       "url": "https://culture.hu/de/wien/blog/70-jahre-ungarnaufstand-1956-2",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://culture.hu/de/wien/blog/70-jahre-ungarnaufstand-1956-2"
     },
     {
       "url": "https://culture.hu/de/wien/jubilaum",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://culture.hu/de/wien/jubilaum"
     },
     {
       "url": "https://culture.hu/de/wien/library-de",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://culture.hu/de/wien/library-de"
     },
     {
       "url": "https://culture.hu/de/wien/ourcommunity-de",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://culture.hu/de/wien/ourcommunity-de"
     },
     {
       "url": "https://culture.hu/de/wien/ueber-das-institut",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://culture.hu/de/wien/ueber-das-institut"
     },
     {
@@ -2286,8 +2286,8 @@
     },
     {
       "url": "https://hungariancleveland.org/event/nut-roll-sale-bejglivasar/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://hungariancleveland.org/event/nut-roll-sale-bejglivasar/"
     },
     {
@@ -2688,15 +2688,15 @@
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://koppenhagaimagyariskola.blogspot.com/"
+      "status": "rate-limited",
+      "httpStatus": 429,
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/&q=EgQw2TzVGLzQyNkGIi3PMKj9eJrq6iB5B0e2o0ReUIxQY8s5JIrjbgscTzjxNuJclOrmmNpWH9z3Ch0yAnJSWgFDYNqQt_-HsJWgdw"
     },
     {
       "url": "https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html&q=EgQUDPcnGJm0yNkGIi05xtRRmW971IZQjWSZqloeVG_6hEspzrCpg-wsnZ1sNiYeX04DECdnXBMpHLsyAnJSWgFDYL3Uo7_IsfXPjgE"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://koppenhagaimagyariskola.blogspot.com/p/blog-page.html&q=EgQw2TzVGLzQyNkGIi36WQjVlVe0QKGgJLE0SbynGtw2XKKA8Hb_M_LGeQ4EkOI-ZNRVn13hESxcylIyAnJSWgFDYLLX7ca3reDO5wE"
     },
     {
       "url": "https://kormany.hu/hirek/gyorssegely-a-magyar-kormanytol-a-foldrenges-sujtotta-venezuelanak",
@@ -2972,7 +2972,7 @@
       "url": "https://leaninfemspace.at/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://leaninfemspace.at/en/what-we-do/mentorprogramme/"
+      "resolvedUrl": "https://leaninfemspace.at/hu/mentorprogram/"
     },
     {
       "url": "https://lengyelorszagimagyarok.hu/iskola/",
@@ -3492,8 +3492,8 @@
     },
     {
       "url": "https://old.aspu.am/en/page/center_for_hungarian_studies/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "http-error",
+      "httpStatus": 500,
       "resolvedUrl": "https://old.aspu.am/en/page/center_for_hungarian_studies/"
     },
     {
@@ -3588,8 +3588,8 @@
     },
     {
       "url": "https://pccnw.ca/churches/",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://pccnw.ca/churches/"
     },
     {
@@ -3620,7 +3620,7 @@
       "url": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=2d33cfd5292d03f36da5ab4fb30ff14d"
+      "resolvedUrl": "https://pimblog.blog.hu/2025/04/02/_a_dicsoseg_sugara_homlokan_nezd_e_baberon_tipro_konok_labat_ii?token=945cc1f3037c9586f9c7da5c8eea9af5"
     },
     {
       "url": "https://plattparkchurch.org/",
@@ -3710,7 +3710,7 @@
       "url": "https://refmont.blogspot.com/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://refmont.blogspot.com/&q=EgQUDPcnGKe0yNkGIi2oQ3JwKgECLSuyu65qaLi7qXJ5DPLIWMgxxbTALlnZoho3QmJTWfXsVplSQ3oyAnJSWgFDYIvh0tHNy4v3CA"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://refmont.blogspot.com/&q=EgQw2TzVGMfQyNkGIi0fr_iRmSxkC_jbjxXYsg2C1xOtvGRbsGJb4ISjxIKpgRnKKaFiS_n4aCcLdccyAnJSWgFDYKOPrK3jq-3OhgE"
     },
     {
       "url": "https://reformatus.at/",
@@ -4668,8 +4668,8 @@
     },
     {
       "url": "https://szentimre.ca/",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://szentimre.ca/"
     },
     {
@@ -5844,8 +5844,8 @@
     },
     {
       "url": "https://webarchivum.oszk.hu/miaseed/?offset=17&order=desc&reszgyujt_rovid=VALLAS&sort=reszgyujt_rovid_mia_text_sort",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "not-found",
+      "httpStatus": 404,
       "resolvedUrl": "https://webarchivum.oszk.hu/miaseed/?offset=17&order=desc&reszgyujt_rovid=VALLAS&sort=reszgyujt_rovid_mia_text_sort"
     },
     {
@@ -6042,8 +6042,8 @@
     },
     {
       "url": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile",
-      "status": "site-blocked",
-      "httpStatus": 403,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.acnc.gov.au/charity/charities/caec6cbf-38af-e811-a960-000d3ad24282/profile"
     },
     {
@@ -6498,8 +6498,8 @@
     },
     {
       "url": "https://www.clevelandregos.org/en/the-history-of-the-regos-folk-ensemble/",
-      "status": "timeout",
-      "httpStatus": null,
+      "status": "ok",
+      "httpStatus": 200,
       "resolvedUrl": "https://www.clevelandregos.org/en/the-history-of-the-regos-folk-ensemble/"
     },
     {
@@ -6534,9 +6534,9 @@
     },
     {
       "url": "https://www.creativescience.hu/programjaink/becs-craft-workshop/",
-      "status": "ok",
-      "httpStatus": 200,
-      "resolvedUrl": "https://www.creativescience.hu/programjaink/becs-craft-workshop27/"
+      "status": "timeout",
+      "httpStatus": null,
+      "resolvedUrl": "https://www.creativescience.hu/programjaink/becs-craft-workshop/"
     },
     {
       "url": "https://www.cserkesz.be/",
@@ -7094,7 +7094,7 @@
       "url": "https://www.facebook.com/leaninfemspace/",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/leaninfemspace/"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fleaninfemspace%2F"
     },
     {
       "url": "https://www.facebook.com/magyarszo.at",
@@ -7106,7 +7106,7 @@
       "url": "https://www.facebook.com/napraforgok.becs",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/napraforgok.becs"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnapraforgok.becs"
     },
     {
       "url": "https://www.facebook.com/profile.php?id=100057286665201",
@@ -7202,13 +7202,13 @@
       "url": "https://www.facebook.com/share/1YXeCFjNnK/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3DpD8GQ94KqJAEMsyZ%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=pD8GQ94KqJAEMsyZ"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fwelovemusicandwords%3Fmibextid%3DwwXIfr%26rdid%3D5bRb0AdhJy5ILsvd%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252F1YXeCFjNnK%252F%253Fmibextid%253DwwXIfr&rdid=5bRb0AdhJy5ILsvd"
     },
     {
       "url": "https://www.facebook.com/share/1daRJj3QUu/?mibextid=wwXIfr",
       "status": "ok",
       "httpStatus": 200,
-      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DiD4O52mxrhS3OPbY&rdid=iD4O52mxrhS3OPbY"
+      "resolvedUrl": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Famaped.becs%2F%3Frdid%3DfXkjxrPcjcTqZT0N&rdid=fXkjxrPcjcTqZT0N"
     },
     {
       "url": "https://www.facebook.com/ungarischer.schulverein",
@@ -8648,13 +8648,13 @@
       "url": "https://www.magyarhazbrusszel.be/",
       "status": "rate-limited",
       "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/&q=EgQUDPcnGOS0yNkGIi21rDeqme-kG_Ez8qsvuVSBYZrY06AplRD3Sf2Hfnd-J_jezC777tgoZ0jqPRYyAnJSWgFDYOPH66i7zde0Gg"
+      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/&q=EgQw2TzVGPbQyNkGIi2UpRJCQBajaAzG2jpbEP171Ty5E03tk6fGoZWskGzghTtE6ZJcWgONxz18THcyAnJSWgFDYImvtLKF9ujQlQE"
     },
     {
       "url": "https://www.magyarhazbrusszel.be/2026/",
-      "status": "rate-limited",
-      "httpStatus": 429,
-      "resolvedUrl": "https://www.google.com/sorry/index?continue=https://www.magyarhazbrusszel.be/2026/&q=EgQUDPcnGOS0yNkGIi1XsIJlIeQrJ4uR1rvQrknxaQbGVE-Q785Ywn66bCL7ETuXVTrZ7oS-JXiyqegyAnJSWgFDYOn2p5nI3-eGZA"
+      "status": "ok",
+      "httpStatus": 200,
+      "resolvedUrl": "https://www.magyarhazbrusszel.be/2026/"
     },
     {
       "url": "https://www.magyariskola.at/",
@@ -8826,7 +8826,7 @@
     },
     {
       "url": "https://www.magyarszo.at/",
-      "status": "timeout",
+      "status": "tls-error",
       "httpStatus": null,
       "resolvedUrl": "https://www.magyarszo.at/"
     },
@@ -10074,8 +10074,8 @@
     },
     {
       "url": "https://www.vhs-tirol.at/kultur-und-gesellschaft/alle-kurse-1/kategorie/Ungarisch/51",
-      "status": "ok",
-      "httpStatus": 200,
+      "status": "timeout",
+      "httpStatus": null,
       "resolvedUrl": "https://www.vhs-tirol.at/kultur-und-gesellschaft/alle-kurse-1/kategorie/Ungarisch/51"
     },
     {
