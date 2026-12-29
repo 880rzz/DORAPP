@@ -101,6 +101,24 @@ class ProfileSchemaTests(unittest.TestCase):
         self.assertNotIn("address", different_day)
         self.assertNotIn("address", different_source)
 
+    def test_reviewed_tiered_price_removes_stale_scalar_only_on_exact_event(self):
+        record = {
+            "id": "becsi-magyar-munkasegylet-szilveszter-2026-2026-12-31t19-00-01-00",
+            "sourceUrl": "https://bmme.at/", "startDate": "2026-12-31T19:00:00+01:00",
+            "price": "80", "priceCurrency": "EUR", "description": "Old tariff",
+        }
+        fixed, different_day, different_source = apply_editorial_event_details([
+            dict(record), {**record, "startDate": "2027-12-31"}, {**record, "sourceUrl": "https://example.test/other"},
+        ])
+        self.assertIsNone(fixed["price"])
+        self.assertIsNone(fixed["priceCurrency"])
+        self.assertIn("90 euró", fixed["description"])
+        self.assertIn("tagi díj 80 euró", fixed["description"])
+        for unchanged in (different_day, different_source):
+            self.assertEqual(unchanged["price"], "80")
+            self.assertEqual(unchanged["priceCurrency"], "EUR")
+            self.assertEqual(unchanged["description"], "Old tariff")
+
     def test_calendar_publisher_not_mislabeled_as_reviewed_event_organizer(self):
         fixed, = apply_editorial_event_details([{
             "id": "united-hungarian-societies-cleveland-cleveland-hungarian-museum-christmas-children-s-program-2026-12-12t14-00-00",
