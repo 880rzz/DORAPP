@@ -62,6 +62,29 @@ class MemberProgramSourceTests(unittest.TestCase):
         self.assertEqual(sync.verified_event_timing(other)[:2],
                          (entry["startDate"], entry["endDate"]))
 
+    def test_wels_verified_venue_overlay_survives_member_sync(self):
+        root = Path(__file__).resolve().parents[1]
+        orgs = {row["id"]: row for row in json.loads((root / "data/organizations.json").read_text())["organizations"]}
+        norm = [sync.normalize_event_alias(e, "at") for e in sync.event_records(self.payload, orgs)]
+        actual = {e["id"]: e for e in sync.apply_editorial_event_details(copy.deepcopy(norm))}
+        source = {e["id"]: e for e in norm}
+        expected = {"2027-04-03": "Herrengasse 2", "2027-04-17": "Herrengasse 2",
+                    "2027-05-01": "Herrengasse 2", "2027-05-15": "Gärtnerstraße 37"}
+        for date, address in expected.items():
+            eid = next(i for i in actual if i.startswith("cserkesz-80-") and date in i)
+            row, original = actual[eid], source[eid]
+            self.assertIn(address, row["address"])
+            self.assertTrue(row["venue"])
+            self.assertTrue(row["editorialSourceUrl"].startswith("https://wels.cserkesz.eu/"))
+            for key in ("startDate", "endDate", "organizationId", "sourceUrl", "organizer"):
+                self.assertEqual(row[key], original[key])
+            for change in ({"sourceUrl": "https://example.org/other"}, {"startDate": "2027-12-01"}):
+                stale = {**original, **change}
+                self.assertEqual(sync.apply_editorial_event_details([stale.copy()]), [stale])
+        for eid in actual:
+            if eid.startswith("cserkesz-80-") and not any(date in eid for date in expected):
+                self.assertEqual(actual[eid], source[eid])
+
     def test_candidate_with_invented_date_is_rejected(self):
         invalid = copy.deepcopy(self.payload)
         invalid["programCandidates"][0]["startDate"] = "2026-12-06"
