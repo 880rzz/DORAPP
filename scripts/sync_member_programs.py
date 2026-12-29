@@ -12,7 +12,7 @@ from datetime import datetime
 from pathlib import Path
 from event_time import archived
 from event_aliases import normalize_event_alias
-from update_events import partition_events
+from update_events import apply_editorial_event_details, partition_events
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -181,7 +181,7 @@ def sync(payload):
         # Prefer an exact canonical record over a repeated legacy-spelling record.
         if item["id"] not in normalized_imports or item["id"] == e["id"]:
             normalized_imports[item["id"]]=item
-    imported=list(normalized_imports.values())
+    imported=apply_editorial_event_details(list(normalized_imports.values()))
     previous_current = [e for e in previous if normalize_event_alias(e,"at")["id"] == e["id"]]
     canonical_by_id = {e["id"]: e for e in imported}
     canonical_ids = set(canonical_by_id)
