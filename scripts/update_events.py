@@ -356,7 +356,7 @@ def apply_editorial_event_details(rows):
             # Exact occurrence, not merely the same recurring event or calendar.
             if e.get("startDate") not in {override["originalStart"], override.get("startDate")}:
                 continue
-            for key in ("venue", "address", "organizer", "startDate", "endDate", "multipleVenues"):
+            for key in ("venue", "address", "organizer", "startDate", "endDate", "multipleVenues", "price", "priceCurrency"):
                 if key in override:
                     e[key] = override[key]
         if "description" in override:
