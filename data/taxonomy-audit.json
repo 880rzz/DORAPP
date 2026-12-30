@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-30T04:23:34.273714+00:00",
+  "updated": "2026-12-30T05:16:05.538272+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 366,
+    "organizationPagesChecked": 367,
     "education": 148,
     "educationFlags": 0,
     "events": 62,
@@ -533,17 +533,13 @@
         "muveszet",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://www.ungarischlernen.at/",
         "https://ungarischlernen.at/content/menu_107/bemutatkozas",
         "https://ungarischlernen.at/content/menu_172/uber-uns"
       ],
-      "errors": [
-        {
-          "url": "https://www.ungarischlernen.at/",
-          "error": "<urlopen error [Errno -5] No address associated with hostname>"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2543,7 +2539,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error timed out>"
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
         }
       ],
       "flags": []
@@ -2834,6 +2830,7 @@
         "neptanc",
         "nepzene",
         "cserkesz",
+        "media",
         "egyhaz",
         "diak",
         "irodalom",
