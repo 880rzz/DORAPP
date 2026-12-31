@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-31T04:23:42.843368+00:00",
+  "updated": "2026-12-31T05:16:20.850886+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 367,
+    "organizationPagesChecked": 366,
     "education": 148,
     "educationFlags": 0,
     "events": 63,
@@ -1094,7 +1094,6 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "nepzene",
         "media",
         "egyhaz",
         "diak",
@@ -1103,13 +1102,17 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 3,
+      "pagesChecked": 2,
       "checkedUrls": [
-        "https://culture.hu/hu/wien/library-hu",
         "https://culture.hu/hu/wien/elerhetoseg",
         "https://volksgruppen.orf.at/magyarok/stories/3358308/"
       ],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://culture.hu/hu/wien/library-hu",
+          "error": "HTTP Error 502: Bad Gateway"
+        }
+      ],
       "flags": []
     },
     {
@@ -2538,7 +2541,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
+          "error": "<urlopen error timed out>"
         }
       ],
       "flags": []
