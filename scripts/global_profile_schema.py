@@ -174,3 +174,38 @@ def verified_event_schema(record, url, name, country):
     if organizer:
         event["organizer"] = {"@type": "Organization", "name": organizer}
     return event
+
+
+def profile_title(name, place, day=None, *, education=False):
+    """Retain the whole name. Do not repeat the locality or a service category."""
+    parts = [str(name).strip()]
+    if place and not re.search(r"(?<!\w)"+re.escape(place)+r"(?!\w)", parts[0], re.IGNORECASE):
+        parts.append(place)
+    if day:
+        parts.append(day[:10])
+    title = " · ".join(parts)
+    if education and len(title) < 40 and not re.search(r"iskola|óvoda|oktatás|tanoda|nyelv|képzés|kurzus", title, re.I):
+        title += " · Magyar oktatás"
+    return title + " | DÖR" if len(title) <= 58 else title
+
+
+def profile_snippet(name, summary, place="", when="", limit=160):
+    """Keep snippets distinct without truncating visible content or structured data."""
+    text = " ".join(str(summary or "").split())
+    name = " ".join(str(name).split())
+    parts = []
+    if when:
+        parts.append(when[:16].replace("T", " "))
+    if place and place.casefold() not in name.casefold() and place.casefold() not in text[:85].casefold():
+        parts.append(place)
+    if name and name.casefold() not in text[:110].casefold() and len(name) < 90:
+        parts.append(name)
+    if parts:
+        text = " · ".join(parts) + (" – " + text if text else "")
+    if len(text) <= limit:
+        return text
+    fragment = text[:limit - 1]
+    sentences = [m.start()+1 for m in re.finditer(r"[.!?](?=\s+[A-ZÁÉÍÓÖŐÚÜŰ])", fragment) if m.start() >= 84]
+    if sentences:
+        return fragment[:sentences[-1]]
+    return fragment.rsplit(" ", 1)[0].rstrip(" ,.:–-/") + "…"
