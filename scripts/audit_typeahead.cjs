@@ -1,11 +1,26 @@
 const {chromium,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict');
+const calendar=require('../data/global-events.json');
+// The calendar is regenerated for the release date. A hard-coded event may
+// have expired despite a fixed browser clock, so select an actual current
+// unique public title from the generated, already-validated dataset.
+const calendarClock=new Date(calendar.generatedAt);
+assert.ok(Number.isFinite(calendarClock.getTime()),'Calendar build timestamp must be valid');
+const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const choices=calendar.events.map(event=>({event,query:String(event.name||'').slice(0,16).trim()}));
+const target=choices.find(({event,query})=>{
+ const end=String(event.endDate||event.startDate||'');
+ const cutoff=Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(end)?end+'T23:59:59Z':end);
+ return query.length>=5&&Number.isFinite(cutoff)&&cutoff>=calendarClock.getTime()&&
+   calendar.events.filter(e=>fold(e.name).includes(fold(query))).length===1;
+});
+assert.ok(target,'Generated calendar must contain an active uniquely searchable public event');
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.DORAPP_CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
  try{
  for(const options of [devices["iPhone 13"],{viewport:{width:1440,height:950}}]){
  const p=await b.newPage(options);
- await p.clock.setFixedTime(new Date('2026-12-17T06:00:00Z'));
+ await p.clock.setFixedTime(calendarClock);
  const errors=[],posts=[]; p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(r.method()==='POST')posts.push(r.url())});
  await p.addInitScript(()=>localStorage.setItem('dorapp_analytics_consent','denied'));
  const root=process.env.DORAPP_TEST_BASE||'http://127.0.0.1:4173';
@@ -22,7 +37,7 @@ const assert=require('node:assert/strict');
  assert.equal(await field('discoveryQuery').getAttribute('aria-expanded'),'false');
  for(const [path,id,text,expected] of [
   ['/?country=at','discoveryCity','Becs','Wien'],['/#directoryBrowse','organizationSearch','Becsi Magyar','Bécsi Magyar Iskola'],
-  ['/#calendarBrowse','globalCalendarSearch','Arias','Arias & Cheers Celebration'],
+  ['/#calendarBrowse','globalCalendarSearch',target.query,target.event.name],
   ['/countries/at/','countryQuery','Becsi Magyar','Bécsi Magyar Iskola'],
   ['/wikipedia/','wikiQuery','Anna P','Anna Porter']]){
   await p.goto(root+path);await field(id).fill(text);await opt(id,expected);
