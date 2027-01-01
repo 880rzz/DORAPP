@@ -21,7 +21,7 @@ class GlobalDiscoveryFieldsTest(unittest.TestCase):
         # Copy isolated scripts. Never build over the checkout's generated feeds.
         for script in ("generate_global_search_index.py", "generate_global_calendar.py",
                        "event_time.py", "validate_civic_records.py",
-                       "validate_field_evidence.py", "search_public_fields.py"):
+                       "validate_field_evidence.py", "search_public_fields.py", "public_education.py"):
             shutil.copyfile(SCRIPTS / script, scripts / script)
         self.write("global.json", {"countries": [
             {"iso2": "at", "name": {"hu": "Ausztria"}, "researchStatus": "reviewed"},

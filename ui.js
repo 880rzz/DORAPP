@@ -40,11 +40,11 @@
   }
 
   function loadAnalytics(){
-    // Do not load measurement on an atlas search URL, even with stored consent.
-    if(window.__dorappGaLoaded || new URLSearchParams(location.search).has("q")) return;
+    // Keep searches, parameterised visits and editorial submissions out of analytics.
+    if(window.__dorappGaLoaded || location.search || /^\/bekuldes(?:\/|$)/.test(location.pathname)) return;
     window.__dorappGaLoaded=true;
     gtag("js",new Date());
-    gtag("config",GA_ID,{page_location:location.origin+location.pathname,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+    gtag("config",GA_ID,{page_location:location.origin+location.pathname,page_referrer:"",anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
     const s=document.createElement("script");
     s.async=true;
     s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(GA_ID);

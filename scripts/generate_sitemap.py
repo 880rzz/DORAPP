@@ -6,6 +6,7 @@ from urllib.parse import quote
 from encyclopedia import load_registry
 from profile_evidence import austria_canonical
 
+from public_education import public_education
 from validate_civic_records import has_civic_documentation
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -58,16 +59,16 @@ for c in globaldb.get("countries",[]):
             if o.get("id") and (reviewed or supported or has_civic_documentation(o)):
                 urls.append((f"{BASE}/countries/{iso}/organizations/{quote(str(o['id']))}.html",str(o.get("profileVerifiedAt") or global_updated)[:10]))
 
-    if not reviewed:
-        continue
-
     ep=ROOT/"data"/"countries"/iso/"education.json"
     if ep.exists():
         try: edoc=json.loads(ep.read_text(encoding="utf-8"))
         except Exception: edoc={}
         for e in edoc.get("institutions",edoc.get("education",edoc.get("items",[]))):
-            if e.get("id"):
+            if public_education(e, reviewed):
                 urls.append((f"{BASE}/countries/{iso}/education/{quote(str(e['id']))}.html",str(e.get("verifiedAt") or global_updated)[:10]))
+
+    if not reviewed:
+        continue
 
     vp=ROOT/"data"/"countries"/iso/"events.json"
     if vp.exists():

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from public_education import public_education
 import json,re,sys
 from urllib.parse import quote
 from pathlib import Path
@@ -260,8 +261,12 @@ for country in globaldb.get("countries",[]):
         ))
         if reviewed or verified:
             expected_directory.append((iso,org_item.get("id")))
-    if reviewed:
-        expected_directory.extend((iso,x.get("id")) for x in edoc.get("institutions",edoc.get("education",edoc.get("items",[]))) if x.get("id"))
+    for school in edoc.get("institutions",edoc.get("education",edoc.get("items",[]))):
+        if public_education(school, reviewed):
+            expected_directory.append((iso, school["id"]))
+            target = f"countries/{iso}/education/{school['id']}.html"
+            if f"/{target}</loc>" not in sitemap:
+                errors.append(f"missing published education sitemap URL: {target}")
 directory_items=[x for x in global_search.get("items",[]) if x.get("type")=="organization"]
 actual_directory={(x.get("country"),x.get("id")) for x in directory_items}
 if actual_directory != set(expected_directory):
