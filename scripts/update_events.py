@@ -198,6 +198,29 @@ def people_names(v):
         if name and name not in out: out.append(name)
     return out
 
+def apply_reviewed_source_occurrence(record):
+    """Correct only an exact, editor-reviewed source occurrence before deduplication."""
+    path = ROOT / "data/event-editorial-details.json"
+    overrides = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    def colon_offset(value):
+        return re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", str(value or ""))
+    for preferred_id, override in overrides.items():
+        reviewed = override.get("reviewedSourceOccurrence")
+        if not reviewed or record.get("sourceUrl") != override.get("eventSource"):
+            continue
+        if any(record.get(k) != reviewed.get(k) for k in ("organizationId", "city")) or record.get("name") != reviewed.get("originalName"):
+            continue
+        if colon_offset(record.get("startDate")) not in {colon_offset(override.get("originalStart")), colon_offset(override.get("startDate"))}:
+            continue
+        result = {**record, "id": preferred_id, "name": reviewed["name"]}
+        for key in ("startDate", "endDate", "venue", "address", "organizer", "description"):
+            if key in override:
+                result[key] = override[key]
+        result["editorialSourceUrl"] = override["editorialSource"]
+        return result
+    return record
+
+
 def normalize(x,org,source,discovered_from=None):
     name=str(x.get("name") or "").strip(); start=normalize_iso_datetime(x.get("startDate"))
     if not name or not start: return None
@@ -211,7 +234,7 @@ def normalize(x,org,source,discovered_from=None):
     if isinstance(image,dict): image=image.get("url")
     audience=x.get("audience")
     audience_text=text_value(audience)
-    return {"id":event_id(org["id"],name,start),"organizationId":org["id"],"name":name,"organizer":org["name"],
+    return apply_reviewed_source_occurrence({"id":event_id(org["id"],name,start),"organizationId":org["id"],"name":name,"organizer":org["name"],
             "state":org["state"],"city":org["city"],"venue":venue,"address":address,
             "startDate":str(start),"endDate":normalize_iso_datetime(x.get("endDate")),
             "description":clean_text(x.get("description")),
@@ -222,7 +245,7 @@ def normalize(x,org,source,discovered_from=None):
             "performers":people_names(x.get("performer") or x.get("performers")),
             "audience":audience_text or None,"image":image,
             "sourceUrl":x.get("url") or source,"discoveredFrom":discovered_from or source,
-            "verifiedAt":datetime.now(timezone.utc).isoformat()}
+            "verifiedAt":datetime.now(timezone.utc).isoformat()})
 
 def classify_program_categories(e):
     text=" ".join(str(e.get(k) or "") for k in ("name","description","organizer","venue")).casefold()
