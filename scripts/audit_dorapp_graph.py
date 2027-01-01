@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 
 from event_time import instant, upcoming
 from profile_evidence import austria_canonical
+from public_education import public_education
 
 try:
     from validate_civic_records import has_civic_documentation
@@ -399,12 +400,12 @@ def audit(root, *, as_of=None):
                     verify_relation(iso, kind, ident, key, "organizations", entry[key])
             if entry.get("operatorId") and entry.get("parentOrganizationId") and entry["operatorId"] != entry["parentOrganizationId"]:
                 add("review", "provider-and-parent-differ", iso, kind, ident)
-            if ready and label:
+            if public_education(entry, ready) and label:
                 index_item(iso, kind, ident, path, label)
                 if city:
                     cities[iso][norm(city)] = city
             else:
-                exclusions["education-held-out-of-autocomplete-by-country-scope"] += 1
+                exclusions["education-without-publication-evidence"] += 1
 
         if kind == "events":
             org = entry.get("organizerId") or entry.get("organizationId")

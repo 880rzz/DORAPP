@@ -117,7 +117,15 @@ def render_directory(registry):
     p.parent.mkdir(exist_ok=True)
     p.write_text(f'''<!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wikipédia-kereső | DORAPP</title><meta name="description" content="A magyar diaszpóra szervezeteinek és közéleti szereplőinek ellenőrzött Wikipédia-hivatkozásai.">
+<title>Wikipédia-hivatkozások a magyar diaszpórához | DÖR</title><meta name="description" content="A magyar diaszpóra szervezeteinek és közéleti szereplőinek ellenőrzött Wikipédia-hivatkozásai.">
+<meta property="og:title" content="Wikipédia-hivatkozások a magyar diaszpórához | DÖR">
+<meta property="og:description" content="A magyar diaszpóra szervezeteinek és közéleti szereplőinek ellenőrzött Wikipédia-hivatkozásai.">
+<meta property="og:url" content="https://www.diaszporaterkep.hu/wikipedia/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DÖR – Diaszpóra Térkép">
+<meta property="og:image" content="https://www.diaszporaterkep.hu/assets/dor-social-card-v3.jpg">
+<meta property="og:image:alt" content="DÖR – Magyar diaszpóra-térkép">
+<script type="application/ld+json">{{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://www.diaszporaterkep.hu/wikipedia/#page", "url": "https://www.diaszporaterkep.hu/wikipedia/", "name": "Wikipédia-hivatkozások a magyar diaszpórához | DÖR", "description": "A magyar diaszpóra szervezeteinek és közéleti szereplőinek ellenőrzött Wikipédia-hivatkozásai.", "inLanguage": "hu", "isPartOf": {{"@id": "https://www.diaszporaterkep.hu/#website"}}}}</script>
 <link rel="canonical" href="{SITE}/wikipedia/"><link rel="icon" href="/favicon.svg?v=dor-logo-clean-20261217" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/design-editorial.css?v={COUNTRY_MENU_VERSION}"><script src="/wikipedia/search.js" defer></script></head>
 <body><a class="skip-link" href="#main">Ugrás a tartalomra</a>

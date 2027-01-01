@@ -24,7 +24,13 @@ GLOBAL_REGISTRY=json.loads((ROOT/"data/global.json").read_text(encoding="utf-8")
 GLOBAL_EVENTS=json.loads((ROOT/"data/global-events.json").read_text(encoding="utf-8"))
 COUNTRIES=GLOBAL_REGISTRY["countries"]
 GLOBAL_COUNTS=Counter(c["researchStatus"] for c in COUNTRIES)
+SEARCH_ITEMS=json.loads((ROOT/"data/global-search-index.json").read_text(encoding="utf-8"))["items"]
+SEARCH_PROFILES=[s for s in SEARCH_ITEMS if s["type"]=="organization"]
 HEALTH={"territories":len(COUNTRIES),
+    "educationRecords":sum(c["counts"]["education"] for c in COUNTRIES),
+    "activityRecords":sum(c["counts"]["activities"] for c in COUNTRIES),
+    "searchableEducation":sum(s.get("subtype")=="education" for s in SEARCH_PROFILES),
+    "searchableOrganizations":sum(s.get("subtype")!="education" for s in SEARCH_PROFILES),
     "researchStatus":{k:GLOBAL_COUNTS[k] for k in ("reviewed","partial","researching","unresearched","verified-zero")},
     "organizationRecords":sum(c["counts"]["organizations"] for c in COUNTRIES),
     "calendarRecords":len(GLOBAL_EVENTS["events"]),
@@ -290,7 +296,11 @@ budget_summary=(
 
 def number(n): return esc(n) if isinstance(n,int) and not isinstance(n,bool) else "nincs adat"
 quality_url=BASE+"/adatminoseg.html"
-quality_desc="A globális DORAPP-lefedettség, a kutatási státuszok és a külön jelölt ausztriai forrásaudit nyilvános összefoglalója."
+quality_desc="Melyik országban találsz magyar iskolát vagy közösséget a DÖR térképén? Itt láthatod az adatlapok számát, a források ellenőrzését és a javítás módját."
+def country_label(c):
+    return c["name"].get("hu") or c["name"]["en"]
+listed_countries=sorted((c for c in COUNTRIES if c["counts"]["entities"] or c["counts"]["education"]),key=lambda c:country_label(c).casefold())
+directory_links="".join(f'<li><a href="/{esc(c["route"])}">{esc(country_label(c))}</a> · {c["counts"]["organizations"]} szervezet, {c["counts"]["activities"]} foglalkozás, {c["counts"]["education"]} oktatási adatlap</li>' for c in listed_countries)
 quality_schema={"@context":"https://schema.org","@graph":[
   {"@type":"WebPage","@id":quality_url+"#page","url":quality_url,"name":"DORAPP adatminőség és transzparencia","description":quality_desc,"inLanguage":"hu","isPartOf":{"@id":BASE+"/#website"},"publisher":{"@id":BASE+"/#publisher"}},
   {"@type":"DataCatalog","@id":quality_url+"#catalog","name":"DORAPP – globális és ausztriai magyar közösségi adatok","url":BASE+"/","description":quality_desc,"provider":{"@id":BASE+"/#publisher"},"dataset":[{"@id":BASE+"/#global-dataset"},{"@id":BASE+"/#dataset"}],"dateModified":DATA_MODIFIED},
@@ -301,6 +311,12 @@ edu_rows="".join(f'<li><strong>{esc(status_label(k))}</strong>: {v}</li>' for k,
 link_counts=LINK_AUDIT.get("externalStatusCounts",{})
 link_rows="".join(f'<li><strong>{esc(status_label(k))}</strong>: {v}</li>' for k,v in sorted(link_counts.items())) or '<li>A teljes külső linkaudit még nem futott le.</li>'
 quality_body=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Átlátható adatkezelés</div><h1>Adatminőség és frissesség</h1><p class="lead">{esc(quality_desc)}</p></div></section>
+<section class="section"><div class="wrap trust-grid"><div><h2>Mit találok meg a keresőben?</h2></div><div>
+<p>A <a href="/">DÖR keresője</a> {HEALTH["searchableOrganizations"]} szervezeti és {HEALTH["searchableEducation"]} oktatási adatlapot mutat. Egy ország kutatása közben is bekerülhet a keresőbe egy forrásokkal alátámasztott adatlap. Az oktatási adatok között iskolák mellett tanfolyamok is vannak.</p>
+<p>A teljes címtárban {HEALTH["educationRecords"]} oktatási adatlap és {HEALTH["activityRecords"]} külön nyilvántartott rendszeres foglalkozás szerepel. Egy iskola és a fenntartója külön oldalt kaphat. A darabszámok összege így több lehet a közösségek számánál.</p>
+<h3>Hogyan jelezhetem, ha hiányzik vagy hibás egy adat?</h3>
+<p>Az <a href="/bekuldes/">adatbeküldő lapon</a> add meg az érintett közösség nevét és a nyilvános forrást. Az elkészült levelet a saját leveleződben küldheted el. A szerkesztőség ellenőrzi a javaslatot.</p>
+<details id="orszaglista"><summary>Országok és területek, ahol már van adatlap ({len(listed_countries)})</summary><ul class="source-list">{directory_links}</ul></details></div></div></section>
 <section class="section"><div class="wrap trust-grid"><div><h2>Globális lefedettség</h2></div><div>
 <p><strong>{HEALTH["territories"]}</strong> nyilvántartott ISO-ország és terület · <strong>{HEALTH["organizationRecords"]}</strong> szervezeti rekord</p>
 <ul class="source-list"><li><strong>{GLOBAL_COUNTS["reviewed"]}</strong> áttekintett</li><li><strong>{GLOBAL_COUNTS["researching"]}</strong> kutatás alatt</li><li><strong>{GLOBAL_COUNTS["partial"]}</strong> részleges</li><li><strong>{GLOBAL_COUNTS["unresearched"]}</strong> még nem kutatott</li><li><strong>{GLOBAL_COUNTS["verified-zero"]}</strong> dokumentáltan nincs igazolt találat</li></ul>

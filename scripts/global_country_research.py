@@ -120,13 +120,19 @@ def merge_candidates(existing, new_items, checked_at):
             by_url[url]["lastSeenAt"] = checked_at
     return sorted(by_url.values(), key=lambda x: (x.get("sourceType",""), x.get("title",""), x.get("url","")))
 
+def collection_outcome(errors, query_count):
+    # Old candidates do not prove that a new lookup succeeded.
+    if len(errors) >= query_count:
+        return "failed"
+    return "partial" if errors else "queried"
+
 def main():
     g = json.loads(GLOBAL.read_text(encoding="utf-8"))
     state = load_state()
     checked_at = now_iso()
     batch = select_batch(g.get("countries", []), state)
 
-    attempted, queried, failed = [], [], []
+    attempted, queried, partial, failed = [], [], [], []
     total_candidates = 0
 
     for c in batch:
@@ -139,8 +145,10 @@ def main():
         if discovery_path.exists():
             try:
                 existing_doc = json.loads(discovery_path.read_text(encoding="utf-8"))
-            except Exception:
-                pass
+            except (OSError, ValueError):
+                # Preserve the last inventory and report the damaged input.
+                failed.append(iso)
+                continue
 
         found = []
         errors = []
@@ -164,12 +172,15 @@ def main():
 
         # A discovery pass cannot revoke an already audited country conclusion.
         # Only verified positive evidence can reopen a verified-zero result.
-        if c.get("researchStatus") in (None, "unresearched"):
+        outcome = collection_outcome(errors, len(QUERY_TEMPLATES))
+        if outcome != "failed" and c.get("researchStatus") in (None, "unresearched"):
             c["researchStatus"] = "researching"
         c["lastResearchAttemptAt"] = checked_at
         c["discoveryCandidateCount"] = len(sources)
-        if errors and not sources:
+        if outcome == "failed":
             failed.append(iso)
+        elif outcome == "partial":
+            partial.append(iso)
         else:
             queried.append(iso)
 
@@ -180,6 +191,10 @@ def main():
     state.pop("countriesCompleted", None)
     state["countriesQueried"] = queried
     state["countriesFailed"] = failed
+    state["countriesPartial"] = partial
+    # Retain gaps across rotations. Clear only when every query has succeeded.
+    retry = set(state.get("countriesNeedingRetry", []))
+    state["countriesNeedingRetry"] = sorted((retry | set(failed) | set(partial)) - set(queried))
     save_json(STATE, state)
     save_json(GLOBAL, g)
 
@@ -190,6 +205,7 @@ def main():
         "countriesAttempted": attempted,
         "countriesQueried": queried,
         "countriesFailed": failed,
+        "countriesPartial": partial,
         "discoveryCandidatesAcrossBatch": total_candidates,
         "mode": "candidate-discovery",
         "researchCycle": state.get("researchCycle"),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the compact global autocomplete index from reviewed country datasets."""
+"""Generate the compact global autocomplete index from published country and profile data."""
 import json
 import unicodedata
 from pathlib import Path
@@ -10,6 +10,7 @@ from search_public_fields import (
     public_organization_fields, read_taxonomy, strings,
 )
 
+from public_education import public_education
 from validate_civic_records import has_civic_documentation
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,8 +102,6 @@ for country in registry.get("countries", []):
     # A fully verified organization remains discoverable while its country
     # is still being researched; country completion is a separate assertion.
     published_country = status in READY
-    if not published_country and not (DATA / "countries" / iso / "organizations.json").exists():
-        continue
 
     base = DATA / "countries" / iso
     org_data = read_json(base / "organizations.json", {})
@@ -160,11 +159,10 @@ for country in registry.get("countries", []):
                 activities[norm(activity)] = str(activity)
 
     if not published_country:
-        edus = []
         events = []
 
     for edu in edus:
-        if edu.get("status") in UNPUBLISHED:
+        if not public_education(edu, published_country):
             continue
         eid = edu.get("id")
         name = edu.get("name")
@@ -254,7 +252,7 @@ items.sort(key=lambda x: (norm(x.get("label")), x.get("type", ""), x.get("countr
 out = {
     "schemaVersion": 1,
     "readyStatuses": sorted(READY),
-    "generatedFrom": "data/global.json + reviewed country datasets",
+    "generatedFrom": "data/global.json + published profiles and reviewed calendars",
     "count": len(items),
     "items": items,
 }

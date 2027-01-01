@@ -476,7 +476,7 @@ for country in registry.get("countries",[]):
     province_guide_link = ('<p><a href="#burgenland-szolgaltatasok">Magyar ügyintézés és helyi útmutatók Burgenlandban</a></p>'
                            if iso == "at" else "")
     if True:  # All registry countries receive a consistent country directory.
-        status_banner="" if indexable else '<div class="country-status-banner"><strong>Az ország adatbázisa még épül.</strong> Az itt látható rekordok ellenőrzöttek, de a területi lefedettség még nem teljes.</div>'
+        status_banner="" if indexable else '<div class="country-status-banner"><strong>Az ország adatbázisa még épül.</strong> ' + ('A közzétett adatlapokon megtalálod az egyes forrásokat. További közösségeket is keresünk.' if has_data else 'Még nincs közzétett adatlap. Ha ismersz helyi magyar közösséget, <a href="/bekuldes/">küldd el a honlapját</a>.') + '</div>'
         map_section=(f'<section id="terkep" tabindex="-1" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Területi térkép</div><h2>{map_heading}</h2><p>{map_description}</p></div><button id="countryAllRegions" class="text-btn" type="button">Egész ország</button></div>{map_html(iso,regions,region_counts)}<div id="countryMapSummary" class="state-summary" aria-live="polite"></div>{province_guide_link}</div></section>')
         search_section=search_html(name)
         body_sections=(

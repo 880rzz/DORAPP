@@ -158,7 +158,7 @@ function renderSuggestions(){
     .map(x => x.item);
 
   if(!activeSuggestions.length){
-    root.innerHTML = '<div class="global-search-empty">Nincs elérhető találat a már elkészült országok ellenőrzött adatai között.</div>';
+    root.innerHTML = '<div class="global-search-empty">Nincs elérhető találat a címtárban. Próbálj rövidebb nevet vagy másik települést.</div>';
     root.hidden = false;
     input.setAttribute("aria-expanded","true");
     return;
