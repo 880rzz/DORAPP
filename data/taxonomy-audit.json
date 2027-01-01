@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-31T05:16:20.850886+00:00",
+  "updated": "2027-01-01T04:23:08.664210+00:00",
   "summary": {
     "organizations": 164,
     "organizationFlags": 1,
-    "organizationPagesChecked": 366,
+    "organizationPagesChecked": 367,
     "education": 148,
     "educationFlags": 0,
-    "events": 63,
+    "events": 64,
     "eventFlags": 0
   },
   "organizations": [
@@ -1094,6 +1094,7 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
+        "nepzene",
         "media",
         "egyhaz",
         "diak",
@@ -1102,17 +1103,13 @@
         "sport",
         "csalad"
       ],
-      "pagesChecked": 2,
+      "pagesChecked": 3,
       "checkedUrls": [
+        "https://culture.hu/hu/wien/library-hu",
         "https://culture.hu/hu/wien/elerhetoseg",
         "https://volksgruppen.orf.at/magyarok/stories/3358308/"
       ],
-      "errors": [
-        {
-          "url": "https://culture.hu/hu/wien/library-hu",
-          "error": "HTTP Error 502: Bad Gateway"
-        }
-      ],
+      "errors": [],
       "flags": []
     },
     {
@@ -2541,7 +2538,7 @@
       "errors": [
         {
           "url": "https://www.magyarszo.at/",
-          "error": "<urlopen error timed out>"
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.magyarszo.at'. (_ssl.c:1011)>"
         }
       ],
       "flags": []
@@ -2832,7 +2829,6 @@
         "neptanc",
         "nepzene",
         "cserkesz",
-        "media",
         "egyhaz",
         "diak",
         "irodalom",
@@ -3050,7 +3046,6 @@
         "nepzene",
         "szinhaz",
         "media",
-        "irodalom",
         "sport"
       ],
       "pagesChecked": 3,
@@ -3380,7 +3375,8 @@
       "signals": [
         "media",
         "egyhaz",
-        "irodalom"
+        "irodalom",
+        "csalad"
       ],
       "pagesChecked": 2,
       "checkedUrls": [
@@ -3929,6 +3925,7 @@
         "szinhaz",
         "media",
         "irodalom",
+        "muveszet",
         "sport",
         "csalad"
       ],
