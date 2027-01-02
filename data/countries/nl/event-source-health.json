@@ -1,24 +1,23 @@
 {
-  "updated": "2027-01-01T02:43:58.804660+00:00",
+  "updated": "2027-01-02T02:44:03.147916+00:00",
   "country": "nl",
   "sources": [
     {
       "source": "https://www.hongaarsefederatie.nl/esemenyek/",
-      "checkedAt": "2027-01-01T02:43:26.508540+00:00",
-      "status": "partial",
+      "checkedAt": "2027-01-02T02:43:36.818541+00:00",
+      "status": "network-error",
       "eventsFound": 0,
-      "pagesChecked": 13,
-      "detailPagesAttempted": 12,
-      "detailCandidatesFound": 15,
-      "detailIssues": {
-        "detail-budget": 3
-      },
+      "pagesChecked": 0,
+      "detailPagesAttempted": 0,
+      "detailCandidatesFound": 0,
+      "detailIssues": {},
+      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>",
       "entityId": "hollandiai-magyar-szovetseg",
       "entityType": "organization"
     },
     {
       "source": "https://www.hungariaclub1929.nl/nl/programma/",
-      "checkedAt": "2027-01-01T02:43:26.508698+00:00",
+      "checkedAt": "2027-01-02T02:43:36.818869+00:00",
       "status": "partial",
       "eventsFound": 0,
       "pagesChecked": 1,
@@ -32,13 +31,14 @@
     },
     {
       "source": "https://www.magyarnota.nl/magyar-nota-nl/activiteiten-magyarnota/",
-      "checkedAt": "2027-01-01T02:43:26.508915+00:00",
-      "status": "ok-no-structured-event",
+      "checkedAt": "2027-01-02T02:43:36.819285+00:00",
+      "status": "network-error",
       "eventsFound": 0,
-      "pagesChecked": 1,
+      "pagesChecked": 0,
       "detailPagesAttempted": 0,
       "detailCandidatesFound": 0,
       "detailIssues": {},
+      "error": "<urlopen error timed out>",
       "entityId": "stichting-magyar-nota",
       "entityType": "organization"
     }
