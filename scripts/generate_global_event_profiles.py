@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json, html
 from pathlib import Path
+from urllib.parse import quote
 from event_time import archived
 from update_events import apply_editorial_event_details
 from event_aliases import write_event_alias_pages
@@ -40,7 +41,10 @@ def main():
             if not eid or not name: continue
             out=ROOT/"countries"/iso/"events"
             out.mkdir(parents=True,exist_ok=True)
-            url=f"{BASE}/countries/{iso}/events/{eid}.html"
+            # Keep canonical URLs byte-for-byte aligned with sitemap and search links.
+            # The generated filesystem name remains unchanged, while non-ASCII IDs
+            # are percent-encoded in all public URL-bearing fields.
+            url=f"{BASE}/countries/{iso}/events/{quote(str(eid), safe='')}.html"
             start=iso_date_or_datetime(e.get("startDate") or e.get("date"))
             locality=e.get("city") or country_name
             title=profile_title(name, locality, start)
