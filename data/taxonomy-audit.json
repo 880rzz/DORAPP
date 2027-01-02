@@ -1,9 +1,9 @@
 {
-  "updated": "2027-01-01T23:54:58.130158+00:00",
+  "updated": "2027-01-02T04:22:01.822524+00:00",
   "summary": {
     "organizations": 164,
-    "organizationFlags": 2,
-    "organizationPagesChecked": 362,
+    "organizationFlags": 1,
+    "organizationPagesChecked": 367,
     "education": 150,
     "educationFlags": 0,
     "events": 67,
@@ -1123,25 +1123,20 @@
       "activityCategories": [],
       "signals": [
         "oktatas",
-        "irodalom"
+        "szinhaz",
+        "media",
+        "irodalom",
+        "muveszet",
+        "csalad"
       ],
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "checkedUrls": [
-        "https://culture.hu/hu/wien"
+        "https://culture.hu/hu/wien",
+        "https://culture.hu/hu/wien/esemenyek",
+        "https://culture.hu/de/wien/jubilaum"
       ],
-      "errors": [
-        {
-          "url": "https://culture.hu/hu/wien/esemenyek",
-          "error": "The read operation timed out"
-        },
-        {
-          "url": "https://culture.hu/de/wien/jubilaum",
-          "error": "HTTP Error 502: Bad Gateway"
-        }
-      ],
-      "flags": [
-        "weak-source-signal:muveszet"
-      ]
+      "errors": [],
+      "flags": []
     },
     {
       "id": "collegium-pazmanianum",
@@ -1640,24 +1635,23 @@
       ],
       "activityCategories": [],
       "signals": [
+        "oktatas",
+        "nepzene",
+        "szinhaz",
+        "media",
+        "egyhaz",
+        "diak",
+        "irodalom",
+        "muveszet",
         "csalad"
       ],
-      "pagesChecked": 0,
-      "checkedUrls": [],
-      "errors": [
-        {
-          "url": "https://femconnectgraz.at/",
-          "error": "The read operation timed out"
-        },
-        {
-          "url": "https://femconnectgraz.at/events/",
-          "error": "The read operation timed out"
-        },
-        {
-          "url": "https://femconnectgraz.at/rolunk-2/",
-          "error": "The read operation timed out"
-        }
+      "pagesChecked": 3,
+      "checkedUrls": [
+        "https://femconnectgraz.at/",
+        "https://femconnectgraz.at/events/",
+        "https://femconnectgraz.at/rolunk-2/"
       ],
+      "errors": [],
       "flags": []
     },
     {
@@ -1888,6 +1882,7 @@
         "media",
         "egyhaz",
         "irodalom",
+        "muveszet",
         "csalad"
       ],
       "pagesChecked": 3,
