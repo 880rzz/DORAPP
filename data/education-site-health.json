@@ -1,25 +1,25 @@
 {
-  "updated": "2027-01-01T23:59:33.498726+00:00",
+  "updated": "2027-01-02T04:45:46.611199+00:00",
   "sourceEvidenceMethod": "Canonical source reachability and bounded HTML/PDF byte comparison only; not verification of course dates, enrolment or availability.",
   "sites": [
     {
       "id": "abis-linz-hungarian",
       "name": "Anton Bruckner International School – magyar elsőnyelvi oktatás",
       "website": "https://www.abis.school/",
-      "checkedAt": "2027-01-01T23:56:55.582519+00:00",
+      "checkedAt": "2027-01-02T04:42:45.079755+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 5,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3327962/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "2e506e6d704e0b8d2c6644fd5d01674023b1e73d93b32c61754a866906a04caa",
         "lastSuccessfulSha256": "2e506e6d704e0b8d2c6644fd5d01674023b1e73d93b32c61754a866906a04caa",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -28,7 +28,7 @@
       "id": "ak-akademie-kaernten-magyar-a1",
       "name": "AK-Akademie Kärnten – online magyar nyelvtanulás A1 szintig",
       "website": "https://www.ak-akademie.at/kurs/online-sprachentraining",
-      "checkedAt": "2027-01-01T23:58:02.574507+00:00",
+      "checkedAt": "2027-01-02T04:44:04.339357+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -44,14 +44,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.ak-akademie.at/kurs/online-sprachentraining",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "619b587992d77bb7a37c1108aab71d1330577a3084835bc5ec16845d79c9ea6d",
-        "lastSuccessfulSha256": "619b587992d77bb7a37c1108aab71d1330577a3084835bc5ec16845d79c9ea6d",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "116f051b008700ac02a782d076aa4ef713e3020d7f6803db157e744dd02caa41",
+        "lastSuccessfulSha256": "116f051b008700ac02a782d076aa4ef713e3020d7f6803db157e744dd02caa41",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -59,316 +59,433 @@
       "id": "amaped-aprotorna",
       "name": "AMAPED – Aprótorna",
       "website": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-      "checkedAt": "2027-01-01T23:58:02.550329+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:44:04.294335+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 1,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "6660f8f2cb9e00659de2a07bf6be7fcac08f69965cb8b9568c3623574c5c60ad",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulSha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-babamasszazs-torna",
       "name": "AMAPED – Babamasszázs és torna",
       "website": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-      "checkedAt": "2027-01-01T23:58:02.523603+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:44:04.241757+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 1,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "6660f8f2cb9e00659de2a07bf6be7fcac08f69965cb8b9568c3623574c5c60ad",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulSha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-csicsergo",
       "name": "AMAPED – Csicsergő Klub",
       "website": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-      "checkedAt": "2027-01-01T23:57:25.823111+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:13.423348+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 1,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "6660f8f2cb9e00659de2a07bf6be7fcac08f69965cb8b9568c3623574c5c60ad",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulSha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-education",
       "name": "AMAPED – Ausztriai Magyar Pedagógusok Egyesülete",
       "website": "https://amaped.at/",
-      "checkedAt": "2027-01-01T23:57:33.642091+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:23.366368+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 2,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ],
+        "bilingual": [
+          "kétnyelv"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/?category=kindergarten"
+      ],
       "sourceEvidence": {
         "url": "https://rolunk.at/tag/amaped/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "d6b586cfae62d46378c0869afa30a53649d2689e78f57dc5bb90fbd074730f4b",
         "lastSuccessfulSha256": "d6b586cfae62d46378c0869afa30a53649d2689e78f57dc5bb90fbd074730f4b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "amaped-eisenstadt-education",
       "name": "AMAPED – Eisenstadt / Kismarton – óvodai foglalkozás",
       "website": "https://amaped.at/courses/ovodai-foglalkozas-2/",
-      "checkedAt": "2027-01-01T23:57:38.474554+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:30.479303+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 2,
+      "matches": {
+        "hungarian": [
+          "magyar",
+          "ungarisch"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/courses/ovodai-foglalkozas-2/",
+        "https://amaped.at/de/courses/kindergartengruppe-eisenstadt/"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/courses/ovodai-foglalkozas-2/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "3e2c143e6e8787b21f2fd9e43b20b0e6c13441a7f6af66ad3d3a34c5e13c5775",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "eb69b40dd0d4f5e383e346f067b5bfc475b50c40737b4f40059373408ae017af",
+        "lastSuccessfulSha256": "eb69b40dd0d4f5e383e346f067b5bfc475b50c40737b4f40059373408ae017af",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-floridsdorf",
       "name": "AMAPED – Floridsdorf",
       "website": "https://amaped.at/",
-      "checkedAt": "2027-01-01T23:57:44.377481+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:36.576674+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 2,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ],
+        "bilingual": [
+          "kétnyelv"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/?category=kindergarten"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "10b8bddd3bc1f372f2757fc5989d6562f554eaccbc9b268fdb3ed9b9ace01338",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "a4d368faacb520a9d3544a8c9256e291d994ea52b397f61881bd8677ad334aa1",
+        "lastSuccessfulSha256": "a4d368faacb520a9d3544a8c9256e291d994ea52b397f61881bd8677ad334aa1",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-gersthof",
       "name": "AMAPED – Gersthof",
       "website": "https://amaped.at/",
-      "checkedAt": "2027-01-01T23:57:44.402436+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:36.713398+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 2,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ],
+        "bilingual": [
+          "kétnyelv"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/?category=kindergarten"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "10b8bddd3bc1f372f2757fc5989d6562f554eaccbc9b268fdb3ed9b9ace01338",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "a4d368faacb520a9d3544a8c9256e291d994ea52b397f61881bd8677ad334aa1",
+        "lastSuccessfulSha256": "a4d368faacb520a9d3544a8c9256e291d994ea52b397f61881bd8677ad334aa1",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-klosterneuburg-education",
       "name": "AMAPED – Klosterneuburg",
       "website": "https://amaped.at/",
-      "checkedAt": "2027-01-01T23:57:44.477111+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:37.083216+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 2,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ],
+        "bilingual": [
+          "kétnyelv"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/?category=kindergarten"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/tanfolyamok/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "086e2d7bb396070de1da4a2361cca9b06841d4fce1a190dcc17a41b2c46a4073",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "a3895e9c8cb0019980d1e1689981df3d85682683fb55c43fee45e91bb2ed1f47",
+        "lastSuccessfulSha256": "a3895e9c8cb0019980d1e1689981df3d85682683fb55c43fee45e91bb2ed1f47",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-parndorf-education",
       "name": "AMAPED – Parndorf",
       "website": "https://amaped.at/",
-      "checkedAt": "2027-01-01T23:57:44.560064+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:37.415928+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 2,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ],
+        "bilingual": [
+          "kétnyelv"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/?category=kindergarten"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/tanfolyamok/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "086e2d7bb396070de1da4a2361cca9b06841d4fce1a190dcc17a41b2c46a4073",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "a3895e9c8cb0019980d1e1689981df3d85682683fb55c43fee45e91bb2ed1f47",
+        "lastSuccessfulSha256": "a3895e9c8cb0019980d1e1689981df3d85682683fb55c43fee45e91bb2ed1f47",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-ringato",
       "name": "AMAPED – Ringató",
       "website": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-      "checkedAt": "2027-01-01T23:57:25.844751+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:13.675037+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 1,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "6660f8f2cb9e00659de2a07bf6be7fcac08f69965cb8b9568c3623574c5c60ad",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulSha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-schwechat-education",
       "name": "AMAPED – Schwechat",
       "website": "https://amaped.at/",
-      "checkedAt": "2027-01-01T23:57:44.504809+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:37.200338+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 2,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ],
+        "bilingual": [
+          "kétnyelv"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/?category=kindergarten"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/tanfolyamok/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "086e2d7bb396070de1da4a2361cca9b06841d4fce1a190dcc17a41b2c46a4073",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "a3895e9c8cb0019980d1e1689981df3d85682683fb55c43fee45e91bb2ed1f47",
+        "lastSuccessfulSha256": "a3895e9c8cb0019980d1e1689981df3d85682683fb55c43fee45e91bb2ed1f47",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-seestadt",
       "name": "AMAPED – Seestadt",
       "website": "https://amaped.at/",
-      "checkedAt": "2027-01-01T23:57:44.430869+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:36.816895+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 2,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ],
+        "bilingual": [
+          "kétnyelv"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/?category=kindergarten"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "10b8bddd3bc1f372f2757fc5989d6562f554eaccbc9b268fdb3ed9b9ace01338",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "a4d368faacb520a9d3544a8c9256e291d994ea52b397f61881bd8677ad334aa1",
+        "lastSuccessfulSha256": "a4d368faacb520a9d3544a8c9256e291d994ea52b397f61881bd8677ad334aa1",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-stadlau",
       "name": "AMAPED – Stadlau",
       "website": "https://amaped.at/",
-      "checkedAt": "2027-01-01T23:57:44.455660+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:36.961916+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 2,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ],
+        "bilingual": [
+          "kétnyelv"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/",
+        "https://amaped.at/tanfolyamok/?category=kindergarten"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "10b8bddd3bc1f372f2757fc5989d6562f554eaccbc9b268fdb3ed9b9ace01338",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "a4d368faacb520a9d3544a8c9256e291d994ea52b397f61881bd8677ad334aa1",
+        "lastSuccessfulSha256": "a4d368faacb520a9d3544a8c9256e291d994ea52b397f61881bd8677ad334aa1",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "amaped-stpoelten-education",
       "name": "AMAPED – St. Pölten – igény szerint induló Ringató",
       "website": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-      "checkedAt": "2027-01-01T23:57:44.529792+00:00",
-      "status": "site-blocked",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2027-01-02T04:43:37.350595+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 1,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ]
+      },
+      "matchedUrls": [
+        "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/"
+      ],
       "sourceEvidence": {
         "url": "https://amaped.at/news/babas-es-kisgyermekes-foglalkozasok-az-amaped-nel-a-2026-2027-es-tanevben/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 403,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
         "mediaType": "text/html",
-        "status": "site-blocked",
-        "lastSuccessfulSha256": "6660f8f2cb9e00659de2a07bf6be7fcac08f69965cb8b9568c3623574c5c60ad",
-        "lastSuccessfulFetchAt": "2027-01-01T04:44:46.699388+00:00",
-        "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
-        "change": "unknown"
+        "status": "reachable",
+        "sha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulSha256": "dd27dbdca671590a98c0be5dbb6880a09a64792c681371800b218f3f7451b26a",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "bafep-oberwart-hungarian",
       "name": "BAfEP Oberwart – magyar pedagógiai képzés",
       "website": "https://www.bafep-oberwart.at/index.php",
-      "checkedAt": "2027-01-01T23:57:21.247630+00:00",
+      "checkedAt": "2027-01-02T04:43:08.113714+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -381,14 +498,14 @@
       ],
       "sourceEvidence": {
         "url": "https://bafep-oberwart.at/index.php/ausbildung/bildungsanstalt-fuer-elementarpaedagogik",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "c3c06e3952fa54962e3e677765ac9eda7c6f3438a3ac4318d1084e843d149cca",
-        "lastSuccessfulSha256": "c3c06e3952fa54962e3e677765ac9eda7c6f3438a3ac4318d1084e843d149cca",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "56b7f5be41614f9eac881331a3d59728f170f22058bbe7a5f47f068eb2b063c0",
+        "lastSuccessfulSha256": "56b7f5be41614f9eac881331a3d59728f170f22058bbe7a5f47f068eb2b063c0",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -396,7 +513,7 @@
       "id": "becsi-magyar-iskola-education",
       "name": "Bécsi Magyar Iskola",
       "website": "https://www.magyariskola.at/",
-      "checkedAt": "2027-01-01T23:57:32.056625+00:00",
+      "checkedAt": "2027-01-02T04:43:21.249681+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -413,29 +530,29 @@
       ],
       "sourceEvidence": {
         "url": "https://rolunk.at/tag/becsi-magyar-iskola/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8d4a39898457eb7792e07536fb1fe6b290ea3ea460e45d2b88f49633ed8dafdb",
         "lastSuccessfulSha256": "8d4a39898457eb7792e07536fb1fe6b290ea3ea460e45d2b88f49633ed8dafdb",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "bg-brg-pichelmayergasse-hungarian",
       "name": "BG/BRG Pichelmayergasse – választható magyar nyelvi modul",
       "website": "https://www.brg-pichelmayergasse.at/angebot/oberstufe/kurssystem",
-      "checkedAt": "2027-01-01T23:58:10.152424+00:00",
+      "checkedAt": "2027-01-02T04:44:12.667507+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.brg-pichelmayergasse.at/fileadmin/downloads/dokumente/Angebote/WPF-Module-%C3%9Cbungen/Pichelmayer-Kursbuch-26-27.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "too-large",
@@ -449,21 +566,21 @@
       "id": "bg-oberpullendorf-hungarian",
       "name": "BG/BRG/BORG Franz Liszt Oberpullendorf – magyar nyelvi képzés",
       "website": "https://www.brgop.at/",
-      "checkedAt": "2027-01-01T23:57:36.749026+00:00",
+      "checkedAt": "2027-01-02T04:43:30.239896+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 2,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.brgop.at/unterstufe/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "e7c25477fced94e18011b0adcdf80fd57a181db961cc28832ff64e9281abffad",
-        "lastSuccessfulSha256": "e7c25477fced94e18011b0adcdf80fd57a181db961cc28832ff64e9281abffad",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "691bcc8093da0c41b36dba76bc72bfcdd18df510de3b6648b1951350acf5ea55",
+        "lastSuccessfulSha256": "691bcc8093da0c41b36dba76bc72bfcdd18df510de3b6648b1951350acf5ea55",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -471,21 +588,37 @@
       "id": "bg-oberwart-bilingual",
       "name": "Felsőőri Kétnyelvű Szövetségi Reálgimnázium",
       "website": "https://www.bg-oberwart.at/de/schule/zweisprachigkeit",
-      "checkedAt": "2027-01-01T23:57:20.309662+00:00",
-      "status": "network-error",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "The read operation timed out",
+      "checkedAt": "2027-01-02T04:43:07.544561+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 6,
+      "matches": {
+        "hungarian": [
+          "ungarisch"
+        ],
+        "bilingual": [
+          "zweisprach"
+        ],
+        "minority": [
+          "volksgruppe"
+        ]
+      },
+      "matchedUrls": [
+        "https://www.bg-oberwart.at/de/schule/zweisprachigkeit",
+        "https://www.bg-oberwart.at/de/schule/zweisprachigkeit",
+        "https://www.bg-oberwart.at/de/schule/anmeldung",
+        "https://www.bg-oberwart.at/de/schule/leitsaetze",
+        "https://www.bg-oberwart.at/de/schule/bildungsangebot",
+        "https://www.bg-oberwart.at/de/schule/hausordnung-verhaltensvereinbarungen"
+      ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3305688/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8342d0b06af075e448e350949f9646994bc6a376935514c31150a7050bca3058",
         "lastSuccessfulSha256": "8342d0b06af075e448e350949f9646994bc6a376935514c31150a7050bca3058",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -494,7 +627,7 @@
       "id": "bg-seebacher-hungarian",
       "name": "Bundesgymnasium Seebacher Graz – magyaroktatás és érettségi",
       "website": "https://www.seebacher.ac.at/",
-      "checkedAt": "2027-01-01T23:57:28.863988+00:00",
+      "checkedAt": "2027-01-02T04:43:17.546192+00:00",
       "status": "tls-error",
       "pagesChecked": 0,
       "matches": {},
@@ -502,22 +635,22 @@
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
       "sourceEvidence": {
         "url": "https://www.bildung-stmk.gv.at/unterricht/Mehrschulenkurse.html",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "9bc9665feb245fedf13b4a42ae058733372e7e1cb9d1cc62303402c9024f32b0",
         "lastSuccessfulSha256": "9bc9665feb245fedf13b4a42ae058733372e7e1cb9d1cc62303402c9024f32b0",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "bhak-oberpullendorf-hungarian",
       "name": "BHAK Oberpullendorf – választható magyar tantárgy",
       "website": "https://www.hak-op.at/bildungsangebot/handelsakademie/",
-      "checkedAt": "2027-01-01T23:58:23.603457+00:00",
+      "checkedAt": "2027-01-02T04:44:28.191290+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -532,13 +665,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.hak-op.at/bildungsangebot/handelsakademie/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "048b90251fd6a899ccae8ac76321d9a729a56ae8b65a687d4cb304733d5dfa3c",
         "lastSuccessfulSha256": "048b90251fd6a899ccae8ac76321d9a729a56ae8b65a687d4cb304733d5dfa3c",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
         "change": "unchanged"
       }
@@ -547,7 +680,7 @@
       "id": "bmi-aspern-magyaroktatas",
       "name": "Bécsi Magyar Iskola – magyar nyelv tanítás Aspern",
       "website": "https://www.magyariskola.at/event-details/magyaroktatas-kedd-2026",
-      "checkedAt": "2027-01-01T23:57:53.576373+00:00",
+      "checkedAt": "2027-01-02T04:43:49.091837+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 2,
       "matches": {
@@ -565,7 +698,7 @@
       ],
       "sourceEvidence": {
         "url": "https://www.magyariskola.at/event-details/magyaroktatas-kedd-2026",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "too-large",
@@ -579,7 +712,7 @@
       "id": "bmi-baba-mama",
       "name": "Bécsi Magyar Iskola – baba–mama / kisgyermekes program",
       "website": "https://www.magyariskola.at/",
-      "checkedAt": "2027-01-01T23:57:24.258834+00:00",
+      "checkedAt": "2027-01-02T04:43:12.766087+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -596,13 +729,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/v2/magyarok/stories/2865656/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "d0d4798fa00d98fe90ef98054f43acb1a679509896db013cc87965297dea6b9b",
         "lastSuccessfulSha256": "d0d4798fa00d98fe90ef98054f43acb1a679509896db013cc87965297dea6b9b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -611,7 +744,7 @@
       "id": "bmi-baden-education",
       "name": "Bécsi Magyar Iskola – Baden",
       "website": "https://www.magyariskola.at/event-details/iskolabaden-2026",
-      "checkedAt": "2027-01-01T23:57:38.498563+00:00",
+      "checkedAt": "2027-01-02T04:43:30.998986+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -631,13 +764,13 @@
       ],
       "sourceEvidence": {
         "url": "https://programvalaszto.magyariskola.at/foglalkozasok.html",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "ee37b83b764e737f2887f96814b71b27f599af009b67e88aa62d25a801e795a2",
         "lastSuccessfulSha256": "ee37b83b764e737f2887f96814b71b27f599af009b67e88aa62d25a801e795a2",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-31T04:44:43.095667+00:00",
         "change": "unchanged"
       }
@@ -646,7 +779,7 @@
       "id": "bmi-becscraft-2026",
       "name": "Bécsi Magyar Iskola – BécsCraft",
       "website": "https://www.magyariskola.at/event-details/becscraft-2026",
-      "checkedAt": "2027-01-01T23:57:53.813627+00:00",
+      "checkedAt": "2027-01-02T04:43:50.849934+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -666,7 +799,7 @@
       ],
       "sourceEvidence": {
         "url": "https://www.magyariskola.at/event-details/becscraft-2026",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "too-large",
@@ -680,7 +813,7 @@
       "id": "bmi-seestadt-magyaroktatas",
       "name": "Bécsi Magyar Iskola – magyar nyelv tanítás Seestadt",
       "website": "https://www.magyariskola.at/event-details/magyarnyelv-szerda-2026",
-      "checkedAt": "2027-01-01T23:57:53.607127+00:00",
+      "checkedAt": "2027-01-02T04:43:50.090238+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 2,
       "matches": {
@@ -698,7 +831,7 @@
       ],
       "sourceEvidence": {
         "url": "https://www.magyariskola.at/event-details/magyarnyelv-szerda-2026",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "too-large",
@@ -712,7 +845,7 @@
       "id": "bmie-education",
       "name": "Bécsi Magyar Iskolaegyesület",
       "website": "https://ungarischlernen.at/?lang=de",
-      "checkedAt": "2027-01-01T23:57:33.485215+00:00",
+      "checkedAt": "2027-01-02T04:43:23.041108+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -734,13 +867,13 @@
       ],
       "sourceEvidence": {
         "url": "https://ungarischlernen.at/?lang=de",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "f40d0aa54226b447ece17361caf399caa466da7034453fa1d935c3300fb5975b",
         "lastSuccessfulSha256": "f40d0aa54226b447ece17361caf399caa466da7034453fa1d935c3300fb5975b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
         "change": "unchanged"
       }
@@ -749,7 +882,7 @@
       "id": "bmie-media-workshop",
       "name": "Bécsi Magyar Iskolaegyesület – Média Workshop",
       "website": "https://www.ungarischlernen.at/",
-      "checkedAt": "2027-01-01T23:57:59.888918+00:00",
+      "checkedAt": "2027-01-02T04:43:59.494980+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 3,
       "matches": {
@@ -768,13 +901,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3366242/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "2399e8bde3b653663bdb43e462ca521267ce742f955b8ac620071adaaca148cc",
         "lastSuccessfulSha256": "2399e8bde3b653663bdb43e462ca521267ce742f955b8ac620071adaaca148cc",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -783,7 +916,7 @@
       "id": "bmke-csorge-nepzene-education",
       "name": "BMKE – burgenlandi magyar népzeneoktatás (Felsőőr)",
       "website": "https://bukv.at/gruppen/volksmusikgruppe-csoerge/",
-      "checkedAt": "2027-01-01T23:58:21.134889+00:00",
+      "checkedAt": "2027-01-02T04:44:25.628152+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -810,22 +943,22 @@
       ],
       "sourceEvidence": {
         "url": "https://bukv.at/gruppen/volksmusikgruppe-csoerge/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "30bdf588690a77b4c2b347ae8163760149c614c18331fadc02f89602c258d66d",
         "lastSuccessfulSha256": "30bdf588690a77b4c2b347ae8163760149c614c18331fadc02f89602c258d66d",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "bmke-jatekos-magyar-gyermekora",
       "name": "BMKE – Játékos Magyar Gyermekóra",
       "website": "https://bukv.at/hu/magyar-gyermekora/",
-      "checkedAt": "2027-01-01T23:57:54.025363+00:00",
+      "checkedAt": "2027-01-02T04:43:51.502567+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -850,22 +983,22 @@
       ],
       "sourceEvidence": {
         "url": "https://bukv.at/hu/magyar-gyermekora/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8f9f85baf2a6adee15e860efe2e16a0b5ba3f827635afae1cb844ce7821933f1",
         "lastSuccessfulSha256": "8f9f85baf2a6adee15e860efe2e16a0b5ba3f827635afae1cb844ce7821933f1",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "bmke-kenderkoc-education",
       "name": "BMKE – Kenderkóc gyermeknéptánc",
       "website": "https://volksgruppen.orf.at/magyarok/stories/3326218/",
-      "checkedAt": "2027-01-01T23:57:54.377323+00:00",
+      "checkedAt": "2027-01-02T04:43:51.911708+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -890,13 +1023,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3341289/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "a32daf35c560b49e422330fafe67956cd5b10ec3e7cd2bc9535b9ab50260bfdf",
         "lastSuccessfulSha256": "a32daf35c560b49e422330fafe67956cd5b10ec3e7cd2bc9535b9ab50260bfdf",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -905,7 +1038,7 @@
       "id": "bmke-zeneovi-education",
       "name": "BMKE – Magyar Zeneovi Felsőőrött",
       "website": "https://bukv.at/hu/zeneovi/",
-      "checkedAt": "2027-01-01T23:58:26.251722+00:00",
+      "checkedAt": "2027-01-02T04:44:29.127553+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -930,22 +1063,22 @@
       ],
       "sourceEvidence": {
         "url": "https://bukv.at/hu/zeneovi/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "dace1780810c7bccc9c24621d4fa59a97ac56df45438b6af1ce5a6a07a44a73e",
         "lastSuccessfulSha256": "dace1780810c7bccc9c24621d4fa59a97ac56df45438b6af1ce5a6a07a44a73e",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "brg-app-hungarian",
       "name": "BRG am Adolf-Pichler-Platz – magyaroktatás és érettségi",
       "website": "https://brg-app.tsn.at/",
-      "checkedAt": "2027-01-01T23:57:17.805767+00:00",
+      "checkedAt": "2027-01-02T04:43:04.438471+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 5,
       "matches": {
@@ -961,13 +1094,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -976,21 +1109,21 @@
       "id": "brg-petersgasse-hungarian",
       "name": "BRG Petersgasse – magyar elsőnyelvi oktatás",
       "website": "https://www.petersgasse.at/",
-      "checkedAt": "2027-01-01T23:57:48.953489+00:00",
+      "checkedAt": "2027-01-02T04:43:44.275317+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 2,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.grazimagyaregyesuelet.at/magyar-anyanyelvi-oktat%C3%A1s/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulSha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulSha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -998,20 +1131,20 @@
       "id": "bspa-wien-hungarian",
       "name": "Bundessportakademie Wien – gimnáziumi magyar csoport",
       "website": "https://www.bspa.at/wien/",
-      "checkedAt": "2027-01-01T23:56:54.753811+00:00",
+      "checkedAt": "2027-01-02T04:42:43.555561+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.sfz-wien.at/images/sfz_img/download/ahs/U%C3%9C_ESU_Kurszeiten2627_22.9.26.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "reachable",
         "sha256": "7fb95e8056f8d4e000d8b9e6ffff81348ac7685ae2a4d61f83f377cc3e869912",
         "lastSuccessfulSha256": "7fb95e8056f8d4e000d8b9e6ffff81348ac7685ae2a4d61f83f377cc3e869912",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1020,21 +1153,21 @@
       "id": "bunte-schule-waehring",
       "name": "Bunte Schule Währing – magyar kétnyelvű osztály",
       "website": "https://schulgasse.schule.wien.at/",
-      "checkedAt": "2027-01-01T23:56:54.746865+00:00",
+      "checkedAt": "2027-01-02T04:42:43.549909+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://schulgasse.schule.wien.at/schwerpunkte",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "c55ab2d1d0894595f0c1cc10920e86a6e4ed28db954456a486c71731760e9f51",
-        "lastSuccessfulSha256": "c55ab2d1d0894595f0c1cc10920e86a6e4ed28db954456a486c71731760e9f51",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "7424e1fcc239a9855e5b1f635eb25d03dec35aa8c115266417980d8bb048b161",
+        "lastSuccessfulSha256": "7424e1fcc239a9855e5b1f635eb25d03dec35aa8c115266417980d8bb048b161",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1042,7 +1175,7 @@
       "id": "ems-oberwart-hungarian",
       "name": "Europäische Mittelschule Oberwart – magyaroktatás",
       "website": "https://www.emsoberwart.at/",
-      "checkedAt": "2027-01-01T23:57:36.557235+00:00",
+      "checkedAt": "2027-01-02T04:43:28.361267+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 5,
       "matches": {
@@ -1055,13 +1188,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.emsoberwart.at/wp-content/uploads/2023/07/Erhebung-NM-Betreuung-2324.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "reachable",
         "sha256": "c5fca3022283175c0300946428c97de02179059706e37136a267dfc3cc187bc6",
         "lastSuccessfulSha256": "c5fca3022283175c0300946428c97de02179059706e37136a267dfc3cc187bc6",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1070,7 +1203,7 @@
       "id": "evs-goldschlagstrasse-hungarian",
       "name": "Europäische Volksschule Goldschlagstraße – magyar elsőnyelvi oktatás",
       "website": "https://evsgoldschlagstrasse.at/",
-      "checkedAt": "2027-01-01T23:56:54.748203+00:00",
+      "checkedAt": "2027-01-02T04:42:43.551924+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 3,
       "matches": {
@@ -1086,13 +1219,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.sfz-wien.at/images/sfz_img/download/mu/mu_in_wiener_schulen/Schulen%20mit%20Erstsprachenunterricht_Ungarisch.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "reachable",
         "sha256": "9f2c1eee41cf49573ee1b2e1e72cc45ca50affec9d73661efabf9b071cc4458b",
         "lastSuccessfulSha256": "9f2c1eee41cf49573ee1b2e1e72cc45ca50affec9d73661efabf9b071cc4458b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1101,21 +1234,29 @@
       "id": "fecske-klub-education",
       "name": "Fecske Klub – A magyarok története és világjáró kurzusok",
       "website": "https://fecskeklub.at/",
-      "checkedAt": "2027-01-01T23:57:53.699768+00:00",
-      "status": "reachable-no-relevant-keywords",
-      "pagesChecked": 1,
-      "matches": {},
-      "matchedUrls": [],
+      "checkedAt": "2027-01-02T04:43:50.286330+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 3,
+      "matches": {
+        "hungarian": [
+          "magyar"
+        ]
+      },
+      "matchedUrls": [
+        "https://fecskeklub.at/",
+        "https://fecskeklub.at/a-magyarok-tortenete/",
+        "https://fecskeklub.at/a-magyarok-tortenete"
+      ],
       "sourceEvidence": {
         "url": "https://fecskeklub.at/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "da965ee3d81b258eb99f761ba0932c7fedae327c0faa89a4e70fa1853c75d0bb",
-        "lastSuccessfulSha256": "da965ee3d81b258eb99f761ba0932c7fedae327c0faa89a4e70fa1853c75d0bb",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "e8e90e8889d94365c3e59e78bbd5fa865446f4f5ab89390aadb10e6827b4125c",
+        "lastSuccessfulSha256": "e8e90e8889d94365c3e59e78bbd5fa865446f4f5ab89390aadb10e6827b4125c",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1123,7 +1264,7 @@
       "id": "femconnect-graz-bevenned-2027-education",
       "name": "FemConnect Graz – BEVENNÉD? Hírnyomozó workshop",
       "website": "https://femconnectgraz.at/event/bevenned-hirnyomozo-workshop/",
-      "checkedAt": "2027-01-01T23:58:21.017225+00:00",
+      "checkedAt": "2027-01-02T04:44:25.160890+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -1136,14 +1277,14 @@
       ],
       "sourceEvidence": {
         "url": "https://femconnectgraz.at/event/bevenned-hirnyomozo-workshop/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "e46a939971da78f6ff7494071e96d5b7cf419e75e321e7e57e5b125dcc2c7ca6",
-        "lastSuccessfulSha256": "e46a939971da78f6ff7494071e96d5b7cf419e75e321e7e57e5b125dcc2c7ca6",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "b5d63ff8ae5783bfa00b55fa6b1cc3c7231b66fbcb011f229508bf9385546c3c",
+        "lastSuccessfulSha256": "b5d63ff8ae5783bfa00b55fa6b1cc3c7231b66fbcb011f229508bf9385546c3c",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1151,21 +1292,21 @@
       "id": "femconnect-graz-zenei-elokeszito",
       "name": "FemConnect Graz – Zenei előkészítő",
       "website": "https://femconnectgraz.at/product/zenei-elokeszito/",
-      "checkedAt": "2027-01-01T23:57:52.115445+00:00",
+      "checkedAt": "2027-01-02T04:43:48.883391+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 1,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://femconnectgraz.at/product/zenei-elokeszito/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "e09d28d34eefa203eb7a2d9571f8c46524955c77903961249297e5f0241152f0",
-        "lastSuccessfulSha256": "e09d28d34eefa203eb7a2d9571f8c46524955c77903961249297e5f0241152f0",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "31626ff23d5c994a722562c867e127f174bf4782a352a9248d14edf96f6ec8b3",
+        "lastSuccessfulSha256": "31626ff23d5c994a722562c867e127f174bf4782a352a9248d14edf96f6ec8b3",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1173,20 +1314,20 @@
       "id": "geps-reisnerstrasse-hungarian",
       "name": "GEPS/OVS Reisnerstraße – elsőnyelvi magyaroktatás",
       "website": "https://www.gepsreisnerstrasse.com/",
-      "checkedAt": "2027-01-01T23:56:54.747637+00:00",
+      "checkedAt": "2027-01-02T04:42:43.550975+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 2,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.sfz-wien.at/images/sfz_img/download/mu/mu_in_wiener_schulen/Schulen%20mit%20Erstsprachenunterricht_Ungarisch.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "reachable",
         "sha256": "9f2c1eee41cf49573ee1b2e1e72cc45ca50affec9d73661efabf9b071cc4458b",
         "lastSuccessfulSha256": "9f2c1eee41cf49573ee1b2e1e72cc45ca50affec9d73661efabf9b071cc4458b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1195,7 +1336,7 @@
       "id": "gimi-svung-education",
       "name": "Gimi Svung – magyar nyelvű gimnazista drámafoglalkozás",
       "website": "https://www.magyariskola.at/event-details/gimisvung-2026",
-      "checkedAt": "2027-01-01T23:57:52.093494+00:00",
+      "checkedAt": "2027-01-02T04:43:48.640925+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -1212,7 +1353,7 @@
       ],
       "sourceEvidence": {
         "url": "https://www.magyariskola.at/event-details/gimisvung-2026",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "too-large",
@@ -1226,20 +1367,20 @@
       "id": "gtvs-neubau-hungarian",
       "name": "GTVS Neubau – elsőnyelvi magyaroktatás",
       "website": "https://www.gtvs-neubau.at/",
-      "checkedAt": "2027-01-01T23:56:54.747228+00:00",
+      "checkedAt": "2027-01-02T04:42:43.550404+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.sfz-wien.at/images/sfz_img/download/mu/mu_in_wiener_schulen/Schulen%20mit%20Erstsprachenunterricht_Ungarisch.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "reachable",
         "sha256": "9f2c1eee41cf49573ee1b2e1e72cc45ca50affec9d73661efabf9b071cc4458b",
         "lastSuccessfulSha256": "9f2c1eee41cf49573ee1b2e1e72cc45ca50affec9d73661efabf9b071cc4458b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1248,7 +1389,7 @@
       "id": "hlp-oberwart-hungarian",
       "name": "HLP Oberwart – választható magyar idegen nyelv",
       "website": "https://hlp-oberwart.at/ausbildung/",
-      "checkedAt": "2027-01-01T23:58:34.677388+00:00",
+      "checkedAt": "2027-01-02T04:44:40.665081+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -1262,22 +1403,22 @@
       ],
       "sourceEvidence": {
         "url": "https://hlp-oberwart.at/ausbildung/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "59f59872fbe8f94ba56df5228083c8aa4bac3dc2115152b83e1acd048519d03d",
         "lastSuccessfulSha256": "59f59872fbe8f94ba56df5228083c8aa4bac3dc2115152b83e1acd048519d03d",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "imike-neptanc-education",
       "name": "IMIKE – magyar néptáncoktatás",
       "website": "https://www.facebook.com/IMIKE2019UJKV/",
-      "checkedAt": "2027-01-01T23:57:55.229848+00:00",
+      "checkedAt": "2027-01-02T04:43:52.428194+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -1290,13 +1431,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3337903/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8b5be36e3911672f730ae471473931df35aacabc071a3004a3acf2b1069b5d16",
         "lastSuccessfulSha256": "8b5be36e3911672f730ae471473931df35aacabc071a3004a3acf2b1069b5d16",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -1305,29 +1446,29 @@
       "id": "imst-hungarian-location",
       "name": "Imst – magyar elsőnyelvi oktatási helyszín",
       "website": null,
-      "checkedAt": "2027-01-01T23:57:38.986494+00:00",
+      "checkedAt": "2027-01-02T04:43:31.212032+00:00",
       "status": "no-website",
       "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://rolunk.at/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "bca9a6ec8059d0c9aa38b52c5ef09604015c7e22ae6f6d0d7aa4d313163299a0",
         "lastSuccessfulSha256": "bca9a6ec8059d0c9aa38b52c5ef09604015c7e22ae6f6d0d7aa4d313163299a0",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "internationales-sprachzentrum-graz-hungarian",
       "name": "Internationales Sprachzentrum an der Universität Graz – egyéni magyar nyelvoktatás",
       "website": "https://www.sprachzentrum-graz.at/kurse/ungarisch/",
-      "checkedAt": "2027-01-01T23:58:16.226508+00:00",
+      "checkedAt": "2027-01-02T04:44:19.205524+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -1345,14 +1486,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.sprachzentrum-graz.at/kurse/ungarisch/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "7bbca630c1aefbac9a30a5e6e1b2cf33f4da771e26a5fa058de8f6f21d50cea2",
-        "lastSuccessfulSha256": "7bbca630c1aefbac9a30a5e6e1b2cf33f4da771e26a5fa058de8f6f21d50cea2",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "26c739edbfbe488c5c76f0bf30733a2a1d35913106b9f57738ab605d7f02a8f1",
+        "lastSuccessfulSha256": "26c739edbfbe488c5c76f0bf30733a2a1d35913106b9f57738ab605d7f02a8f1",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1360,7 +1501,7 @@
       "id": "kicsi-svung-education",
       "name": "Kicsi Svung – magyar nyelvű drámafoglalkozás",
       "website": "https://www.magyariskola.at/event-details/kicsisvung-2026",
-      "checkedAt": "2027-01-01T23:57:52.006221+00:00",
+      "checkedAt": "2027-01-02T04:43:47.442281+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -1377,7 +1518,7 @@
       ],
       "sourceEvidence": {
         "url": "https://www.magyariskola.at/event-details/kicsisvung-2026",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "too-large",
@@ -1391,7 +1532,7 @@
       "id": "kindergarten-oberwart-hungarian",
       "name": "Städtischer Kindergarten Oberwart – magyar többnyelvű program",
       "website": "https://www.oberwart.gv.at/leben/kinderbetreuung-bildung/kindergaerten/horte/krippe",
-      "checkedAt": "2027-01-01T23:57:33.661060+00:00",
+      "checkedAt": "2027-01-02T04:43:23.542809+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -1408,13 +1549,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.oberwart.gv.at/leben/kinderbetreuung-bildung/kindergaerten/horte/krippe",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "99808815ff4c5f7c4fc56a0fb7de67d8352ec74f4b308896209bf6057c6419b2",
         "lastSuccessfulSha256": "99808815ff4c5f7c4fc56a0fb7de67d8352ec74f4b308896209bf6057c6419b2",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
         "change": "unchanged"
       }
@@ -1423,7 +1564,7 @@
       "id": "kindergarten-rotenturm-hungarian",
       "name": "Kindergarten Rotenturm – magyar kétnyelvű nevelés",
       "website": "https://www.gemeinde-rotenturm.at/einrichtungen/kindergarten",
-      "checkedAt": "2027-01-01T23:57:34.163733+00:00",
+      "checkedAt": "2027-01-02T04:43:24.560254+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 2,
       "matches": {
@@ -1440,13 +1581,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.gemeinde-rotenturm.at/einrichtungen/kindergarten",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "324026c9c9054b11d39e914f3033621e66ed6df3d42a700d93205d21dd0921f4",
         "lastSuccessfulSha256": "324026c9c9054b11d39e914f3033621e66ed6df3d42a700d93205d21dd0921f4",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1455,21 +1596,21 @@
       "id": "kindergarten-unterwart-hungarian",
       "name": "Kindergarten Unterwart / Alsóőri Óvoda – magyar népcsoporti nyelvi ellátás",
       "website": "https://www.unterwart.at/",
-      "checkedAt": "2027-01-01T23:57:44.804756+00:00",
+      "checkedAt": "2027-01-02T04:43:38.275034+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 3,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=LrBgld&Anlage=&Artikel=&FassungVom=2026-05-02&Gesetzesnummer=20000713&Paragraf=7&ShowPrintPreview=True&Uebergangsrecht=",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "72adf78e56858faeaf0abfba4cd2a20309d59893ba65c074e4ffced81745db9e",
-        "lastSuccessfulSha256": "72adf78e56858faeaf0abfba4cd2a20309d59893ba65c074e4ffced81745db9e",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "a05450d1f1fe09c6441a03f69148ac0d6d9318d87841e62bca9972cb0e57b75a",
+        "lastSuccessfulSha256": "a05450d1f1fe09c6441a03f69148ac0d6d9318d87841e62bca9972cb0e57b75a",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1477,7 +1618,7 @@
       "id": "kinderkrippe-oberwart-hungarian",
       "name": "Städtische Kinderkrippe Oberwart – magyar nyelvi kínálattal",
       "website": "https://www.oberwart.gv.at/leben/kinderbetreuung-bildung/kindergaerten/horte/krippe",
-      "checkedAt": "2027-01-01T23:57:40.076307+00:00",
+      "checkedAt": "2027-01-02T04:43:32.676031+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -1494,14 +1635,14 @@
       ],
       "sourceEvidence": {
         "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=LrBgld&Anlage=&Artikel=&FassungVom=2026-05-02&Gesetzesnummer=20000713&Paragraf=7&ShowPrintPreview=True",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "18ed9e42a787a929f705b51517a0b8fb3bd6cd33762b05380bd8d86a1dbf740d",
-        "lastSuccessfulSha256": "18ed9e42a787a929f705b51517a0b8fb3bd6cd33762b05380bd8d86a1dbf740d",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "77a269f8409d832a0929da00ea97565ae1cb4af490b4772db16852f16b452ad0",
+        "lastSuccessfulSha256": "77a269f8409d832a0929da00ea97565ae1cb4af490b4772db16852f16b452ad0",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1509,21 +1650,27 @@
       "id": "komensky-kindergarten",
       "name": "Schulverein Komenský – magyar–német óvodai csoport",
       "website": "https://komensky.at/kindergarten-informationen/",
-      "checkedAt": "2027-01-01T23:56:54.746289+00:00",
-      "status": "network-error",
-      "pagesChecked": 0,
-      "matches": {},
-      "matchedUrls": [],
-      "error": "<urlopen error timed out>",
+      "checkedAt": "2027-01-02T04:42:43.549103+00:00",
+      "status": "relevant-content-found",
+      "pagesChecked": 6,
+      "matches": {
+        "hungarian": [
+          "ungarisch"
+        ]
+      },
+      "matchedUrls": [
+        "https://komensky.at/kindergarten-informationen/",
+        "https://komensky.at/kindergarten-informationen/"
+      ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3361728/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8f45b6c2b5205b3765a570da36b79c8d2316cf6dd5755084a06b1f16646f9064",
         "lastSuccessfulSha256": "8f45b6c2b5205b3765a570da36b79c8d2316cf6dd5755084a06b1f16646f9064",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -1532,7 +1679,7 @@
       "id": "kuga-grosswarasdorf-hungarian",
       "name": "KUGA Großwarasdorf – magyar nyelvkurzusok",
       "website": "https://www.kuga.at/kurse/",
-      "checkedAt": "2027-01-01T23:57:55.384189+00:00",
+      "checkedAt": "2027-01-02T04:43:52.697274+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -1549,14 +1696,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.kuga.at/kurse/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "ab07d78e95711dfc2aafeb26205dee0b9a743418bc85fa4d40a7a794a44e4114",
-        "lastSuccessfulSha256": "ab07d78e95711dfc2aafeb26205dee0b9a743418bc85fa4d40a7a794a44e4114",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "9fbaee8e47da0ccc76d081ef5f8ae540a96af8951e34adf1da28cf06b2189ddf",
+        "lastSuccessfulSha256": "9fbaee8e47da0ccc76d081ef5f8ae540a96af8951e34adf1da28cf06b2189ddf",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1564,7 +1711,7 @@
       "id": "mamut-musical-studio",
       "name": "Bécsi Magyar Musical Társulat – Musical Studio",
       "website": "https://www.musicaltarsulat.at/",
-      "checkedAt": "2027-01-01T23:57:50.425421+00:00",
+      "checkedAt": "2027-01-02T04:43:46.830482+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -1578,7 +1725,7 @@
       ],
       "sourceEvidence": {
         "url": "https://www.musicaltarsulat.at/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "too-large",
@@ -1592,29 +1739,29 @@
       "id": "manohaz-wels",
       "name": "Manóház Wels",
       "website": null,
-      "checkedAt": "2027-01-01T23:57:33.661042+00:00",
+      "checkedAt": "2027-01-02T04:43:23.542788+00:00",
       "status": "no-website",
       "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://rolunk.at/nepcsoportunk/talalnunk-kell-egy-kozos-nevezot/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "6e6a324dd498b566fdcb4f26ab4b8a6b6f971de11ae6414c42adb4596ac1d477",
         "lastSuccessfulSha256": "6e6a324dd498b566fdcb4f26ab4b8a6b6f971de11ae6414c42adb4596ac1d477",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "mime-zenebolcsode-zeneovi",
       "name": "Mi Magyarok Egymásért – Zenebölcsőde, Ringató és Zeneovi",
       "website": "https://www.facebook.com/profile.php?id=61550875215206",
-      "checkedAt": "2027-01-01T23:57:44.579329+00:00",
+      "checkedAt": "2027-01-02T04:43:37.547217+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 2,
       "matches": {
@@ -1628,14 +1775,14 @@
       ],
       "sourceEvidence": {
         "url": "https://rolunk.at/allgemein/az-ausztriai-magyar-egyesuletek-pedagogusai-is-reszt-vettek-a-xi-modszertani-konferencian/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "5875ff4b2d6090d7480e3648344610ec1463aa65728320fe350804d9ad802407",
-        "lastSuccessfulSha256": "5875ff4b2d6090d7480e3648344610ec1463aa65728320fe350804d9ad802407",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "665ed5daf0c244249a7f2f5e0a6621e6fc5a50ccaa9da2102f3e82a2cd6b55e3",
+        "lastSuccessfulSha256": "665ed5daf0c244249a7f2f5e0a6621e6fc5a50ccaa9da2102f3e82a2cd6b55e3",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1643,20 +1790,20 @@
       "id": "ms-badhofgastein-hungarian",
       "name": "Mittelschule Bad Hofgastein – magyaroktatás",
       "website": "https://www.nms-badhofgastein.com/",
-      "checkedAt": "2027-01-01T23:57:00.607435+00:00",
+      "checkedAt": "2027-01-02T04:42:51.235600+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 3,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -1665,21 +1812,21 @@
       "id": "ms-bregenz-hungarian",
       "name": "Bregenz – magyar elsőnyelvi oktatási helyszín",
       "website": null,
-      "checkedAt": "2027-01-01T23:56:58.844413+00:00",
+      "checkedAt": "2027-01-02T04:42:49.983088+00:00",
       "status": "no-website",
       "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://rolunk.at/aktualis/71-gyermek-jelentkezett-az-elsonyelvi-oktatasra-vorarlbergben/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "a6cd83a53003cc43d0a65493727dc89c2cf9bd64c7d202fc6b20f12590bdab64",
-        "lastSuccessfulSha256": "a6cd83a53003cc43d0a65493727dc89c2cf9bd64c7d202fc6b20f12590bdab64",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "ae4e4c1c250b48f8af0f702f48343e7329777a9119eb071cc619b1af034a5fb9",
+        "lastSuccessfulSha256": "ae4e4c1c250b48f8af0f702f48343e7329777a9119eb071cc619b1af034a5fb9",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1687,21 +1834,21 @@
       "id": "ms-dornbirn-hungarian",
       "name": "Dornbirn – magyar elsőnyelvi oktatási helyszín",
       "website": null,
-      "checkedAt": "2027-01-01T23:56:58.844431+00:00",
+      "checkedAt": "2027-01-02T04:42:49.983111+00:00",
       "status": "no-website",
       "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://rolunk.at/aktualis/71-gyermek-jelentkezett-az-elsonyelvi-oktatasra-vorarlbergben/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "a6cd83a53003cc43d0a65493727dc89c2cf9bd64c7d202fc6b20f12590bdab64",
-        "lastSuccessfulSha256": "a6cd83a53003cc43d0a65493727dc89c2cf9bd64c7d202fc6b20f12590bdab64",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "ae4e4c1c250b48f8af0f702f48343e7329777a9119eb071cc619b1af034a5fb9",
+        "lastSuccessfulSha256": "ae4e4c1c250b48f8af0f702f48343e7329777a9119eb071cc619b1af034a5fb9",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1709,7 +1856,7 @@
       "id": "ms-eberau-josefinum-hungarian",
       "name": "Private Mittelschule Eberau Josefinum – magyar nyelvoktatás",
       "website": "https://www.bildungsserver.com/schulfuehrer/schule/private-neue-mittelschule-eberau-josefinum-rk/info/",
-      "checkedAt": "2027-01-01T23:58:32.751662+00:00",
+      "checkedAt": "2027-01-02T04:44:40.477628+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -1727,13 +1874,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.bildungsserver.com/schulfuehrer/schule/private-neue-mittelschule-eberau-josefinum-rk/info/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "49fdcf3567c6051b74e36444987e9409598fe778903005a74811dad6c8d8352e",
         "lastSuccessfulSha256": "49fdcf3567c6051b74e36444987e9409598fe778903005a74811dad6c8d8352e",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
         "change": "unchanged"
       }
@@ -1742,21 +1889,21 @@
       "id": "ms-hohenems-hungarian",
       "name": "Hohenems – magyar elsőnyelvi oktatási helyszín",
       "website": null,
-      "checkedAt": "2027-01-01T23:56:58.844437+00:00",
+      "checkedAt": "2027-01-02T04:42:49.983120+00:00",
       "status": "no-website",
       "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://rolunk.at/aktualis/71-gyermek-jelentkezett-az-elsonyelvi-oktatasra-vorarlbergben/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "a6cd83a53003cc43d0a65493727dc89c2cf9bd64c7d202fc6b20f12590bdab64",
-        "lastSuccessfulSha256": "a6cd83a53003cc43d0a65493727dc89c2cf9bd64c7d202fc6b20f12590bdab64",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "ae4e4c1c250b48f8af0f702f48343e7329777a9119eb071cc619b1af034a5fb9",
+        "lastSuccessfulSha256": "ae4e4c1c250b48f8af0f702f48343e7329777a9119eb071cc619b1af034a5fb9",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1764,21 +1911,21 @@
       "id": "ms-st-andrae-graz-hungarian",
       "name": "Mittelschule St. Andrä Graz – magyar elsőnyelvi oktatás",
       "website": "https://www.graz.at/cms/beitrag/10038446/7744923/Mittelschule_St_Andrae.html",
-      "checkedAt": "2027-01-01T23:57:47.020505+00:00",
+      "checkedAt": "2027-01-02T04:43:40.361723+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 3,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.grazimagyaregyesuelet.at/magyar-anyanyelvi-oktat%C3%A1s/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulSha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulSha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1786,7 +1933,7 @@
       "id": "ne-felejts-gyermek-education",
       "name": "Ne-Felejts! – gyermek néptáncoktatás",
       "website": "https://ne-felejts.weebly.com/",
-      "checkedAt": "2027-01-01T23:57:55.257197+00:00",
+      "checkedAt": "2027-01-02T04:43:52.476031+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -1799,13 +1946,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3335688/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "e3a65c24e3ebf9a087748b24478190d92d73cd32e18273dc9ff561edb7d38353",
         "lastSuccessfulSha256": "e3a65c24e3ebf9a087748b24478190d92d73cd32e18273dc9ff561edb7d38353",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-29T04:55:58.763160+00:00",
         "change": "unchanged"
       }
@@ -1814,20 +1961,20 @@
       "id": "nevenincs-education",
       "name": "NeveNincs Óvoda – Innsbruck",
       "website": null,
-      "checkedAt": "2027-01-01T23:57:25.877947+00:00",
+      "checkedAt": "2027-01-02T04:43:14.080682+00:00",
       "status": "no-website",
       "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3337903/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8b5be36e3911672f730ae471473931df35aacabc071a3004a3acf2b1069b5d16",
         "lastSuccessfulSha256": "8b5be36e3911672f730ae471473931df35aacabc071a3004a3acf2b1069b5d16",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -1836,20 +1983,20 @@
       "id": "pfarrkindergarten-oberpullendorf-hungarian",
       "name": "Pfarrkindergarten und Kinderkrippe Oberpullendorf – magyar nyelvi ellátással",
       "website": "https://www.oberpullendorf.gv.at/hu/kultura-elet-es-oktatas/oktatas/",
-      "checkedAt": "2027-01-01T23:57:42.360864+00:00",
+      "checkedAt": "2027-01-02T04:43:33.418127+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 4,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.oberpullendorf.gv.at/fileadmin/pdf/News/Einschreibung_2026-27.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "reachable",
         "sha256": "1d813bf376aef10d1e4967f03f70dc486100d98291464a745fdb1662a741474f",
         "lastSuccessfulSha256": "1d813bf376aef10d1e4967f03f70dc486100d98291464a745fdb1662a741474f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1858,20 +2005,20 @@
       "id": "pph-burgenland-a-mvs7kk01-ungarisch",
       "name": "PPH Burgenland – intenzív magyar nyelvkurzus pedagógusoknak",
       "website": "https://www.bildung-bgld.gv.at/fileadmin/user_upload/Downloads/Fortbildungsprogramm_Autochthone_Minderheitensprachen_2026-27.pdf#page=9",
-      "checkedAt": "2027-01-01T23:58:28.866507+00:00",
+      "checkedAt": "2027-01-02T04:44:33.874856+00:00",
       "status": "non-html",
       "pagesChecked": 1,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.bildung-bgld.gv.at/fileadmin/user_upload/Downloads/Fortbildungsprogramm_Autochthone_Minderheitensprachen_2026-27.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "reachable",
         "sha256": "c6830aceadd7b1364834261ffdb1bd56270694eb4ffe6a5c58059df76cd6015b",
         "lastSuccessfulSha256": "c6830aceadd7b1364834261ffdb1bd56270694eb4ffe6a5c58059df76cd6015b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1880,20 +2027,20 @@
       "id": "pph-burgenland-a-mvs7kk03-teaching-materials",
       "name": "PPH Burgenland – új tananyagok a magyarórához",
       "website": "https://www.bildung-bgld.gv.at/fileadmin/user_upload/Downloads/Fortbildungsprogramm_Autochthone_Minderheitensprachen_2026-27.pdf#page=7",
-      "checkedAt": "2027-01-01T23:58:29.661357+00:00",
+      "checkedAt": "2027-01-02T04:44:34.108945+00:00",
       "status": "non-html",
       "pagesChecked": 1,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.bildung-bgld.gv.at/fileadmin/user_upload/Downloads/Fortbildungsprogramm_Autochthone_Minderheitensprachen_2026-27.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "reachable",
         "sha256": "c6830aceadd7b1364834261ffdb1bd56270694eb4ffe6a5c58059df76cd6015b",
         "lastSuccessfulSha256": "c6830aceadd7b1364834261ffdb1bd56270694eb4ffe6a5c58059df76cd6015b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1902,20 +2049,20 @@
       "id": "pph-burgenland-e-mvs7kk04-hungarian-expression",
       "name": "PPH Burgenland – a gyerekek magyar kifejezőkészségének fejlesztése",
       "website": "https://www.bildung-bgld.gv.at/fileadmin/user_upload/Downloads/Fortbildungsprogramm_Autochthone_Minderheitensprachen_2026-27.pdf#page=8",
-      "checkedAt": "2027-01-01T23:58:30.357512+00:00",
+      "checkedAt": "2027-01-02T04:44:35.059045+00:00",
       "status": "non-html",
       "pagesChecked": 1,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.bildung-bgld.gv.at/fileadmin/user_upload/Downloads/Fortbildungsprogramm_Autochthone_Minderheitensprachen_2026-27.pdf",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "application/pdf",
         "status": "reachable",
         "sha256": "c6830aceadd7b1364834261ffdb1bd56270694eb4ffe6a5c58059df76cd6015b",
         "lastSuccessfulSha256": "c6830aceadd7b1364834261ffdb1bd56270694eb4ffe6a5c58059df76cd6015b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -1924,7 +2071,7 @@
       "id": "pph-burgenland-hungarian",
       "name": "Private Pädagogische Hochschule Burgenland – kétnyelvű magyar tanárképzés",
       "website": "https://www.ph-burgenland.at/studium/hochschullehrgaenge/zweisprachiger-unterricht-deutsch/ungarisch-neustart-2026/27",
-      "checkedAt": "2027-01-01T23:57:21.253419+00:00",
+      "checkedAt": "2027-01-02T04:43:08.536465+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -1949,22 +2096,22 @@
       ],
       "sourceEvidence": {
         "url": "https://www.ph-burgenland.at/studium/hochschullehrgaenge/zweisprachiger-unterricht-deutsch/ungarisch-neustart-2026/27",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "bb94b169a1b5f33b69f02cc8b5ea0de6a328d02904210814fc77992606f1eda7",
         "lastSuccessfulSha256": "bb94b169a1b5f33b69f02cc8b5ea0de6a328d02904210814fc77992606f1eda7",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "salzung-brumi-ovi",
       "name": "SalzUNG – Brumi Ovi",
       "website": "https://www.facebook.com/salzung/",
-      "checkedAt": "2027-01-01T23:57:46.011783+00:00",
+      "checkedAt": "2027-01-02T04:43:38.671954+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -1978,14 +2125,14 @@
       ],
       "sourceEvidence": {
         "url": "https://korosiprogram.hu/partnereink/salzung-salzburgi-magyar-egyesulet",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "a7d998250e6d140f8281390aab0cdb6b655c00a79f9cb80e877645c928b575e2",
-        "lastSuccessfulSha256": "a7d998250e6d140f8281390aab0cdb6b655c00a79f9cb80e877645c928b575e2",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "8e383f3ab0093b81d128474054831cc7d68b181664b03b2db90abd261d6baff9",
+        "lastSuccessfulSha256": "8e383f3ab0093b81d128474054831cc7d68b181664b03b2db90abd261d6baff9",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -1993,7 +2140,7 @@
       "id": "salzung-pitypang-suli",
       "name": "SalzUNG – Pitypang Suli",
       "website": "https://www.facebook.com/salzung/",
-      "checkedAt": "2027-01-01T23:57:46.260542+00:00",
+      "checkedAt": "2027-01-02T04:43:39.175098+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -2007,14 +2154,14 @@
       ],
       "sourceEvidence": {
         "url": "https://korosiprogram.hu/partnereink/salzung-salzburgi-magyar-egyesulet",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "a7d998250e6d140f8281390aab0cdb6b655c00a79f9cb80e877645c928b575e2",
-        "lastSuccessfulSha256": "a7d998250e6d140f8281390aab0cdb6b655c00a79f9cb80e877645c928b575e2",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "8e383f3ab0093b81d128474054831cc7d68b181664b03b2db90abd261d6baff9",
+        "lastSuccessfulSha256": "8e383f3ab0093b81d128474054831cc7d68b181664b03b2db90abd261d6baff9",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2022,20 +2169,20 @@
       "id": "sms-altenmarkt-hungarian",
       "name": "Sportmittelschule Altenmarkt – magyaroktatás",
       "website": "https://www.sms-altenmarkt.salzburg.at/",
-      "checkedAt": "2027-01-01T23:56:59.031264+00:00",
+      "checkedAt": "2027-01-02T04:42:50.033931+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 1,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -2044,9 +2191,9 @@
       "id": "sprachschule-aktiv-wien-hungarian",
       "name": "Sprachschule Aktiv Wien – magyar nyelvtanfolyamok",
       "website": "https://www.sprachschule-aktiv-wien.at/sprachkurse/ungarisch-lernen/",
-      "checkedAt": "2027-01-01T23:58:24.712316+00:00",
+      "checkedAt": "2027-01-02T04:44:28.799438+00:00",
       "status": "relevant-content-found",
-      "pagesChecked": 5,
+      "pagesChecked": 6,
       "matches": {
         "hungarian": [
           "ungarisch"
@@ -2061,14 +2208,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.sprachschule-aktiv-wien.at/sprachkurse/ungarisch-lernen/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "14e30ed531fa54e09a80829d69dd1c7d35c4527f030be8d7b17b0ca9c2b67b4d",
-        "lastSuccessfulSha256": "14e30ed531fa54e09a80829d69dd1c7d35c4527f030be8d7b17b0ca9c2b67b4d",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "7414c4b6d99fc405d3b37e2303628b23885d67d6510dc8357e3abbf2bf6e0293",
+        "lastSuccessfulSha256": "7414c4b6d99fc405d3b37e2303628b23885d67d6510dc8357e3abbf2bf6e0293",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2076,7 +2223,7 @@
       "id": "tanckucko-graz-education",
       "name": "Tánckuckó – magyar néptáncfoglalkozás (Graz)",
       "website": "https://www.grazimagyaregyesuelet.at/t%C3%A1nch%C3%A1z-ungarische-tanzabende/",
-      "checkedAt": "2027-01-01T23:58:19.581221+00:00",
+      "checkedAt": "2027-01-02T04:44:19.970267+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 4,
       "matches": {
@@ -2093,14 +2240,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.grazimagyaregyesuelet.at/t%C3%A1nch%C3%A1z-ungarische-tanzabende/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "b7ec762ad327da9a1e9941d13a76e5941d59f43a621a2f614f4f4ca51ce74033",
-        "lastSuccessfulSha256": "b7ec762ad327da9a1e9941d13a76e5941d59f43a621a2f614f4f4ca51ce74033",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "0ecd703d9fc8a4ac866afcb48e22983977f07ff0c334f3f5287242822e88e4b1",
+        "lastSuccessfulSha256": "0ecd703d9fc8a4ac866afcb48e22983977f07ff0c334f3f5287242822e88e4b1",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2108,29 +2255,29 @@
       "id": "telfs-hungarian-location",
       "name": "Telfs – magyar elsőnyelvi oktatási helyszín",
       "website": "https://telfs.at/bildung",
-      "checkedAt": "2027-01-01T23:57:38.986515+00:00",
+      "checkedAt": "2027-01-02T04:43:31.212062+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://rolunk.at/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "bca9a6ec8059d0c9aa38b52c5ef09604015c7e22ae6f6d0d7aa4d313163299a0",
         "lastSuccessfulSha256": "bca9a6ec8059d0c9aa38b52c5ef09604015c7e22ae6f6d0d7aa4d313163299a0",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "uni-graz-hungarian-translation",
       "name": "Universität Graz – magyar fordító- és tolmácsképzés",
       "website": "https://translationswissenschaft.uni-graz.at/en/languages/hungarian/",
-      "checkedAt": "2027-01-01T23:57:22.269572+00:00",
+      "checkedAt": "2027-01-02T04:43:09.194669+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2148,22 +2295,22 @@
       ],
       "sourceEvidence": {
         "url": "https://translationswissenschaft.uni-graz.at/en/languages/hungarian/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "79bbf054f9ca5b17acd6d7b35747d994136314f5acd9401e632c9bb967b44f4e",
         "lastSuccessfulSha256": "79bbf054f9ca5b17acd6d7b35747d994136314f5acd9401e632c9bb967b44f4e",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "univie-hungarian-studies",
       "name": "Universität Wien – Hungarian Studies / Finno-Ugristik",
       "website": "https://finno-ugristik.univie.ac.at/studium/mein-studium",
-      "checkedAt": "2027-01-01T23:57:21.418615+00:00",
+      "checkedAt": "2027-01-02T04:43:08.682430+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 4,
       "matches": {
@@ -2178,22 +2325,22 @@
       ],
       "sourceEvidence": {
         "url": "https://finno-ugristik.univie.ac.at/studium/mein-studium",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "b8d34fb276eab4a6c0a6452d7e62750b43ec8b97a012fc97e9202e0a88982e0e",
         "lastSuccessfulSha256": "b8d34fb276eab4a6c0a6452d7e62750b43ec8b97a012fc97e9202e0a88982e0e",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "univie-language-centre-hungarian",
       "name": "Universität Wien Sprachenzentrum – Hungarian",
       "website": "https://sprachenzentrum.univie.ac.at/de/kursbuchung?begonneneKurse=0&kathaupt=26&kfs_kursbereich=429&orderby=kurzbez&suchesetzen=false",
-      "checkedAt": "2027-01-01T23:57:21.939644+00:00",
+      "checkedAt": "2027-01-02T04:43:09.152455+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 5,
       "matches": {
@@ -2210,19 +2357,22 @@
       ],
       "sourceEvidence": {
         "url": "https://sprachenzentrum.univie.ac.at/de/kursbuchung?begonneneKurse=0&kathaupt=26&kfs_kursbereich=429&orderby=kurzbez&suchesetzen=false",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "status": "network-error",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 200,
+        "mediaType": "text/html",
+        "status": "reachable",
+        "sha256": "cf2f90d41af880ea3bf6e32110861b6d6ec5d892955fb12b88d21cc535aacc78",
         "lastSuccessfulSha256": "cf2f90d41af880ea3bf6e32110861b6d6ec5d892955fb12b88d21cc535aacc78",
-        "lastSuccessfulFetchAt": "2026-12-30T04:44:43.778426+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-29T04:55:58.763160+00:00",
-        "change": "unknown"
+        "change": "unchanged"
       }
     },
     {
       "id": "urania-steiermark-hungarian-2027",
       "name": "Urania Steiermark – magyar nyelvkurzusok (Graz)",
       "website": "https://www.urania.at/programm/sprachen/kategorie/28?orderby=nr&orderbyasc=1",
-      "checkedAt": "2027-01-01T23:58:15.338369+00:00",
+      "checkedAt": "2027-01-02T04:44:19.163414+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2237,14 +2387,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.urania.at/programm/sprachen/kategorie/28?orderby=nr&orderbyasc=1",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "5ba923164031b03258355ce54639745af580d2776448347a91d7993d9cda8e78",
-        "lastSuccessfulSha256": "5ba923164031b03258355ce54639745af580d2776448347a91d7993d9cda8e78",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "25c709c76270c6a24571b5a1e6163f72bd135123a3b04f3647e90857c6ca81be",
+        "lastSuccessfulSha256": "25c709c76270c6a24571b5a1e6163f72bd135123a3b04f3647e90857c6ca81be",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2252,7 +2402,7 @@
       "id": "vhs-amstetten-hungarian-a1-2026",
       "name": "VHS Amstetten – kezdő magyar A1",
       "website": "https://amstetten.vhs-noe.at/Kurse/Details/?back=%2FKursorte%2F%3Fnr%3D1006853%26vhs%3D10068%23course-309943&course=309943",
-      "checkedAt": "2027-01-01T23:58:27.185436+00:00",
+      "checkedAt": "2027-01-02T04:44:33.795385+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2265,14 +2415,14 @@
       ],
       "sourceEvidence": {
         "url": "https://amstetten.vhs-noe.at/Kurse/Details/?back=%2FKursorte%2F%3Fnr%3D1006853%26vhs%3D10068%23course-309943&course=309943",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "4fffe66aaee5ba4bc9e4b58f1b6b18c52a9b47146d7f6d6feb05315b946642cf",
-        "lastSuccessfulSha256": "4fffe66aaee5ba4bc9e4b58f1b6b18c52a9b47146d7f6d6feb05315b946642cf",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "8e0bfe4683c257d72c1eb9ebefe1045ba6e7ffd0716ffd5f67c77b6784de1d74",
+        "lastSuccessfulSha256": "8e0bfe4683c257d72c1eb9ebefe1045ba6e7ffd0716ffd5f67c77b6784de1d74",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2280,7 +2430,7 @@
       "id": "vhs-baden-hungarian",
       "name": "Volkshochschule Baden – magyar nyelvkurzusok",
       "website": "https://baden.vhs-noe.at/Kurse/?category=526",
-      "checkedAt": "2027-01-01T23:58:10.403968+00:00",
+      "checkedAt": "2027-01-02T04:44:12.720983+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2297,14 +2447,14 @@
       ],
       "sourceEvidence": {
         "url": "https://baden.vhs-noe.at/Kurse/?category=526",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "c92ddeac8fd2dd4f20f6cb04cfb7afbe41f1197e5dad47ef1a6a04f3b09bd681",
-        "lastSuccessfulSha256": "c92ddeac8fd2dd4f20f6cb04cfb7afbe41f1197e5dad47ef1a6a04f3b09bd681",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "40c9052e472305e1ca576b324f50778f0c8f41e21f0e390bfea73472d4050ee4",
+        "lastSuccessfulSha256": "40c9052e472305e1ca576b324f50778f0c8f41e21f0e390bfea73472d4050ee4",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2312,7 +2462,7 @@
       "id": "vhs-floridsdorf-a4918a00b",
       "name": "VHS Floridsdorf – magyar A1+, 2. rész (online)",
       "website": "https://www.vhs.at/de/k/277777530",
-      "checkedAt": "2027-01-01T23:58:35.252105+00:00",
+      "checkedAt": "2027-01-02T04:44:41.637259+00:00",
       "status": "site-blocked",
       "pagesChecked": 0,
       "matches": {},
@@ -2320,7 +2470,7 @@
       "error": "HTTP Error 403: Forbidden",
       "sourceEvidence": {
         "url": "https://www.vhs.at/de/k/277777530",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 403,
         "mediaType": "text/html",
         "status": "site-blocked",
@@ -2334,7 +2484,7 @@
       "id": "vhs-graz-hungarian-kids-movement-2026",
       "name": "VHS Graz – magyar nyelvű torna 5–7 éveseknek",
       "website": "https://www.vhsstmk.at/kurssuche/kurse/39226878",
-      "checkedAt": "2027-01-01T23:58:26.819902+00:00",
+      "checkedAt": "2027-01-02T04:44:31.765972+00:00",
       "status": "network-error",
       "pagesChecked": 0,
       "matches": {},
@@ -2342,7 +2492,7 @@
       "error": "<urlopen error timed out>",
       "sourceEvidence": {
         "url": "https://erwachsenenbildung-steiermark.at/angebot/bewegungsfoerderndes-kinderturnen-auf-ungarisch-fuer-kinder-von-5-7-jahren_6abbc59e92d76e0e4e08ba4a/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 302,
         "mediaType": "text/html",
         "status": "redirect",
@@ -2356,7 +2506,7 @@
       "id": "vhs-salzburg-hungarian-2026",
       "name": "Volkshochschule Salzburg – magyar nyelvkurzusok",
       "website": "https://www.volkshochschule.at/kurse/sprachen/ungarisch",
-      "checkedAt": "2027-01-01T23:58:02.334732+00:00",
+      "checkedAt": "2027-01-02T04:44:02.341885+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2371,13 +2521,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.volkshochschule.at/kurse/sprachen/ungarisch",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "0b1d1476dd310464ec740982fca3b8ea3280e5f9d8870732dc42651872550f9e",
         "lastSuccessfulSha256": "0b1d1476dd310464ec740982fca3b8ea3280e5f9d8870732dc42651872550f9e",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-23T04:45:00.466360+00:00",
         "change": "unchanged"
       }
@@ -2386,7 +2536,7 @@
       "id": "vhs-spittal-egyeni-magyar-nyelvora",
       "name": "VHS Spittal – egyéni magyar nyelvóra",
       "website": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
-      "checkedAt": "2027-01-01T23:58:03.365638+00:00",
+      "checkedAt": "2027-01-02T04:44:06.642326+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2403,14 +2553,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.ak-akademie.at/kurs/einzeltraining-sprachen-spittal",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "3cc64b1077aa819f1882649061217fbf6f0afb667a86305a122d2962157bf79b",
-        "lastSuccessfulSha256": "3cc64b1077aa819f1882649061217fbf6f0afb667a86305a122d2962157bf79b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "05d35cedf1ca53e0f85fd4aff78db62aeafb7b4530bc0b21232e0368f992b6f9",
+        "lastSuccessfulSha256": "05d35cedf1ca53e0f85fd4aff78db62aeafb7b4530bc0b21232e0368f992b6f9",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2418,7 +2568,7 @@
       "id": "vhs-tirol-hungarian",
       "name": "Volkshochschule Tirol – magyar nyelvkurzusok",
       "website": "https://www.vhs-tirol.at/kultur-und-gesellschaft/alle-kurse-1/kategorie/Ungarisch/51",
-      "checkedAt": "2027-01-01T23:57:39.506620+00:00",
+      "checkedAt": "2027-01-02T04:43:32.108611+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2436,13 +2586,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.vhs-tirol.at/kultur-und-gesellschaft/alle-kurse-1/kategorie/Ungarisch/51",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "be06a59fab28032f40ee3f0a53819c9805117c16dbafd3eb0701fddf97d8eab8",
         "lastSuccessfulSha256": "be06a59fab28032f40ee3f0a53819c9805117c16dbafd3eb0701fddf97d8eab8",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
         "change": "unchanged"
       }
@@ -2451,7 +2601,7 @@
       "id": "vhs-ungarn-oberwart-magyar-nyelv",
       "name": "Burgenlandi Magyarok Népfőiskolája – magyar nyelvkurzusok",
       "website": "https://vhs-ungarn.at/hu/aktualis/magyar-nyelvtanfolyamok/",
-      "checkedAt": "2027-01-01T23:58:04.860235+00:00",
+      "checkedAt": "2027-01-02T04:44:08.639644+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 3,
       "matches": {
@@ -2466,14 +2616,14 @@
       ],
       "sourceEvidence": {
         "url": "https://vhs-ungarn.at/hu/aktualis/magyar-nyelvtanfolyamok/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "5ba61c836ca1072144f9b5563858201024d0736543a44ef0f43fedfa2ce0e45b",
-        "lastSuccessfulSha256": "5ba61c836ca1072144f9b5563858201024d0736543a44ef0f43fedfa2ce0e45b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "4d9f1184b2c44e747d421fddbf7a607f2b51ff1d15936b9b8273dd10fe0b794f",
+        "lastSuccessfulSha256": "4d9f1184b2c44e747d421fddbf7a607f2b51ff1d15936b9b8273dd10fe0b794f",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2481,7 +2631,7 @@
       "id": "vhs-wien-hungarian",
       "name": "Wiener Volkshochschulen – magyar nyelvkurzusok",
       "website": "https://www.vhs.at/de/k/sprachen/ungarisch",
-      "checkedAt": "2027-01-01T23:57:44.779287+00:00",
+      "checkedAt": "2027-01-02T04:43:38.065386+00:00",
       "status": "site-blocked",
       "pagesChecked": 0,
       "matches": {},
@@ -2489,7 +2639,7 @@
       "error": "HTTP Error 403: Forbidden",
       "sourceEvidence": {
         "url": "https://www.vhs.at/de/k/sprachen/ungarisch",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 403,
         "mediaType": "text/html",
         "status": "site-blocked",
@@ -2503,7 +2653,7 @@
       "id": "vipach-be-smart-kids",
       "name": "VIPACH – Be Smart Kids Club",
       "website": "https://www.magyariskola.at/event-details/be-smart-kids-club",
-      "checkedAt": "2027-01-01T23:57:50.515666+00:00",
+      "checkedAt": "2027-01-02T04:43:46.952389+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -2520,22 +2670,22 @@
       ],
       "sourceEvidence": {
         "url": "https://www.magyariskola.at/event-details/be-smart-kids-club",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "a35ecde2888b058ecf2289c2e40336a255c2592ea87cd3fb31099d75bbb76a9e",
         "lastSuccessfulSha256": "a35ecde2888b058ecf2289c2e40336a255c2592ea87cd3fb31099d75bbb76a9e",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "vipach-kreativ-fotosiskola",
       "name": "VIPACH – Kreatív Fotósiskola",
       "website": "https://www.magyariskola.at/event-details/fotoklub-2026",
-      "checkedAt": "2027-01-01T23:57:52.000239+00:00",
+      "checkedAt": "2027-01-02T04:43:47.177392+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -2552,7 +2702,7 @@
       ],
       "sourceEvidence": {
         "url": "https://www.magyariskola.at/event-details/fotoklub-2026",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "too-large",
@@ -2566,29 +2716,29 @@
       "id": "voecklabruck-hungarian-location",
       "name": "Vöcklabruck – magyar elsőnyelvi oktatási helyszín",
       "website": null,
-      "checkedAt": "2027-01-01T23:57:38.474548+00:00",
+      "checkedAt": "2027-01-02T04:43:30.479295+00:00",
       "status": "no-website",
       "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://rolunk.at/aktualis/elsonyelvi-magyaroktatas-felso-ausztriaban/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "84aad482fb3a078971631cd55a6c67d5c376ce234f64c82819cb014b74dde554",
         "lastSuccessfulSha256": "84aad482fb3a078971631cd55a6c67d5c376ce234f64c82819cb014b74dde554",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "volksschule-oberpullendorf-hungarian",
       "name": "Felsőpulyai Népiskola – kétnyelvű és magyar nyelvi oktatás",
       "website": "https://homepage.bildungsserver.com/scms/content_neu/index.php?bname=Leitbild&id=2697&kat_id=323&schul_id=1034",
-      "checkedAt": "2027-01-01T23:58:09.576554+00:00",
+      "checkedAt": "2027-01-02T04:44:11.904038+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -2605,14 +2755,14 @@
       ],
       "sourceEvidence": {
         "url": "https://homepage.bildungsserver.com/scms/content_neu/index.php?bname=Leitbild&id=2697&kat_id=323&schul_id=1034",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "5de43743a88efc518dfdcd4c6828c59128bba8b68511d939bb9b488bee9305c7",
-        "lastSuccessfulSha256": "5de43743a88efc518dfdcd4c6828c59128bba8b68511d939bb9b488bee9305c7",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "76efa86470c1692e360a00f0e385caee0227ff913e45d58eeb26d84511618a8b",
+        "lastSuccessfulSha256": "76efa86470c1692e360a00f0e385caee0227ff913e45d58eeb26d84511618a8b",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2620,21 +2770,21 @@
       "id": "vs-algersdorf-hungarian",
       "name": "Volksschule Algersdorf – magyar elsőnyelvi oktatás",
       "website": "https://www.vs-algersdorf.at/",
-      "checkedAt": "2027-01-01T23:57:46.682734+00:00",
+      "checkedAt": "2027-01-02T04:43:39.527188+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 1,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.grazimagyaregyesuelet.at/magyar-anyanyelvi-oktat%C3%A1s/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulSha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulSha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2642,7 +2792,7 @@
       "id": "vs-am-tabor-neusiedl-hungarian",
       "name": "Volksschule Am Tabor – magyar nyelvoktatás",
       "website": "https://www.bildungsserver.com/schulfuehrer/schule/volksschule-am-tabor-neusiedl-am-see/info/",
-      "checkedAt": "2027-01-01T23:58:22.477234+00:00",
+      "checkedAt": "2027-01-02T04:44:25.732285+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2666,13 +2816,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.bildungsserver.com/schulfuehrer/schule/volksschule-am-tabor-neusiedl-am-see/info/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "46a911bd60536ff2ba4cea8a78d45510ce688d0797e962e64dbc21e59072c8c0",
         "lastSuccessfulSha256": "46a911bd60536ff2ba4cea8a78d45510ce688d0797e962e64dbc21e59072c8c0",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
         "change": "unchanged"
       }
@@ -2681,20 +2831,20 @@
       "id": "vs-angergasse-hungarian",
       "name": "Volksschule Angergasse – magyaroktatás",
       "website": "https://vs-angergasse.tsn.at/",
-      "checkedAt": "2027-01-01T23:57:17.679346+00:00",
+      "checkedAt": "2027-01-02T04:43:01.991016+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -2703,29 +2853,29 @@
       "id": "vs-bad-schallerbach-hungarian",
       "name": "Bad Schallerbach – magyar elsőnyelvi oktatási helyszín",
       "website": null,
-      "checkedAt": "2027-01-01T23:57:38.474524+00:00",
+      "checkedAt": "2027-01-02T04:43:30.479265+00:00",
       "status": "no-website",
       "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://rolunk.at/aktualis/elsonyelvi-magyaroktatas-felso-ausztriaban/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "84aad482fb3a078971631cd55a6c67d5c376ce234f64c82819cb014b74dde554",
         "lastSuccessfulSha256": "84aad482fb3a078971631cd55a6c67d5c376ce234f64c82819cb014b74dde554",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "vs-badhofgastein-hungarian",
       "name": "Volksschule Bad Hofgastein – magyaroktatás",
       "website": "https://www.vs-badhofgastein.at/",
-      "checkedAt": "2027-01-01T23:56:59.613984+00:00",
+      "checkedAt": "2027-01-02T04:42:51.047100+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2739,13 +2889,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -2754,20 +2904,20 @@
       "id": "vs-bahnhof-saalfelden-hungarian",
       "name": "Volksschule Bahnhof Saalfelden – magyaroktatás",
       "website": "https://www.vs-saalfeldenbhf.salzburg.at/",
-      "checkedAt": "2027-01-01T23:57:09.723300+00:00",
+      "checkedAt": "2027-01-02T04:42:57.324747+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 4,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -2776,7 +2926,7 @@
       "id": "vs-campus-mirabell-hungarian",
       "name": "Volksschule Campus Mirabell – magyaroktatás",
       "website": "https://vs-campusmirabell.at/unverbindliche-uebungen/",
-      "checkedAt": "2027-01-01T23:56:58.844448+00:00",
+      "checkedAt": "2027-01-02T04:42:49.983133+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -2792,14 +2942,14 @@
       ],
       "sourceEvidence": {
         "url": "https://vs-campusmirabell.at/unverbindliche-uebungen/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "86709198a2103c291a48a71868d60ffd73c486c83dc2e9479088e7e6f747a0d7",
-        "lastSuccessfulSha256": "86709198a2103c291a48a71868d60ffd73c486c83dc2e9479088e7e6f747a0d7",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "dd56780b182e94d7ddb42c0ecccf9a28b6e9a65a7e01db2da02a6baa993e60a1",
+        "lastSuccessfulSha256": "dd56780b182e94d7ddb42c0ecccf9a28b6e9a65a7e01db2da02a6baa993e60a1",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2807,20 +2957,20 @@
       "id": "vs-deutschlandsberg-hungarian",
       "name": "Volksschule Deutschlandsberg – magyar elsőnyelvi oktatás",
       "website": "https://www.vs-deutschlandsberg.at/",
-      "checkedAt": "2027-01-01T23:57:30.667660+00:00",
+      "checkedAt": "2027-01-02T04:43:18.803585+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
         "lastSuccessfulSha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -2829,7 +2979,7 @@
       "id": "vs-ebenfurth-hungarian",
       "name": "Ebenfurth – választható magyar foglalkozás",
       "website": "https://vs-ebenfurth.schulweb.at/",
-      "checkedAt": "2027-01-01T23:57:26.882693+00:00",
+      "checkedAt": "2027-01-02T04:43:16.454299+00:00",
       "status": "tls-error",
       "pagesChecked": 0,
       "matches": {},
@@ -2837,7 +2987,7 @@
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>",
       "sourceEvidence": {
         "url": "https://vs-ebenfurth.schulweb.at/UVKursangebote_202627..1035%2C%2C%2C2.html",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "status": "network-error",
         "lastSuccessfulSha256": null,
         "lastSuccessfulFetchAt": null,
@@ -2849,7 +2999,7 @@
       "id": "vs-eberau-hungarian",
       "name": "Volksschule Eberau – magyar nyelvoktatás",
       "website": "https://www.bildungsserver.com/schulfuehrer/schule/volksschule-eberau/info/",
-      "checkedAt": "2027-01-01T23:58:31.088133+00:00",
+      "checkedAt": "2027-01-02T04:44:36.135766+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2870,13 +3020,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.bildungsserver.com/schulfuehrer/schule/volksschule-eberau/info/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "cf4548b5363112ad2bc45d0231126783158fb58f70898b0516d115967190f75a",
         "lastSuccessfulSha256": "cf4548b5363112ad2bc45d0231126783158fb58f70898b0516d115967190f75a",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
         "change": "unchanged"
       }
@@ -2885,7 +3035,7 @@
       "id": "vs-eisenstadt-stadt-hungarian",
       "name": "Volksschule Eisenstadt-Stadt – magyar nyelvoktatás",
       "website": "https://homepage.bildungsserver.com/scms/content_neu/index.php?aktuelles_seite=&k_name=Mehrsprachigkeit+&kat_id=1861&schul_id=1062",
-      "checkedAt": "2027-01-01T23:58:32.394290+00:00",
+      "checkedAt": "2027-01-02T04:44:36.540698+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -2907,14 +3057,14 @@
       ],
       "sourceEvidence": {
         "url": "https://homepage.bildungsserver.com/scms/content_neu/index.php?aktuelles_seite=&k_name=Mehrsprachigkeit+&kat_id=1861&schul_id=1062",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "accc586658735d332186d20c72ddb05580e76cdf581ad14197481d4831667f1b",
-        "lastSuccessfulSha256": "accc586658735d332186d20c72ddb05580e76cdf581ad14197481d4831667f1b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "367e3566bca9e6f37c5af40b24d4898a4c00b532b224386734abb3b95f4a8fae",
+        "lastSuccessfulSha256": "367e3566bca9e6f37c5af40b24d4898a4c00b532b224386734abb3b95f4a8fae",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2922,21 +3072,21 @@
       "id": "vs-feldkirch-levis-hungarian",
       "name": "Feldkirch – magyar elsőnyelvi oktatási helyszín",
       "website": null,
-      "checkedAt": "2027-01-01T23:56:58.844442+00:00",
+      "checkedAt": "2027-01-02T04:42:49.983126+00:00",
       "status": "no-website",
       "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://rolunk.at/aktualis/71-gyermek-jelentkezett-az-elsonyelvi-oktatasra-vorarlbergben/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "a6cd83a53003cc43d0a65493727dc89c2cf9bd64c7d202fc6b20f12590bdab64",
-        "lastSuccessfulSha256": "a6cd83a53003cc43d0a65493727dc89c2cf9bd64c7d202fc6b20f12590bdab64",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "ae4e4c1c250b48f8af0f702f48343e7329777a9119eb071cc619b1af034a5fb9",
+        "lastSuccessfulSha256": "ae4e4c1c250b48f8af0f702f48343e7329777a9119eb071cc619b1af034a5fb9",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2944,21 +3094,21 @@
       "id": "vs-feldkirchen-graz-hungarian",
       "name": "Volksschule Feldkirchen bei Graz – magyar elsőnyelvi oktatás",
       "website": "https://www.vs-feldkirchen.at/",
-      "checkedAt": "2027-01-01T23:57:48.610866+00:00",
+      "checkedAt": "2027-01-02T04:43:44.097279+00:00",
       "status": "reachable-no-relevant-keywords",
-      "pagesChecked": 1,
+      "pagesChecked": 3,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.grazimagyaregyesuelet.at/magyar-anyanyelvi-oktat%C3%A1s/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulSha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulSha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -2966,20 +3116,20 @@
       "id": "vs-filzmoos-hungarian",
       "name": "Volksschule Filzmoos – magyaroktatás",
       "website": "https://www.vs-filzmoos.salzburg.at/",
-      "checkedAt": "2027-01-01T23:57:00.766950+00:00",
+      "checkedAt": "2027-01-02T04:42:51.774073+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 4,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -2988,7 +3138,7 @@
       "id": "vs-frauenkirchen-hungarian",
       "name": "Volksschule Frauenkirchen – magyar nyelvoktatás",
       "website": "https://homepage.bildungsserver.com/scms/content_neu/index.php?aktuelles_seite=&k_name=Ungarisch&kat_id=1860&schul_id=1106",
-      "checkedAt": "2027-01-01T23:58:22.979737+00:00",
+      "checkedAt": "2027-01-02T04:44:26.920968+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 4,
       "matches": {
@@ -3004,14 +3154,14 @@
       ],
       "sourceEvidence": {
         "url": "https://homepage.bildungsserver.com/scms/content_neu/index.php?aktuelles_seite=&k_name=Ungarisch&kat_id=1860&schul_id=1106",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "d98e2b3bfff65dd573ed9e9eaa543966aecd4536ef843cf592c202a6e404cb67",
-        "lastSuccessfulSha256": "d98e2b3bfff65dd573ed9e9eaa543966aecd4536ef843cf592c202a6e404cb67",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "af8702ee8df49dcf099bb78b52af3994a4ed0cf627140d83b1dcf38e343f61ad",
+        "lastSuccessfulSha256": "af8702ee8df49dcf099bb78b52af3994a4ed0cf627140d83b1dcf38e343f61ad",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -3019,7 +3169,7 @@
       "id": "vs-gallspach-hungarian",
       "name": "Volksschule Gallspach – magyar elsőnyelvi oktatás",
       "website": "https://vsgallspach.jimdofree.com/",
-      "checkedAt": "2027-01-01T23:56:58.363875+00:00",
+      "checkedAt": "2027-01-02T04:42:49.538434+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 2,
       "matches": {
@@ -3032,13 +3182,13 @@
       ],
       "sourceEvidence": {
         "url": "https://vsgallspach.jimdofree.com/team/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "914a1cf6ddef258ca0282625f849a96e74611a7fc49d4e062991f46cdf23866f",
         "lastSuccessfulSha256": "914a1cf6ddef258ca0282625f849a96e74611a7fc49d4e062991f46cdf23866f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-29T04:55:58.763160+00:00",
         "change": "unchanged"
       }
@@ -3047,7 +3197,7 @@
       "id": "vs-gleisdorf-hungarian",
       "name": "Volksschule Gleisdorf – magyar elsőnyelvi oktatás",
       "website": "https://www.volksschule.gleisdorf.at/",
-      "checkedAt": "2027-01-01T23:57:30.797873+00:00",
+      "checkedAt": "2027-01-02T04:43:19.821351+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3060,13 +3210,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
         "lastSuccessfulSha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3075,20 +3225,20 @@
       "id": "vs-gratkorn-hungarian",
       "name": "Volksschule Gratkorn – magyar elsőnyelvi oktatás",
       "website": "https://vsgratkorn.at/",
-      "checkedAt": "2027-01-01T23:57:31.681050+00:00",
+      "checkedAt": "2027-01-02T04:43:21.198609+00:00",
       "status": "reachable-no-relevant-keywords",
-      "pagesChecked": 1,
+      "pagesChecked": 4,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
         "lastSuccessfulSha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3097,7 +3247,7 @@
       "id": "vs-horitschon-hungarian",
       "name": "Volksschule Horitschon – magyar nyelvoktatás",
       "website": "https://www.horitschon.at/articles/angebote-6984917b60375bc9eae3cc03",
-      "checkedAt": "2027-01-01T23:58:30.556066+00:00",
+      "checkedAt": "2027-01-02T04:44:35.084613+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3113,14 +3263,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.horitschon.at/articles/angebote-6984917b60375bc9eae3cc03",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "4238078fb80c5c04504b246f0523083fb4b3369c2442ae6a1a46c02526aac6be",
-        "lastSuccessfulSha256": "4238078fb80c5c04504b246f0523083fb4b3369c2442ae6a1a46c02526aac6be",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "42be6e3806520ecd19b10769817cf00340999cbf27fcfb1b58add66aae1c232e",
+        "lastSuccessfulSha256": "42be6e3806520ecd19b10769817cf00340999cbf27fcfb1b58add66aae1c232e",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -3128,7 +3278,7 @@
       "id": "vs-kufstein-sparchen-hungarian",
       "name": "Volksschule Kufstein Sparchen – magyaroktatás",
       "website": "https://vs-kufsteinsparchen.tsn.at/",
-      "checkedAt": "2027-01-01T23:57:16.899852+00:00",
+      "checkedAt": "2027-01-02T04:43:01.753663+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3146,13 +3296,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3161,7 +3311,7 @@
       "id": "vs-lutzmannsburg-hungarian",
       "name": "Locsmándi Népiskola – német–magyar kétnyelvű oktatás",
       "website": "https://www.bildungsserver.com/schulfuehrer/schule/volksschule-lutzmannsburg/info/",
-      "checkedAt": "2027-01-01T23:58:23.385175+00:00",
+      "checkedAt": "2027-01-02T04:44:27.364191+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3182,13 +3332,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.bildungsserver.com/schulfuehrer/schule/volksschule-lutzmannsburg/info/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "b4ee06d8251b09ed2b3e94440a149e33002e9cfc7f1866848e042274983244ab",
         "lastSuccessfulSha256": "b4ee06d8251b09ed2b3e94440a149e33002e9cfc7f1866848e042274983244ab",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
         "change": "unchanged"
       }
@@ -3197,21 +3347,21 @@
       "id": "vs-mittersill-hungarian",
       "name": "Volksschule Mittersill – magyaroktatás",
       "website": "https://www.vs-mittersill.salzburg.at/",
-      "checkedAt": "2027-01-01T23:57:07.541536+00:00",
+      "checkedAt": "2027-01-02T04:42:54.541476+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.vs-mittersill.salzburg.at/schulpartner/lehrerinnen.html",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "f50948bb91dfbf859dabc8927a83545f7331f4fc865c04ce12bfa669bb387cf3",
-        "lastSuccessfulSha256": "f50948bb91dfbf859dabc8927a83545f7331f4fc865c04ce12bfa669bb387cf3",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "6ebd34801c834a850a773ee31e9e166a60a58af6c361616583429dd5451b0414",
+        "lastSuccessfulSha256": "6ebd34801c834a850a773ee31e9e166a60a58af6c361616583429dd5451b0414",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -3219,20 +3369,20 @@
       "id": "vs-moedling-hungarian",
       "name": "Mödling – magyar elsőnyelvi oktatás",
       "website": "https://www.moedling.at/Volksschulen_1",
-      "checkedAt": "2027-01-01T23:57:26.870266+00:00",
+      "checkedAt": "2027-01-02T04:43:16.048825+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
         "lastSuccessfulSha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3241,7 +3391,7 @@
       "id": "vs-oberwart-hungarian",
       "name": "Volksschule Oberwart – magyar kisebbségi oktatás",
       "website": "https://vs.oberwart.gv.at/",
-      "checkedAt": "2027-01-01T23:57:35.470184+00:00",
+      "checkedAt": "2027-01-02T04:43:26.115786+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3269,13 +3419,13 @@
       ],
       "sourceEvidence": {
         "url": "https://vs.oberwart.gv.at/news/detail/schuleinschreibung-fuer-das-schuljar-2026-2027",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "2d2510881874df4af665a528f09cdf8e305c5511ffbf6d518315ee37341be5a7",
         "lastSuccessfulSha256": "2d2510881874df4af665a528f09cdf8e305c5511ffbf6d518315ee37341be5a7",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T04:44:46.699388+00:00",
         "change": "unchanged"
       }
@@ -3284,20 +3434,21 @@
       "id": "vs-purkersdorf-hungarian",
       "name": "Volksschule Purkersdorf – magyar elsőnyelvi oktatás",
       "website": "https://vspurkersdorf.ac.at/",
-      "checkedAt": "2027-01-01T23:57:26.279015+00:00",
-      "status": "reachable-no-relevant-keywords",
-      "pagesChecked": 1,
+      "checkedAt": "2027-01-02T04:43:14.569948+00:00",
+      "status": "error",
+      "pagesChecked": 0,
       "matches": {},
       "matchedUrls": [],
+      "error": "Remote end closed connection without response",
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
         "lastSuccessfulSha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3306,20 +3457,20 @@
       "id": "vs-radstadt-hungarian",
       "name": "Volksschule Radstadt – magyaroktatás",
       "website": "https://www.vs-radstadt.at/",
-      "checkedAt": "2027-01-01T23:56:59.095711+00:00",
+      "checkedAt": "2027-01-02T04:42:50.338629+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3328,7 +3479,7 @@
       "id": "vs-rum-hungarian",
       "name": "Volksschule Rum – magyaroktatás",
       "website": "https://vs-rum.tsn.at/",
-      "checkedAt": "2027-01-01T23:57:17.536575+00:00",
+      "checkedAt": "2027-01-02T04:43:01.946356+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3345,13 +3496,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3360,7 +3511,7 @@
       "id": "vs-siget-bilingual",
       "name": "Őriszigeti Kétnyelvű Népiskola",
       "website": "https://www.gemeinde-rotenturm.at/einrichtungen/vs-siget",
-      "checkedAt": "2027-01-01T23:57:20.284196+00:00",
+      "checkedAt": "2027-01-02T04:43:06.945045+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 2,
       "matches": {
@@ -3377,13 +3528,13 @@
       ],
       "sourceEvidence": {
         "url": "https://www.gemeinde-rotenturm.at/einrichtungen/vs-siget",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "b22ef71648a7a9fb5b86da842fb7d09a091ca95c707f0eb379b3151f1d2d95a5",
         "lastSuccessfulSha256": "b22ef71648a7a9fb5b86da842fb7d09a091ca95c707f0eb379b3151f1d2d95a5",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": null,
         "change": "unchanged"
       }
@@ -3392,21 +3543,21 @@
       "id": "vs-soeding-hungarian",
       "name": "Volksschule Söding – magyar elsőnyelvi oktatás",
       "website": "https://www.soeding-st-johann.gv.at/Bildung.118.0.html",
-      "checkedAt": "2027-01-01T23:57:48.311939+00:00",
+      "checkedAt": "2027-01-02T04:43:43.544599+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 5,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.grazimagyaregyesuelet.at/magyar-anyanyelvi-oktat%C3%A1s/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulSha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulSha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -3414,7 +3565,7 @@
       "id": "vs-st-johann-dom-hungarian",
       "name": "Volksschule St. Johann am Dom – magyaroktatás",
       "website": "https://www.vs-st-johann.salzburg.at/",
-      "checkedAt": "2027-01-01T23:57:00.933998+00:00",
+      "checkedAt": "2027-01-02T04:42:52.680911+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3431,13 +3582,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3446,21 +3597,21 @@
       "id": "vs-st-peter-graz-hungarian",
       "name": "Volksschule St. Peter Graz – magyar elsőnyelvi oktatás",
       "website": "https://www.graz.at/cms/beitrag/10036376/7744865/Volksschule_St_Peter.html",
-      "checkedAt": "2027-01-01T23:57:47.320565+00:00",
+      "checkedAt": "2027-01-02T04:43:40.640840+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 3,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.grazimagyaregyesuelet.at/magyar-anyanyelvi-oktat%C3%A1s/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulSha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulSha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -3468,7 +3619,7 @@
       "id": "vs-stjohann-tirol-hungarian",
       "name": "Volksschule St. Johann in Tirol – magyaroktatás",
       "website": "https://vs-stjohann.tsn.at/",
-      "checkedAt": "2027-01-01T23:57:12.825984+00:00",
+      "checkedAt": "2027-01-02T04:42:58.744087+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3482,13 +3633,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3497,21 +3648,21 @@
       "id": "vs-strassgang-hungarian",
       "name": "Volksschule Straßgang – magyar elsőnyelvi oktatás",
       "website": "https://vs-strassgang.at/",
-      "checkedAt": "2027-01-01T23:57:46.418272+00:00",
+      "checkedAt": "2027-01-02T04:43:39.220729+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 4,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.grazimagyaregyesuelet.at/magyar-anyanyelvi-oktat%C3%A1s/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulSha256": "1d2020ecbf423fa0228d74111bac93386258cb5106b89b312658e132f78f06aa",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulSha256": "853d2cb1870a66f88fcb561df5fe96087ef06f996d7a6a2c5669c732bc4a395e",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -3519,42 +3670,42 @@
       "id": "vs-tabor-steyr-hungarian",
       "name": "Volksschule Tabor Steyr – magyar elsőnyelvi oktatás",
       "website": "https://www.vstabor.at/",
-      "checkedAt": "2027-01-01T23:56:58.696592+00:00",
+      "checkedAt": "2027-01-02T04:42:49.681702+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 1,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://www.vstabor.at/team/muttersprachenlehrerinnen/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "cd23bd4252baf0ed979c595cae622da42123c7812fa95fc5c15880962b6e0e49",
         "lastSuccessfulSha256": "cd23bd4252baf0ed979c595cae622da42123c7812fa95fc5c15880962b6e0e49",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "vs-traiskirchen-hungarian",
       "name": "Volksschule Traiskirchen – magyar elsőnyelvi oktatás",
       "website": "https://www.vstraiskirchen.ac.at",
-      "checkedAt": "2027-01-01T23:57:26.837956+00:00",
+      "checkedAt": "2027-01-02T04:43:15.431262+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
         "lastSuccessfulSha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3563,20 +3714,20 @@
       "id": "vs-unterwart-bilingual",
       "name": "Alsóőri Kétnyelvű Népiskola",
       "website": "https://www.unterwart.at/",
-      "checkedAt": "2027-01-01T23:57:18.492621+00:00",
+      "checkedAt": "2027-01-02T04:43:04.564364+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 3,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3305688/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8342d0b06af075e448e350949f9646994bc6a376935514c31150a7050bca3058",
         "lastSuccessfulSha256": "8342d0b06af075e448e350949f9646994bc6a376935514c31150a7050bca3058",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3585,20 +3736,20 @@
       "id": "vs-wieselburg-hungarian",
       "name": "Volksschule Wieselburg – magyar elsőnyelvi oktatás",
       "website": "http://www.vswieselburg.ac.at",
-      "checkedAt": "2027-01-01T23:57:25.877961+00:00",
+      "checkedAt": "2027-01-02T04:43:14.080711+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 1,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
         "lastSuccessfulSha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3607,20 +3758,20 @@
       "id": "vs-zell-hungarian",
       "name": "Volksschule Zell am See – magyaroktatás",
       "website": "https://www.vs-zell.salzburg.at/",
-      "checkedAt": "2027-01-01T23:57:11.462849+00:00",
+      "checkedAt": "2027-01-02T04:42:57.507407+00:00",
       "status": "reachable-no-relevant-keywords",
       "pagesChecked": 6,
       "matches": {},
       "matchedUrls": [],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3629,7 +3780,7 @@
       "id": "vs1-saalfelden-hungarian",
       "name": "Volksschule 1 Saalfelden – magyaroktatás",
       "website": "https://vs-saalfelden1.salzburg.at/",
-      "checkedAt": "2027-01-01T23:57:08.268430+00:00",
+      "checkedAt": "2027-01-02T04:42:54.876607+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 3,
       "matches": {
@@ -3646,13 +3797,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3661,7 +3812,7 @@
       "id": "vs2-woergl-hungarian",
       "name": "Volksschule 2 Wörgl – magyaroktatás",
       "website": "https://www.vs2woergl.com/",
-      "checkedAt": "2027-01-01T23:57:14.611742+00:00",
+      "checkedAt": "2027-01-02T04:42:59.286461+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 5,
       "matches": {
@@ -3674,13 +3825,13 @@
       ],
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3334658/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
         "lastSuccessfulSha256": "8952d788177b0abca407365f2f9c6b25fe3b2bbc1054a514b6274d43a5502684",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3689,7 +3840,7 @@
       "id": "vukk-klagenfurt-weekend-school",
       "name": "VUKK – Klagenfurti Hétvégi Magyar Óvoda és Iskola",
       "website": "https://vukk.at/",
-      "checkedAt": "2027-01-01T23:57:58.385458+00:00",
+      "checkedAt": "2027-01-02T04:43:57.524833+00:00",
       "status": "network-error",
       "pagesChecked": 0,
       "matches": {},
@@ -3697,13 +3848,13 @@
       "error": "<urlopen error [Errno -5] No address associated with hostname>",
       "sourceEvidence": {
         "url": "https://volksgruppen.orf.at/magyarok/stories/3312614/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
         "lastSuccessfulSha256": "5f9f025f38516bb8c570aa7aa5a4222e990981d71ae127ff4e57e2aae67f016f",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2026-12-16T04:45:04.338252+00:00",
         "change": "unchanged"
       }
@@ -3712,7 +3863,7 @@
       "id": "wels-weekend-kindergarten",
       "name": "Felső-Ausztriai Hétvégi Magyar Óvoda",
       "website": "https://www.facebook.com/",
-      "checkedAt": "2027-01-01T23:57:25.877485+00:00",
+      "checkedAt": "2027-01-02T04:43:13.748607+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 1,
       "matches": {
@@ -3725,22 +3876,22 @@
       ],
       "sourceEvidence": {
         "url": "https://rolunk.at/tag/felso-ausztriai-hetvegi-magyar-ovoda-es-iskola/",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
         "sha256": "2fcbe711d8f2b786e20b764907c8265ee04266646c5b76e33e97b5e1008456ee",
         "lastSuccessfulSha256": "2fcbe711d8f2b786e20b764907c8265ee04266646c5b76e33e97b5e1008456ee",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unchanged"
       }
     },
     {
       "id": "wifi-noe-29485016",
       "name": "WIFI Niederösterreich – magyar A1, 2. kurzus (Neunkirchen)",
       "website": "https://www.noe.wifi.at/kurs/29485x-ungarisch-a1-ungarisch-kurs-2?zgab=sv_c",
-      "checkedAt": "2027-01-01T23:58:35.460078+00:00",
+      "checkedAt": "2027-01-02T04:44:41.817717+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3757,14 +3908,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.noe.wifi.at/kurs/29485x-ungarisch-a1-ungarisch-kurs-2?zgab=sv_c",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "afb398b0e9bae6cdb03430082e1b54e7c74026a6e3914f9256a5652bc8bfb4dd",
-        "lastSuccessfulSha256": "afb398b0e9bae6cdb03430082e1b54e7c74026a6e3914f9256a5652bc8bfb4dd",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "34ef21e1cabcede902ba09ce22c1805178b8e263ec0b5299495d6942af785fe0",
+        "lastSuccessfulSha256": "34ef21e1cabcede902ba09ce22c1805178b8e263ec0b5299495d6942af785fe0",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -3772,7 +3923,7 @@
       "id": "wifi-noe-29485026",
       "name": "WIFI Niederösterreich – magyar A1, 2. kurzus (St. Pölten)",
       "website": "https://www.noe.wifi.at/kurs/29485x-ungarisch-a1-ungarisch-kurs-2?zgab=sv_c",
-      "checkedAt": "2027-01-01T23:58:35.279807+00:00",
+      "checkedAt": "2027-01-02T04:44:41.719560+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3789,14 +3940,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.noe.wifi.at/kurs/29485x-ungarisch-a1-ungarisch-kurs-2?zgab=sv_c",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "afb398b0e9bae6cdb03430082e1b54e7c74026a6e3914f9256a5652bc8bfb4dd",
-        "lastSuccessfulSha256": "afb398b0e9bae6cdb03430082e1b54e7c74026a6e3914f9256a5652bc8bfb4dd",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "34ef21e1cabcede902ba09ce22c1805178b8e263ec0b5299495d6942af785fe0",
+        "lastSuccessfulSha256": "34ef21e1cabcede902ba09ce22c1805178b8e263ec0b5299495d6942af785fe0",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -3804,7 +3955,7 @@
       "id": "wifi-noe-29489016",
       "name": "WIFI Niederösterreich – magyar A1, 3. kurzus (Neunkirchen)",
       "website": "https://www.noe.wifi.at/kurs/29489x-ungarisch-a1-ungarisch-kurs-3?zgab=sv_c",
-      "checkedAt": "2027-01-01T23:58:47.815050+00:00",
+      "checkedAt": "2027-01-02T04:44:49.584249+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3821,22 +3972,22 @@
       ],
       "sourceEvidence": {
         "url": "https://www.noe.wifi.at/kurs/29489x-ungarisch-a1-ungarisch-kurs-3?zgab=sv_c",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "44ec958bdc61c49ddd26f23569cfc6f29d6ec069e1132512f4d86e957c58d46a",
-        "lastSuccessfulSha256": "44ec958bdc61c49ddd26f23569cfc6f29d6ec069e1132512f4d86e957c58d46a",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": null,
-        "change": "first-observation"
+        "sha256": "12a6c9009080b758f736d02e20112dbaf6d3e89d92b797d47ad42d9a0a4aec0d",
+        "lastSuccessfulSha256": "12a6c9009080b758f736d02e20112dbaf6d3e89d92b797d47ad42d9a0a4aec0d",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "wifi-noe-29489026",
       "name": "WIFI Niederösterreich – magyar A1, 3. kurzus (St. Pölten)",
       "website": "https://www.noe.wifi.at/kurs/29489x-ungarisch-a1-ungarisch-kurs-3?zgab=sv_c",
-      "checkedAt": "2027-01-01T23:58:40.847561+00:00",
+      "checkedAt": "2027-01-02T04:44:44.940383+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3853,22 +4004,22 @@
       ],
       "sourceEvidence": {
         "url": "https://www.noe.wifi.at/kurs/29489x-ungarisch-a1-ungarisch-kurs-3?zgab=sv_c",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "44ec958bdc61c49ddd26f23569cfc6f29d6ec069e1132512f4d86e957c58d46a",
-        "lastSuccessfulSha256": "44ec958bdc61c49ddd26f23569cfc6f29d6ec069e1132512f4d86e957c58d46a",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": null,
-        "change": "first-observation"
+        "sha256": "12a6c9009080b758f736d02e20112dbaf6d3e89d92b797d47ad42d9a0a4aec0d",
+        "lastSuccessfulSha256": "12a6c9009080b758f736d02e20112dbaf6d3e89d92b797d47ad42d9a0a4aec0d",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
+        "change": "changed"
       }
     },
     {
       "id": "wifi-oberoesterreich-hungarian-2026",
       "name": "WIFI Oberösterreich – Ungarisch, Teil 4 und höher",
       "website": "https://www.wifi-ooe.at/k/ungarisch-allgemein",
-      "checkedAt": "2027-01-01T23:57:55.435371+00:00",
+      "checkedAt": "2027-01-02T04:43:53.062131+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3889,14 +4040,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.wifi-ooe.at/k/ungarisch-allgemein",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "4df96e380fdc36b594235cb88a300864b70b2efbd34fb5f3954479f16f67967b",
-        "lastSuccessfulSha256": "4df96e380fdc36b594235cb88a300864b70b2efbd34fb5f3954479f16f67967b",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "e450d20658b3a34bbf9d1b9260e583febba133ada1efeab10b1c74315399af3c",
+        "lastSuccessfulSha256": "e450d20658b3a34bbf9d1b9260e583febba133ada1efeab10b1c74315399af3c",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -3904,7 +4055,7 @@
       "id": "wifi-oberoesterreich-hungarian-a1-gmunden-2027",
       "name": "WIFI Oberösterreich – magyar A1, 1. rész (Gmunden)",
       "website": "https://www.wifi-ooe.at/kurs/1485-ungarisch-a1-ungarisch-leicht-gemacht-teil-1",
-      "checkedAt": "2027-01-01T23:58:06.310545+00:00",
+      "checkedAt": "2027-01-02T04:44:09.749987+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3925,22 +4076,21 @@
       ],
       "sourceEvidence": {
         "url": "https://www.wifi-ooe.at/kurs/1485-ungarisch-a1-ungarisch-leicht-gemacht-teil-1",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 200,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 404,
         "mediaType": "text/html",
-        "status": "reachable",
-        "sha256": "65c0e4b22fe7b413fe11d3dcf7849cf5e24687713047849bb150420bc981570e",
+        "status": "not-found",
         "lastSuccessfulSha256": "65c0e4b22fe7b413fe11d3dcf7849cf5e24687713047849bb150420bc981570e",
         "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unknown"
       }
     },
     {
       "id": "wifi-oberoesterreich-hungarian-a1-linz-2027",
       "name": "WIFI Oberösterreich – magyar A1, 2. rész (Linz)",
       "website": "https://www.wifi-ooe.at/kurs/1486-ungarisch-a1-ungarisch-leicht-gemacht-teil-2",
-      "checkedAt": "2027-01-01T23:58:08.138402+00:00",
+      "checkedAt": "2027-01-02T04:44:10.131429+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3961,22 +4111,21 @@
       ],
       "sourceEvidence": {
         "url": "https://www.wifi-ooe.at/kurs/1486-ungarisch-a1-ungarisch-leicht-gemacht-teil-2",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
-        "httpStatus": 200,
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
+        "httpStatus": 404,
         "mediaType": "text/html",
-        "status": "reachable",
-        "sha256": "557c9ae0e04bf7d9ba96f122b66956fa71d84fac83e9924ecfe354e52ee5a455",
+        "status": "not-found",
         "lastSuccessfulSha256": "557c9ae0e04bf7d9ba96f122b66956fa71d84fac83e9924ecfe354e52ee5a455",
         "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
         "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
-        "change": "changed"
+        "change": "unknown"
       }
     },
     {
       "id": "wifi-salzburg-61061016",
       "name": "WIFI Salzburg – magyar nyelv utazáshoz (online)",
       "website": "https://www.wifisalzburg.at/kurs/61061x-ungarisch-fuer-den-urlaub-onlinekurs?zgab=ch",
-      "checkedAt": "2027-01-01T23:58:36.481895+00:00",
+      "checkedAt": "2027-01-02T04:44:42.299235+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -3993,14 +4142,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.wifisalzburg.at/kurs/61061x-ungarisch-fuer-den-urlaub-onlinekurs?zgab=ch",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "492ca2ddeb686426420d38c4f044403dba321f51782d37c11a676a15a31ece9a",
-        "lastSuccessfulSha256": "492ca2ddeb686426420d38c4f044403dba321f51782d37c11a676a15a31ece9a",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "d9888e296c3fc4972441a40645627d7128ac4f039aaecdb15db3092f943f131e",
+        "lastSuccessfulSha256": "d9888e296c3fc4972441a40645627d7128ac4f039aaecdb15db3092f943f131e",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -4008,7 +4157,7 @@
       "id": "wifi-steiermark-hungarian-a1-2026",
       "name": "WIFI Steiermark – Ungarisch A1, Teil 1",
       "website": "https://www.stmk.wifi.at/kurs/6420x-ungarisch-verstehen-und-anwenden-a1-teil1",
-      "checkedAt": "2027-01-01T23:57:55.663819+00:00",
+      "checkedAt": "2027-01-02T04:43:56.108647+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -4025,7 +4174,7 @@
       ],
       "sourceEvidence": {
         "url": "https://www.stmk.wifi.at/kurs/6420x-ungarisch-verstehen-und-anwenden-a1-teil1",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 301,
         "mediaType": "text/html",
         "status": "redirect",
@@ -4039,7 +4188,7 @@
       "id": "wifi-steiermark-hungarian-a1-teil1-2027",
       "name": "WIFI Steiermark – magyar A1, 1. rész (Graz, 2027)",
       "website": "https://www.stmk.wifi.at/kurs/6420x-ungarisch-verstehen-und-anwenden-a1-teil-1",
-      "checkedAt": "2027-01-01T23:58:13.192349+00:00",
+      "checkedAt": "2027-01-02T04:44:14.762465+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -4056,14 +4205,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.stmk.wifi.at/kurs/6420x-ungarisch-verstehen-und-anwenden-a1-teil-1",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "0fde5978335aa799161d4cbfd4fe4d9258d1529af5d66a58d8616c3892804ac5",
-        "lastSuccessfulSha256": "0fde5978335aa799161d4cbfd4fe4d9258d1529af5d66a58d8616c3892804ac5",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "db6f29ca5734a83236a301ec6dc434ead4eac7f18b4c5a03d235b9be9724df47",
+        "lastSuccessfulSha256": "db6f29ca5734a83236a301ec6dc434ead4eac7f18b4c5a03d235b9be9724df47",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -4071,7 +4220,7 @@
       "id": "wifi-steiermark-hungarian-a1-teil2-2027",
       "name": "WIFI Steiermark – magyar A1, 2. rész (Graz)",
       "website": "https://www.stmk.wifi.at/kurs/6421x-ungarisch-verstehen-und-anwenden-a1-teil-2",
-      "checkedAt": "2027-01-01T23:58:14.313574+00:00",
+      "checkedAt": "2027-01-02T04:44:18.117877+00:00",
       "status": "relevant-content-found",
       "pagesChecked": 6,
       "matches": {
@@ -4089,14 +4238,14 @@
       ],
       "sourceEvidence": {
         "url": "https://www.stmk.wifi.at/kurs/6421x-ungarisch-verstehen-und-anwenden-a1-teil-2",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "httpStatus": 200,
         "mediaType": "text/html",
         "status": "reachable",
-        "sha256": "0b545b928a0ac9f7edbf2c201c269a931ef6081a17bbc6a3c7bb71597f635c57",
-        "lastSuccessfulSha256": "0b545b928a0ac9f7edbf2c201c269a931ef6081a17bbc6a3c7bb71597f635c57",
-        "lastSuccessfulFetchAt": "2027-01-01T23:59:10.744846+00:00",
-        "lastChangedAt": "2027-01-01T23:59:10.744846+00:00",
+        "sha256": "388274de1cebb4d9efa8e31a16a7f69db16502c07ddaf4a393bc2f33df21dfb6",
+        "lastSuccessfulSha256": "388274de1cebb4d9efa8e31a16a7f69db16502c07ddaf4a393bc2f33df21dfb6",
+        "lastSuccessfulFetchAt": "2027-01-02T04:45:20.255899+00:00",
+        "lastChangedAt": "2027-01-02T04:45:20.255899+00:00",
         "change": "changed"
       }
     },
@@ -4104,7 +4253,7 @@
       "id": "wifi-vorarlberg-hungarian",
       "name": "WIFI Vorarlberg – Fernweh Ungarisch",
       "website": "https://www.vlbg.wifi.at/Kursbuch/kurs_detail.php?eKey=Cz&eTypNr=86",
-      "checkedAt": "2027-01-01T23:58:00.725494+00:00",
+      "checkedAt": "2027-01-02T04:43:59.543700+00:00",
       "status": "network-error",
       "pagesChecked": 0,
       "matches": {},
@@ -4112,7 +4261,7 @@
       "error": "<urlopen error timed out>",
       "sourceEvidence": {
         "url": "https://www.vlbg.wifi.at/Kursbuch/kurs_detail.php?eKey=Cz&eTypNr=86",
-        "checkedAt": "2027-01-01T23:59:10.744846+00:00",
+        "checkedAt": "2027-01-02T04:45:20.255899+00:00",
         "status": "network-error",
         "lastSuccessfulSha256": null,
         "lastSuccessfulFetchAt": null,
