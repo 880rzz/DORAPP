@@ -144,7 +144,7 @@
       "city": "Cambridge",
       "type": "Hungarian cultural and community club",
       "entityClass": "organization",
-      "website": "https://www.kossuthclub.ca/",
+      "website": "https://kossuthclub.ca/",
       "email": "info@kossuthclub.ca",
       "phone": "+1 905-782-8237",
       "address": "979 Kossuth Rd, Cambridge, ON N3H 4R6, Canada",
@@ -159,20 +159,20 @@
       "profileVerifiedAt": "2026-10-01",
       "evidenceSources": [
         {
-          "label": "Kossuth Club – official about page",
-          "url": "https://www.kossuthclub.ca/index.php/en/about-us/about-the-club",
+          "label": "Kossuth Club – official introduction",
+          "url": "https://kossuthclub.ca/bemutatkozas/",
           "type": "official"
         }
       ],
-      "calendarSources": [
-        {
-          "label": "Kossuth Club – upcoming events",
-          "url": "https://www.kossuthclub.ca/index.php/en/about-us/about-the-club",
-          "kind": "official-news-events",
-          "scope": "self",
-          "ingestEvents": false
-        }
-      ]
+      "calendarSources": [],
+      "fieldEvidence": {
+        "website": [
+          {
+            "url": "https://kossuthclub.ca/",
+            "checkedAt": "2027-01-02"
+          }
+        ]
+      }
     },
     {
       "id": "edmontoni-magyar-kulturkor",
@@ -3125,3 +3125,4 @@
     }
   ]
 }
+
