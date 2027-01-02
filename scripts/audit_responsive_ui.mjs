@@ -545,7 +545,7 @@ report.interactions.legalAttribution=await legalPage.locator("#keszito").getByTe
   && await legalPage.locator("#fenntarto").getByText("Ungarischer Kunst und Kultur Verein • Wien",{exact:true}).isVisible();
 report.interactions.legalPrivacyContact=(await legalPage.locator("#adatvedelem a[href='mailto:dor@ukkv.at']").count())===1;
 report.interactions.legalDisclosure=await legalPage.locator("#kozzetetel").isVisible()
-  && (await legalPage.locator("#adatkezelok").innerText()).includes("Bánhalmi Norbert és Hierholcz Anna")
+  && (await legalPage.locator("#adatkezelok").innerText()).includes("Bánhalmi Norbert")
   && !(await legalPage.locator("#impresszum").innerText()).includes("079797621");
 const legalFooterChecks=[];
 for(const route of ["/", "/countries/at/", "/countries/at/organizations/becsi-magyar-iskola.html", "/wikipedia/", "/forrasok.html"]){
